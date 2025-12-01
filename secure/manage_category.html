@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>pawdli Back Office | Manage User</title>
+  <!-- Tell the browser to be responsive to screen width -->
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="../plugins/fontawesome-free/css/all.min.css" />
+  <!-- Ionicons -->
+  <link rel="stylesheet" href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css" />
+  <!-- Tempusdominus Bbootstrap 4 -->
+  <link rel="stylesheet" href="../plugins/tempusdominus-bootstrap-4/css/tempusdominus-bootstrap-4.min.css" />
+  <!-- iCheck -->
+  <link rel="stylesheet" href="../plugins/icheck-bootstrap/icheck-bootstrap.min.css" />
+  <!-- JQVMap -->
+  <link rel="stylesheet" href="../plugins/jqvmap/jqvmap.min.css" />
+  <!-- Theme style -->
+  <link rel="stylesheet" href="../dist/css/adminlte.min.css" />
+  <!-- overlayScrollbars -->
+  <link rel="stylesheet" href="../plugins/overlayScrollbars/css/OverlayScrollbars.min.css" />
+  <!-- Daterange picker -->
+  <link rel="stylesheet" href="../plugins/daterangepicker/daterangepicker.css" />
+  <!-- summernote -->
+  <link rel="stylesheet" href="../plugins/summernote/summernote-bs4.css" />
+  <!-- Google Font: Source Sans Pro -->
+  <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700" rel="stylesheet" />
+</head>
+
+<body class="hold-transition sidebar-mini layout-fixed">
+  <div class="wrapper">
+    <!-- Navbar -->
+    <nav class="main-header navbar navbar-expand navbar-white navbar-light">
+      <!-- Left navbar links -->
+      <ul class="navbar-nav">
+        <li class="nav-item">
+          <a class="nav-link" data-widget="pushmenu" href="#"><i class="fas fa-bars"></i></a>
+        </li>
+        <li class="nav-item d-none d-sm-inline-block">
+          <a href="#" class="nav-link">Home</a>
+        </li>
+      </ul>
+
+      <!-- Right navbar links -->
+      <ul class="navbar-nav ml-auto">
+        <li class="nav-item d-none d-sm-inline-block">
+          <a href="../login.html" class="nav-link">LOGOUT</a>
+        </li>
+
+        <!-- Notifications Dropdown Menu -->
+        <li class="nav-item dropdown">
+          <a class="nav-link" data-toggle="dropdown" href="#">
+            <i class="far fa-bell"></i>
+            <span class="badge badge-warning navbar-badge">15</span>
+          </a>
+          <div class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
+            <span class="dropdown-item dropdown-header">15 Notifications</span>
+            <div class="dropdown-divider"></div>
+            <a href="#" class="dropdown-item">
+              <i class="fas fa-file mr-2"></i> Task 1
+              <span class="float-right text-muted text-sm">2 days</span>
+            </a>
+            <div class="dropdown-divider"></div>
+            <a href="#" class="dropdown-item">
+              <i class="fas fa-file mr-2"></i> Task 2
+              <span class="float-right text-muted text-sm">2 days</span>
+            </a>
+            <div class="dropdown-divider"></div>
+            <a href="#" class="dropdown-item">
+              <i class="fas fa-file mr-2"></i> Task 3
+              <span class="float-right text-muted text-sm">2 days</span>
+            </a>
+            <div class="dropdown-divider"></div>
+            <a href="#" class="dropdown-item dropdown-footer">See All Notifications</a>
+          </div>
+        </li>
+      </ul>
+    </nav>
+    <!-- /.navbar -->
+
+    <!-- Main Sidebar Container -->
+    <div id="sidebar-container"></div>
+
+    <!-- Content Wrapper. Contains page content -->
+    <div class="content-wrapper">
+      <!-- Content Header -->
+      <div class="content-header">
+        <div class="container-fluid">
+          <div class="row mb-2">
+            <div class="col-sm-6">
+              <h1 class="m-0 text-dark">Manage Category</h1>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Update Course Form -->
+      <section class="content">
+        <div class="container-fluid">
+          <div class="row">
+            <div class="col-md-12">
+              <div class="card card-primary">
+                <div class="card-header">
+                  <h3 class="card-title">Search and Update Category</h3>
+                </div>
+                <!-- Category Form -->
+                <form id="categoryForm">
+                  <div class="card">
+                    <div class="card-body justify-content-center">
+                      <div class="row">
+                        <!-- Name -->
+                        <div class="form-group col-md-6">
+                          <label for="courseName">Name *</label>
+                          <input type="text" class="form-control" id="courseName" name="name" placeholder="Enter Name"
+                            maxlength="100" required />
+                        </div>
+
+                        <div class="form-group col-md-6">
+                          <label for="image">Image</label>
+                          <input type="file" class="form-control" id="image" name="image" accept="image/*" required>
+                        </div>
+                      </div>
+
+                      <div class="row">
+                        <!-- Description -->
+                        <div class="form-group col-md-6">
+                          <label for="description">Description</label>
+                          <textarea class="form-control" id="description" name="description"
+                            placeholder="Category Description" maxlength="100"></textarea>
+                        </div>
+
+                        <div class="form-group col-md-6">
+                          <label for="isActive">Status</label>
+                             <select class="form-control" id="status" name="is_active" required>
+                               <option value="true">Active</option>
+                               <option value="false">Inactive</option>
+                           </select>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Form Footer -->
+                    <!-- <div class="card-footer text-right">
+                        <button
+                          type="button"
+                          id="CreateCategory"
+                          class="btn btn-primary"
+                        >
+                          Update Category
+                        </button>
+                      </div> -->
+                    <div class="card-footer text-right">
+                      <button type="button" id="updateCategoryBtn" class="btn btn-success" style="display: none;">
+                        Update Category
+                      </button>
+                    </div>
+
+                  </div>
+                </form>
+
+                <!-- Category Table -->
+                <div class="card mt-4">
+                  <div class="card-header">
+                    <h5 class="mb-0">All Categories</h5>
+                  </div>
+                  <div class="card-body">
+                    <table class="table table-bordered table-hover">
+                      <thead class="thead-light">
+                        <tr>
+                          <th>ID</th>
+                          <th>Name</th>
+                          <th>Description</th>
+                          <th>Status</th>
+                          <th>Actions</th>
+                        </tr>
+                      </thead>
+                      <tbody id="categoryList"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div id="footer" class="main-footer"></div>
+
+    <!-- /.content-wrapper
+		<footer class="main-footer">
+			<strong>Copyright &copy; 2020-2021 <a href="http://pawdli.com">pawdli</a>.</strong>
+			All rights reserved.
+			<div class="float-right d-none d-sm-inline-block">
+				<b>Version</b> 0.0.1
+			</div>
+		</footer> -->
+
+    <!-- Control Sidebar -->
+    <aside class="control-sidebar control-sidebar-dark">
+      <!-- Control sidebar content goes here -->
+    </aside>
+    <!-- /.control-sidebar -->
+  </div>
+  <!-- ./wrapper -->
+
+  <script src="../js/config.js"></script>
+
+  <!-- jQuery -->
+  <script src="../plugins/jquery/jquery.min.js"></script>
+  <!-- jQuery UI 1.11.4 -->
+  <script src="../plugins/jquery-ui/jquery-ui.min.js"></script>
+  <!-- Resolve conflict in jQuery UI tooltip with Bootstrap tooltip -->
+  <script>
+    $.widget.bridge("uibutton", $.ui.button);
+  </script>
+  <!-- Bootstrap 4 -->
+  <script src="../plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <!-- ChartJS -->
+  <script src="../plugins/chart.js/Chart.min.js"></script>
+  <!-- Sparkline -->
+  <script src="../plugins/sparklines/sparkline.js"></script>
+  <!-- JQVMap -->
+  <script src="../plugins/jqvmap/jquery.vmap.min.js"></script>
+  <script src="../plugins/jqvmap/maps/jquery.vmap.usa.js"></script>
+  <!-- jQuery Knob Chart -->
+  <script src="../plugins/jquery-knob/jquery.knob.min.js"></script>
+  <!-- daterangepicker -->
+  <script src="../plugins/moment/moment.min.js"></script>
+  <script src="../plugins/daterangepicker/daterangepicker.js"></script>
+  <!-- Tempusdominus Bootstrap 4 -->
+  <script src="../plugins/tempusdominus-bootstrap-4/js/tempusdominus-bootstrap-4.min.js"></script>
+  <!-- Summernote -->
+  <script src="../plugins/summernote/summernote-bs4.min.js"></script>
+  <!-- overlayScrollbars -->
+  <script src="../plugins/overlayScrollbars/js/jquery.overlayScrollbars.min.js"></script>
+  <!-- AdminLTE App -->
+  <script src="../dist/js/adminlte.js"></script>
+  <!-- AdminLTE dashboard demo (This is only for demo purposes) -->
+  <script src="../dist/js/pages/dashboard.js"></script>
+  <!-- AdminLTE for demo purposes -->
+  <script src="../dist/js/demo.js"></script>
+  <script>
+    fetch("./footer.html")
+      .then((response) => response.text())
+      .then((data) => {
+        document.getElementById("footer").innerHTML = data;
+      });
+  </script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const categoryList = document.getElementById("categoryList");
+      const accessToken = sessionStorage.getItem("accessToken");
+
+
+      fetch("https://app.pawdli.com/user/AllCategoriesList/", {
+        headers: {
+          "Authorization": `Bearer ${accessToken}`,  // Add this header
+
+        }
+      })
+        .then((response) => response.json())
+        .then((data) => {
+          if (data.status === 200) {
+            const categories = data.data;
+
+            categories.forEach((category) => {
+              const row = document.createElement("tr");
+              row.innerHTML = `
+								<td>${category.category_id}</td>
+								<td>${category.name}</td>
+                
+								<td>${category.description ?? "-"}</td>
+               
+								<td>
+									${category.is_active
+                  ? '<span class="badge badge-success">Active</span>'
+                  : '<span class="badge badge-danger">Inactive</span>'
+                }
+								</td>
+								<td>
+									<button class="btn btn-primary btn-sm view-btn"
+										data-id="${category.category_id}"
+										data-name="${category.name}"
+                    
+										data-description="${category.description ?? ""}"
+                   
+										data-status="${category.is_active}">View</button>
+		
+									<button class="btn btn-info btn-sm edit-btn"
+										data-id="${category.category_id}"
+										data-name="${category.name}"
+                    "
+										data-description="${category.description ?? ""}"
+                    
+										data-status="${category.is_active}">Edit</button>
+								</td>
+							`;
+              categoryList.appendChild(row);
+            });
+          } else {
+            console.error("Failed to load categories.");
+          }
+        })
+        .catch((error) => console.error("Error fetching categories:", error));
+    });
+  </script>
+
+  <!-- Validation purposes -->
+  <script src="../dist/js/validation.js"></script>
+  <script>
+    // Load the sidebar HTML into the sidebar container
+    fetch("asidebar.html")
+      .then((response) => response.text())
+      .then((html) => {
+        document.getElementById("sidebar-container").innerHTML = html;
+
+        // Reinitialize overlayScrollbars
+        if ($.fn.overlayScrollbars) {
+          $(".sidebar").overlayScrollbars({
+            className: "os-theme-light",
+            resize: "none",
+            scrollbars: { autoHide: "leave" },
+          });
+        }
+
+        // Reinitialize AdminLTE dropdowns
+        $.getScript("../dist/js/adminlte.js", function () {
+          console.log("AdminLTE reinitialized");
+        });
+
+        // Reattach dropdown click event listeners
+        document
+          .querySelectorAll(".nav-item.has-treeview > a")
+          .forEach((item) => {
+            item.addEventListener("click", function (e) {
+              e.preventDefault();
+              const parent = item.parentElement;
+              const isOpen = parent.classList.contains("menu-open");
+
+              // Close other dropdowns
+              document
+                .querySelectorAll(".nav-item.has-treeview")
+                .forEach((el) => el.classList.remove("menu-open"));
+
+              // Toggle current dropdown
+              if (!isOpen) parent.classList.add("menu-open");
+            });
+          });
+      })
+      .catch((error) => {
+        console.error("Error loading sidebar:", error);
+      });
+  </script>
+  <script type="module">
+    import { apiRequest } from '../js/apiUtility.js';
+    document.addEventListener("DOMContentLoaded", () => {
+      const categoryList = document.getElementById("categoryList");
+      const nameInput = document.getElementById("courseName");
+      const descriptionInput = document.getElementById("description");
+      const imageInput = document.getElementById("image");
+      const statusInput = document.getElementById("status");
+      const updateBtn = document.getElementById("updateCategoryBtn");
+
+      let currentCategoryId = null;
+
+
+      const accessToken = sessionStorage.getItem("accessToken");
+
+      if (!accessToken) {
+        alert("Access token not found. Please login.");
+        return;
+      }
+
+
+      // Disable form by default
+      function setFormReadOnly(isReadOnly) {
+        nameInput.readOnly = isReadOnly;
+        descriptionInput.readOnly = isReadOnly;
+        imageInput.disabled = isReadOnly;
+        statusInput.readOnly = isReadOnly;
+      }
+
+      // Clear form
+      function clearForm() {
+        nameInput.value = "";
+        descriptionInput.value = "";
+        imageInput.value = "";
+        statusInput.value = "";
+        currentCategoryId = null;
+        setFormReadOnly(true);
+        updateBtn.style.display = "none";
+      }
+
+      // Load table data
+      fetch("https://app.pawdli.com/user/AllCategoriesList/", {
+        headers: {
+          "Authorization": `Bearer ${accessToken}`,  // Add this header
+
+        }
+      })
+
+        .then((res) => res.json())
+        .then((data) => {
+          if (data.status === 200) {
+            data.data.forEach((category) => {
+              console.log(category)
+              const row = document.createElement("tr");
+              row.innerHTML = `
+					<td>${category.category_id}</td>
+					<td>${category.name}</td>
+          
+					<td>${category.description ?? "-"}</td>
+          	
+					<td>
+					  ${category.is_active
+                  ? '<span class="badge badge-success">Active</span>'
+                  : '<span class="badge badge-danger">Inactive</span>'
+                }
+					</td>
+					<td>
+					  <button class="btn btn-primary btn-sm view-btn"
+						data-id="${category.category_id}"
+						data-name="${category.name}"
+            
+						data-description="${category.description || ''}"
+            data-status="${category.is_active}">
+						View
+					  </button>
+					  <button class="btn btn-info btn-sm edit-btn"
+						data-id="${category.category_id}"
+						data-name="${category.name}"
+            
+						data-description="${category.description || ''}"
+            data-status="${category.is_active}">
+						Edit
+					  </button>
+					</td>
+				  `;
+              categoryList.appendChild(row);
+            });
+          }
+        });
+
+      // Event handler for View/Edit buttons
+      categoryList.addEventListener("click", (e) => {
+        if (e.target.classList.contains("view-btn")) {
+          const name = e.target.getAttribute("data-name");
+
+          const desc = e.target.getAttribute("data-description");
+
+          const status = e.target.getAttribute("data-status");
+        
+          
+          nameInput.value = name;
+
+          descriptionInput.value = desc;
+
+          imageInput.value = "";
+
+          setFormReadOnly(true);
+          updateBtn.style.display = "none";
+        }
+
+        if (e.target.classList.contains("edit-btn")) {
+          const id = e.target.getAttribute("data-id");
+          currentCategoryId = id
+          // console.log(id)
+          const name = e.target.getAttribute("data-name");
+
+          const desc = e.target.getAttribute("data-description");
+
+          const status = e.target.getAttribute("data-status");
+
+
+          nameInput.value = name;
+
+          descriptionInput.value = desc;
+
+          imageInput.value = "";
+
+          currentCategoryId = id;
+          console.log("In edit", currentCategoryId)
+ 
+          const isActive = status === "true" || status === true;
+          statusInput.value = isActive ? "true" : "false";
+
+          setFormReadOnly(false);
+          updateBtn.style.display = "inline-block";
+          
+
+        }
+      });
+
+      // Update category
+      updateBtn.addEventListener("click", (f) => {
+        // const currentCategoryId = document.getElementsByClassName("btn btn-info btn-sm edit-btn")
+        const id = f.target.getAttribute("data-id");
+        // let currentCategoryid = id
+
+        console.log("In update", currentCategoryId)
+
+
+
+        // if (!currentCategoryId) return alert("No category selected.");
+        const form = document.getElementById("categoryForm")
+        const formData = new FormData(form);
+        const isActive = formData.get("is_active") === "true";
+        formData.set("is_active", isActive);
+        // formData.append("name", nameInput.value);
+        // formData.append("description", descriptionInput.value);
+        for (const [key, value] of formData.entries()) {
+          console.log(`${key}: ${value}`);
+        }
+
+
+
+
+
+
+        // if (imageInput.files.length > 0) {
+        //   formData.append("image", imageInput.files[0]); // <<< ADDED
+        // }
+       
+
+        apiRequest(`https://app.pawdli.com/user/categories/${currentCategoryId}/update/`, "POST", formData,)
+          .then((res) => {
+            console.log(res)
+            if (res.error) {
+              throw new Error(`HTTP error! status: ${res.status}`);
+            }
+            return res;
+          })
+          .then((data) => {
+            alert("Category updated successfully!");
+            location.reload();
+          })
+          .catch((err) => {
+            console.error("Update failed:", err);
+            alert("Update failed! Please check console for details.");
+          });
+      });
+
+
+      // Initialize with form readonly
+      clearForm();
+    });
+  </script>
+
+
+</body>
+
+</html>

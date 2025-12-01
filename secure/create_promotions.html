@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<title>pawdli Back Office | Manage User </title>
+	<!-- Tell the browser to be responsive to screen width -->
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<!-- Font Awesome -->
+	<link rel="stylesheet" href="../plugins/fontawesome-free/css/all.min.css">
+	<!-- Ionicons -->
+	<link rel="stylesheet" href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css">
+	<!-- Tempusdominus Bbootstrap 4 -->
+	<link rel="stylesheet" href="../plugins/tempusdominus-bootstrap-4/css/tempusdominus-bootstrap-4.min.css">
+	<!-- iCheck -->
+	<!DOCTYPE html>
+	<html>
+
+	<head>
+		<meta charset="utf-8">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<title>pawdli Back Office | Manage User </title>
+		<!-- Tell the browser to be responsive to screen width -->
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<!-- Font Awesome -->
+		<link rel="stylesheet" href="../plugins/fontawesome-free/css/all.min.css">
+		<!-- Ionicons -->
+		<link rel="stylesheet" href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css">
+		<!-- Tempusdominus Bbootstrap 4 -->
+		<link rel="stylesheet" href="../plugins/tempusdominus-bootstrap-4/css/tempusdominus-bootstrap-4.min.css">
+		<!-- iCheck -->
+		<link rel="stylesheet" href="../plugins/icheck-bootstrap/icheck-bootstrap.min.css">
+		<!-- JQVMap -->
+		<link rel="stylesheet" href="../plugins/jqvmap/jqvmap.min.css">
+		<!-- Theme style -->
+		<link rel="stylesheet" href="../dist/css/adminlte.min.css">
+		<!-- overlayScrollbars -->
+		<link rel="stylesheet" href="../plugins/overlayScrollbars/css/OverlayScrollbars.min.css">
+		<!-- Daterange picker -->
+		<link rel="stylesheet" href="../plugins/daterangepicker/daterangepicker.css">
+		<!-- summernote -->
+		<link rel="stylesheet" href="../plugins/summernote/summernote-bs4.css">
+		<!-- Google Font: Source Sans Pro -->
+		<link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700" rel="stylesheet">
+	</head>
+
+<body class="hold-transition sidebar-mini layout-fixed">
+	<div class="wrapper">
+
+		<!-- Navbar -->
+		<nav class="main-header navbar navbar-expand navbar-white navbar-light">
+			<!-- Left navbar links -->
+			<ul class="navbar-nav">
+				<li class="nav-item"><a class="nav-link" data-widget="pushmenu" href="#"><i class="fas fa-bars"></i></a>
+				</li>
+				<li class="nav-item d-none d-sm-inline-block"><a href="#" class="nav-link">Home</a></li>
+
+			</ul>
+
+
+
+			<!-- Right navbar links -->
+			<ul class="navbar-nav ml-auto">
+
+				<li class="nav-item d-none d-sm-inline-block"><a href="../login.html" class="nav-link">LOGOUT</a></li>
+
+				<!-- Notifications Dropdown Menu -->
+				<li class="nav-item dropdown"><a class="nav-link" data-toggle="dropdown" href="#"> <i
+							class="far fa-bell"></i> <span class="badge badge-warning navbar-badge">15</span>
+					</a>
+					<div class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
+						<span class="dropdown-item dropdown-header">15
+							Notifications</span>
+						<div class="dropdown-divider"></div>
+						<a href="#" class="dropdown-item"> <i class="fas fa-file mr-2"></i>
+							Task 1 <span class="float-right text-muted text-sm">2 days</span>
+						</a>
+						<div class="dropdown-divider"></div>
+						<a href="#" class="dropdown-item"> <i class="fas fa-file mr-2"></i>
+							Task 2 <span class="float-right text-muted text-sm">2 days</span>
+						</a>
+						<div class="dropdown-divider"></div>
+						<a href="#" class="dropdown-item"> <i class="fas fa-file mr-2"></i>
+							Task 3 <span class="float-right text-muted text-sm">2 days</span>
+						</a>
+						<div class="dropdown-divider"></div>
+						<a href="#" class="dropdown-item dropdown-footer">See All
+							Notifications</a>
+					</div>
+				</li>
+
+			</ul>
+		</nav>
+		<!-- /.navbar -->
+
+		<!-- Main Sidebar Container -->
+		<div id="sidebar-container"></div>
+
+
+
+		<!-- Content Wrapper. Contains page content -->
+		<!-- Content Wrapper. Contains page content -->
+		<div class="content-wrapper">
+			<!-- Content Header (Page header) -->
+			<div class="content-header">
+				<div class="container-fluid">
+					<div class="row mb-2">
+						<div class="col-sm-6">
+							<h1 class="m-0 text-dark">Create Promotion</h1>
+						</div>
+						<!-- /.col -->
+						<div class="col-sm-6">
+							<ol class="breadcrumb float-sm-right">
+								<li class="breadcrumb-item"><a href="#">Home</a></li>
+								<li class="breadcrumb-item active">Create Promotion</li>
+							</ol>
+						</div>
+						<!-- /.col -->
+					</div>
+					<!-- /.row -->
+				</div>
+				<!-- /.container-fluid -->
+			</div>
+			<!-- /.content-header -->
+
+			<!-- Main content -->
+			<section class="content">
+				<div class="container-fluid">
+					<div class="row">
+						<div class="col-md-12">
+							<div class="card card-primary">
+								<div class="card-header">
+									<h3 class="card-title">Create Promotion</h3>
+								</div>
+								<!-- Form for creating a promotion -->
+								<form role="form" id="promotionForm" enctype="multipart/form-data">
+									<div class="card-body">
+										
+
+										<!-- Title -->
+										<div class="row">
+											<div class="form-group col-md-12">
+												<label for="title">Title *</label>
+												<input type="text" class="form-control" id="title" name="title"
+													placeholder="Enter Title" maxlength="255" required>
+											</div>
+										</div>
+
+										<!-- Description -->
+										<div class="row">
+											<div class="form-group col-md-12">
+												<label for="description">Description *</label>
+												<textarea class="form-control" id="description" name="description"
+													rows="4" placeholder="Enter Description" required></textarea>
+											</div>
+										</div>
+
+										<!-- URL -->
+										<div class="row">
+											<div class="form-group col-md-12">
+												<label for="url">URL</label>
+												<input type="text" class="form-control" id="url" name="url"
+													placeholder="Enter URL">
+											</div>
+										</div>
+
+										<!-- Expiration Date -->
+										<div class="row">
+											<div class="form-group col-md-6">
+												<label for="expirationDate">Expiration Date *</label>
+												<input type="date" class="form-control" id="expirationDate"
+													name="expiration_date" required>
+											</div>
+										</div>
+
+										<!-- Image Upload -->
+										<div class="row">
+											<div class="form-group col-md-12">
+												<label for="imageUpload">Promotion Image</label>
+												<input type="file" class="form-control-file" id="imageUpload"
+													name="image" accept="image/*">
+											</div>
+										</div>
+
+										<!-- Hidden Created By Field -->
+										<!-- Hidden Created By Field -->
+										<input type="hidden" id="createdBy" name="created_by" value="">
+
+									</div>
+
+									<!-- Form Footer -->
+									<div class="card-footer text-right">
+										<button type="submit" class="btn btn-primary" id="submitPromotionBtn">Create
+											Promotion</button>
+
+									</div>
+								</form>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+		</div>
+
+
+		<div class="row">
+			<div class="col-sm-12 col-md-5">
+				<div class="dataTables_info" id="example1_info" role="status" aria-live="polite">Showing 1
+					to 10 of 57 entries</div>
+			</div>
+			<div class="col-sm-12 col-md-7">
+				<div class="dataTables_paginate paging_simple_numbers" id="example1_paginate">
+					<ul class="pagination">
+						<li class="paginate_button page-item previous disabled" id="example1_previous"><a href="#"
+								aria-controls="example1" data-dt-idx="0" tabindex="0" class="page-link">Previous</a>
+						</li>
+						<li class="paginate_button page-item active"><a href="#" aria-controls="example1"
+								data-dt-idx="1" tabindex="0" class="page-link">1</a></li>
+						<li class="paginate_button page-item "><a href="#" aria-controls="example1" data-dt-idx="2"
+								tabindex="0" class="page-link">2</a></li>
+						<li class="paginate_button page-item "><a href="#" aria-controls="example1" data-dt-idx="3"
+								tabindex="0" class="page-link">3</a></li>
+						<li class="paginate_button page-item "><a href="#" aria-controls="example1" data-dt-idx="4"
+								tabindex="0" class="page-link">4</a></li>
+						<li class="paginate_button page-item "><a href="#" aria-controls="example1" data-dt-idx="5"
+								tabindex="0" class="page-link">5</a></li>
+						<li class="paginate_button page-item "><a href="#" aria-controls="example1" data-dt-idx="6"
+								tabindex="0" class="page-link">6</a></li>
+						<li class="paginate_button page-item next" id="example1_next"><a href="#"
+								aria-controls="example1" data-dt-idx="7" tabindex="0" class="page-link">Next</a></li>
+					</ul>
+				</div>
+			</div>
+		</div>
+	</div>
+	</section>
+	<!-- /.content -->
+	</div>
+	<!-- /.content-wrapper -->
+	<div id="footer" class="main-footer"></div>
+
+	<!-- Control Sidebar -->
+	<aside class="control-sidebar control-sidebar-dark">
+		<!-- Control sidebar content goes here -->
+	</aside>
+	<!-- /.control-sidebar -->
+	</div>
+	<!-- ./wrapper -->
+
+	<!-- jQuery -->
+	<script src="../plugins/jquery/jquery.min.js"></script>
+	<!-- jQuery UI 1.11.4 -->
+	<script src="../plugins/jquery-ui/jquery-ui.min.js"></script>
+	<!-- Resolve conflict in jQuery UI tooltip with Bootstrap tooltip -->
+	<script>
+		$.widget.bridge('uibutton', $.ui.button)
+	</script>
+	<!-- Bootstrap 4 -->
+	<script src="../plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+	<!-- ChartJS -->
+	<script src="../plugins/chart.js/Chart.min.js"></script>
+	<!-- Sparkline -->
+	<script src="../plugins/sparklines/sparkline.js"></script>
+	<!-- JQVMap -->
+	<script src="../plugins/jqvmap/jquery.vmap.min.js"></script>
+	<script src="../plugins/jqvmap/maps/jquery.vmap.usa.js"></script>
+	<!-- jQuery Knob Chart -->
+	<script src="../plugins/jquery-knob/jquery.knob.min.js"></script>
+	<!-- daterangepicker -->
+	<script src="../plugins/moment/moment.min.js"></script>
+	<script src="../plugins/daterangepicker/daterangepicker.js"></script>
+	<!-- Tempusdominus Bootstrap 4 -->
+	<script src="../plugins/tempusdominus-bootstrap-4/js/tempusdominus-bootstrap-4.min.js"></script>
+	<!-- Summernote -->
+	<script src="../plugins/summernote/summernote-bs4.min.js"></script>
+	<!-- overlayScrollbars -->
+	<script src="../plugins/overlayScrollbars/js/jquery.overlayScrollbars.min.js"></script>
+	<!-- AdminLTE App -->
+	<script src="../dist/js/adminlte.js"></script>
+	<!-- AdminLTE dashboard demo (This is only for demo purposes) -->
+	<script src="../dist/js/pages/dashboard.js"></script>
+	<!-- AdminLTE for demo purposes -->
+	<script src="../dist/js/demo.js"></script>
+	<script>
+		fetch('./footer.html')
+			.then(response => response.text())
+			.then(data => {
+				document.getElementById('footer').innerHTML = data;
+			});
+	</script>
+	<script>
+		// Load the sidebar HTML into the sidebar container
+		fetch('asidebar.html')
+			.then(response => response.text())
+			.then(html => {
+				document.getElementById('sidebar-container').innerHTML = html;
+
+				// Reinitialize overlayScrollbars
+				if ($.fn.overlayScrollbars) {
+					$('.sidebar').overlayScrollbars({
+						className: "os-theme-light",
+						resize: "none",
+						scrollbars: { autoHide: "leave" }
+					});
+				}
+
+				// Reinitialize AdminLTE dropdowns
+				$.getScript("../dist/js/adminlte.js", function () {
+					console.log("AdminLTE reinitialized");
+				});
+
+				// Reattach dropdown click event listeners
+				document.querySelectorAll('.nav-item.has-treeview > a').forEach(item => {
+					item.addEventListener('click', function (e) {
+						e.preventDefault();
+						const parent = item.parentElement;
+						const isOpen = parent.classList.contains('menu-open');
+
+						// Close other dropdowns
+						document.querySelectorAll('.nav-item.has-treeview').forEach(el => el.classList.remove('menu-open'));
+
+						// Toggle current dropdown
+						if (!isOpen) parent.classList.add('menu-open');
+					});
+				});
+
+			})
+			.catch(error => {
+				console.error('Error loading sidebar:', error);
+			});
+	</script>
+
+
+	     <script>
+    document.getElementById('promotionForm').addEventListener('submit', async function (e) {
+	e.preventDefault();
+
+	const form = document.getElementById('promotionForm');
+	const formData = new FormData(form);
+
+	// ✅ Get user ID and access token from sessionStorage
+	const userId = sessionStorage.getItem('userId');
+	const token = sessionStorage.getItem('accessToken');
+
+	if (!userId || !token) {
+		alert("User not authenticated. Please log in again.");
+		return;
+	}
+
+	// ✅ Append user ID to form data
+	formData.set('user', userId);
+
+	// ✅ Append image if selected
+	const imageFile = document.getElementById('imageUpload').files[0];
+	if (imageFile) {
+		formData.set('image', imageFile);
+	}
+
+	try {
+		const response = await fetch('https://app.pawdli.com/user/promotions/', {
+			method: 'POST',
+			headers: {
+				'Authorization': `Bearer ${token}`
+			},
+			body: formData
+		});
+
+		const data = await response.json();
+
+		if (response.ok) {
+			console.log('Success:', data);
+			alert('Promotion created successfully!');
+			form.reset();
+		} else {
+			console.error('API Error:', data);
+			alert('Failed to create promotion: ' + (data.detail || 'Unknown error'));
+		}
+	} catch (error) {
+		console.error('Network Error:', error);
+		alert('An error occurred while creating promotion.');
+	}
+});
+</script>
+</body>
+
+</html>

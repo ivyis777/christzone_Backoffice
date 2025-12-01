@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PAWLLI Signup</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #e8ecf0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+
+    .container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .card {
+      background-color: #fff;
+      padding: 30px 40px;
+      border-radius: 10px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      width: 350px;
+      text-align: center;
+    }
+
+    .title {
+      font-size: 22px;
+      color: #0066ff;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 20px;
+    }
+
+    .input-group {
+      display: flex;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      outline: none;
+    }
+
+    .otp-btn-wrapper {
+      width: 100%;
+      margin-top: 5px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .input-group .otp-btn {
+      background-color: #0066ff;
+      border: none;
+      color: white;
+      border-radius: 20px;
+      padding: 20px;
+      cursor: pointer;
+    }
+
+    .otp-boxes {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .otp-boxes input {
+      width: 30%;
+      padding: 10px;
+      text-align: center;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      outline: none;
+    }
+
+    .login-btn {
+      background-color: #0066ff;
+      color: #fff;
+      border: none;
+      width: 100%;
+      padding: 12px;
+      font-size: 15px;
+      border-radius: 5px;
+      margin-bottom: 15px;
+      cursor: pointer;
+    }
+
+    .footer-text p {
+      font-size: 13px;
+      color: #444;
+      margin: 5px 0;
+    }
+
+    .footer-text a {
+      color: #0066ff;
+      text-decoration: none;
+    }
+
+    .footer-text .terms {
+      font-size: 11px;
+      color: #888;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h2 class="title">PAWLLI-Back Office</h2>
+      <p class="subtitle">Sign in with your email</p>
+
+      <div class="input-group">
+        <input type="email" id="emailInput" placeholder="Enter your email" required />
+      </div>
+
+      <div class="otp-btn-wrapper">
+        <button class="otp-btn" onclick="sendOTP()">Get OTP</button>
+      </div>
+
+      <div class="otp-boxes">
+        <input type="text" id="otp1" maxlength="1" oninput="moveToNext(this, 'otp2')" />
+        <input type="text" id="otp2" maxlength="1" oninput="moveToNext(this, 'otp3')" />
+        <input type="text" id="otp3" maxlength="1" oninput="moveToNext(this, 'otp4')" />
+        <input type="text" id="otp4" maxlength="1" />
+      </div>
+
+      <button class="login-btn" onclick="verifyOTP()">Login</button>
+
+     
+    </div>
+  </div>
+
+  <script>
+    const BASE_URL = "https://app.pawdli.com/user/send_otp/";
+    const LOGIN_URL = "https://app.pawdli.com/user/login_user/";
+
+    function sendOTP() {
+      const email = document.getElementById("emailInput").value;
+      console.log("Sending OTP to:", email);
+
+      if (!email) {
+        alert("Please enter your email.");
+        return;
+      }
+
+      const payload = {
+        email: email,
+        purpose: "login",
+        is_resend: false
+      };
+
+      fetch(BASE_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      })
+        .then(res =>
+          res.json().then(data => ({
+            status: res.status,
+            body: data
+          }))
+        )
+        .then(({ status, body }) => {
+          if (status === 200 || status === 201) {
+            alert("OTP sent to your email.");
+          } else {
+            alert("Error: " + (body.message || "Something went wrong"));
+          }
+        })
+        .catch(err => {
+          console.error(err);
+          alert("Network error while sending OTP.");
+        });
+    }
+
+    function verifyOTP() {
+      const email = document.getElementById("emailInput").value;
+      const otp = (
+        document.getElementById("otp1").value +
+        document.getElementById("otp2").value +
+        document.getElementById("otp3").value +
+        document.getElementById("otp4").value
+      );
+
+      if (!email || otp.length !== 4) {
+        alert("Please enter your email and complete the 4-digit OTP.");
+        return;
+      }
+
+      const payload = {
+        email: email,
+        otp: otp,
+        through_google: false
+      };
+
+      fetch(LOGIN_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      })
+        .then(res =>
+          res.json().then(data => ({
+            status: res.status,
+            body: data
+          }))
+        )
+        .then(({ status, body }) => {
+          if (status === 200 || status === 201) {
+
+             console.log("Raw response body:", body); // ✅ Debug log here
+             console.log("Login data:", body.data);
+
+            alert("Login successful!");
+            
+            // console.log("Login body:", body.data);
+            console.log(body);
+
+            const accessToken = body.data.tokens.access;
+            const refreshToken = body.data.tokens.refresh;
+            // const role = body.user.role;
+            const userId = body.data.user_id;
+            const radioStationId = body.data.radio_station;
+            console.log("Radio Station ID:", radioStationId); // ✅ Verify this prints
+
+            
+
+            sessionStorage.setItem("accessToken", accessToken);
+            sessionStorage.setItem("refreshToken", refreshToken);
+            sessionStorage.setItem("userId", userId);
+            sessionStorage.setItem("radioStation", radioStationId);
+            
+
+            window.location.href = "./secure/index.html";
+            
+          } 
+          else {
+            clearOTPFields();
+            alert("Login failed: " + (body.message || "Invalid OTP"));
+          }
+        })
+        .catch(err => {
+          console.error("Error during OTP verification:", err);
+          alert("Network error while verifying OTP.");
+        });
+    }
+
+    function moveToNext(current, nextFieldId) {
+      if (current.value.length === 1) {
+        document.getElementById(nextFieldId).focus();
+      }
+    }
+
+    function clearOTPFields() {
+      document.getElementById("otp1").value = "";
+      document.getElementById("otp2").value = "";
+      document.getElementById("otp3").value = "";
+      document.getElementById("otp4").value = "";
+      document.getElementById("otp1").focus();
+    }
+  </script>
+</body>
+</html>

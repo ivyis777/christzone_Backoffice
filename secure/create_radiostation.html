@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<title>pawdli Back Office | Create Backoffice User</title>
+	<!-- Tell the browser to be responsive to screen width -->
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<!-- Font Awesome -->
+	<link rel="stylesheet" href="../plugins/fontawesome-free/css/all.min.css">
+	<!-- Ionicons -->
+	<link rel="stylesheet" href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css">
+	<!-- Tempusdominus Bbootstrap 4 -->
+	<link rel="stylesheet" href="../plugins/tempusdominus-bootstrap-4/css/tempusdominus-bootstrap-4.min.css">
+	<!-- iCheck -->
+	<link rel="stylesheet" href="../plugins/icheck-bootstrap/icheck-bootstrap.min.css">
+	<!-- JQVMap -->
+	<link rel="stylesheet" href="../plugins/jqvmap/jqvmap.min.css">
+	<!-- Theme style -->
+	<link rel="stylesheet" href="../dist/css/adminlte.min.css">
+	<!-- overlayScrollbars -->
+	<link rel="stylesheet" href="../plugins/overlayScrollbars/css/OverlayScrollbars.min.css">
+	<!-- Daterange picker -->
+	<link rel="stylesheet" href="../plugins/daterangepicker/daterangepicker.css">
+	<!-- summernote -->
+	<link rel="stylesheet" href="../plugins/summernote/summernote-bs4.css">
+	<!-- Google Font: Source Sans Pro -->
+	<link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700" rel="stylesheet">
+</head>
+
+<body class="hold-transition sidebar-mini layout-fixed">
+	<div class="wrapper">
+
+		<!-- Navbar -->
+		<nav class="main-header navbar navbar-expand navbar-white navbar-light">
+			<!-- Left navbar links -->
+			<ul class="navbar-nav">
+				<li class="nav-item"><a class="nav-link" data-widget="pushmenu" href="#"><i class="fas fa-bars"></i></a>
+				</li>
+				<li class="nav-item d-none d-sm-inline-block"><a href="#" class="nav-link">Home</a></li>
+
+			</ul>
+
+
+
+			<!-- Right navbar links -->
+			<ul class="navbar-nav ml-auto">
+
+				<li class="nav-item d-none d-sm-inline-block"><a href="../login.html" class="nav-link">LOGOUT</a></li>
+
+				<!-- Notifications Dropdown Menu -->
+				<li class="nav-item dropdown"><a class="nav-link" data-toggle="dropdown" href="#"> <i
+							class="far fa-bell"></i> <span class="badge badge-warning navbar-badge">15</span>
+					</a>
+					<div class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
+						<span class="dropdown-item dropdown-header">15
+							Notifications</span>
+						<div class="dropdown-divider"></div>
+						<a href="#" class="dropdown-item"> <i class="fas fa-file mr-2"></i>
+							Task 1 <span class="float-right text-muted text-sm">2 days</span>
+						</a>
+						<div class="dropdown-divider"></div>
+						<a href="#" class="dropdown-item"> <i class="fas fa-file mr-2"></i>
+							Task 2 <span class="float-right text-muted text-sm">2 days</span>
+						</a>
+						<div class="dropdown-divider"></div>
+						<a href="#" class="dropdown-item"> <i class="fas fa-file mr-2"></i>
+							Task 3 <span class="float-right text-muted text-sm">2 days</span>
+						</a>
+						<div class="dropdown-divider"></div>
+						<a href="#" class="dropdown-item dropdown-footer">See All
+							Notifications</a>
+					</div>
+				</li>
+
+			</ul>
+		</nav>
+		<!-- /.navbar -->
+
+		<!-- Main Sidebar Container -->
+		<div id="sidebar-container"></div>
+
+
+
+		<!-- Content Wrapper. Contains page content -->
+		<div class="content-wrapper">
+			<!-- Content Header (Page header) -->
+			<div class="content-header">
+				<div class="container-fluid">
+					<div class="row mb-2">
+						<div class="col-sm-6">
+						</div>
+						<!-- <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-right">
+                        <li class="breadcrumb-item"><a href="#">Home</a></li>
+                        <li class="breadcrumb-item active">Create Academic Calendar</li>
+                    </ol>
+                </div> -->
+					</div>
+				</div>
+			</div>
+
+			<!-- Main content -->
+			<section class="content">
+				<div class="container-fluid">
+					<div class="row justify-content-center">
+						<div class="col-md-10">
+							<div class="card card-primary">
+								<div class="card-header">
+									<h3 class="card-title">Create RadioStation</h3>
+								</div>
+								<!-- form start -->
+								<form role="form" id="radioStationForm">
+
+									<!--Name and Language-->
+
+
+									<div class="card-body">
+										<div class="row">
+											<div class="form-group col-md-6">
+												<label for="name">Name</label>
+												<input type="text" class="form-control" id="name" name="name"
+												placeholder="Enter Name" maxlength="20" required>
+											</div>
+											<div class="form-group col-md-6">
+												<label for="language">Language</label>
+												<input type="text" class="form-control" id="language" name="language"
+												 required>
+											</div>
+										</div>
+
+										<div class="form-group">
+											<label for="description">Description</label>
+											<textarea class="form-control" id="description" name="description" placeholder="Enter Description" required></textarea>
+										  </div>
+										  
+										  <div class="form-group">
+											<label for="subscription_amount">Subscription Amount</label>
+											<input type="text" class="form-control" id="subscription_amount" name="subscription_amount" placeholder="Enter Amount" required>
+										  </div>
+										  
+										  <div class="form-group">
+											<label for="image">Image</label>
+											<input type="file" class="form-control" id="image" name="image" accept="image/*" required>
+										  </div>
+						
+										
+									</div>
+
+									<!-- Form Submit Button -->
+									<div class="card-footer text-left">
+										<button type="submit" class="btn btn-primary">Create RadioStation</button>
+									</div>
+								</form>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+		</div>
+
+
+		<!-- /.content-wrapper -->
+
+		<!-- <footer class="main-footer">
+			<strong>Copyright &copy; 2020-2021 <a href="http://pawdli.com">pawdli</a>.</strong>
+			All rights reserved.
+			<div class="float-right d-none d-sm-inline-block">
+				<b>Version</b> 0.0.1
+			</div>
+		</footer> -->
+
+		<!-- Control Sidebar -->
+		<!-- <aside class="control-sidebar control-sidebar-dark"> -->
+		<!-- Control sidebar content goes here -->
+		<!-- </aside> -->
+		<!-- /.control-sidebar -->
+		<!-- </div> -->
+		<!-- ./wrapper -->
+
+		<!-- jQuery -->
+		<div id="footer" class="main-footer"></div>
+
+
+		<script src="../js/config.js"></script>
+
+		<script src="../plugins/jquery/jquery.min.js"></script>
+		<!-- jQuery UI 1.11.4 -->
+		<script src="../plugins/jquery-ui/jquery-ui.min.js"></script>
+		<!-- Resolve conflict in jQuery UI tooltip with Bootstrap tooltip -->
+		<script>
+			$.widget.bridge('uibutton', $.ui.button)
+		</script>
+		<!-- Bootstrap 4 -->
+		<script src="../plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+		<!-- ChartJS -->
+		<script src="../plugins/chart.js/Chart.min.js"></script>
+		<!-- Sparkline -->
+		<script src="../plugins/sparklines/sparkline.js"></script>
+		<!-- JQVMap -->
+		<script src="../plugins/jqvmap/jquery.vmap.min.js"></script>
+		<script src="../plugins/jqvmap/maps/jquery.vmap.usa.js"></script>
+		<!-- jQuery Knob Chart -->
+		<script src="../plugins/jquery-knob/jquery.knob.min.js"></script>
+		<!-- daterangepicker -->
+		<script src="../plugins/moment/moment.min.js"></script>
+		<script src="../plugins/daterangepicker/daterangepicker.js"></script>
+		<!-- Tempusdominus Bootstrap 4 -->
+		<script src="../plugins/tempusdominus-bootstrap-4/js/tempusdominus-bootstrap-4.min.js"></script>
+		<!-- Summernote -->
+		<script src="../plugins/summernote/summernote-bs4.min.js"></script>
+		<!-- overlayScrollbars -->
+		<script src="../plugins/overlayScrollbars/js/jquery.overlayScrollbars.min.js"></script>
+		<!-- AdminLTE App -->
+		<script src="../dist/js/adminlte.js"></script>
+		<!-- AdminLTE dashboard demo (This is only for demo purposes) -->
+		<script src="../dist/js/pages/dashboard.js"></script>
+		<!-- AdminLTE for demo purposes -->
+		<script src="../dist/js/demo.js"></script>
+
+		<!-- Include Validation -->
+		<script src="../dist/js/validation.js"></script>
+		<script>
+			fetch('./footer.html')
+				.then(response => response.text())
+				.then(data => {
+					document.getElementById('footer').innerHTML = data;
+				});
+		</script>
+		<script>
+			// Load the sidebar HTML into the sidebar container
+			fetch('asidebar.html')
+				.then(response => response.text())
+				.then(html => {
+					document.getElementById('sidebar-container').innerHTML = html;
+
+					// Reinitialize overlayScrollbars
+					if ($.fn.overlayScrollbars) {
+						$('.sidebar').overlayScrollbars({
+							className: "os-theme-light",
+							resize: "none",
+							scrollbars: { autoHide: "leave" }
+						});
+					}
+
+					// Reinitialize AdminLTE dropdowns
+					$.getScript("../dist/js/adminlte.js", function () {
+						console.log("AdminLTE reinitialized");
+					});
+
+					// Reattach dropdown click event listeners
+					document.querySelectorAll('.nav-item.has-treeview > a').forEach(item => {
+						item.addEventListener('click', function (e) {
+							e.preventDefault();
+							const parent = item.parentElement;
+							const isOpen = parent.classList.contains('menu-open');
+
+							// Close other dropdowns
+							document.querySelectorAll('.nav-item.has-treeview').forEach(el => el.classList.remove('menu-open'));
+
+							// Toggle current dropdown
+							if (!isOpen) parent.classList.add('menu-open');
+						});
+					});
+
+				})
+				.catch(error => {
+					console.error('Error loading sidebar:', error);
+				});
+		</script>
+      
+		<script>
+			document.getElementById('radioStationForm').addEventListener('submit', async function (e) {
+			  e.preventDefault();
+		
+			  const form = document.getElementById('radioStationForm');
+			  const formData = new FormData(form);
+		
+			  const accessToken = sessionStorage.getItem("accessToken");
+			  console.log("Access Token:", accessToken);
+			  console.log("Access token saved in sessionStorage:", sessionStorage.getItem("accessToken"));
+			 
+		   // ✅ Get token from storage
+		  
+			  if (!accessToken) {
+				  alert("Access token not found. Please login.");
+				  return;
+			  }
+		  
+		
+			  try {
+				const response = await fetch('https://app.pawdli.com/user/create_radio_station/', {
+				  method: 'POST',
+				  body: formData,
+				  headers: {
+					'Authorization': 'Bearer ' + accessToken
+				  }
+				});
+		
+				const result = await response.json();
+		
+				if (response.ok) {
+				  alert('Radio Station Created Successfully!');
+				  console.log(result);
+				  form.reset();
+				} else {
+				  alert('Failed to create radio station!');
+				  console.error(result);
+				}
+			  } catch (err) {
+				console.error('Error:', err);
+				alert('An error occurred while creating the radio station.');
+			  }
+			});
+		  </script>
+		
+		  
+
+		{% comment %} <script type="module">
+			import { apiRequest } from '../js/apiUtility.js';  // Import the utility
+
+			// Function to populate colleges dropdown
+			async function populateColleges(dropdownId) {
+				const apiUrl = `${BASE_URL}/colleges/`;
+				const token = sessionStorage.getItem("accessToken");
+
+				try {
+					const data = await apiRequest(apiUrl)
+
+					if (data.error) throw new Error(`Error: ${response.status}`);
+
+
+					const dropdown = document.getElementById(dropdownId);
+
+					if (!dropdown) {
+						console.error(`Dropdown with ID "${dropdownId}" not found.`);
+						return;
+					}
+
+					dropdown.innerHTML = '<option value="">Select College</option>';
+
+					data.forEach((college) => {
+						const option = document.createElement("option");
+						option.value = college.id;
+						option.textContent = college.name;
+						dropdown.appendChild(option);
+					});
+				} catch (error) {
+					console.error("Error fetching colleges:", error);
+				}
+			}
+
+			// Function to populate courses dropdown when a college is selected
+			async function populateCourses(dropdownId, collegeId) {
+				if (!collegeId) {
+					document.getElementById(dropdownId).innerHTML = '<option value="">Select Course</option>';
+					return;
+				}
+
+				const apiUrl = `${BASE_URL}/courses/college/${collegeId}`;
+				const token = sessionStorage.getItem("accessToken");
+
+				try {
+					const data = await apiRequest(apiUrl)
+
+					if (data.error) throw new Error(`Error: ${response.status}`);
+
+
+					const dropdown = document.getElementById(dropdownId);
+
+					if (!dropdown) {
+						console.error(`Dropdown with ID "${dropdownId}" not found.`);
+						return;
+					}
+
+					dropdown.innerHTML = '<option value="">Select Course</option>';
+
+					data.forEach((course) => {
+						const option = document.createElement("option");
+						option.value = course.id;
+						option.textContent = course.name;
+						dropdown.appendChild(option);
+					});
+				} catch (error) {
+					console.error("Error fetching courses:", error);
+				}
+			}
+
+			// Helper function to handle API errors
+			function handleApiError(response) {
+				if (response.error) {
+					throw new Error(`API Error: ${response.status} ${response.statusText}`);
+				}
+				return response;
+			}	
+
+			// Function to populate semesters dropdown when a course is selected
+			async function populateSemesters(dropdownId, courseId) {
+				if (!courseId) {
+					document.getElementById(dropdownId).innerHTML = '<option value="">Select Semester</option>';
+					return;
+				}
+
+				const apiUrl = `${BASE_URL}/yearsemesters/query/?course=${courseId}`;
+
+
+				const token = sessionStorage.getItem("accessToken");
+
+				try {
+					const data = await apiRequest(apiUrl)
+
+					if (data.error) throw new Error(`Error: ${response.status}`);
+
+
+					const dropdown = document.getElementById(dropdownId);
+
+					if (!dropdown) {
+						console.error(`Dropdown with ID "${dropdownId}" not found.`);
+						return;
+					}
+
+					dropdown.innerHTML = '<option value="">Select Semester</option>';
+
+					data.forEach((item) => {
+						const option = document.createElement("option");
+						option.value = item.semester;
+						option.textContent = `${item.semester}`;
+						dropdown.appendChild(option);
+					});
+				} catch (error) {
+					console.error("Error fetching semesters:", error);
+				}
+			}
+
+			// Initialize page elements
+			document.addEventListener("DOMContentLoaded", () => {
+				const collegeDropdown = document.getElementById("collegeDropdown");
+				const courseDropdown = document.getElementById("courseDropdown");
+				const semesterDropdown = document.getElementById("semesterDropdown");
+
+				populateColleges("collegeDropdown");
+
+				collegeDropdown.addEventListener("change", () => {
+					const collegeId = collegeDropdown.value;
+					populateCourses("courseDropdown", collegeId);
+					semesterDropdown.innerHTML = '<option value="">Select Semester</option>'; // Reset semester dropdown
+				});
+
+				courseDropdown.addEventListener("change", () => {
+					const courseId = courseDropdown.value;
+					populateSemesters("semesterDropdown", courseId);
+				});
+			});
+
+			// Handle the form submission
+			document.getElementById("academicCalendarForm").addEventListener("submit", async function (e) {
+				e.preventDefault();
+
+				const college = document.getElementById("collegeDropdown").value.trim();
+				const course = document.getElementById("courseDropdown").value.trim();
+				const academicYear = document.getElementById("academicYear").value.trim();
+				const semester = document.getElementById("semesterDropdown").value.trim();
+				const startDate = document.getElementById("startDate").value.trim();
+				const endDate = document.getElementById("endDate").value.trim();
+				const description = document.getElementById("description").value.trim();
+
+				if (!college || !course || !academicYear || !semester || !startDate || !endDate) {
+					alert("Please fill in all required fields.");
+					return;
+				}
+
+				const apiEndpoint = `${BASE_URL}/academiccalendars/create/`;
+				const payload = {
+					course: parseInt(course),
+					year: parseInt(academicYear),
+					semester: semester,
+					start_date: startDate,
+					end_date: endDate,
+					description: description,
+				};
+
+				// alert(payload)
+
+				const token = sessionStorage.getItem("accessToken");
+
+				try {
+					const response = await apiRequest(apiEndpoint, 'POST', payload)
+					const data = await handleApiError(response);
+					alert("Year and Semester added successfully!");
+
+					document.getElementById("academicCalendarForm").reset();
+
+
+
+
+				} catch (error) {
+					console.error("Error:", error);
+					alert("An unexpected error occurred. Please try again.");
+				}
+			});
+		</script> {% endcomment %}
+
+
+</body>
+
+</html>

@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<title>pawdli Back Office | Manage User </title>
+	<!-- Tell the browser to be responsive to screen width -->
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<!-- Font Awesome -->
+	<link rel="stylesheet" href="../plugins/fontawesome-free/css/all.min.css">
+	<!-- Ionicons -->
+	<link rel="stylesheet" href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css">
+	<!-- Tempusdominus Bbootstrap 4 -->
+	<link rel="stylesheet" href="../plugins/tempusdominus-bootstrap-4/css/tempusdominus-bootstrap-4.min.css">
+	<!-- iCheck -->
+	<link rel="stylesheet" href="../plugins/icheck-bootstrap/icheck-bootstrap.min.css">
+	<!-- JQVMap -->
+	<link rel="stylesheet" href="../plugins/jqvmap/jqvmap.min.css">
+	<!-- Theme style -->
+	<link rel="stylesheet" href="../dist/css/adminlte.min.css">
+	<!-- overlayScrollbars -->
+	<link rel="stylesheet" href="../plugins/overlayScrollbars/css/OverlayScrollbars.min.css">
+	<!-- Daterange picker -->
+	<link rel="stylesheet" href="../plugins/daterangepicker/daterangepicker.css">
+	<!-- summernote -->
+	<link rel="stylesheet" href="../plugins/summernote/summernote-bs4.css">
+	<!-- Google Font: Source Sans Pro -->
+	<link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700" rel="stylesheet">
+</head>
+
+<body class="hold-transition sidebar-mini layout-fixed">
+	<div class="wrapper">
+
+		<!-- Navbar -->
+		<nav class="main-header navbar navbar-expand navbar-white navbar-light">
+			<!-- Left navbar links -->
+			<ul class="navbar-nav">
+				<li class="nav-item"><a class="nav-link" data-widget="pushmenu" href="#"><i class="fas fa-bars"></i></a>
+				</li>
+				<li class="nav-item d-none d-sm-inline-block"><a href="#" class="nav-link">Home</a></li>
+
+			</ul>
+
+
+
+			<!-- Right navbar links -->
+			<ul class="navbar-nav ml-auto">
+
+				<li class="nav-item d-none d-sm-inline-block"><a href="../login.html" class="nav-link">LOGOUT</a></li>
+
+				<!-- Notifications Dropdown Menu -->
+				<li class="nav-item dropdown"><a class="nav-link" data-toggle="dropdown" href="#"> <i
+							class="far fa-bell"></i> <span class="badge badge-warning navbar-badge">15</span>
+					</a>
+					<div class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
+						<span class="dropdown-item dropdown-header">15
+							Notifications</span>
+						<div class="dropdown-divider"></div>
+						<a href="#" class="dropdown-item"> <i class="fas fa-file mr-2"></i>
+							Task 1 <span class="float-right text-muted text-sm">2 days</span>
+						</a>
+						<div class="dropdown-divider"></div>
+						<a href="#" class="dropdown-item"> <i class="fas fa-file mr-2"></i>
+							Task 2 <span class="float-right text-muted text-sm">2 days</span>
+						</a>
+						<div class="dropdown-divider"></div>
+						<a href="#" class="dropdown-item"> <i class="fas fa-file mr-2"></i>
+							Task 3 <span class="float-right text-muted text-sm">2 days</span>
+						</a>
+						<div class="dropdown-divider"></div>
+						<a href="#" class="dropdown-item dropdown-footer">See All
+							Notifications</a>
+					</div>
+				</li>
+
+			</ul>
+		</nav>
+		<!-- /.navbar -->
+
+		<!-- Main Sidebar Container -->
+		<div id="sidebar-container"></div>
+
+
+
+		<!-- Content Wrapper. Contains page content -->
+		<div class="content-wrapper">
+			<!-- Content Header (Page header) -->
+			<div class="content-header">
+				<div class="container-fluid">
+					<div class="row mb-2">
+						<div class="col-sm-6">
+							<!-- <h1 class="m-0 text-dark">Search and Manage Backoffice Users</h1> -->
+						</div>
+						<!-- /.col -->
+						<!-- <div class="col-sm-6">
+							<ol class="breadcrumb float-sm-right">
+								<li class="breadcrumb-item"><a href="#">Home</a></li>
+								<li class="breadcrumb-item active">Search and Manage Backoffice User</li>
+							</ol>
+						</div> -->
+						<!-- /.col -->
+					</div>
+					<!-- /.row -->
+				</div>
+				<!-- /.container-fluid -->
+			</div>
+			<!-- /.content-header -->
+
+			<!-- Main content -->
+			<section class="content">
+				<div class="container-fluid">
+					<div class="container-fluid">
+						<div class="row">
+							<!-- left column -->
+							<div class="col-md-12">
+								<!-- jquery validation -->
+								<div class="card card-primary">
+									<div class="card-header">
+										<h3 class="card-title">Update Subcategory</h3>
+									</div>
+									<!-- /.card-header -->
+									<!-- form start -->
+									<form role="form"  id="yearSemesterForm">
+										<div class="card-body">
+											<div class="row">
+												<div class="form-group col-md-6">
+													<label for="Name">Name</label>
+													<input type="text" class="form-control" id="name" name="name"
+													placeholder="Enter Name" maxlength="20" required>
+												</div>
+												
+											</div>
+
+											
+											<div class="row">
+												<div class="form-group col-md-6">
+													<label for="image">Image</label>
+													<input type="file" class="form-control" id="image" name="image" accept="image/*" >
+												</div>
+
+												<div class="form-group col-md-6">
+												<label for="is_active">Status</label>
+													<select class="form-control" id="is_active" name="is_active" required>
+														<option value="">-- Select Status --</option>
+														<option value="true">Active</option>
+														<option value="false">Inactive</option>
+													</select>
+											</div>
+
+												
+											</div>
+											<div class="row">
+	
+											</div>
+										</div>
+										<!-- /.card-body -->
+										<div class="card-footer text-right">
+											<button id="search_button" type="submit"
+												class="btn btn-primary">Search</button>
+										</div>
+									</form>
+								</div>
+								<!-- /.card -->
+							</div>
+							<!--/.col (left) -->
+							<div class="col-md-6"></div>
+							<!--/.col (right) -->
+						</div>
+						<!-- /.row -->
+					</div>
+					<div class="row">
+						<div class="col-md-12">
+							<!-- Default box -->
+							<div class="card">
+								<div class="card-header">
+									<!-- <h3 class="card-title">Backoffice Users</h3> -->
+									<div class="card-tools">
+										<button type="button" class="btn btn-tool" data-card-widget="collapse"
+											data-toggle="tooltip" title="Collapse">
+											<i class="fas fa-minus"></i>
+										</button>
+										<button type="button" class="btn btn-tool" data-card-widget="remove"
+											data-toggle="tooltip" title="Remove">
+											<i class="fas fa-times"></i>
+										</button>
+									</div>
+								</div>
+								<div class="card-body p-0">
+									<table class="table table-striped projects">
+										<thead>
+											<tr>
+											   <th>ID</th>
+                                               <th>Name</th>
+                                               
+                                              <th>Status</th>
+        
+                                               <th>Actions</th>
+											</tr>
+										</thead>
+										<tbody id="subcategoryTableBody">
+											<!-- Dynamic rows go here -->
+										  </tbody>
+									</table>
+								</div>
+								<!-- /.card-body -->
+							</div>
+							<!-- /.card -->
+						</div>
+					</div>
+
+				</div>
+			</section>
+			<!-- /.content -->
+		</div>
+		<!-- /.content-wrapper -->
+		<div id="footer" class="main-footer"></div>
+
+
+		<!-- Control Sidebar -->
+		<aside class="control-sidebar control-sidebar-dark">
+			<!-- Control sidebar content goes here -->
+		</aside>
+		<!-- /.control-sidebar -->
+	</div>
+	<!-- ./wrapper -->
+	<script src="../js/config.js"></script>
+
+
+	<!-- jQuery -->
+	<script src="../plugins/jquery/jquery.min.js"></script>
+	<!-- jQuery UI 1.11.4 -->
+	<script src="../plugins/jquery-ui/jquery-ui.min.js"></script>
+	<!-- Resolve conflict in jQuery UI tooltip with Bootstrap tooltip -->
+	<script>
+		$.widget.bridge('uibutton', $.ui.button)
+	</script>
+	<!-- Bootstrap 4 -->
+	<script src="../plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+	<!-- ChartJS -->
+	<script src="../plugins/chart.js/Chart.min.js"></script>
+	<!-- Sparkline -->
+	<script src="../plugins/sparklines/sparkline.js"></script>
+	<!-- JQVMap -->
+	<script src="../plugins/jqvmap/jquery.vmap.min.js"></script>
+	<script src="../plugins/jqvmap/maps/jquery.vmap.usa.js"></script>
+	<!-- jQuery Knob Chart -->
+	<script src="../plugins/jquery-knob/jquery.knob.min.js"></script>
+	<!-- daterangepicker -->
+	<script src="../plugins/moment/moment.min.js"></script>
+	<script src="../plugins/daterangepicker/daterangepicker.js"></script>
+	<!-- Tempusdominus Bootstrap 4 -->
+	<script src="../plugins/tempusdominus-bootstrap-4/js/tempusdominus-bootstrap-4.min.js"></script>
+	<!-- Summernote -->
+	<script src="../plugins/summernote/summernote-bs4.min.js"></script>
+	<!-- overlayScrollbars -->
+	<script src="../plugins/overlayScrollbars/js/jquery.overlayScrollbars.min.js"></script>
+	<!-- AdminLTE App -->
+	<script src="../dist/js/adminlte.js"></script>
+	<!-- AdminLTE dashboard demo (This is only for demo purposes) -->
+	<script src="../dist/js/pages/dashboard.js"></script>
+	<!-- AdminLTE for demo purposes -->
+	<script src="../dist/js/demo.js"></script>
+	<script>
+		fetch('./footer.html')
+			.then(response => response.text())
+			.then(data => {
+				document.getElementById('footer').innerHTML = data;
+			});
+	</script>
+	<script>
+		// Load the sidebar HTML into the sidebar container
+		fetch('asidebar.html')
+			.then(response => response.text())
+			.then(html => {
+				document.getElementById('sidebar-container').innerHTML = html;
+
+				// Reinitialize overlayScrollbars
+				if ($.fn.overlayScrollbars) {
+					$('.sidebar').overlayScrollbars({
+						className: "os-theme-light",
+						resize: "none",
+						scrollbars: { autoHide: "leave" }
+					});
+				}
+
+				// Reinitialize AdminLTE dropdowns
+				$.getScript("../dist/js/adminlte.js", function () {
+					console.log("AdminLTE reinitialized");
+				});
+
+				// Reattach dropdown click event listeners
+				document.querySelectorAll('.nav-item.has-treeview > a').forEach(item => {
+					item.addEventListener('click', function (e) {
+						e.preventDefault();
+						const parent = item.parentElement;
+						const isOpen = parent.classList.contains('menu-open');
+
+						// Close other dropdowns
+						document.querySelectorAll('.nav-item.has-treeview').forEach(el => el.classList.remove('menu-open'));
+
+						// Toggle current dropdown
+						if (!isOpen) parent.classList.add('menu-open');
+					});
+				});
+
+			})
+			.catch(error => {
+				console.error('Error loading sidebar:', error);
+			});
+	</script>
+	
+
+<script>
+			document.addEventListener("DOMContentLoaded", () => {
+			  const CATEGORY_ID = 1;
+			  const accessToken = sessionStorage.getItem("accessToken");
+			
+			  if (!accessToken) {
+				alert("Access token not found. Please login.");
+				return;
+			  }
+			
+			  const fetchSubcategories = () => {
+				fetch(`https://app.pawdli.com/user/all_subcategories/${CATEGORY_ID}/`, {
+				  method: "GET",
+				  headers: {
+					"Content-Type": "application/json",
+					"Authorization": `Bearer ${accessToken}`
+				  }
+				})
+				  .then(res => {
+					if (!res.ok) throw new Error(`HTTP ${res.status}`);
+					return res.json();
+				  })
+				  .then(data => {
+					const items = Array.isArray(data) ? data : data.data || [];
+					const tableBody = document.getElementById("subcategoryTableBody");
+					tableBody.innerHTML = "";
+			
+					if (!items.length) {
+					  console.warn("No subcategories found.");
+					  return;
+					}
+			
+					items.forEach(subcat => {
+					  const row = document.createElement("tr");
+					  row.innerHTML = `
+						<td>${subcat.subcategory_id || subcat.id}</td>
+						<td>${subcat.name}</td>
+						
+						<td>${
+							subcat.is_active === true || subcat.is_active === "true"
+								? '<span class="badge badge-success">Active</span>'
+								: '<span class="badge badge-danger">Inactive</span>'
+							}</td>
+
+						<td>
+						  <button class="view-btn btn btn-sm btn-info" data-id='${JSON.stringify(subcat)}'>View</button>
+						  <button class="edit-btn btn btn-sm btn-warning" data-id='${JSON.stringify(subcat)}'>Edit</button>
+						 
+						</td>
+					  `;
+					  tableBody.appendChild(row);
+					});
+			
+					attachButtonHandlers();
+				
+				  })
+				  .catch(err => console.error("Error fetching subcategories:", err));
+			  };
+			
+			  const attachButtonHandlers = () => {
+				document.querySelectorAll(".view-btn").forEach(btn => {
+				  btn.addEventListener("click", () => {
+					const subcat = JSON.parse(btn.getAttribute("data-id"));
+					fillForm(subcat, true);
+				  });
+				});
+			
+				document.querySelectorAll(".edit-btn").forEach(btn => {
+				  btn.addEventListener("click", () => {
+					const subcat = JSON.parse(btn.getAttribute("data-id"));
+					fillForm(subcat, false);
+				  });
+				});
+			  };
+
+			  
+			  
+			
+			  let currentEditingId = null;
+			
+			  const fillForm = (subcat, isView) => {
+				currentEditingId = subcat.subcategory_id || subcat.id;
+			
+				document.getElementById("name").value = subcat.name || "";
+				document.getElementById("image").value = "";
+				document.getElementById("is_active").value = String(subcat.is_active);
+
+				
+			
+				const inputs = document.querySelectorAll("#name, #description, #age, #location, #image");
+				inputs.forEach(input => input.disabled = isView);
+			
+				const searchBtn = document.getElementById("search_button");
+				searchBtn.textContent = isView ? "Close" : "Update";
+			
+				// Remove old listeners
+				const newBtn = searchBtn.cloneNode(true);
+				searchBtn.parentNode.replaceChild(newBtn, searchBtn);
+			
+				if (isView) {
+				  newBtn.addEventListener("click", () => {
+					document.querySelector("form").reset();
+					newBtn.textContent = "Search";
+				  });
+				} else {
+				  newBtn.addEventListener("click", (e) => {
+					e.preventDefault();
+					updateSubcategory(currentEditingId);
+				  });
+				}
+			  };
+			
+			  const updateSubcategory = (id) => {
+				const name = document.getElementById("name").value;
+  				const imageInput = document.getElementById("image");
+  				const is_active_str = document.getElementById("is_active").value;
+				
+				const is_active = (is_active_str === "true");
+
+				console.log("is_active (boolean):", is_active)
+
+				 console.log("is_active (string):", is_active);
+                 console.log("is_active (type):", typeof is_active);
+
+  				const formData = new FormData();  // ✅ Declare this before using it
+                
+  				formData.append("name", name);
+  				formData.append("is_active", is_active);
+
+  				if (imageInput.files.length > 0) {
+    				formData.append("image", imageInput.files[0]);  // ✅ Append file only if selected
+  				}
+			
+				fetch(`https://app.pawdli.com/user/categories/${CATEGORY_ID}/subcategories/${id}/update/`, {
+				  method: "POST",
+				  headers: {
+					
+					"Authorization": `Bearer ${accessToken}`
+				  },
+				  body: formData
+				})
+				  .then(res => {
+					if (!res.ok) throw new Error(`HTTP ${res.status}`);
+					return res.json();
+				  })
+				  .then(() => {
+					alert("Subcategory updated successfully.");
+					document.querySelector("form").reset();
+					document.getElementById("search_button").textContent = "Search";
+					fetchSubcategories();
+				  })
+				  .catch(err => console.error("Error updating subcategory:", err));
+			  };
+
+			 
+			
+			  // Initial fetch
+			  const form = document.getElementById("yearSemesterForm");  // <-- ADD THIS
+              form.addEventListener("submit", (e) => {                   // <-- ADD THIS
+  				e.preventDefault();  
+			    fetchSubcategories();
+			});
+		});
+</script>
+			
+
+
+
+
+
+</body>
+
+</html>

@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>pawdli Back Office | Create Backoffice User</title>
+  <!-- Tell the browser to be responsive to screen width -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="../plugins/fontawesome-free/css/all.min.css">
+  <!-- Ionicons -->
+  <link rel="stylesheet" href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css">
+  <!-- Tempusdominus Bbootstrap 4 -->
+  <link rel="stylesheet" href="../plugins/tempusdominus-bootstrap-4/css/tempusdominus-bootstrap-4.min.css">
+  <!-- iCheck -->
+  <link rel="stylesheet" href="../plugins/icheck-bootstrap/icheck-bootstrap.min.css">
+  <!-- JQVMap -->
+  <link rel="stylesheet" href="../plugins/jqvmap/jqvmap.min.css">
+  <!-- Theme style -->
+  <link rel="stylesheet" href="../dist/css/adminlte.min.css">
+  <!-- overlayScrollbars -->
+  <link rel="stylesheet" href="../plugins/overlayScrollbars/css/OverlayScrollbars.min.css">
+  <!-- Daterange picker -->
+  <link rel="stylesheet" href="../plugins/daterangepicker/daterangepicker.css">
+  <!-- summernote -->
+  <link rel="stylesheet" href="../plugins/summernote/summernote-bs4.css">
+  <!-- Google Font: Source Sans Pro -->
+  <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700" rel="stylesheet">
+</head>
+
+<body class="hold-transition sidebar-mini layout-fixed">
+  <div class="wrapper">
+
+    <!-- Navbar -->
+    <nav class="main-header navbar navbar-expand navbar-white navbar-light">
+      <!-- Left navbar links -->
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link" data-widget="pushmenu" href="#"><i class="fas fa-bars"></i></a>
+        </li>
+        <li class="nav-item d-none d-sm-inline-block"><a href="#" class="nav-link">Home</a></li>
+
+      </ul>
+
+
+
+      <!-- Right navbar links -->
+      <ul class="navbar-nav ml-auto">
+
+        <li class="nav-item d-none d-sm-inline-block"><a href="../login.html" class="nav-link">LOGOUT</a></li>
+
+        <!-- Notifications Dropdown Menu -->
+        <li class="nav-item dropdown"><a class="nav-link" data-toggle="dropdown" href="#"> <i class="far fa-bell"></i>
+            <span class="badge badge-warning navbar-badge">15</span>
+          </a>
+          <div class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
+            <span class="dropdown-item dropdown-header">15
+              Notifications</span>
+            <div class="dropdown-divider"></div>
+            <a href="#" class="dropdown-item"> <i class="fas fa-file mr-2"></i>
+              Task 1 <span class="float-right text-muted text-sm">2 days</span>
+            </a>
+            <div class="dropdown-divider"></div>
+            <a href="#" class="dropdown-item"> <i class="fas fa-file mr-2"></i>
+              Task 2 <span class="float-right text-muted text-sm">2 days</span>
+            </a>
+            <div class="dropdown-divider"></div>
+            <a href="#" class="dropdown-item"> <i class="fas fa-file mr-2"></i>
+              Task 3 <span class="float-right text-muted text-sm">2 days</span>
+            </a>
+            <div class="dropdown-divider"></div>
+            <a href="#" class="dropdown-item dropdown-footer">See All
+              Notifications</a>
+          </div>
+        </li>
+
+      </ul>
+    </nav>
+    <!-- /.navbar -->
+
+    <div id="sidebar-container"></div>
+
+
+
+    <!-- Content Wrapper. Contains page content -->
+    <div class="content-wrapper">
+      <!-- Content Header -->
+      <div class="content-header">
+        <div class="container-fluid">
+          <div class="row mb-2">
+            <div class="col-sm-6">
+              <h1 class="m-0 text-dark">Manage RadioStation</h1>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search and Update Academic Calendar Form -->
+      <div class="container mt-4">
+        <div class="row justify-content-center">
+          <div class="col-md-10">
+            <div class="card card-primary">
+              <div class="card-header">
+                <h3 class="card-title">Search and Update RadioStation</h3>
+              </div>
+              <form method="post" id="radioStationForm">
+                <div class="card-body">
+                  <div class="row">
+                    <div class="form-group col-md-6">
+                      <label for="name">Name</label>
+                      <input type="text" class="form-control" id="name" name="name"
+                      placeholder="Enter Name" maxlength="20" required>
+                    </div>
+                    
+                    <div class="form-group col-md-6">
+                      <label for="language">Language</label>
+                      <input type="text" class="form-control" id="language" name="language"
+                       required>
+                    </div>
+                  </div>
+       
+                    <!-- <div class="form-group">
+                    <label for="subscription_amount">Subscription Amount</label>
+                    <input type="text" class="form-control" id="subscription_amount" name="subscription_amount" placeholder="Enter Amount" required>
+                    </div> -->
+                    
+                    <div class="form-group">
+                    <label for="image">Image</label>
+                    <input type="file" class="form-control" id="image" name="image" accept="image/*">
+                    </div>
+          
+                  
+                
+
+                  <!-- Description and Status -->
+                  <div class="row">
+                    <div class="form-group col-md-6">
+                      <label for="description">Description</label>
+                      <textarea id="description" name="description" class="form-control" readonly></textarea>
+                    </div>
+                    <div class="form-group col-md-6">
+                      <label for="status">Status</label>
+                      <select id="status" name="status" class="form-control">
+                        <option value="" selected disabled>Select Status</option>
+                        <option value="true">Active</option>
+                        <option value="false">Inactive</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+                <div class="card-footer text-right">
+                  <button id="search_button" type="button" class="btn btn-primary">Search</button>
+
+                </div>
+                
+                
+                <div class="card-footer text-right">
+                  <button type="button" id="saveChanges" class="btn btn-success" style="display: none;">Save
+                    Changes</button>
+                  <button type="button" id="resetForm" class="btn btn-primary" style="display: none;">Reset</button>
+                </div>
+                <input type="hidden" id="calendarId">
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      
+      <section class="content">
+        <div class="container-fluid">
+          <div class="row">
+            <div class="col-md-12">
+              <div class="card">
+                <div class="card-header">
+                  <h2 class="card-title"><strong>RadioStation List
+                </div></strong></h2>
+              </div>
+              <div class="card-body p-0">
+                <table class="table table-striped projects">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Name</th>
+                      <th>Language</th>
+                      <!-- <th>Subscription Amount</th> -->
+                      <th>Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="radioTable">
+                    <!-- Dynamically added rows appear here -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+    </div>
+    </section>
+  </div>
+  <div id="footer" class="main-footer"></div>
+
+
+  <!-- /.content-wrapper -->
+  <!-- <footer class="main-footer">
+			<strong>Copyright &copy; 2020-2021 <a href="http://pawdli.com">pawdli</a>.</strong>
+			All rights reserved.
+			<div class="float-right d-none d-sm-inline-block">
+				<b>Version</b> 0.0.1
+			</div>
+		</footer> -->
+
+  <!-- Control Sidebar -->
+  <!-- <aside class="control-sidebar control-sidebar-dark"> -->
+  <!-- Control sidebar content goes here -->
+  <!-- </aside> -->
+  <!-- /.control-sidebar -->
+  <!-- </div> -->
+  <!-- ./wrapper -->
+
+  <!-- jQuery -->
+  <script src="../js/config.js"></script>
+
+  <script src="../plugins/jquery/jquery.min.js"></script>
+  <!-- jQuery UI 1.11.4 -->
+  <script src="../plugins/jquery-ui/jquery-ui.min.js"></script>
+  <!-- Resolve conflict in jQuery UI tooltip with Bootstrap tooltip -->
+  <script>
+    $.widget.bridge('uibutton', $.ui.button)
+  </script>
+  <!-- Bootstrap 4 -->
+  <script src="../plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <!-- ChartJS -->
+  <script src="../plugins/chart.js/Chart.min.js"></script>
+  <!-- Sparkline -->
+  <script src="../plugins/sparklines/sparkline.js"></script>
+  <!-- JQVMap -->
+  <script src="../plugins/jqvmap/jquery.vmap.min.js"></script>
+  <script src="../plugins/jqvmap/maps/jquery.vmap.usa.js"></script>
+  <!-- jQuery Knob Chart -->
+  <script src="../plugins/jquery-knob/jquery.knob.min.js"></script>
+  <!-- daterangepicker -->
+  <script src="../plugins/moment/moment.min.js"></script>
+  <script src="../plugins/daterangepicker/daterangepicker.js"></script>
+  <!-- Tempusdominus Bootstrap 4 -->
+  <script src="../plugins/tempusdominus-bootstrap-4/js/tempusdominus-bootstrap-4.min.js"></script>
+  <!-- Summernote -->
+  <script src="../plugins/summernote/summernote-bs4.min.js"></script>
+  <!-- overlayScrollbars -->
+  <script src="../plugins/overlayScrollbars/js/jquery.overlayScrollbars.min.js"></script>
+  <!-- AdminLTE App -->
+  <script src="../dist/js/adminlte.js"></script>
+  <!-- AdminLTE dashboard demo (This is only for demo purposes) -->
+  <script src="../dist/js/pages/dashboard.js"></script>
+  <!-- AdminLTE for demo purposes -->
+  <script src="../dist/js/demo.js"></script>
+
+  <!-- Include Validation -->
+  <script src="../dist/js/validation.js"></script>
+  <script>
+    fetch('./footer.html')
+      .then(response => response.text())
+      .then(data => {
+        document.getElementById('footer').innerHTML = data;
+      });
+  </script>
+
+  <script>
+    // Load the sidebar HTML into the sidebar container
+    fetch('asidebar.html')
+      .then(response => response.text())
+      .then(html => {
+        document.getElementById('sidebar-container').innerHTML = html;
+
+        // Reinitialize overlayScrollbars
+        if ($.fn.overlayScrollbars) {
+          $('.sidebar').overlayScrollbars({
+            className: "os-theme-light",
+            resize: "none",
+            scrollbars: { autoHide: "leave" }
+          });
+        }
+
+        // Reinitialize AdminLTE dropdowns
+        $.getScript("../dist/js/adminlte.js", function () {
+          console.log("AdminLTE reinitialized");
+        });
+
+        // Reattach dropdown click event listeners
+        document.querySelectorAll('.nav-item.has-treeview > a').forEach(item => {
+          item.addEventListener('click', function (e) {
+            e.preventDefault();
+            const parent = item.parentElement;
+            const isOpen = parent.classList.contains('menu-open');
+
+            // Close other dropdowns
+            document.querySelectorAll('.nav-item.has-treeview').forEach(el => el.classList.remove('menu-open'));
+
+            // Toggle current dropdown
+            if (!isOpen) parent.classList.add('menu-open');
+          });
+        });
+
+      })
+      .catch(error => {
+        console.error('Error loading sidebar:', error);
+      });
+  </script>
+
+ 
+      
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const tableBody = document.getElementById("radioTable");
+        const form = document.getElementById("radioStationForm");
+        const saveBtn = document.getElementById("saveChanges");
+        const resetBtn = document.getElementById("resetForm");
+        const searchBtn = document.getElementById("search_button");
+        const tableContainer = document.querySelector(".card-body.p-0"); // 🔼 Added
+        tableContainer.style.display = "none"; 
+    
+        let currentEditId = null;
+        let fullData = [];
+    
+        const accessToken = sessionStorage.getItem("accessToken");
+			
+			  if (!accessToken) {
+				alert("Access token not found. Please login.");
+				return;
+			  }
+			
+    
+        // Fetch radio stations
+        fetch("https://app.pawdli.com/user/get_all_radio_stations/", {
+            headers: {
+                "Authorization": `Bearer ${accessToken}`
+            }
+        })
+            .then(response => {
+                if (!response.ok) throw new Error(`HTTP error! Status: ${response.status}`);
+                return response.json();
+            })
+            .then(data => {
+                if (data && data.data) {
+                    fullData = data.data;
+                    console.log("Fetched data:", fullData);
+                    populateTable(fullData);
+                } else {
+                    console.error("Unexpected data format:", data);
+                }
+            })
+            .catch(error => {
+                console.error("Fetch error:", error);
+            });
+    
+        function populateTable(radioStations) {
+            tableBody.innerHTML = "";
+            if (!radioStations || radioStations.length === 0) {
+                const row = document.createElement("tr");
+                row.innerHTML = `<td colspan="6" class="text-center">No data available</td>`;
+                tableBody.appendChild(row);
+                return;
+            }
+    
+            radioStations.forEach(station => {
+                const row = document.createElement("tr");
+                row.innerHTML = `
+                    <td>${station.radiostation_id}</td>
+                    <td>${station.name}</td>
+                    <td>${station.language}</td>
+                    
+                    <td>${station.status ? '<span class="badge badge-success">Active</span>' : '<span class="badge badge-danger">Inactive</span>'}</td>
+                    <td>
+                        <button class="btn btn-primary btn-sm view-btn" data-id="${station.radiostation_id}">View</button>
+                        <button class="btn btn-info btn-sm edit-btn" data-id="${station.radiostation_id}">Edit</button>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+    
+            document.querySelectorAll(".view-btn").forEach(button => {
+                button.addEventListener("click", handleView);
+            });
+    
+            document.querySelectorAll(".edit-btn").forEach(button => {
+                button.addEventListener("click", handleEdit);
+            });
+        }
+    
+        function populateForm(data, isEdit = false) {
+            document.getElementById("name").value = data.name;
+            document.getElementById("language").value = data.language;
+            // document.getElementById("subscription_amount").value = data.subscription_amount;
+            document.getElementById("description").value = data.description;
+            document.getElementById("status").value = data.status;
+    
+            document.getElementById("image").required = isEdit;
+    
+            if (isEdit) {
+                saveBtn.style.display = "inline-block";
+                resetBtn.style.display = "inline-block";
+                currentEditId = data.radiostation_id;
+            } else {
+                saveBtn.style.display = "none";
+                resetBtn.style.display = "none";
+            }
+        }
+    
+        function handleView(event) {
+            const id = event.target.dataset.id;
+            const station = fullData.find(s => s.radiostation_id == id);
+            if (station) populateForm(station, false);
+        }
+    
+        function handleEdit(event) {
+            const id = event.target.dataset.id;
+            const station = fullData.find(s => s.radiostation_id == id);
+            if (station) populateForm(station, true);
+        }
+    
+        saveBtn.addEventListener("click", function () {
+            const formData = new FormData(form);
+            if (!currentEditId) return alert("No station selected for update.");
+            const statusValue = formData.get("status");
+    if (statusValue === "true") {
+        formData.set("status", true);
+    } else if (statusValue === "false") {
+        formData.set("status", false);
+    }
+
+    
+            fetch(`https://app.pawdli.com/user/update_radio_station/${currentEditId}/`, {
+                method: "POST",
+                headers: {
+                    "Authorization": `Bearer ${accessToken}`
+                },
+                body: formData
+            })
+                .then(response => response.json())
+                .then(data => {
+                    alert("Radio Station updated successfully!");
+                    location.reload();
+                })
+                .catch(error => {
+                    console.error("Update error:", error);
+                    alert("Failed to update station.");
+                });
+        });
+    
+        resetBtn.addEventListener("click", () => {
+            form.reset();
+            saveBtn.style.display = "none";
+            resetBtn.style.display = "none";
+            currentEditId = null;
+        });
+    
+        // 🔍 Search logic
+        searchBtn.addEventListener("click", function (event) {
+            event.preventDefault();
+            console.log("Search button clicked!");
+    
+            const nameInput = document.getElementById("name").value.toLowerCase().trim();
+            const languageInput = document.getElementById("language").value.toLowerCase().trim();
+            const languageKeywords = languageInput.split("and").map(lang => lang.trim());
+    
+            console.log("Search Name Input:", nameInput);
+            console.log("Search Language Input:", languageInput);
+            console.log("Language Keywords:", languageKeywords);
+    
+            const filtered = fullData.filter(station => {
+                const stationName = station.name.toLowerCase();
+                const stationLang = station.language ? station.language.toLowerCase() : '';
+    
+                const nameMatch = nameInput === "" || stationName.includes(nameInput);
+                const languageMatch = languageKeywords.every(keyword => stationLang.includes(keyword));
+                const isMatch = nameMatch && languageMatch;
+    
+                return isMatch;
+            });
+    
+            console.log("Filtered data:", filtered);
+            if (filtered.length === 0) {
+                console.log("No matching data found.");
+            }
+            tableContainer.style.display = "block";
+            populateTable(filtered);
+        });
+    });
+    </script>
+    
+
+  
+ 
+  
+    
+
+
+  
+
+
+</body>
+
+</html>
