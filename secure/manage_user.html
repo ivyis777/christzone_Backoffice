@@ -445,7 +445,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     searchButton.addEventListener("click", function () {
         searchButton.innerText = "Loading...";
-        fetch("https://app.pawdli.com/user/get_all_users_view/", {
+        fetch("http://localhost:8000/user/get_all_users_view/", {
             headers: {
                 "Authorization": `Bearer ${accessToken}`
             }
@@ -568,7 +568,7 @@ document.addEventListener("DOMContentLoaded", function () {
             pincode: pincodeInput.value
         };
 
-        fetch(`https://app.pawdli.com/user/profile/update/${userId}/`, {
+        fetch(`http://localhost:8000/user/profile/update/${userId}/`, {
             method: "PUT",
             headers: {
                 "Authorization": `Bearer ${accessToken}`,

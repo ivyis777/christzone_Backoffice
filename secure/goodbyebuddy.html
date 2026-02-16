@@ -15,59 +15,152 @@
 
     <style>
         /* Card Style */
-#buddyListContainer .card {
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-    transition: 0.2s ease-in-out;
-    border: none;
-}
+        #buddyListContainer .card {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transition: 0.2s ease-in-out;
+            border: none;
+            cursor: pointer;
+        }
 
-#buddyListContainer .card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 4px 14px rgba(0,0,0,0.15);
-}
+        #buddyListContainer .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+        }
 
-/* Image Styling */
-#buddyListContainer .card img {
-    width: 100%;
-    border-bottom: 1px solid #eee;
-    height: 200px;
-    object-fit: cover;
-}
+        /* Image Styling */
+        #buddyListContainer .card img {
+            width: 100%;
+            border-bottom: 1px solid #eee;
+            height: 200px;
+            object-fit: cover;
+        }
 
-/* Text */
-#buddyListContainer .card-title {
-    font-size: 18px;
-    font-weight: 700;
-    margin-bottom: 10px;
-}
+        /* Text */
+        #buddyListContainer .card-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
 
-#buddyListContainer .card-text {
-    font-size: 14px;
-    margin-bottom: 8px;
-}
+        #buddyListContainer .card-text {
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
 
-/* Footer */
-#buddyListContainer .card-footer {
-    background: #fafafa;
-    border-top: 1px solid #eee;
-    font-size: 13px;
-    color: #777;
-}
+        /* Footer */
+        #buddyListContainer .card-footer {
+            background: #fafafa;
+            border-top: 1px solid #eee;
+            font-size: 13px;
+            color: #777;
+        }
 
-/* Spacing */
-#buddyListContainer .col-md-4 {
-    margin-bottom: 20px;
-}
+        /* Spacing */
+        #buddyListContainer .col-md-4 {
+            margin-bottom: 20px;
+        }
 
-/* Search highlight */
-.search-highlight {
-    background-color: #fff3cd;
-    padding: 2px 4px;
-    border-radius: 3px;
-}
+        /* Search highlight */
+        .search-highlight {
+            background-color: #fff3cd;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
 
+        /* Modal Custom Styling */
+        #notificationModal .modal-content {
+            border-radius: 15px;
+            overflow: hidden;
+            border: none;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+
+        #notificationModal .modal-body {
+            padding: 0;
+        }
+
+        #notificationModal .close {
+            color: white;
+            opacity: 1;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            font-size: 32px;
+            font-weight: 300;
+        }
+
+        #notificationModal .close:hover {
+            opacity: 0.8;
+        }
+
+        #modalImage {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            min-height: 350px;
+        }
+
+        .modal-right-content {
+            padding: 40px 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 350px;
+        }
+
+        .modal-right-content h4 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .modal-right-content p {
+            font-size: 15px;
+            line-height: 1.6;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        /* Carousel Controls */
+        .carousel-control-prev-icon,
+        .carousel-control-next-icon {
+            background-color: rgba(0, 0, 0, 0.5);
+            border-radius: 50%;
+            padding: 20px;
+        }
+
+        .carousel-indicators {
+            bottom: 10px;
+        }
+
+        .carousel-indicators li {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .carousel-indicators .active {
+            background-color: white;
+        }
+
+        /* Image count badge on cards */
+        .position-absolute {
+            position: absolute;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            #modalImage {
+                min-height: 200px;
+            }
+            
+            .modal-right-content {
+                min-height: auto;
+                padding: 30px 20px;
+            }
+        }
     </style>
 </head>
 
@@ -146,6 +239,49 @@
         <div id="footer" class="main-footer"></div>
 
         <aside class="control-sidebar control-sidebar-dark"></aside>
+    </div>
+
+    <!-- Notification Modal -->
+    <div id="notificationModal" class="modal fade" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <button type="button" class="close position-absolute" 
+                            style="right: 15px; top: 10px; z-index: 10;" 
+                            data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                    
+                    <div class="row no-gutters">
+                        <!-- Left side - Image Carousel -->
+                        <div class="col-md-5">
+                            <div id="modalImageCarousel" class="carousel slide" data-ride="carousel">
+                                <div class="carousel-inner" id="carouselImages">
+                                    <!-- Images load here dynamically -->
+                                </div>
+                                <a class="carousel-control-prev" href="#modalImageCarousel" role="button" data-slide="prev">
+                                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                </a>
+                                <a class="carousel-control-next" href="#modalImageCarousel" role="button" data-slide="next">
+                                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                </a>
+                                <ol class="carousel-indicators" id="carouselIndicators"></ol>
+                            </div>
+                        </div>
+                        
+                        <!-- Right side - Content -->
+                        <div class="col-md-7 modal-right-content">
+                            <h3 style="margin-bottom: 10px; font-weight: bold; color: #8B4513; text-align: center; margin-top: -60px; text-decoration: underline;">"Good Bye Buddy"</h3>
+                            <h4 id="modalTitle" style="color: #8B4513; padding: 0 20px;">Book Your Memorial Service</h4>
+                            <p id="modalDescription" style="padding: 0 20px;">
+                                Create a peaceful farewell for your beloved companion at this beautiful location.
+                            </p>
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 
     <!-- JS dependencies -->
@@ -284,11 +420,18 @@
                 return;
             }
 
-            list.forEach(item => {
+            list.forEach((item, index) => {
                 const card = `
                     <div class="col-md-4">
-                        <div class="card">
-                            <img src="${item.image}" class="card-img-top" alt="${item.landmark}">
+                        <div class="card" onclick='showNotificationModal(${index})'>
+                            <div style="position: relative;">
+                                <img src="${item.images[0]}" class="card-img-top" alt="${item.landmark}">
+                                ${item.images.length > 1 ? `
+                                    <span class="badge badge-dark position-absolute" style="top: 10px; right: 10px;">
+                                        <i class="fas fa-images"></i> ${item.images.length}
+                                    </span>
+                                ` : ''}
+                            </div>
 
                             <div class="card-body">
                                 <h5 class="card-title">${item.landmark}</h5>
@@ -309,6 +452,44 @@
 
                 container.innerHTML += card;
             });
+        }
+
+
+        // -----------------------------
+        // Modal Functions
+        // -----------------------------
+        function showNotificationModal(index) {
+            const item = allBuddyData[index];
+            
+            // Build carousel images
+            const carouselInner = document.getElementById('carouselImages');
+            const carouselIndicators = document.getElementById('carouselIndicators');
+            carouselInner.innerHTML = '';
+            carouselIndicators.innerHTML = '';
+            
+            item.images.forEach((imageUrl, imgIndex) => {
+                const activeClass = imgIndex === 0 ? 'active' : '';
+                
+                // Add carousel item
+                carouselInner.innerHTML += `
+                    <div class="carousel-item ${activeClass}">
+                        <img src="${imageUrl}" class="d-block w-100" alt="Location image ${imgIndex + 1}" 
+                             style="object-fit: cover; min-height: 350px; max-height: 450px;">
+                    </div>
+                `;
+                
+                // Add indicator dot
+                carouselIndicators.innerHTML += `
+                    <li data-target="#modalImageCarousel" data-slide-to="${imgIndex}" class="${activeClass}"></li>
+                `;
+            });
+            
+            document.getElementById('modalTitle').textContent = `Book Memorial at ${item.landmark}`;
+            document.getElementById('modalDescription').innerHTML = 
+                `Location: ${item.location}. ${item.description}<br><br><br><strong>Created: ${new Date(item.created_at).toLocaleString()}</strong><br><strong>Created By: User ID ${item.created_by}</strong>`;
+            
+            // Show the modal
+            $('#notificationModal').modal('show');
         }
 
 

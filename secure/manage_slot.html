@@ -328,7 +328,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
    // ✅ [2] Fetch and populate radio stations
   function fetchRadioStations() {
-    fetch("https://app.pawdli.com/user/get_all_radio_stations/", {
+    fetch("http://localhost:8000/user/get_all_radio_stations/", {
       headers: {
         "Authorization": `Bearer ${accessToken}`
       }
@@ -527,7 +527,7 @@ function normalizeTime(timeStr) {
       end_time: endTimeInput.value
     };
 
-    fetch(`https://app.pawdli.com/user/update_slots/${radioStationId}/`, {
+    fetch(`http://localhost:8000/user/update_slots/${radioStationId}/`, {
       method: "POST",
       headers: {
         "Authorization": `Bearer ${accessToken}`,

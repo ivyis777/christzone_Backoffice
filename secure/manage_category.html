@@ -255,7 +255,7 @@
       const accessToken = sessionStorage.getItem("accessToken");
 
 
-      fetch("https://app.pawdli.com/user/AllCategoriesList/", {
+      fetch("http://localhost:8000/user/AllCategoriesList/", {
         headers: {
           "Authorization": `Bearer ${accessToken}`,  // Add this header
 
@@ -395,7 +395,7 @@
       }
 
       // Load table data
-      fetch("https://app.pawdli.com/user/AllCategoriesList/", {
+      fetch("http://localhost:8000/user/AllCategoriesList/", {
         headers: {
           "Authorization": `Bearer ${accessToken}`,  // Add this header
 
@@ -525,7 +525,7 @@
         // }
        
 
-        apiRequest(`https://app.pawdli.com/user/categories/${currentCategoryId}/update/`, "POST", formData,)
+        apiRequest(`http://localhost:8000/user/categories/${currentCategoryId}/update/`, "POST", formData,)
           .then((res) => {
             console.log(res)
             if (res.error) {
