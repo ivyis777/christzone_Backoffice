@@ -4,7 +4,7 @@
 <head>
 	<meta charset="utf-8">
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
-	<title>pawdli Back Office | Create Backoffice User</title>
+	<title>pawdli Back Office | Create Subcategory</title>
 	<!-- Tell the browser to be responsive to screen width -->
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<!-- Font Awesome -->
@@ -51,7 +51,7 @@
 			<!-- Right navbar links -->
 			<ul class="navbar-nav ml-auto">
 
-				<li class="nav-item d-none d-sm-inline-block"><a href="../login.html" class="nav-link">LOGOUT</a></li>
+				<li class="nav-item d-none d-sm-inline-block"><a href="../index.html" class="nav-link">LOGOUT</a></li>
 
 				<!-- Notifications Dropdown Menu -->
 				<li class="nav-item dropdown"><a class="nav-link" data-toggle="dropdown" href="#"> <i
@@ -127,24 +127,33 @@
 									<div class="card-body">
 										<div class="row">
 											<div class="form-group col-md-6">
-												<label for="Name">Name</label>
+												<label for="category">Category <span class="text-danger">*</span></label>
+												<select class="form-control" id="category" name="category" required>
+													<option value="">-- Select Category --</option>
+													<!-- Categories will be loaded dynamically -->
+												</select>
+											</div>
+
+											<div class="form-group col-md-6">
+												<label for="name">Subcategory Name <span class="text-danger">*</span></label>
 												<input type="text" class="form-control" id="name" name="name"
-												placeholder="Enter Name" maxlength="20" required>
+												placeholder="Enter Subcategory Name" maxlength="50" required>
 											</div>
 											
 										</div>
 										
 										<div class="row">
 											<div class="form-group col-md-6">
-												<label for="image">Image</label>
+												<label for="image">Image <span class="text-danger">*</span></label>
 												<input type="file" class="form-control" id="image" name="image" accept="image/*" required>
+												<small class="form-text text-muted">Supported formats: JPG, PNG, GIF (Max 5MB)</small>
 											</div>
 
 											<div class="form-group col-md-6">
-												<label for="is_active">Status</label>
+												<label for="is_active">Status <span class="text-danger">*</span></label>
 													<select class="form-control" id="is_active" name="is_active" required>
 														<option value="">-- Select Status --</option>
-														<option value="true">Active</option>
+														<option value="true" selected>Active</option>
 														<option value="false">Inactive</option>
 													</select>
 											</div>
@@ -157,7 +166,9 @@
 									</div>
 									<!-- /.card-body -->
 									<div class="card-footer text-right">
-										<button type="submit" id="submitBtn" class="btn btn-primary">Add Subcategory</button>
+										<button type="submit" id="submitBtn" class="btn btn-primary">
+											<i class="fas fa-save"></i> Add Subcategory
+										</button>
 									</div>
 								</form>
 
@@ -280,91 +291,166 @@
 
 
 <script type="module">
-	const BASE_URL = "https://app.pawdli.com/user";
+	const BASE_URL = "http://localhost:8000/user";
+	const CATEGORIES_LIST_API = `${BASE_URL}/AllCategoriesList/`;
 
-// ⚠️ Replace categoryId = 1 with dynamic value if needed
-const CATEGORY_ID = 1;
-const SUBCATEGORY_CREATE_API = `${BASE_URL}/categories/${CATEGORY_ID}/create_subcategory/`;
+	document.addEventListener("DOMContentLoaded", () => {
+		// Load categories on page load
+		loadCategories();
 
-document.addEventListener("DOMContentLoaded", () => {
-    const form = document.getElementById("subcategoryForm");
-    const submitBtn = document.getElementById("submitBtn");
+		const form = document.getElementById("subcategoryForm");
+		const submitBtn = document.getElementById("submitBtn");
 
-    submitBtn.addEventListener("click", (event) => {
-        event.preventDefault(); // Prevent default button behavior
-        submitSubcategoryForm(form, SUBCATEGORY_CREATE_API);
-    });
-});
+		submitBtn.addEventListener("click", (event) => {
+			event.preventDefault();
+			submitSubcategoryForm(form);
+		});
+	});
 
-// ✅ Create Subcategory
-async function submitSubcategoryForm(form, apiEndpoint) {
-    const formData = new FormData(form);
-    formData.append("category", 1); // Set the category ID here
+	// ✅ Fetch and populate categories dropdown
+	async function loadCategories() {
+		const accessToken = sessionStorage.getItem("accessToken");
 
-    const accessToken = sessionStorage.getItem("accessToken");
-	console.log("Access Token:", accessToken);
-	console.log("Access token saved in sessionStorage:", sessionStorage.getItem("accessToken"));
-   
- // ✅ Get token from storage
-
-    if (!accessToken) {
-        alert("Access token not found. Please login.");
-        return;
-    }
-
-    const name = formData.get("name");
-    // const age = formData.get("age");
-    // const location = formData.get("location");
-    // const description = formData.get("description");
-    const imageFile = form.elements["image"].files[0];
-    console.log("Selected image file:", imageFile);
-	const isActive = formData.get("is_active"); 
-    
-
-
-
-    // Validate fields
-    if (!name || !imageFile || !isActive) {
-        alert("⚠️ Please fill in all required fields.");
-        return;
-    }
-
-    formData.append("is_active", true); // Set as active by default
-
-    try {
-		console.log("Calling API:", SUBCATEGORY_CREATE_API);
-
-        const response = await fetch(apiEndpoint, {
-            method: "POST",
-            headers: {
-                Authorization: `Bearer ${accessToken}`,  // ✅ use the token you retrieved earlier
-
-                // Do NOT set Content-Type — browser handles it with FormData
-            },
-            body: formData,
-        });
-
-        if (!response.ok) {
-			const errorData = await response.json();
-			console.error("Error Response:", errorData);
-			alert(
-				`❌ Failed to create subcategory:\n` +
-				`${errorData.message}\n` +
-				`${JSON.stringify(errorData.errors || {}, null, 2)}`
-			);
+		if (!accessToken) {
+			alert("Access token not found. Please login.");
+			window.location.href = "../index.html";
 			return;
 		}
-		
 
-        const data = await response.json();
-        alert("✅ Subcategory created successfully!");
-        console.log("Subcategory created:", data);
-        form.reset(); // Clear form after success
-    } catch (error) {
-        console.error("Request Error:", error);
-        alert("❌ An unexpected error occurred.");
-    }
-}
+		try {
+			const response = await fetch(CATEGORIES_LIST_API, {
+				method: "GET",
+				headers: {
+					Authorization: `Bearer ${accessToken}`,
+					"Content-Type": "application/json",
+				},
+			});
+
+			if (!response.ok) {
+				throw new Error(`Failed to fetch categories: ${response.status}`);
+			}
+
+			const data = await response.json();
+			console.log("Categories fetched:", data);
+
+			const categorySelect = document.getElementById("category");
+			
+			// Clear existing options except the first one
+			categorySelect.innerHTML = '<option value="">-- Select Category --</option>';
+
+			// Extract categories from data.data array (matching manage_subcategory.html structure)
+			const categories = data.data || [];
+
+			if (categories && categories.length > 0) {
+				categories.forEach(category => {
+					const option = document.createElement("option");
+					// Use category_id instead of id (matching your API response structure)
+					option.value = category.category_id;
+					option.textContent = category.name;
+					categorySelect.appendChild(option);
+				});
+			} else {
+				categorySelect.innerHTML += '<option value="" disabled>No categories available</option>';
+			}
+		} catch (error) {
+			console.error("Error loading categories:", error);
+			alert("⚠️ Failed to load categories. Please refresh the page.");
+		}
+	}
+
+	// ✅ Create Subcategory
+	async function submitSubcategoryForm(form) {
+		const formData = new FormData(form);
+		const categoryId = formData.get("category");
+
+		if (!categoryId) {
+			alert("⚠️ Please select a category.");
+			return;
+		}
+
+		// Build the API endpoint dynamically based on selected category
+		const SUBCATEGORY_CREATE_API = `${BASE_URL}/categories/${categoryId}/create_subcategory/`;
+
+		const accessToken = sessionStorage.getItem("accessToken");
+		console.log("Access Token:", accessToken);
+
+		if (!accessToken) {
+			alert("Access token not found. Please login.");
+			window.location.href = "../index.html";
+			return;
+		}
+
+		const name = formData.get("name");
+		const imageFile = form.elements["image"].files[0];
+		const isActive = formData.get("is_active");
+
+		console.log("Selected image file:", imageFile);
+
+		// Validate fields
+		if (!name || !imageFile || !isActive) {
+			alert("⚠️ Please fill in all required fields.");
+			return;
+		}
+
+		// Validate image file size (5MB max)
+		if (imageFile.size > 5 * 1024 * 1024) {
+			alert("⚠️ Image file size should not exceed 5MB.");
+			return;
+		}
+
+		// Prepare FormData for submission
+		const submitData = new FormData();
+		submitData.append("name", name);
+		submitData.append("category", categoryId);
+		submitData.append("image", imageFile);
+		submitData.append("is_active", isActive === "true");
+
+		try {
+			console.log("Calling API:", SUBCATEGORY_CREATE_API);
+
+			// Disable submit button to prevent double submission
+			const submitBtn = document.getElementById("submitBtn");
+			submitBtn.disabled = true;
+			submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating...';
+
+			const response = await fetch(SUBCATEGORY_CREATE_API, {
+				method: "POST",
+				headers: {
+					Authorization: `Bearer ${accessToken}`,
+					// Do NOT set Content-Type — browser handles it with FormData
+				},
+				body: submitData,
+			});
+
+			if (!response.ok) {
+				const errorData = await response.json();
+				console.error("Error Response:", errorData);
+				alert(
+					`❌ Failed to create subcategory:\n` +
+					`${errorData.message || errorData.detail || 'Unknown error'}\n` +
+					`${JSON.stringify(errorData.errors || {}, null, 2)}`
+				);
+				return;
+			}
+
+			const data = await response.json();
+			alert("✅ Subcategory created successfully!");
+			console.log("Subcategory created:", data);
+			form.reset(); // Clear form after success
+			
+			// Optionally redirect to subcategories list page
+			// window.location.href = "subcategories_list.html";
+
+		} catch (error) {
+			console.error("Request Error:", error);
+			alert("❌ An unexpected error occurred. Please try again.");
+		} finally {
+			// Re-enable submit button
+			const submitBtn = document.getElementById("submitBtn");
+			submitBtn.disabled = false;
+			submitBtn.innerHTML = '<i class="fas fa-save"></i> Add Subcategory';
+		}
+	}
 </script>
 </body>
 

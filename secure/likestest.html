@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>System Like Settings | PAWLLI</title>
+
+  <!-- Google Font: Source Sans Pro -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="../plugins/fontawesome-free/css/all.min.css">
+  <!-- Theme style -->
+  <link rel="stylesheet" href="../dist/css/adminlte.min.css">
+  
+  <style>
+    .setting-card {
+      transition: all 0.3s ease;
+    }
+    .setting-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    .status-badge {
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .loading-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+    }
+    .loading-overlay.show {
+      display: flex;
+    }
+    .spinner-border {
+      width: 3rem;
+      height: 3rem;
+      border: 0.3em solid rgba(255,255,255,0.3);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body class="hold-transition sidebar-mini">
+<div class="wrapper">
+
+  <!-- Navbar -->
+  <nav class="main-header navbar navbar-expand navbar-white navbar-light">
+    <!-- Left navbar links -->
+    <ul class="navbar-nav">
+      <li class="nav-item">
+        <a class="nav-link" data-widget="pushmenu" href="#" role="button"><i class="fas fa-bars"></i></a>
+      </li>
+      <li class="nav-item d-none d-sm-inline-block">
+        <a href="dashboard.html" class="nav-link">Home</a>
+      </li>
+    </ul>
+
+    <!-- Right navbar links -->
+    <ul class="navbar-nav ml-auto">
+      <li class="nav-item">
+        <a class="nav-link" data-widget="fullscreen" href="#" role="button">
+          <i class="fas fa-expand-arrows-alt"></i>
+        </a>
+      </li>
+    </ul>
+  </nav>
+  <!-- /.navbar -->
+
+  <!-- Sidebar will be loaded here -->
+  <div id="sidebar-placeholder"></div>
+
+  <!-- Content Wrapper -->
+  <div class="content-wrapper">
+    <!-- Content Header -->
+    <div class="content-header">
+      <div class="container-fluid">
+        <div class="row mb-2">
+          <div class="col-sm-6">
+            <h1 class="m-0">System Like Settings</h1>
+          </div>
+          <div class="col-sm-6">
+            <ol class="breadcrumb float-sm-right">
+              <li class="breadcrumb-item"><a href="dashboard.html">Home</a></li>
+              <li class="breadcrumb-item active">System Like Settings</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- /.content-header -->
+
+    <!-- Main content -->
+    <section class="content">
+      <div class="container-fluid">
+        
+        <!-- Alert Messages -->
+        <div id="alertContainer"></div>
+
+        <!-- Settings Form Card -->
+        <div class="card card-primary">
+          <div class="card-header">
+            <h3 class="card-title"><i class="fas fa-cog mr-2"></i>System Like Configuration</h3>
+          </div>
+          
+          <form id="systemLikeForm">
+            <div class="card-body">
+              
+              <!-- Status Row -->
+              <div class="row mb-4">
+                <div class="col-md-12">
+                  <div class="card setting-card">
+                    <div class="card-body">
+                      <div class="form-group mb-0">
+                        <div class="custom-control custom-switch custom-switch-lg">
+                          <input type="checkbox" class="custom-control-input" id="is_enabled">
+                          <label class="custom-control-label" for="is_enabled">
+                            <strong>Enable System Like Feature</strong>
+                            <small class="d-block text-muted">Activate automated liking system</small>
+                          </label>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Interval Settings -->
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label for="min_interval_minutes">
+                      <i class="fas fa-clock text-primary"></i> Minimum Interval (minutes)
+                    </label>
+                    <input type="number" class="form-control" id="min_interval_minutes" 
+                           placeholder="e.g., 10" min="5" required>
+                    <small class="form-text text-muted">Minimum time between runs (≥ 5 minutes)</small>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label for="max_interval_minutes">
+                      <i class="fas fa-clock text-info"></i> Maximum Interval (minutes)
+                    </label>
+                    <input type="number" class="form-control" id="max_interval_minutes" 
+                           placeholder="e.g., 15" min="5" required>
+                    <small class="form-text text-muted">Maximum time between runs (≥ min interval)</small>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Lookback & Videos -->
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label for="lookback_hours">
+                      <i class="fas fa-history text-warning"></i> Lookback Hours
+                    </label>
+                    <input type="number" class="form-control" id="lookback_hours" 
+                           placeholder="e.g., 24" min="1" required>
+                    <small class="form-text text-muted">How far back to look for videos (≥ 1 hour)</small>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label for="max_videos">
+                      <i class="fas fa-video text-danger"></i> Maximum Videos
+                    </label>
+                    <input type="number" class="form-control" id="max_videos" 
+                           placeholder="e.g., 100" min="1" required>
+                    <small class="form-text text-muted">Max videos to process per run (≥ 1)</small>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Probability & Likes Per Run -->
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label for="probability">
+                      <i class="fas fa-percentage text-success"></i> Probability
+                    </label>
+                    <input type="number" class="form-control" id="probability" 
+                           placeholder="e.g., 0.5" min="0" max="1" step="0.01" required>
+                    <small class="form-text text-muted">Chance of liking (0.0 - 1.0)</small>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label for="max_likes_per_run">
+                      <i class="fas fa-thumbs-up text-primary"></i> Max Likes Per Run
+                    </label>
+                    <input type="number" class="form-control" id="max_likes_per_run" 
+                           placeholder="e.g., 3" min="1" required>
+                    <small class="form-text text-muted">Maximum likes to give per run (≥ 1)</small>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Max System Likes Per Video -->
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label for="max_system_likes_per_video">
+                      <i class="fas fa-heart text-danger"></i> Max System Likes Per Video
+                    </label>
+                    <input type="number" class="form-control" id="max_system_likes_per_video" 
+                           placeholder="e.g., 20" min="1" required>
+                    <small class="form-text text-muted">Max system likes one video can receive (≥ 1)</small>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label><i class="fas fa-info-circle text-info"></i> Last Run Information</label>
+                    <div class="card">
+                      <div class="card-body p-2">
+                        <small class="text-muted d-block">Last Run:</small>
+                        <strong id="lastRunDisplay" class="text-dark">Not available</strong>
+                        <br>
+                        <small class="text-muted d-block mt-2">Updated:</small>
+                        <strong id="updatedAtDisplay" class="text-dark">Not available</strong>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+            <!-- /.card-body -->
+
+            <div class="card-footer">
+              <button type="button" class="btn btn-primary btn-lg" id="updateBtn">
+                <i class="fas fa-save mr-2"></i>Update Settings
+              </button>
+              <button type="button" class="btn btn-success btn-lg ml-2" id="refreshBtn">
+                <i class="fas fa-sync-alt mr-2"></i>Refresh
+              </button>
+              <button type="button" class="btn btn-secondary btn-lg ml-2" onclick="window.location.href='dashboard.html'">
+                <i class="fas fa-times mr-2"></i>Cancel
+              </button>
+            </div>
+          </form>
+        </div>
+        <!-- /.card -->
+
+      </div>
+    </section>
+    <!-- /.content -->
+  </div>
+  <!-- /.content-wrapper -->
+
+  <!-- Footer -->
+  <footer class="main-footer">
+    <strong>Copyright &copy; 2020-2021 PAWLLI.</strong> All rights reserved.
+    <div class="float-right d-none d-sm-inline-block">
+      <b>Version</b> 0.0.1
+    </div>
+  </footer>
+</div>
+<!-- ./wrapper -->
+
+<!-- Loading Overlay -->
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="text-center">
+    <div class="spinner-border text-light" role="status"></div>
+    <p class="text-white mt-3">Loading...</p>
+  </div>
+</div>
+
+<!-- jQuery -->
+<script src="../plugins/jquery/jquery.min.js"></script>
+<!-- Bootstrap 4 -->
+<script src="../plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+<!-- AdminLTE App -->
+<script src="../dist/js/adminlte.min.js"></script>
+
+<!-- Load Sidebar Script -->
+<script>
+    // Load sidebar from asidebar.html
+    $(document).ready(function() {
+        $("#sidebar-placeholder").load("asidebar.html", function(response, status, xhr) {
+            if (status == "error") {
+                console.error("Error loading sidebar:", xhr.status, xhr.statusText);
+            } else {
+                console.log("✅ Sidebar loaded successfully!");
+                
+                // Highlight active menu item
+                $('a[href="systemlikes.html"]').addClass('active');
+                $('a[href="likestest.html"]').addClass('active');
+            }
+        });
+    });
+</script>
+
+<!-- Main Script -->
+<script>
+    // ========================================
+    // CONFIGURATION
+    // ========================================
+    const BASE_URL = "http://localhost:8000/user";
+    const SYSTEM_LIKES_GET_API = `${BASE_URL}/system-likes/`;
+    const SYSTEM_LIKES_UPDATE_API = `${BASE_URL}/system-likes/update/`;
+
+    console.log("✅ Script loaded!");
+    console.log("📡 GET API:", SYSTEM_LIKES_GET_API);
+    console.log("📡 UPDATE API:", SYSTEM_LIKES_UPDATE_API);
+
+    // ========================================
+    // UTILITY FUNCTIONS
+    // ========================================
+    
+    function getToken() {
+        const token = sessionStorage.getItem("accessToken");
+        if (!token) {
+            showAlert("No access token found. Please login first.", "danger");
+            return null;
+        }
+        return token;
+    }
+
+    function showLoading() {
+        document.getElementById("loadingOverlay").classList.add("show");
+    }
+
+    function hideLoading() {
+        document.getElementById("loadingOverlay").classList.remove("show");
+    }
+
+    function showAlert(message, type = "info") {
+        const alertHTML = `
+            <div class="alert alert-${type} alert-dismissible fade show" role="alert">
+                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+                <strong>${type === 'danger' ? '❌ Error:' : type === 'success' ? '✅ Success:' : 'ℹ️ Info:'}</strong> ${message}
+            </div>
+        `;
+        
+        const container = document.getElementById("alertContainer");
+        container.innerHTML = alertHTML;
+        
+        // Auto-dismiss after 5 seconds
+        setTimeout(() => {
+            $('.alert').alert('close');
+        }, 5000);
+    }
+
+    function formatDateTime(dateString) {
+        if (!dateString) return "Never";
+        const date = new Date(dateString);
+        return date.toLocaleString('en-US', {
+            year: 'numeric',
+            month: 'short',
+            day: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit'
+        });
+    }
+
+    // ========================================
+    // POPULATE FORM WITH DATA
+    // ========================================
+    function populateForm(data) {
+        console.log("📝 Populating form with:", data);
+        
+        document.getElementById("is_enabled").checked = data.is_enabled;
+        document.getElementById("min_interval_minutes").value = data.min_interval_minutes;
+        document.getElementById("max_interval_minutes").value = data.max_interval_minutes;
+        document.getElementById("lookback_hours").value = data.lookback_hours;
+        document.getElementById("max_videos").value = data.max_videos;
+        document.getElementById("probability").value = data.probability;
+        document.getElementById("max_likes_per_run").value = data.max_likes_per_run;
+        document.getElementById("max_system_likes_per_video").value = data.max_system_likes_per_video;
+        
+        // Update last run displays
+        document.getElementById("lastRunDisplay").textContent = formatDateTime(data.last_run_at);
+        document.getElementById("updatedAtDisplay").textContent = formatDateTime(data.updated_at);
+    }
+
+    // ========================================
+    // FETCH SETTINGS FROM API
+    // ========================================
+    async function fetchSettings() {
+        console.log("🚀 Fetching settings...");
+        
+        const token = getToken();
+        if (!token) return;
+
+        showLoading();
+
+        try {
+            const response = await fetch(SYSTEM_LIKES_GET_API, {
+                method: 'GET',
+                headers: {
+                    'Authorization': `Bearer ${token}`,
+                    'Content-Type': 'application/json'
+                }
+            });
+
+            console.log("📥 Response status:", response.status);
+
+            if (!response.ok) {
+                const errorData = await response.json().catch(() => ({}));
+                throw new Error(errorData.message || `HTTP Error ${response.status}`);
+            }
+
+            const data = await response.json();
+            console.log("✅ Settings fetched:", data);
+
+            populateForm(data);
+            showAlert("Settings loaded successfully!", "success");
+
+        } catch (error) {
+            console.error("❌ Fetch error:", error);
+            showAlert(error.message || "Failed to fetch settings", "danger");
+        } finally {
+            hideLoading();
+        }
+    }
+
+    // ========================================
+    // UPDATE SETTINGS VIA API
+    // ========================================
+    async function updateSettings() {
+        console.log("🔄 Updating settings...");
+        
+        const token = getToken();
+        if (!token) return;
+
+        // Validate form
+        const form = document.getElementById("systemLikeForm");
+        if (!form.checkValidity()) {
+            form.classList.add('was-validated');
+            showAlert("Please fill all required fields correctly", "warning");
+            return;
+        }
+
+        // Build payload
+        const payload = {
+            is_enabled: document.getElementById("is_enabled").checked,
+            min_interval_minutes: parseInt(document.getElementById("min_interval_minutes").value),
+            max_interval_minutes: parseInt(document.getElementById("max_interval_minutes").value),
+            lookback_hours: parseInt(document.getElementById("lookback_hours").value),
+            max_videos: parseInt(document.getElementById("max_videos").value),
+            probability: parseFloat(document.getElementById("probability").value),
+            max_likes_per_run: parseInt(document.getElementById("max_likes_per_run").value),
+            max_system_likes_per_video: parseInt(document.getElementById("max_system_likes_per_video").value)
+        };
+
+        console.log("📤 Payload:", payload);
+
+        showLoading();
+
+        try {
+            const response = await fetch(SYSTEM_LIKES_UPDATE_API, {
+                method: 'PATCH',
+                headers: {
+                    'Authorization': `Bearer ${token}`,
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(payload)
+            });
+
+            console.log("📥 Update response status:", response.status);
+
+            if (!response.ok) {
+                const errorData = await response.json().catch(() => ({}));
+                
+                // Handle validation errors
+                if (response.status === 400 && errorData) {
+                    let errorMsg = "Validation errors: ";
+                    for (let field in errorData) {
+                        errorMsg += `${field}: ${errorData[field].join(', ')}. `;
+                    }
+                    throw new Error(errorMsg);
+                }
+                
+                throw new Error(errorData.message || `HTTP Error ${response.status}`);
+            }
+
+            const data = await response.json();
+            console.log("✅ Settings updated:", data);
+
+            populateForm(data);
+            showAlert("Settings updated successfully!", "success");
+
+        } catch (error) {
+            console.error("❌ Update error:", error);
+            showAlert(error.message || "Failed to update settings", "danger");
+        } finally {
+            hideLoading();
+        }
+    }
+
+    // ========================================
+    // EVENT LISTENERS
+    // ========================================
+    document.addEventListener("DOMContentLoaded", function() {
+        console.log("✅ DOM Content Loaded!");
+        console.log("🔑 Token exists:", !!sessionStorage.getItem("accessToken"));
+
+        // Auto-fetch settings on page load
+        fetchSettings();
+
+        // Update button
+        document.getElementById("updateBtn").addEventListener("click", function(e) {
+            e.preventDefault();
+            updateSettings();
+        });
+
+        // Refresh button
+        document.getElementById("refreshBtn").addEventListener("click", function(e) {
+            e.preventDefault();
+            fetchSettings();
+        });
+    });
+
+    console.log("🎯 Script initialization complete!");
+</script>
+
+</body>
+</html>

@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>Pawlli Back Office | Goodbye Buddy List</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- AdminLTE CSS -->
+    <link rel="stylesheet" href="../plugins/fontawesome-free/css/all.min.css">
+    <link rel="stylesheet" href="../dist/css/adminlte.min.css">
+    <link rel="stylesheet" href="../plugins/overlayScrollbars/css/OverlayScrollbars.min.css">
+
+    <link rel="stylesheet" href="goodbyebuddy.css"> <!-- Optional custom CSS -->
+
+    <style>
+        /* Card Style */
+        #buddyListContainer .card {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transition: 0.2s ease-in-out;
+            border: none;
+            cursor: pointer;
+        }
+
+        #buddyListContainer .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+        }
+
+        /* Image Styling */
+        #buddyListContainer .card img {
+            width: 100%;
+            border-bottom: 1px solid #eee;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        /* Text */
+        #buddyListContainer .card-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        #buddyListContainer .card-text {
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        /* Footer */
+        #buddyListContainer .card-footer {
+            background: #fafafa;
+            border-top: 1px solid #eee;
+            font-size: 13px;
+            color: #777;
+        }
+
+        /* Spacing */
+        #buddyListContainer .col-md-4 {
+            margin-bottom: 20px;
+        }
+
+        /* Search highlight */
+        .search-highlight {
+            background-color: #fff3cd;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+
+        /* Modal Custom Styling */
+        #notificationModal .modal-content {
+            border-radius: 15px;
+            overflow: hidden;
+            border: none;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+
+        #notificationModal .modal-body {
+            padding: 0;
+        }
+
+        #notificationModal .close {
+            color: white;
+            opacity: 1;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            font-size: 32px;
+            font-weight: 300;
+        }
+
+        #notificationModal .close:hover {
+            opacity: 0.8;
+        }
+
+        #modalImage {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            min-height: 350px;
+        }
+
+        .modal-right-content {
+            padding: 40px 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 350px;
+        }
+
+        .modal-right-content h4 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .modal-right-content p {
+            font-size: 15px;
+            line-height: 1.6;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        /* Carousel Controls */
+        .carousel-control-prev-icon,
+        .carousel-control-next-icon {
+            background-color: rgba(0, 0, 0, 0.5);
+            border-radius: 50%;
+            padding: 20px;
+        }
+
+        .carousel-indicators {
+            bottom: 10px;
+        }
+
+        .carousel-indicators li {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .carousel-indicators .active {
+            background-color: white;
+        }
+
+        /* Image count badge on cards */
+        .position-absolute {
+            position: absolute;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            #modalImage {
+                min-height: 200px;
+            }
+            
+            .modal-right-content {
+                min-height: auto;
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body class="hold-transition sidebar-mini layout-fixed">
+    <div class="wrapper">
+
+        <!-- Navbar -->
+        <nav class="main-header navbar navbar-expand navbar-white navbar-light">
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a class="nav-link" data-widget="pushmenu" href="#"><i class="fas fa-bars"></i></a>
+                </li>
+                <li class="nav-item d-none d-sm-inline-block"><a href="#" class="nav-link">Home</a></li>
+            </ul>
+
+            <ul class="navbar-nav ml-auto">
+                <li class="nav-item d-none d-sm-inline-block"><a href="../index.html" class="nav-link">LOGOUT</a></li>
+            </ul>
+        </nav>
+
+        <!-- Sidebar -->
+        <div id="sidebar-container"></div>
+
+        <!-- Content Wrapper -->
+        <div class="content-wrapper">
+
+            <!-- Page Header -->
+            <section class="content-header">
+                <div class="container-fluid">
+                    <div class="row mb-2">
+                        <div class="col-sm-6">
+                            <h1 class="m-0 text-dark">Goodbye Buddy Locations</h1>
+                        </div>
+                        <div class="col-sm-6">
+                            <ol class="breadcrumb float-sm-right">
+                                <li class="breadcrumb-item"><a href="#">Home</a></li>
+                                <li class="breadcrumb-item active">Goodbye Buddy</li>
+                            </ol>
+                        </div>
+                    </div>
+                    
+                    <!-- Search Bar -->
+                    <div class="row mt-3">
+                        <div class="col-md-8">
+                            <div class="input-group">
+                                <input type="text" id="searchInput" class="form-control" 
+                                       placeholder="Search by location, landmark, or description..."
+                                       onkeyup="handleSearchKeyup(event)">
+                                <div class="input-group-append">
+                                    <button class="btn btn-primary" type="button" onclick="performSearch()">
+                                        <i class="fas fa-search"></i> Search
+                                    </button>
+                                    <button class="btn btn-secondary" type="button" onclick="clearSearch()">
+                                        <i class="fas fa-times"></i> Clear
+                                    </button>
+                                </div>
+                            </div>
+                            <small class="text-muted" id="searchResultCount"></small>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Main List Section -->
+            <section class="content">
+                <div class="container-fluid">
+                    <div class="row" id="buddyListContainer">
+                        <!-- Cards load here using JS -->
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- Footer -->
+        <div id="footer" class="main-footer"></div>
+
+        <aside class="control-sidebar control-sidebar-dark"></aside>
+    </div>
+
+    <!-- Notification Modal -->
+    <div id="notificationModal" class="modal fade" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <button type="button" class="close position-absolute" 
+                            style="right: 15px; top: 10px; z-index: 10;" 
+                            data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                    
+                    <div class="row no-gutters">
+                        <!-- Left side - Image Carousel -->
+                        <div class="col-md-5">
+                            <div id="modalImageCarousel" class="carousel slide" data-ride="carousel">
+                                <div class="carousel-inner" id="carouselImages">
+                                    <!-- Images load here dynamically -->
+                                </div>
+                                <a class="carousel-control-prev" href="#modalImageCarousel" role="button" data-slide="prev">
+                                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                </a>
+                                <a class="carousel-control-next" href="#modalImageCarousel" role="button" data-slide="next">
+                                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                </a>
+                                <ol class="carousel-indicators" id="carouselIndicators"></ol>
+                            </div>
+                        </div>
+                        
+                        <!-- Right side - Content -->
+                        <div class="col-md-7 modal-right-content">
+                            <h3 style="margin-bottom: 10px; font-weight: bold; color: #8B4513; text-align: center; margin-top: -60px; text-decoration: underline;">"Good Bye Buddy"</h3>
+                            <h4 id="modalTitle" style="color: #8B4513; padding: 0 20px;">Book Your Memorial Service</h4>
+                            <p id="modalDescription" style="padding: 0 20px;">
+                                Create a peaceful farewell for your beloved companion at this beautiful location.
+                            </p>
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JS dependencies -->
+    <script src="../plugins/jquery/jquery.min.js"></script>
+    <script src="../plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="../plugins/overlayScrollbars/js/jquery.overlayScrollbars.min.js"></script>
+    <script src="../dist/js/adminlte.js"></script>
+
+    <!-- Main Script -->
+    <script>
+        // Store all data globally for search
+        let allBuddyData = [];
+        
+        // Load footer
+        fetch('./footer.html')
+            .then(res => res.text())
+            .then(html => (document.getElementById('footer').innerHTML = html));
+
+        // Load sidebar
+        fetch('asidebar.html')
+            .then(res => res.text())
+            .then(html => {
+                document.getElementById('sidebar-container').innerHTML = html;
+
+                if ($.fn.overlayScrollbars) {
+                    $('.sidebar').overlayScrollbars({
+                        className: "os-theme-light",
+                        resize: "none",
+                        scrollbars: { autoHide: "leave" }
+                    });
+                }
+            })
+            .catch(err => console.error("Sidebar load error:", err));
+
+
+        // -----------------------------
+        // GET Goodbye Buddy List ONLY
+        // -----------------------------
+        async function loadBuddyList() {
+            const token = sessionStorage.getItem("accessToken");
+
+            try {
+                const response = await fetch("http://127.0.0.1:8000/user/goodbye-buddy/list/", {
+                    method: "GET",
+                    headers: {
+                        "Authorization": `Bearer ${token}`
+                    }
+                });
+
+                const result = await response.json();
+
+                if (!response.ok) {
+                    console.error("Failed API:", result);
+                    alert("Failed to load data");
+                    return;
+                }
+
+                // Store data globally
+                allBuddyData = result.data;
+                renderList(allBuddyData);
+                updateSearchCount(allBuddyData.length, allBuddyData.length);
+
+            } catch (error) {
+                console.error("Network Error:", error);
+                alert("Network error while loading list");
+            }
+        }
+
+
+        // -----------------------------
+        // Search Functions
+        // -----------------------------
+        function performSearch() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase().trim();
+            
+            if (!searchTerm) {
+                renderList(allBuddyData);
+                updateSearchCount(allBuddyData.length, allBuddyData.length);
+                return;
+            }
+
+            const filteredData = allBuddyData.filter(item => {
+                return (
+                    item.location.toLowerCase().includes(searchTerm) ||
+                    item.landmark.toLowerCase().includes(searchTerm) ||
+                    item.description.toLowerCase().includes(searchTerm)
+                );
+            });
+
+            renderList(filteredData);
+            updateSearchCount(filteredData.length, allBuddyData.length);
+        }
+
+        function clearSearch() {
+            document.getElementById('searchInput').value = '';
+            renderList(allBuddyData);
+            updateSearchCount(allBuddyData.length, allBuddyData.length);
+        }
+
+        function handleSearchKeyup(event) {
+            // Search on Enter key
+            if (event.key === 'Enter') {
+                performSearch();
+            }
+            // Real-time search (optional - you can remove this if you want search only on button click)
+            else {
+                performSearch();
+            }
+        }
+
+        function updateSearchCount(showing, total) {
+            const countElement = document.getElementById('searchResultCount');
+            if (showing === total) {
+                countElement.textContent = `Showing all ${total} locations`;
+            } else {
+                countElement.textContent = `Showing ${showing} of ${total} locations`;
+            }
+        }
+
+
+        // -----------------------------
+        // Render Cards Into The UI
+        // -----------------------------
+        function renderList(list) {
+            const container = document.getElementById("buddyListContainer");
+            container.innerHTML = "";
+
+            if (!list || list.length === 0) {
+                container.innerHTML = `
+                    <div class="col-12">
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle"></i> No Goodbye Buddy locations found matching your search.
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            list.forEach((item, index) => {
+                const card = `
+                    <div class="col-md-4">
+                        <div class="card" onclick='showNotificationModal(${index})'>
+                            <div style="position: relative;">
+                                <img src="${item.images[0]}" class="card-img-top" alt="${item.landmark}">
+                                ${item.images.length > 1 ? `
+                                    <span class="badge badge-dark position-absolute" style="top: 10px; right: 10px;">
+                                        <i class="fas fa-images"></i> ${item.images.length}
+                                    </span>
+                                ` : ''}
+                            </div>
+
+                            <div class="card-body">
+                                <h5 class="card-title">${item.landmark}</h5>
+
+                                <p class="card-text">
+                                    <strong>Location:</strong> ${item.location}
+                                </p>
+
+                                <p class="card-text">${item.description}</p>
+                            </div>
+
+                            <div class="card-footer text-muted">
+                                <i class="far fa-calendar-alt"></i> ${new Date(item.created_at).toLocaleString()}
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                container.innerHTML += card;
+            });
+        }
+
+
+        // -----------------------------
+        // Modal Functions
+        // -----------------------------
+        function showNotificationModal(index) {
+            const item = allBuddyData[index];
+            
+            // Build carousel images
+            const carouselInner = document.getElementById('carouselImages');
+            const carouselIndicators = document.getElementById('carouselIndicators');
+            carouselInner.innerHTML = '';
+            carouselIndicators.innerHTML = '';
+            
+            item.images.forEach((imageUrl, imgIndex) => {
+                const activeClass = imgIndex === 0 ? 'active' : '';
+                
+                // Add carousel item
+                carouselInner.innerHTML += `
+                    <div class="carousel-item ${activeClass}">
+                        <img src="${imageUrl}" class="d-block w-100" alt="Location image ${imgIndex + 1}" 
+                             style="object-fit: cover; min-height: 350px; max-height: 450px;">
+                    </div>
+                `;
+                
+                // Add indicator dot
+                carouselIndicators.innerHTML += `
+                    <li data-target="#modalImageCarousel" data-slide-to="${imgIndex}" class="${activeClass}"></li>
+                `;
+            });
+            
+            document.getElementById('modalTitle').textContent = `Book Memorial at ${item.landmark}`;
+            document.getElementById('modalDescription').innerHTML = 
+                `Location: ${item.location}. ${item.description}<br><br><br><strong>Created: ${new Date(item.created_at).toLocaleString()}</strong><br><strong>Created By: User ID ${item.created_by}</strong>`;
+            
+            // Show the modal
+            $('#notificationModal').modal('show');
+        }
+
+
+        // Load list on page load
+        loadBuddyList();
+
+    </script>
+
+</body>
+
+</html>

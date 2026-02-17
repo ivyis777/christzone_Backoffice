@@ -47,7 +47,7 @@
       <!-- Right navbar links -->
       <ul class="navbar-nav ml-auto">
 
-        <li class="nav-item d-none d-sm-inline-block"><a href="../login.html" class="nav-link">LOGOUT</a></li>
+        <li class="nav-item d-none d-sm-inline-block"><a href="../index.html" class="nav-link">LOGOUT</a></li>
 
         <!-- Notifications Dropdown Menu -->
         <li class="nav-item dropdown"><a class="nav-link" data-toggle="dropdown" href="#"> <i class="far fa-bell"></i>
@@ -105,6 +105,17 @@
               </div>
               <form method="post" id="radioStationForm">
                 <div class="card-body">
+                  
+                  <!-- NEW: Radio Station Dropdown -->
+                  <div class="row">
+                    <div class="form-group col-md-12">
+                      <label for="radioStationDropdown">Select Radio Station</label>
+                      <select id="radioStationDropdown" class="form-control">
+                        <option value="" selected disabled>Click to load radio stations...</option>
+                      </select>
+                    </div>
+                  </div>
+
                   <div class="row">
                     <div class="form-group col-md-6">
                       <label for="name">Name</label>
@@ -125,9 +136,13 @@
                     </div> -->
                     
                     <div class="form-group">
-                    <label for="image">Image</label>
-                    <input type="file" class="form-control" id="image" name="image" accept="image/*">
-                    </div>
+                      <label for="image">Image</label>
+                      <input type="file" class="form-control" id="image" name="image" accept="image/*">
+                      <div id="imagePreviewContainer" style="margin-top: 10px; display: none;">
+                          <p><strong>Current Image:</strong></p>
+                          <img id="imagePreview" src="" alt="Station Image" style="max-width: 200px; max-height: 200px; border: 1px solid #ddd; border-radius: 5px;">
+                      </div>
+                  </div>
           
                   
                 
@@ -139,8 +154,8 @@
                       <textarea id="description" name="description" class="form-control" readonly></textarea>
                     </div>
                     <div class="form-group col-md-6">
-                      <label for="status">Status</label>
-                      <select id="status" name="status" class="form-control">
+                      <label for="is_active">Active</label>
+                      <select id="is_active" name="is_active" class="form-control">
                         <option value="" selected disabled>Select Status</option>
                         <option value="true">Active</option>
                         <option value="false">Inactive</option>
@@ -184,7 +199,7 @@
                       <th>Name</th>
                       <th>Language</th>
                       <!-- <th>Subscription Amount</th> -->
-                      <th>Status</th>
+                      <th>Active</th>
                       <th>Actions</th>
                     </tr>
                   </thead>
@@ -201,27 +216,7 @@
   </div>
   <div id="footer" class="main-footer"></div>
 
-
-  <!-- /.content-wrapper -->
-  <!-- <footer class="main-footer">
-			<strong>Copyright &copy; 2020-2021 <a href="http://pawdli.com">pawdli</a>.</strong>
-			All rights reserved.
-			<div class="float-right d-none d-sm-inline-block">
-				<b>Version</b> 0.0.1
-			</div>
-		</footer> -->
-
-  <!-- Control Sidebar -->
-  <!-- <aside class="control-sidebar control-sidebar-dark"> -->
-  <!-- Control sidebar content goes here -->
-  <!-- </aside> -->
-  <!-- /.control-sidebar -->
-  <!-- </div> -->
-  <!-- ./wrapper -->
-
-  <!-- jQuery -->
-  <script src="../js/config.js"></script>
-
+  </div>
   <script src="../plugins/jquery/jquery.min.js"></script>
   <!-- jQuery UI 1.11.4 -->
   <script src="../plugins/jquery-ui/jquery-ui.min.js"></script>
@@ -255,51 +250,21 @@
   <script src="../dist/js/pages/dashboard.js"></script>
   <!-- AdminLTE for demo purposes -->
   <script src="../dist/js/demo.js"></script>
-
-  <!-- Include Validation -->
-  <script src="../dist/js/validation.js"></script>
   <script>
-    fetch('./footer.html')
-      .then(response => response.text())
-      .then(data => {
-        document.getElementById('footer').innerHTML = data;
-      });
-  </script>
-
-  <script>
-    // Load the sidebar HTML into the sidebar container
     fetch('asidebar.html')
       .then(response => response.text())
       .then(html => {
         document.getElementById('sidebar-container').innerHTML = html;
 
-        // Reinitialize overlayScrollbars
-        if ($.fn.overlayScrollbars) {
-          $('.sidebar').overlayScrollbars({
-            className: "os-theme-light",
-            resize: "none",
-            scrollbars: { autoHide: "leave" }
-          });
-        }
+        // After loading sidebar, highlight active link
+        const currentPath = window.location.pathname;
+        const sidebarLinks = document.querySelectorAll('.nav-sidebar .nav-link');
 
-        // Reinitialize AdminLTE dropdowns
-        $.getScript("../dist/js/adminlte.js", function () {
-          console.log("AdminLTE reinitialized");
-        });
-
-        // Reattach dropdown click event listeners
-        document.querySelectorAll('.nav-item.has-treeview > a').forEach(item => {
-          item.addEventListener('click', function (e) {
-            e.preventDefault();
-            const parent = item.parentElement;
-            const isOpen = parent.classList.contains('menu-open');
-
-            // Close other dropdowns
-            document.querySelectorAll('.nav-item.has-treeview').forEach(el => el.classList.remove('menu-open'));
-
-            // Toggle current dropdown
-            if (!isOpen) parent.classList.add('menu-open');
-          });
+        sidebarLinks.forEach(link => {
+          const linkPath = new URL(link.href).pathname;
+          if (currentPath === linkPath) {
+            link.classList.add('active');
+          }
         });
 
       })
@@ -317,26 +282,33 @@
         const saveBtn = document.getElementById("saveChanges");
         const resetBtn = document.getElementById("resetForm");
         const searchBtn = document.getElementById("search_button");
-        const tableContainer = document.querySelector(".card-body.p-0"); // 🔼 Added
+        const tableContainer = document.querySelector(".card-body.p-0");
+        const dropdown = document.getElementById("radioStationDropdown");
+        
         tableContainer.style.display = "none"; 
     
         let currentEditId = null;
         let fullData = [];
+        let isDropdownLoaded = false; // Track if data is already loaded
     
         const accessToken = sessionStorage.getItem("accessToken");
-			
-			  if (!accessToken) {
-				alert("Access token not found. Please login.");
-				return;
-			  }
-			
+				
+        if (!accessToken) {
+            alert("Access token not found. Please login.");
+            return;
+        }
     
-        // Fetch radio stations
-        fetch("https://app.pawdli.com/user/get_all_radio_stations/", {
-            headers: {
-                "Authorization": `Bearer ${accessToken}`
-            }
-        })
+        // Fetch radio stations ONLY when dropdown is clicked
+        dropdown.addEventListener("focus", function() {
+            if (isDropdownLoaded) return; // Don't fetch again if already loaded
+            
+            console.log("Dropdown clicked! Fetching radio stations...");
+            
+            fetch("http://localhost:8000/user/get_all_radio_stations/", {
+                headers: {
+                    "Authorization": `Bearer ${accessToken}`
+                }
+            })
             .then(response => {
                 if (!response.ok) throw new Error(`HTTP error! Status: ${response.status}`);
                 return response.json();
@@ -345,14 +317,47 @@
                 if (data && data.data) {
                     fullData = data.data;
                     console.log("Fetched data:", fullData);
-                    populateTable(fullData);
+                    populateDropdown(fullData);
+                    isDropdownLoaded = true; // Mark as loaded
                 } else {
                     console.error("Unexpected data format:", data);
                 }
             })
             .catch(error => {
                 console.error("Fetch error:", error);
+                alert("Failed to load radio stations.");
             });
+        });
+
+        // Populate dropdown with station names
+        function populateDropdown(stations) {
+            dropdown.innerHTML = '<option value="" selected disabled>Select a radio station</option>';
+            
+            if (!stations || stations.length === 0) {
+                dropdown.innerHTML = '<option value="" disabled>No stations available</option>';
+                return;
+            }
+
+            stations.forEach(station => {
+                const option = document.createElement("option");
+                option.value = station.radiostation_id;
+                option.textContent = station.name;
+                dropdown.appendChild(option);
+            });
+        }
+
+        // When a station is selected from dropdown, populate the form
+        dropdown.addEventListener("change", function() {
+            const selectedId = dropdown.value;
+            const station = fullData.find(s => s.radiostation_id == selectedId);
+            
+            if (station) {
+                populateForm(station, false);
+                // Also show it in the table
+                populateTable([station]);
+                tableContainer.style.display = "block";
+            }
+        });
     
         function populateTable(radioStations) {
             tableBody.innerHTML = "";
@@ -370,7 +375,7 @@
                     <td>${station.name}</td>
                     <td>${station.language}</td>
                     
-                    <td>${station.status ? '<span class="badge badge-success">Active</span>' : '<span class="badge badge-danger">Inactive</span>'}</td>
+                    <td>${station.is_active ? '<span class="badge badge-success">Active</span>' : '<span class="badge badge-danger">Inactive</span>'}</td>
                     <td>
                         <button class="btn btn-primary btn-sm view-btn" data-id="${station.radiostation_id}">View</button>
                         <button class="btn btn-info btn-sm edit-btn" data-id="${station.radiostation_id}">Edit</button>
@@ -393,7 +398,14 @@
             document.getElementById("language").value = data.language;
             // document.getElementById("subscription_amount").value = data.subscription_amount;
             document.getElementById("description").value = data.description;
-            document.getElementById("status").value = data.status;
+            document.getElementById("is_active").value = data.is_active ? "true" : "false";
+            // Show image preview if image exists
+            if (data.image) {
+                document.getElementById("imagePreview").src = data.image;
+                document.getElementById("imagePreviewContainer").style.display = "block";
+            } else {
+                document.getElementById("imagePreviewContainer").style.display = "none";
+            }
     
             document.getElementById("image").required = isEdit;
     
@@ -422,15 +434,15 @@
         saveBtn.addEventListener("click", function () {
             const formData = new FormData(form);
             if (!currentEditId) return alert("No station selected for update.");
-            const statusValue = formData.get("status");
-    if (statusValue === "true") {
-        formData.set("status", true);
-    } else if (statusValue === "false") {
-        formData.set("status", false);
-    }
+            const isActiveValue = formData.get("is_active");
+            if (isActiveValue === "true") {
+                formData.set("is_active", true);
+            } else if (isActiveValue === "false") {
+                formData.set("is_active", false);
+            }
 
     
-            fetch(`https://app.pawdli.com/user/update_radio_station/${currentEditId}/`, {
+            fetch(`http://localhost:8000/user/update_radio_station/${currentEditId}/`, {
                 method: "POST",
                 headers: {
                     "Authorization": `Bearer ${accessToken}`
@@ -450,6 +462,7 @@
     
         resetBtn.addEventListener("click", () => {
             form.reset();
+            dropdown.value = "";
             saveBtn.style.display = "none";
             resetBtn.style.display = "none";
             currentEditId = null;
@@ -458,6 +471,12 @@
         // 🔍 Search logic
         searchBtn.addEventListener("click", function (event) {
             event.preventDefault();
+            
+            if (!isDropdownLoaded) {
+                alert("Please click the dropdown first to load radio stations.");
+                return;
+            }
+            
             console.log("Search button clicked!");
     
             const nameInput = document.getElementById("name").value.toLowerCase().trim();
@@ -488,17 +507,6 @@
         });
     });
     </script>
-    
-
-  
- 
-  
-    
-
-
-  
-
-
 </body>
 
 </html>
