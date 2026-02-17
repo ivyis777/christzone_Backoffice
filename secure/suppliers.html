@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IMS PRO - Supplier Master</title>
+    <style>
+        :root {
+            --ims-red: #ff6b6b;
+            --ims-teal: #4ecdc4;
+            --dark-bg: #2d3436;
+            --body-bg: #e9ecef;
+        }
+
+        body { font-family: 'Segoe UI', sans-serif; background-color: var(--body-bg); margin: 0; padding: 20px; }
+
+        .main-container { max-width: 1100px; margin: 0 auto; background: white; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; }
+
+        /* Header Style from Screenshot */
+        .header { background: var(--dark-bg); color: white; padding: 20px 30px; display: flex; justify-content: space-between; align-items: center; }
+        .header h2 { margin: 0; font-weight: 600; font-size: 1.5rem; }
+        .header span { font-size: 0.85rem; opacity: 0.8; letter-spacing: 0.5px; }
+
+        /* Tabs Style */
+        .tabs { display: flex; background: #fff; border-bottom: 1px solid #eee; padding: 0 20px; }
+        .tab { padding: 15px 25px; cursor: pointer; font-weight: bold; color: #b2bec3; border-bottom: 3px solid transparent; transition: 0.3s; }
+        .tab.active { color: var(--ims-red); border-bottom: 3px solid var(--ims-red); }
+        .tab:hover { color: var(--ims-red); }
+
+        .content { padding: 30px; }
+
+        /* Table Styling */
+        table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+        th { background: #f8f9fa; text-align: left; padding: 15px; color: #2d3436; border-bottom: 2px solid #eee; }
+        td { padding: 15px; border-bottom: 1px solid #f1f1f1; color: #636e72; }
+        
+        .status-pill { background: #e3fcef; color: #27ae60; padding: 4px 12px; border-radius: 20px; font-weight: bold; font-size: 0.75rem; }
+        .edit-link { color: #3498db; text-decoration: none; font-weight: bold; cursor: pointer; background: none; border: none; }
+
+        /* Modal / Pop-up Styling */
+        .modal-overlay { 
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+            background: rgba(0, 0, 0, 0.6); z-index: 1000; justify-content: center; align-items: center; 
+        }
+        .modal-card { 
+            background: white; width: 650px; border-radius: 12px; overflow: hidden; 
+            animation: slideUp 0.3s ease-out; box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        }
+        @keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+        .modal-header { background: var(--dark-bg); color: white; padding: 20px; font-weight: bold; display: flex; justify-content: space-between; }
+        .modal-body { padding: 25px; }
+        .close-btn { cursor: pointer; font-size: 1.2rem; }
+
+        /* Form Grid */
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; font-size: 0.85rem; color: #2d3436; }
+        input { width: 100%; padding: 10px; border: 1px solid #dfe6e9; border-radius: 6px; box-sizing: border-box; }
+        
+        .footer-actions { background: #f8f9fa; padding: 15px 25px; display: flex; justify-content: flex-end; gap: 10px; }
+        .btn { padding: 10px 25px; border-radius: 6px; border: none; font-weight: bold; cursor: pointer; }
+        .btn-cancel { background: #b2bec3; color: white; }
+        .btn-update { background: var(--ims-red); color: white; }
+    </style>
+</head>
+<body>
+
+<div class="main-container">
+    <div class="header">
+        <h2>Supplier Master</h2>
+        <span>Database Management</span>
+    </div>
+
+    <div class="tabs">
+        <div id="tabList" class="tab active" onclick="switchTab('list')">Supplier Directory</div>
+        <div id="tabAdd" class="tab" onclick="switchTab('add')">+ Add New Supplier</div>
+    </div>
+
+    <div id="listSection" class="content">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Supplier Name</th>
+                    <th>Contact Person</th>
+                    <th>Phone</th>
+                    <th>GST Number</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td><strong>ABC Traders</strong></td>
+                    <td>John Doe</td>
+                    <td>9876543210</td>
+                    <td>22AAAAA0000A1Z5</td>
+                    <td><span class="status-pill">Active</span></td>
+                    <td><button class="edit-link" onclick="openModal('ABC Traders', 'John Doe', '9876543210', '22AAAAA0000A1Z5')">Edit</button></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div id="addSection" class="content" style="display: none;">
+        <div class="form-grid">
+            <div class="form-group">
+                <label>Supplier Name</label>
+                <input type="text" placeholder="e.g. ABC Traders">
+            </div>
+            <div class="form-group">
+                <label>GST Number</label>
+                <input type="text" placeholder="15-digit GST">
+            </div>
+            <div class="form-group">
+                <label>Contact Person</label>
+                <input type="text" placeholder="Name">
+            </div>
+            <div class="form-group">
+                <label>Phone Number</label>
+                <input type="text" placeholder="Mobile">
+            </div>
+        </div>
+        <button class="btn btn-update" style="background: var(--ims-teal); margin-top: 10px;">Register Supplier</button>
+    </div>
+</div>
+
+<div id="editModal" class="modal-overlay">
+    <div class="modal-card">
+        <div class="modal-header">
+            Edit Supplier Info
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+        </div>
+        <div class="modal-body">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Supplier Name</label>
+                    <input type="text" id="m_name">
+                </div>
+                <div class="form-group">
+                    <label>Contact Person</label>
+                    <input type="text" id="m_contact">
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="text" id="m_phone">
+                </div>
+                <div class="form-group">
+                    <label>GST Number</label>
+                    <input type="text" id="m_gst">
+                </div>
+            </div>
+        </div>
+        <div class="footer-actions">
+            <button class="btn btn-cancel" onclick="closeModal()">Cancel</button>
+            <button class="btn btn-update" onclick="saveChanges()">Update Details</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Tab Switching Logic
+    function switchTab(type) {
+        const list = document.getElementById('listSection');
+        const add = document.getElementById('addSection');
+        const tabL = document.getElementById('tabList');
+        const tabA = document.getElementById('tabAdd');
+
+        if(type === 'list') {
+            list.style.display = 'block';
+            add.style.display = 'none';
+            tabL.classList.add('active');
+            tabA.classList.remove('active');
+        } else {
+            list.style.display = 'none';
+            add.style.display = 'block';
+            tabL.classList.remove('active');
+            tabA.classList.add('active');
+        }
+    }
+
+    // Modal Functions
+    function openModal(name, contact, phone, gst) {
+        document.getElementById('m_name').value = name;
+        document.getElementById('m_contact').value = contact;
+        document.getElementById('m_phone').value = phone;
+        document.getElementById('m_gst').value = gst;
+        document.getElementById('editModal').style.display = 'flex';
+    }
+
+    function closeModal() {
+        document.getElementById('editModal').style.display = 'none';
+    }
+
+    function saveChanges() {
+        alert("Changes Saved Successfully!");
+        closeModal();
+    }
+</script>
+
+</body>
+</html>

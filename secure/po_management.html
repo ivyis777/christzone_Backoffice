@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IMS PRO - Purchase Order Management</title>
+    <style>
+        :root {
+            --ims-red: #ff6b6b;
+            --ims-teal: #4ecdc4;
+            --body-bg: #e9ecef;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: var(--body-bg);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+
+        /* --- MAIN CONTENT AREA (FULL WIDTH) --- */
+        .main-content {
+            width: 100%;
+            max-width: 1200px; /* Optional: keeps the form from getting too wide on huge monitors */
+            margin: 0 auto;
+            padding: 40px 20px;
+            box-sizing: border-box;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 25px;
+        }
+
+        .page-header h1 { margin: 0; font-size: 2.2rem; color: #2d3436; }
+        .page-header p { margin: 5px 0 0 0; color: #636e72; font-size: 1.1rem; }
+
+        .btn-view-drafts {
+            background: #7f8c8d;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-view-drafts:hover { background: #636e72; }
+
+        /* Stats Cards Area */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-bottom: 35px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            border-left: 6px solid var(--ims-teal);
+        }
+
+        .stat-card h3 { margin: 0; font-size: 0.85rem; color: #b2bec3; text-transform: uppercase; letter-spacing: 1px; }
+        .stat-card p { margin: 8px 0 0 0; font-size: 2.5rem; font-weight: bold; color: #2d3436; }
+
+        /* Workspace Box */
+        .workspace-container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            overflow: hidden;
+            border: 1px solid #dee2e6;
+        }
+
+        .workspace-bar {
+            background: #f8f9fa;
+            padding: 18px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+        }
+
+        .draft-badge {
+            background: #f1c40f;
+            color: #2d3436;
+            padding: 6px 14px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 0.8rem;
+        }
+
+        .section-header {
+            background: var(--ims-red);
+            color: white;
+            padding: 12px 24px;
+            display: inline-block;
+            margin: 30px 0 15px 30px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 0.95rem;
+            box-shadow: 0 4px 8px rgba(255, 107, 107, 0.3);
+        }
+
+        /* Form Grid */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            padding: 0 30px 30px 30px;
+            gap: 50px;
+        }
+
+        .info-group {
+            display: grid;
+            grid-template-columns: 160px 1fr;
+            margin-bottom: 15px;
+            align-items: center;
+            font-size: 0.95rem;
+        }
+
+        .info-group label { font-weight: 600; color: #2d3436; }
+        
+        input {
+            padding: 12px;
+            border: 1px solid #dfe6e9;
+            border-radius: 6px;
+            width: 100%;
+            box-sizing: border-box;
+            background: #fff;
+            font-size: 0.95rem;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--ims-teal);
+            box-shadow: 0 0 0 3px rgba(78, 205, 196, 0.2);
+        }
+
+        /* Items Table */
+        .order-table {
+            width: calc(100% - 60px);
+            margin: 10px 30px 25px 30px;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        .order-table th {
+            background: #f1f2f6;
+            padding: 15px;
+            border: 1px solid #eee;
+            color: #2d3436;
+            text-align: center;
+        }
+
+        .order-table td {
+            padding: 12px;
+            border: 1px solid #eee;
+            text-align: center;
+        }
+
+        /* Footer Section */
+        .footer-actions {
+            background: #f8f9fa;
+            padding: 25px 30px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .btn-action {
+            padding: 14px 40px;
+            border-radius: 6px;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: 0.2s;
+        }
+
+        .btn-save { background: #636e72; color: white; }
+        .btn-save:hover { background: #2d3436; }
+
+        .btn-approve { background: #27ae60; color: white; }
+        .btn-approve:hover { background: #219150; }
+
+        .add-row {
+            margin: 0 0 30px 30px;
+            color: #3498db;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1rem;
+        }
+
+        .add-row:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+    <main class="main-content">
+        <header class="page-header">
+            <div>
+                <h1>Purchase Order Management</h1>
+                <p>Track procurement and supply chain orders</p>
+            </div>
+            <button class="btn-view-drafts">View Drafts</button>
+        </header>
+
+        <div class="stats-container">
+            <div class="stat-card">
+                <h3>Total POs</h3>
+                <p>45</p>
+            </div>
+            <div class="stat-card" style="border-left-color: #f1c40f;">
+                <h3>Pending</h3>
+                <p>12</p>
+            </div>
+            <div class="stat-card" style="border-left-color: #27ae60;">
+                <h3>Completed</h3>
+                <p>33</p>
+            </div>
+        </div>
+
+        <div class="workspace-container">
+            <div class="workspace-bar">
+                <span style="font-weight:bold; color: #2d3436; font-size: 1.1rem;">PO Creation Workspace</span>
+                <span class="draft-badge">DRAFT MODE</span>
+            </div>
+
+            <div class="section-header">Master Information</div>
+            <div class="info-grid">
+                <div>
+                    <div class="info-group">
+                        <label>PO Number</label>
+                        <input type="text" value="PO-2025-00045" readonly style="background: #f1f2f6; cursor: not-allowed;">
+                    </div>
+                    <div class="info-group">
+                        <label>Supplier ID</label>
+                        <input type="text" placeholder="Enter ID">
+                    </div>
+                    <div class="info-group">
+                        <label>Supplier Name</label>
+                        <input type="text" placeholder="Search Supplier...">
+                    </div>
+                </div>
+                <div>
+                    <div class="info-group">
+                        <label>PO Date</label>
+                        <input type="date" value="2025-02-15">
+                    </div>
+                    <div class="info-group">
+                        <label>Expected Date</label>
+                        <input type="date" value="2025-02-20">
+                    </div>
+                    <div class="info-group">
+                        <label>Raised By</label>
+                        <input type="text" placeholder="Manager Name">
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-header">Item Details</div>
+            <table class="order-table">
+                <thead>
+                    <tr>
+                        <th width="60">S.No</th>
+                        <th>Product ID</th>
+                        <th>Product Name</th>
+                        <th width="120">Qty</th>
+                        <th width="180">Price (₹)</th>
+                        <th width="120">GST %</th>
+                        <th width="180">Total (₹)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td><input type="text" placeholder="ID"></td>
+                        <td><input type="text" placeholder="Product Name"></td>
+                        <td><input type="number" value="0"></td>
+                        <td><input type="number" value="0.00"></td>
+                        <td><input type="number" value="5"></td>
+                        <td><input type="text" value="0.00" readonly style="background: #f1f2f6;"></td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <button class="add-row"><strong>+</strong> Add New Item Line</button>
+
+            <div class="footer-actions">
+                <button class="btn-action btn-save">Save Draft</button>
+                <button class="btn-action btn-approve">Create & Send PO</button>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>

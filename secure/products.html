@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Master | IMS PRO</title>
+    <style>
+        :root { 
+            --ims-red: #ff6b6b; 
+            --ims-teal: #4ecdc4; 
+            --dark: #2d3436; 
+            --body-bg: #e9ecef;
+        }
+        
+        body { font-family: 'Segoe UI', sans-serif; background: var(--body-bg); margin: 0; padding: 20px; }
+        .container { max-width: 1250px; margin: 0 auto; background: white; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; }
+        
+        /* Header */
+        .header { background: var(--dark); color: white; padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; }
+        .header h2 { margin: 0; font-weight: 600; }
+        .btn-export { background: #27ae60; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; }
+
+        /* Search Section */
+        .search-bar { padding: 25px 40px; background: #fff; border-bottom: 1px solid #eee; display: flex; gap: 15px; }
+        .search-bar input { flex: 1; padding: 12px 15px; border: 1px solid #dfe6e9; border-radius: 6px; font-size: 0.95rem; }
+        .btn-search { background: #f1f2f6; border: 1px solid #ccc; padding: 10px 30px; border-radius: 6px; cursor: pointer; font-weight: bold; }
+
+        /* Product Cards */
+        .product-grid { padding: 30px 40px; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 25px; }
+        .product-card { background: white; border: 1px solid #eee; border-radius: 12px; padding: 20px; position: relative; transition: all 0.3s ease; display: flex; flex-direction: column; }
+        .product-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.08); border-color: var(--ims-teal); }
+        .id-badge { font-size: 0.75rem; background: #f1f2f6; padding: 3px 8px; border-radius: 4px; color: #636e72; font-weight: bold; }
+        .product-name { margin: 12px 0 5px 0; font-size: 1.2rem; color: #2d3436; }
+        .category-text { color: #b2bec3; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; }
+        
+        .variant-box { margin-top: 15px; background: #fcfcfc; border: 1px dashed #dfe6e9; padding: 15px; border-radius: 8px; font-size: 0.9rem; }
+        .variant-row { display: flex; justify-content: space-between; margin-bottom: 8px; }
+        .variant-row:last-child { margin-bottom: 0; padding-top: 8px; border-top: 1px solid #eee; }
+        .stock-tag { color: #27ae60; font-weight: bold; font-size: 1rem; }
+
+        .btn-manage { width: 100%; margin-top: 20px; padding: 12px; border: 1.5px solid var(--ims-teal); background: white; color: var(--ims-teal); cursor: pointer; border-radius: 6px; font-weight: bold; }
+        .btn-manage:hover { background: var(--ims-teal); color: white; }
+
+        /* Floating Button */
+        .btn-float { position: fixed; bottom: 30px; right: 30px; background: var(--ims-teal); color: white; width: 65px; height: 65px; border-radius: 50%; border: none; font-size: 32px; cursor: pointer; box-shadow: 0 8px 20px rgba(78, 205, 196, 0.4); display: flex; align-items: center; justify-content: center; z-index: 100; }
+
+        /* Modal Styling */
+        .modal-overlay { 
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+            background: rgba(0,0,0,0.6); z-index: 1000; justify-content: center; align-items: center; 
+        }
+        .modal-card { 
+            background: white; width: 600px; border-radius: 12px; overflow: hidden; 
+            animation: slideUp 0.3s ease-out; box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        }
+        @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        
+        .modal-header { background: var(--dark); color: white; padding: 20px; font-weight: bold; display: flex; justify-content: space-between; }
+        .modal-body { padding: 25px; }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: bold; font-size: 0.85rem; color: #2d3436; }
+        .form-group input, .form-group select { width: 100%; padding: 10px; border: 1px solid #dfe6e9; border-radius: 6px; box-sizing: border-box; }
+        
+        .modal-footer { background: #f8f9fa; padding: 15px 25px; display: flex; justify-content: flex-end; gap: 10px; }
+        .btn { padding: 10px 25px; border-radius: 6px; border: none; font-weight: bold; cursor: pointer; }
+        .btn-save { background: var(--ims-teal); color: white; }
+        .btn-close { background: #b2bec3; color: white; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h2>Product & Variant Master</h2>
+        <button class="btn-export">Export Catalog</button>
+    </div>
+
+    <div class="search-bar">
+        <input type="text" placeholder="Search by Product Name, ID or Category...">
+        <button class="btn-search">Search</button>
+    </div>
+
+    <div class="product-grid">
+        <div class="product-card">
+            <span class="id-badge">ID: 501</span>
+            <h3 class="product-name">Pedigree Adult (Chicken)</h3>
+            <small class="category-text">Pet Food / Dry Dog Food</small>
+            <div class="variant-box">
+                <div class="variant-row"><span>Variant ID: V-101</span><span>Size: 10KG</span></div>
+                <div class="variant-row"><span>Current Stock:</span><span class="stock-tag">120 Units</span></div>
+            </div>
+            <button class="btn-manage" onclick="openInventory('Pedigree Adult', '120')">Manage Inventory</button>
+        </div>
+        <div class="product-card">
+            <span class="id-badge">ID: 502</span>
+            <h3 class="product-name">Royal Canin Golden Retriever</h3>
+            <small class="category-text">Pet Food / Breed Specific</small>
+            <div class="variant-box">
+                <div class="variant-row"><span>Variant ID: V-105</span><span>Size: 12KG</span></div>
+                <div class="variant-row"><span>Current Stock:</span><span class="stock-tag">45 Units</span></div>
+            </div>
+            <button class="btn-manage" onclick="openInventory('Royal Canin GR', '45')">Manage Inventory</button>
+        </div>
+    </div>
+</div>
+
+<div id="addProductModal" class="modal-overlay">
+    <div class="modal-card">
+        <div class="modal-header">
+            <span>+ Add New Product</span>
+            <span style="cursor:pointer" onclick="closeAddProduct()">&times;</span>
+        </div>
+        <div class="modal-body">
+            <div class="form-grid">
+                <div class="form-group" style="grid-column: span 2;">
+                    <label>Product Name</label>
+                    <input type="text" placeholder="e.g., Drools Focus Puppy">
+                </div>
+                <div class="form-group">
+                    <label>Category</label>
+                    <select>
+                        <option>Dry Dog Food</option>
+                        <option>Wet Dog Food</option>
+                        <option>Breed Specific</option>
+                        <option>Puppy Growth</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Brand</label>
+                    <input type="text" placeholder="e.g., Pedigree">
+                </div>
+                <div class="form-group">
+                    <label>Initial Variant Size</label>
+                    <input type="text" placeholder="e.g., 5KG or 1.2KG">
+                </div>
+                <div class="form-group">
+                    <label>Initial Opening Stock</label>
+                    <input type="number" placeholder="0">
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-close" onclick="closeAddProduct()">Cancel</button>
+            <button class="btn btn-save" onclick="saveProduct()">Save Product</button>
+        </div>
+    </div>
+</div>
+
+<button class="btn-float" title="Add New Product" onclick="openAddProduct()">+</button>
+
+<script>
+    function openAddProduct() {
+        document.getElementById('addProductModal').style.display = 'flex';
+    }
+
+    function closeAddProduct() {
+        document.getElementById('addProductModal').style.display = 'none';
+    }
+
+    function saveProduct() {
+        alert("Product saved to Master Database!");
+        closeAddProduct();
+    }
+
+    function openInventory(product, stock) {
+        alert("Inventory Workspace: " + product + "\nStock: " + stock);
+    }
+</script>
+
+</body>
+</html>
