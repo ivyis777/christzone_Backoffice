@@ -147,11 +147,7 @@
 												<option value="true">Active</option>
 												<option value="false">Inactive</option>
 											</select>
-											</div>
-										  <div class="form-group">
-											<label for="image">Image</label>
-											<input type="file" class="form-control" id="image" name="image" accept="image/*" required>
-										  </div>
+										</div>
 						
 										
 									</div>
@@ -298,7 +294,7 @@
 		  
 		
 			  try {
-				const response = await fetch('http://localhost:8000/user/create_radio_station/', {
+				const response = await fetch('https://app.pawdli.com/user/create_radio_station/', {
 				  method: 'POST',
 				  body: formData,
 				  headers: {
