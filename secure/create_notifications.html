@@ -139,7 +139,7 @@
 										<div class="form-group col-md-6">
 											<label for="collegeScope">College Scope *</label>
 											<select class="form-control" id="collegeScopes" name="college_scope"
-												required>
+												required style="border-radius: 10px;">
 												<option value="">Select Scope</option>
 												<option value="single">Single College</option>
 												<option value="multiple">Multiple Colleges</option>
@@ -150,7 +150,7 @@
 										<div class="form-group col-md-6" id="singleCollegeDropdown"
 											style="display: none;">
 											<label for="collegeDropdown">Select College:</label>
-											<select class="form-control" id="collegeDropdown" name="college">
+											<select class="form-control" id="collegeDropdown" name="college" style="border-radius: 10px;">
 												<option value="">Select College</option>
 											</select>
 										</div>
@@ -170,25 +170,25 @@
 										<!-- Course Field -->
 										<div class="form-group col-md-6" id="courseField" style="display: none;">
 											<label for="courseDropdown">Courses *</label>
-											<select class="form-control" id="courseDropdown" name="course">
+											<select class="form-control" id="courseDropdown" name="course" style="border-radius: 10px;">
 												<option value="">Select Course</option>
 											</select>
 										</div>
 										<div class="form-group col-md-6">
 											<label for="title">Title *</label>
 											<input type="text" class="form-control" id="title" name="title"
-												placeholder="Enter Title" maxlength="255" required>
+												placeholder="Enter Title" maxlength="255" required style="border-radius: 10px;">
 										</div>
 									</div>
 									<div class="row">
 										<div class="form-group col-md-6">
 											<label for="description">Description *</label>
 											<textarea class="form-control" id="description" name="description" rows="4"
-												placeholder="Enter Description" required></textarea>
+												placeholder="Enter Description" required style="border-radius: 10px;"></textarea>
 										</div>
 									</div>
 									<!-- Hidden Created By Field -->
-									<input type="hidden" id="createdBy" name="created_by" value="admin">
+									<input type="hidden" id="createdBy" name="created_by" value="admin" style="border-radius: 10px;">
 								</div>
 								<div class="card-footer text-right">
 									<button type="submit" class="btn btn-primary">Create Notification</button>

@@ -110,7 +110,7 @@
                   <div class="row">
                     <div class="form-group col-md-12">
                       <label for="radioStationDropdown">Select Radio Station</label>
-                      <select id="radioStationDropdown" class="form-control">
+                      <select id="radioStationDropdown" class="form-control" style="border-radius: 10px;">
                         <option value="" selected disabled>Click to load radio stations...</option>
                       </select>
                     </div>
@@ -120,13 +120,13 @@
                     <div class="form-group col-md-6">
                       <label for="name">Name</label>
                       <input type="text" class="form-control" id="name" name="name"
-                      placeholder="Enter Name" maxlength="20" required>
+                      placeholder="Enter Name" maxlength="20" required style="border-radius: 10px;">
                     </div>
                     
                     <div class="form-group col-md-6">
                       <label for="language">Language</label>
                       <input type="text" class="form-control" id="language" name="language"
-                       required>
+                       required style="border-radius: 10px;">
                     </div>
                   </div>
        
@@ -137,7 +137,7 @@
                     
                     <div class="form-group">
                       <label for="image">Image</label>
-                      <input type="file" class="form-control" id="image" name="image" accept="image/*">
+                      <input type="file" class="form-control" id="image" name="image" accept="image/*" style="border-radius: 10px;">
                       <div id="imagePreviewContainer" style="margin-top: 10px; display: none;">
                           <p><strong>Current Image:</strong></p>
                           <img id="imagePreview" src="" alt="Station Image" style="max-width: 200px; max-height: 200px; border: 1px solid #ddd; border-radius: 5px;">
@@ -151,11 +151,11 @@
                   <div class="row">
                     <div class="form-group col-md-6">
                       <label for="description">Description</label>
-                      <textarea id="description" name="description" class="form-control" readonly></textarea>
+                      <textarea id="description" name="description" class="form-control" readonly style="border-radius: 10px;"></textarea>
                     </div>
                     <div class="form-group col-md-6">
                       <label for="is_active">Active</label>
-                      <select id="is_active" name="is_active" class="form-control">
+                      <select id="is_active" name="is_active" class="form-control" style="border-radius: 10px;" >
                         <option value="" selected disabled>Select Status</option>
                         <option value="true">Active</option>
                         <option value="false">Inactive</option>

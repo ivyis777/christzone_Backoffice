@@ -248,7 +248,7 @@
 										<div class="row">
 											<div class="form-group col-md-12">
 												<label for="productSelect">Step 1: Select Product to Update *</label>
-												<select class="form-control" id="productSelect" required>
+												<select class="form-control" id="productSelect" required style="border-radius: 10px;">
 													<option value="">-- Select a Product --</option>
 												</select>
 												<small class="form-text text-muted">Choose a product to update</small>
@@ -272,13 +272,13 @@
 												<div class="form-group col-md-6">
 													<label for="product_name">Product Name *</label>
 													<input type="text" class="form-control" id="product_name" 
-														placeholder="Enter Product Name" maxlength="255" required>
+														placeholder="Enter Product Name" maxlength="255" required style="border-radius: 10px;">
 												</div>
 												
 												<div class="form-group col-md-6">
 													<label for="product_slug">Product Slug *</label>
 													<input type="text" class="form-control" id="product_slug" 
-														placeholder="product-url-slug" maxlength="255" required>
+														placeholder="product-url-slug" maxlength="255" required style="border-radius: 10px;">
 													<small class="form-text text-muted">URL-friendly name (auto-generated from product name)</small>
 												</div>
 											</div>
@@ -287,13 +287,13 @@
 												<div class="form-group col-md-6">
 													<label for="product_brand">Brand</label>
 													<input type="text" class="form-control" id="product_brand" 
-														placeholder="Enter Brand Name" maxlength="100">
+														placeholder="Enter Brand Name" maxlength="100" style="border-radius: 10px;">
 												</div>
 												
 												<div class="form-group col-md-6">
 													<label for="stock_keeping_unit">SKU (Stock Keeping Unit) *</label>
 													<input type="text" class="form-control" id="stock_keeping_unit" 
-														placeholder="e.g., DOG-FOOD-001" maxlength="50" required>
+														placeholder="e.g., DOG-FOOD-001" maxlength="50" required style="border-radius: 10px;">
 												</div>
 											</div>
 
@@ -304,7 +304,7 @@
 												<div class="form-group col-md-12">
 													<label for="product_short_description">Short Description</label>
 													<textarea class="form-control" id="product_short_description" rows="2" 
-														placeholder="Brief product description (1-2 sentences)" maxlength="500"></textarea>
+														placeholder="Brief product description (1-2 sentences)" maxlength="500" style="border-radius: 10px;"></textarea>
 												</div>
 											</div>
 
@@ -312,7 +312,7 @@
 												<div class="form-group col-md-12">
 													<label for="product_description">Full Description</label>
 													<textarea class="form-control" id="product_description" rows="5" 
-														placeholder="Detailed product description"></textarea>
+														placeholder="Detailed product description" style="border-radius: 10px;"></textarea>
 												</div>
 											</div>
 
@@ -322,14 +322,14 @@
 											<div class="row">
 												<div class="form-group col-md-6">
 													<label for="store_category">Store Category *</label>
-													<select class="form-control" id="store_category" required>
+													<select class="form-control" id="store_category" required style="border-radius: 10px;">
 														<option value="">-- Select Category --</option>
 													</select>
 												</div>
 												
 												<div class="form-group col-md-6">
 													<label for="store_subcategory">Store Subcategory</label>
-													<select class="form-control" id="store_subcategory">
+													<select class="form-control" id="store_subcategory" style="border-radius: 10px;">
 														<option value="">-- Select Subcategory --</option>
 													</select>
 												</div>
@@ -342,19 +342,19 @@
 												<div class="form-group col-md-4">
 													<label for="regular_price">Regular Price (₹) *</label>
 													<input type="number" class="form-control" id="regular_price" 
-														step="0.01" placeholder="0.00" required>
+														step="0.01" placeholder="0.00" required style="border-radius: 10px;">
 												</div>
 												
 												<div class="form-group col-md-4">
 													<label for="discounted_price">Discounted Price (₹)</label>
 													<input type="number" class="form-control" id="discounted_price" 
-														step="0.01" placeholder="0.00">
+														step="0.01" placeholder="0.00" style="border-radius: 10px;">
 												</div>
 												
 												<div class="form-group col-md-4">
 													<label for="stock_quantity">Stock Quantity *</label>
 													<input type="number" class="form-control" id="stock_quantity" 
-														placeholder="0" required>
+														placeholder="0" required style="border-radius: 10px;">
 												</div>
 											</div>
 
@@ -365,13 +365,13 @@
 												<div class="form-group col-md-6">
 													<label for="pet_type">Pet Type</label>
 													<input type="text" class="form-control" id="pet_type" 
-														placeholder="e.g., Dog, Cat, Bird" maxlength="50">
+														placeholder="e.g., Dog, Cat, Bird" maxlength="50" style="border-radius: 10px;">
 												</div>
 												
 												<div class="form-group col-md-6">
 													<label for="age_group">Age Group</label>
 													<input type="text" class="form-control" id="age_group" 
-														placeholder="e.g., Puppy, Adult, Senior" maxlength="50">
+														placeholder="e.g., Puppy, Adult, Senior" maxlength="50" style="border-radius: 10px;">
 												</div>
 											</div>
 
@@ -379,13 +379,13 @@
 												<div class="form-group col-md-6">
 													<label for="product_weight_kg">Weight (kg)</label>
 													<input type="number" class="form-control" id="product_weight_kg" 
-														step="0.01" placeholder="0.00">
+														step="0.01" placeholder="0.00" style="border-radius: 10px;">
 												</div>
 												
 												<div class="form-group col-md-6">
 													<label for="product_dimensions_cm">Dimensions (cm)</label>
 													<input type="text" class="form-control" id="product_dimensions_cm" 
-														placeholder="e.g., 10x20x5" maxlength="100">
+														placeholder="e.g., 10x20x5" maxlength="100" style="border-radius: 10px;">
 												</div>
 											</div>
 
@@ -411,7 +411,7 @@
 											<div class="row">
 												<div class="form-group col-md-12">
 													<label for="imageUpload">Upload New Images (replaces existing)</label>
-													<input type="file" class="form-control-file" id="imageUpload" accept="image/*">
+													<input type="file" class="form-control-file" id="imageUpload" accept="image/*" style="border-radius: 10px;">
 													<small class="form-text text-muted">You can select multiple images</small>
 												</div>
 											</div>
@@ -437,7 +437,7 @@
 												<div class="form-group col-md-12">
 													<label for="seo_meta_description">SEO Meta Description</label>
 													<textarea class="form-control" id="seo_meta_description" rows="2" 
-														placeholder="SEO description (max 160 characters)" maxlength="160"></textarea>
+														placeholder="SEO description (max 160 characters)" maxlength="160" style="border-radius: 10px;"></textarea>
 												</div>
 											</div>
 
@@ -447,7 +447,7 @@
 											<div class="row">
 												<div class="form-group col-md-6">
 													<label for="is_active">Active Status *</label>
-													<select class="form-control" id="is_active" required>
+													<select class="form-control" id="is_active" required style="border-radius: 10px;">
 														<option value="true">Active</option>
 														<option value="false">Inactive</option>
 													</select>
@@ -455,7 +455,7 @@
 												
 												<div class="form-group col-md-6">
 													<label for="is_featured">Featured Product *</label>
-													<select class="form-control" id="is_featured" required>
+													<select class="form-control" id="is_featured" required style="border-radius: 10px;">
 														<option value="true">Yes</option>
 														<option value="false">No</option>
 													</select>
@@ -491,29 +491,29 @@
 														<div class="row">
 															<div class="form-group col-md-6">
 																<label>Variant Name *</label>
-																<input type="text" class="form-control" id="new_variant_name" placeholder="e.g., 1kg Pack">
+																<input type="text" class="form-control" id="new_variant_name" placeholder="e.g., 1kg Pack" style="border-radius: 10px;">
 															</div>
 															<div class="form-group col-md-6">
 																<label>SKU</label>
-																<input type="text" class="form-control" id="new_variant_sku" placeholder="e.g., DOG-FOOD-1KG">
+																<input type="text" class="form-control" id="new_variant_sku" placeholder="e.g., DOG-FOOD-1KG" style="border-radius: 10px;">
 															</div>
 														</div>
 														<div class="row">
 															<div class="form-group col-md-4">
 																<label>Regular Price (₹) *</label>
-																<input type="number" class="form-control" id="new_regular_price" step="0.01" placeholder="0.00">
+																<input type="number" class="form-control" id="new_regular_price" step="0.01" placeholder="0.00" style="border-radius: 10px;">
 															</div>
 															<div class="form-group col-md-4">
 																<label>Discount %</label>
-																<input type="number" class="form-control" id="new_discount_percentage" step="0.01" placeholder="e.g., 10" min="0" max="100">
+																<input type="number" class="form-control" id="new_discount_percentage" step="0.01" placeholder="e.g., 10" min="0" max="100" style="border-radius: 10px;">
 															</div>
 															<div class="form-group col-md-4">
 																<label>Discounted Price (₹)</label>
-																<input type="number" class="form-control" id="new_discounted_price" step="0.01" placeholder="Auto-calculated" readonly style="background-color: #e9ecef;">
+																<input type="number" class="form-control" id="new_discounted_price" step="0.01" placeholder="Auto-calculated" readonly style="background-color: #e9ecef;" style="border-radius: 10px;">
 															</div>
 															<div class="form-group col-md-4">
 																<label>Status</label>
-																<select class="form-control" id="new_is_active">
+																<select class="form-control" id="new_is_active" style="border-radius: 10px;">
 																	<option value="true">Active</option>
 																	<option value="false">Inactive</option>
 																</select>
@@ -522,17 +522,17 @@
 														<div class="row">
 															<div class="form-group col-md-6">
 																<label>Weight (kg)</label>
-																<input type="number" class="form-control" id="new_product_weight_kg" step="0.01" placeholder="0.00">
+																<input type="number" class="form-control" id="new_product_weight_kg" step="0.01" placeholder="0.00" style="border-radius: 10px;">
 															</div>
 															<div class="form-group col-md-6">
 																<label>Dimensions (cm)</label>
-																<input type="text" class="form-control" id="new_product_dimensions_cm" placeholder="e.g., 10x20x5">
+																<input type="text" class="form-control" id="new_product_dimensions_cm" placeholder="e.g., 10x20x5" style="border-radius: 10px;">
 															</div>
 														</div>
 														<div class="row">
 															<div class="form-group col-md-12">
 																<label>Variant Images</label>
-																<input type="file" class="form-control-file" id="new_variant_images" multiple accept="image/*">
+																<input type="file" class="form-control-file" id="new_variant_images" multiple accept="image/*" style="border-radius: 10px;">
 															</div>
 														</div>
 													</div>

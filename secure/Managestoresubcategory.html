@@ -88,7 +88,7 @@
 										<div class="row">
 											<div class="form-group col-md-12">
 												<label for="categorySelect">Step 1: Select Store Category *</label>
-												<select class="form-control" id="categorySelect" required>
+												<select class="form-control" id="categorySelect" required style="border-radius: 10px;">
 													<option value="">-- Select a Store Category --</option>
 												</select>
 												<small class="form-text text-muted">First, choose a store category</small>
@@ -99,7 +99,7 @@
 										<div class="row" id="subcategorySelectRow" style="display: none;">
 											<div class="form-group col-md-12">
 												<label for="subcategorySelect">Step 2: Select Subcategory to Update *</label>
-												<select class="form-control" id="subcategorySelect" required>
+												<select class="form-control" id="subcategorySelect" required style="border-radius: 10px;">
 													<option value="">-- Select a Subcategory --</option>
 												</select>
 												<small class="form-text text-muted">Now, choose a subcategory from the selected category</small>
@@ -121,7 +121,7 @@
 											<div class="row">
 												<div class="form-group col-md-12">
 													<label for="category">Parent Category *</label>
-													<select class="form-control" id="category" name="category" required>
+													<select class="form-control" id="category" name="category" required style="border-radius: 10px;">
 														<option value="">-- Select Parent Category --</option>
 													</select>
 													<small class="form-text text-muted">Select the parent category for this subcategory</small>
@@ -133,7 +133,7 @@
 												<div class="form-group col-md-12">
 													<label for="subcategory_name">Subcategory Name *</label>
 													<input type="text" class="form-control" id="subcategory_name" name="subcategory_name"
-														placeholder="Enter Subcategory Name" maxlength="255" required>
+														placeholder="Enter Subcategory Name" maxlength="255" required style="border-radius: 10px;">
 												</div>
 											</div>
 
@@ -141,7 +141,7 @@
 											<div class="row">
 												<div class="form-group col-md-6">
 													<label for="is_active">Status</label>
-													<select class="form-control" id="is_active" name="is_active">
+													<select class="form-control" id="is_active" name="is_active" style="border-radius: 10px;">
 														<option value="true">Active</option>
 														<option value="false">Inactive</option>
 													</select>
@@ -165,7 +165,7 @@
 												<div class="form-group col-md-12">
 													<label for="imageUpload">Update Subcategory Image</label>
 													<input type="file" class="form-control-file" id="imageUpload"
-														name="subcategory_image" accept="image/*">
+														name="subcategory_image" accept="image/*" style="border-radius: 10px;">
 													<small class="form-text text-muted">Upload a new image to replace the current one (optional)</small>
 												</div>
 											</div>

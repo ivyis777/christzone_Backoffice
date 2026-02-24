@@ -90,7 +90,7 @@
 											<div class="form-group col-md-12">
 												<label for="name">Product Name *</label>
 												<input type="text" class="form-control" id="name" name="product_name"
-													placeholder="Enter Product Name" maxlength="255" required>
+													placeholder="Enter Product Name" maxlength="255" required style="border-radius: 10px;">
 											</div>
 										</div>
 
@@ -99,7 +99,7 @@
 											<div class="form-group col-md-12">
 												<label for="description">Description *</label>
 												<textarea class="form-control" id="description" name="product_description"
-													rows="4" placeholder="Enter Product Description" required></textarea>
+													rows="4" placeholder="Enter Product Description" required style="border-radius: 10px;"></textarea>
 											</div>
 										</div>
 
@@ -107,13 +107,13 @@
 										<div class="row">
 											<div class="form-group col-md-6">
 												<label for="category">Category *</label>
-												<select class="form-control select2" id="category" name="store_category" required>
+												<select class="form-control select2" id="category" name="store_category" required style="border-radius: 10px;">
 													<option value="">-- Select Category --</option>
 												</select>
 											</div>
 											<div class="form-group col-md-6">
 												<label for="subcategory">Subcategory *</label>
-												<select class="form-control select2" id="subcategory" name="store_subcategory" required>
+												<select class="form-control select2" id="subcategory" name="store_subcategory" required style="border-radius: 10px;">
 													<option value="">-- Select Subcategory --</option>
 												</select>
 											</div>
@@ -124,17 +124,17 @@
 											<div class="form-group col-md-4">
 												<label for="price">Price (₹) *</label>
 												<input type="number" class="form-control" id="price" name="regular_price"
-													placeholder="0.00" step="0.01" min="0" required>
+													placeholder="0.00" step="0.01" min="0" required style="border-radius: 10px;">
 											</div>
 											<div class="form-group col-md-4">
 												<label for="stock">Stock Quantity *</label>
 												<input type="number" class="form-control" id="stock" name="stock_quantity"
-													placeholder="0" min="0" required>
+													placeholder="0" min="0" required style="border-radius: 10px;">
 											</div>
 											<div class="form-group col-md-4">
 												<label for="discount">Discount (%)</label>
 												<input type="number" class="form-control" id="discount" name="discounted_price"
-													placeholder="0" min="0" max="100" step="0.01">
+													placeholder="0" min="0" max="100" step="0.01" style="border-radius: 10px;">
 											</div>
 										</div>
 
@@ -143,28 +143,28 @@
 											<div class="form-group col-md-6">
 												<label for="brand">Brand</label>
 												<input type="text" class="form-control" id="brand" name="product_brand"
-													placeholder="Enter Brand Name" maxlength="100">
+													placeholder="Enter Brand Name" maxlength="100" style="border-radius: 10px;">
 											</div>
 											<div class="form-group col-md-6">
 												<label for="sku">SKU</label>
 												<input type="text" class="form-control" id="sku" name="stock_keeping_unit"
-													placeholder="Enter SKU Code" maxlength="100">
+													placeholder="Enter SKU Code" maxlength="100" style="border-radius: 10px;">
 											</div>
-											<input type="hidden" id="product_slug" name="product_slug" value="">
+											<input type="hidden" id="product_slug" name="product_slug" value="" style="border-radius: 10px;">
 										</div>
 
 										<!-- Status -->
 										<div class="row">
 											<div class="form-group col-md-6">
 												<label for="is_active">Status</label>
-												<select class="form-control" id="is_active" name="is_active">
+												<select class="form-control" id="is_active" name="is_active" style="border-radius: 10px;">
 													<option value="true" selected>Active</option>
 													<option value="false">Inactive</option>
 												</select>
 											</div>
 											<div class="form-group col-md-6">
 												<label for="is_featured">Featured Product</label>
-												<select class="form-control" id="is_featured" name="is_featured">
+												<select class="form-control" id="is_featured" name="is_featured" style="border-radius: 10px;">
 													<option value="false" selected>No</option>
 													<option value="true">Yes</option>
 												</select>
@@ -176,7 +176,7 @@
 											<div class="form-group col-md-12">
 												<label for="imageUpload">Product Images *</label>
 												<input type="file" class="form-control-file" id="imageUpload"
-													name="product_image" accept="image/*" multiple required>
+													name="product_image" accept="image/*" multiple required style="border-radius: 10px;">
 												<small class="form-text text-muted">Upload one or more product images (You can select multiple files)</small>
 											</div>
 										</div>
@@ -194,38 +194,38 @@
 
 									<!-- Form Footer -->
 									<div class="row mt-4">
-										<div class="col-md-12">
+										<div class="col-md-12" style="background-color: #7a5648;"> 
 											<h5>Product Variants <small class="text-muted">(Optional)</small></h5>
 										</div>
 									</div>
 
-									<div id="variantsList">
+									<div id="variantsList" style="background-color: #f2a623 ;">
 										<!-- Single Variant Item -->
 										<div class="variant-item row mt-3 p-3 border rounded">
 											<div class="col-md-3">
 												<label>Variant Name:</label>
 												<input type="text" class="form-control" name="variant_name[]" 
-													placeholder="e.g., Size, Color">
+													placeholder="e.g., Size, Color" style="border-radius: 10px;">
 											</div>
 											<div class="col-md-2">
 												<label>Price (₹):</label>
 												<input type="number" class="form-control" name="variant_price[]" 
-													placeholder="0.00" step="0.01">
+													placeholder="0.00" step="0.01" style="border-radius: 10px;">
 											</div>
 											<div class="col-md-2">
 												<label>Stock:</label>
 												<input type="number" class="form-control" name="variant_stock[]" 
-													placeholder="0">
+													placeholder="0" style="border-radius: 10px;">
 											</div>
 
 											<div class="col-md-2">
 												<label>SKU:</label>
 												<input type="text" class="form-control" name="variant_sku[]" 
-													placeholder="VAR-001">
+													placeholder="VAR-001" style="border-radius: 10px;">
 											</div>
 											<div class="col-md-2">
 												<label>Status:</label>
-												<select class="form-control" name="variant_is_active[]">
+												<select class="form-control" name="variant_is_active[]" style="border-radius: 10px;">
 													<option value="true" selected>Active</option>
 													<option value="false">Inactive</option>
 												</select>
@@ -233,7 +233,7 @@
 											<div class="col-md-12 mt-2">
 												<label>Variant Images (Optional):</label>
 												<input type="file" class="form-control-file" name="variant_images[]" 
-													accept="image/*" multiple>
+													accept="image/*" multiple style="border-radius: 10px;">
 											</div>
 											<div class="col-md-2">
 												<label>&nbsp;</label>

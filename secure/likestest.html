@@ -146,7 +146,7 @@
                       <i class="fas fa-clock text-primary"></i> Minimum Interval (minutes)
                     </label>
                     <input type="number" class="form-control" id="min_interval_minutes" 
-                           placeholder="e.g., 10" min="5" required>
+                           placeholder="e.g., 10" min="5" required style="border-radius: 10px;">
                     <small class="form-text text-muted">Minimum time between runs (≥ 5 minutes)</small>
                   </div>
                 </div>
@@ -156,7 +156,7 @@
                       <i class="fas fa-clock text-info"></i> Maximum Interval (minutes)
                     </label>
                     <input type="number" class="form-control" id="max_interval_minutes" 
-                           placeholder="e.g., 15" min="5" required>
+                           placeholder="e.g., 15" min="5" required style="border-radius: 10px;">
                     <small class="form-text text-muted">Maximum time between runs (≥ min interval)</small>
                   </div>
                 </div>
@@ -170,7 +170,7 @@
                       <i class="fas fa-history text-warning"></i> Lookback Hours
                     </label>
                     <input type="number" class="form-control" id="lookback_hours" 
-                           placeholder="e.g., 24" min="1" required>
+                           placeholder="e.g., 24" min="1" required style="border-radius: 10px;">
                     <small class="form-text text-muted">How far back to look for videos (≥ 1 hour)</small>
                   </div>
                 </div>
@@ -180,7 +180,7 @@
                       <i class="fas fa-video text-danger"></i> Maximum Videos
                     </label>
                     <input type="number" class="form-control" id="max_videos" 
-                           placeholder="e.g., 100" min="1" required>
+                           placeholder="e.g., 100" min="1" required style="border-radius: 10px;">
                     <small class="form-text text-muted">Max videos to process per run (≥ 1)</small>
                   </div>
                 </div>
@@ -194,7 +194,7 @@
                       <i class="fas fa-percentage text-success"></i> Probability
                     </label>
                     <input type="number" class="form-control" id="probability" 
-                           placeholder="e.g., 0.5" min="0" max="1" step="0.01" required>
+                           placeholder="e.g., 0.5" min="0" max="1" step="0.01" required style="border-radius: 10px;">
                     <small class="form-text text-muted">Chance of liking (0.0 - 1.0)</small>
                   </div>
                 </div>
@@ -204,7 +204,7 @@
                       <i class="fas fa-thumbs-up text-primary"></i> Max Likes Per Run
                     </label>
                     <input type="number" class="form-control" id="max_likes_per_run" 
-                           placeholder="e.g., 3" min="1" required>
+                           placeholder="e.g., 3" min="1" required style="border-radius: 10px;">
                     <small class="form-text text-muted">Maximum likes to give per run (≥ 1)</small>
                   </div>
                 </div>
@@ -218,7 +218,7 @@
                       <i class="fas fa-heart text-danger"></i> Max System Likes Per Video
                     </label>
                     <input type="number" class="form-control" id="max_system_likes_per_video" 
-                           placeholder="e.g., 20" min="1" required>
+                           placeholder="e.g., 20" min="1" required style="border-radius: 10px;">
                     <small class="form-text text-muted">Max system likes one video can receive (≥ 1)</small>
                   </div>
                 </div>
@@ -242,13 +242,13 @@
             <!-- /.card-body -->
 
             <div class="card-footer">
-              <button type="button" class="btn btn-primary btn-lg" id="updateBtn">
+              <button type="button" class="btn btn-primary btn-lg" id="updateBtn" style="background-color : #7a5648;">
                 <i class="fas fa-save mr-2"></i>Update Settings
               </button>
-              <button type="button" class="btn btn-success btn-lg ml-2" id="refreshBtn">
+              <button type="button" class="btn btn-success btn-lg ml-2" id="refreshBtn" style="background-color: #7a5648;">
                 <i class="fas fa-sync-alt mr-2"></i>Refresh
               </button>
-              <button type="button" class="btn btn-secondary btn-lg ml-2" onclick="window.location.href='dashboard.html'">
+              <button type="button" class="btn btn-secondary btn-lg ml-2" onclick="window.location.href='dashboard.html'" style="background-color: #7a5648;">
                 <i class="fas fa-times mr-2"></i>Cancel
               </button>
             </div>
