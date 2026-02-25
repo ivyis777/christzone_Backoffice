@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,193 +13,501 @@
             --body-bg: #e9ecef;
         }
 
-        body { font-family: 'Segoe UI', sans-serif; background-color: var(--body-bg); margin: 0; padding: 20px; }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: var(--body-bg);
+            margin: 0;
+            padding: 20px;
+        }
 
-        .main-container { max-width: 1100px; margin: 0 auto; background: #f2a623; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; }
+        .main-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: #f2a623;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
 
         /* Header Style from Screenshot */
-        .header { background: var(--dark-bg); color: white; padding: 20px 30px; display: flex; justify-content: space-between; align-items: center; }
-        .header h2 { margin: 0; font-weight: 600; font-size: 1.5rem; }
-        .header span { font-size: 0.85rem; opacity: 0.8; letter-spacing: 0.5px; }
+        .header {
+            background: var(--dark-bg);
+            color: white;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h2 {
+            margin: 0;
+            font-weight: 600;
+            font-size: 1.5rem;
+        }
+
+        .header span {
+            font-size: 0.85rem;
+            opacity: 0.8;
+            letter-spacing: 0.5px;
+        }
 
         /* Tabs Style */
-        .tabs { display: flex; background: #f2a623; border-bottom: 1px solid #eee; padding: 0 20px; }
-        .tab { padding: 15px 25px; cursor: pointer; font-weight: bold; color: #7a5648; border-bottom: 3px solid transparent; transition: 0.3s; }
-        .tab.active { color: var(--ims-red); border-bottom: 3px solid var(--ims-red); }
-        .tab:hover { color: var(--ims-red); }
+        .tabs {
+            display: flex;
+            background: #f2a623;
+            border-bottom: 1px solid #eee;
+            padding: 0 20px;
+        }
 
-        .content { padding: 30px; }
+        .tab {
+            padding: 15px 25px;
+            cursor: pointer;
+            font-weight: bold;
+            color: #7a5648;
+            border-bottom: 3px solid transparent;
+            transition: 0.3s;
+        }
+
+        .tab.active {
+            color: var(--ims-red);
+            border-bottom: 3px solid var(--ims-red);
+        }
+
+        .tab:hover {
+            color: var(--ims-red);
+        }
+
+        .content {
+            padding: 30px;
+        }
 
         /* Table Styling */
-        table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-        th { background: #f8f9fa; text-align: left; padding: 15px; color: #2d3436; border-bottom: 2px solid #eee; }
-        td { padding: 15px; border-bottom: 1px solid #f1f1f1; color: #636e72; }
-        
-        .status-pill { background: #e3fcef; color: #27ae60; padding: 4px 12px; border-radius: 20px; font-weight: bold; font-size: 0.75rem; }
-        .edit-link { color: #3498db; text-decoration: none; font-weight: bold; cursor: pointer; background: none; border: none; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        th {
+            background: #f8f9fa;
+            text-align: left;
+            padding: 15px;
+            color: #2d3436;
+            border-bottom: 2px solid #eee;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #f1f1f1;
+            color: #636e72;
+        }
+
+        .status-pill {
+            background: #e3fcef;
+            color: #27ae60;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.75rem;
+        }
+
+        .edit-link {
+            color: #3498db;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
 
         /* Modal / Pop-up Styling */
-        .modal-overlay { 
-            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
-            background: rgba(0, 0, 0, 0.6); z-index: 1000; justify-content: center; align-items: center; 
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
         }
-        .modal-card { 
-            background: white; width: 650px; border-radius: 12px; overflow: hidden; 
-            animation: slideUp 0.3s ease-out; box-shadow: 0 20px 50px rgba(0,0,0,0.3);
-        }
-        @keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
 
-        .modal-header { background: var(--dark-bg); color: white; padding: 20px; font-weight: bold; display: flex; justify-content: space-between; }
-        .modal-body { padding: 25px; }
-        .close-btn { cursor: pointer; font-size: 1.2rem; }
+        .modal-card {
+            background: white;
+            width: 650px;
+            border-radius: 12px;
+            overflow: hidden;
+            animation: slideUp 0.3s ease-out;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-header {
+            background: var(--dark-bg);
+            color: white;
+            padding: 20px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .modal-body {
+            padding: 25px;
+        }
+
+        .close-btn {
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
 
         /* Form Grid */
-        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-        .form-group { margin-bottom: 15px; }
-        label { display: block; margin-bottom: 5px; font-weight: bold; font-size: 0.85rem; color: #2d3436; }
-        input { width: 100%; padding: 10px; border: 1px solid #dfe6e9; border-radius: 6px; box-sizing: border-box; }
-        
-        .footer-actions { background: #f8f9fa; padding: 15px 25px; display: flex; justify-content: flex-end; gap: 10px; }
-        .btn { padding: 10px 25px; border-radius: 6px; border: none; font-weight: bold; cursor: pointer; }
-        .btn-cancel { background: #b2bec3; color: white; }
-        .btn-update { background: var(--ims-red); color: white; }
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            font-size: 0.85rem;
+            color: #2d3436;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #dfe6e9;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        .footer-actions {
+            background: #f8f9fa;
+            padding: 15px 25px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 10px 25px;
+            border-radius: 6px;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn-cancel {
+            background: #b2bec3;
+            color: white;
+        }
+
+        .btn-update {
+            background: var(--ims-red);
+            color: white;
+        }
     </style>
 </head>
+
 <body>
 
-<div class="main-container">
-    <div class="header">
-        <h2>Supplier Master</h2>
-        <span>Database Management</span>
-    </div>
-
-    <div class="tabs">
-        <div id="tabList" class="tab active" onclick="switchTab('list')">Supplier Directory</div>
-        <div id="tabAdd" class="tab" onclick="switchTab('add')">+ Add New Supplier</div>
-    </div>
-
-    <div id="listSection" class="content">
-        <table>
-            <thead>
-                <tr>
-                    <th style="background-color: #f2a623;">ID</th>
-                    <th style="background-color: #f2a623;">Supplier Name</th>
-                    <th style="background-color: #f2a623;">Contact Person</th>
-                    <th style="background-color: #f2a623;">Phone</th>
-                    <th style="background-color: #f2a623;">GST Number</th>
-                    <th style="background-color: #f2a623;">Status</th>
-                    <th style="background-color: #f2a623;">Action</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>1</td>
-                    <td><strong>ABC Traders</strong></td>
-                    <td>John Doe</td>
-                    <td>9876543210</td>
-                    <td>22AAAAA0000A1Z5</td>
-                    <td><span class="status-pill">Active</span></td>
-                    <td><button class="edit-link" onclick="openModal('ABC Traders', 'John Doe', '9876543210', '22AAAAA0000A1Z5')">Edit</button></td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-
-    <div id="addSection" class="content" style="display: none;">
-        <div class="form-grid">
-            <div class="form-group">
-                <label>Supplier Name</label>
-                <input type="text" placeholder="e.g. ABC Traders">
-            </div>
-            <div class="form-group">
-                <label>GST Number</label>
-                <input type="text" placeholder="15-digit GST">
-            </div>
-            <div class="form-group">
-                <label>Contact Person</label>
-                <input type="text" placeholder="Name">
-            </div>
-            <div class="form-group">
-                <label>Phone Number</label>
-                <input type="text" placeholder="Mobile">
-            </div>
+    <div class="main-container">
+        <div class="header">
+            <h2>Supplier Master</h2>
+            <span>Database Management</span>
         </div>
-        <button class="btn btn-update" style="background: var(--ims-teal); margin-top: 10px;">Register Supplier</button>
-    </div>
-</div>
 
-<div id="editModal" class="modal-overlay">
-    <div class="modal-card">
-        <div class="modal-header">
-            Edit Supplier Info
-            <span class="close-btn" onclick="closeModal()">&times;</span>
+        <div class="tabs">
+            <div id="tabList" class="tab active" onclick="switchTab('list')">Supplier Directory</div>
+            <div id="tabAdd" class="tab" onclick="switchTab('add')">+ Add New Supplier</div>
         </div>
-        <div class="modal-body">
+
+        <div id="listSection" class="content">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="background-color: #f2a623;">ID</th>
+                        <th style="background-color: #f2a623;">Supplier Name</th>
+                        <th style="background-color: #f2a623;">Contact Person</th>
+                        <th style="background-color: #f2a623;">Phone</th>
+                        <th style="background-color: #f2a623;">GST Number</th>
+                        <th style="background-color: #f2a623;">Status</th>
+                        <th style="background-color: #f2a623;">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td><strong>ABC Traders</strong></td>
+                        <td>John Doe</td>
+                        <td>9876543210</td>
+                        <td>22AAAAA0000A1Z5</td>
+                        <td><span class="status-pill">Active</span></td>
+                        <td><button class="edit-link"
+                                onclick="openModal('ABC Traders', 'John Doe', '9876543210', '22AAAAA0000A1Z5')">Edit</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div id="addSection" class="content" style="display: none;">
             <div class="form-grid">
                 <div class="form-group">
                     <label>Supplier Name</label>
-                    <input type="text" id="m_name">
-                </div>
-                <div class="form-group">
-                    <label>Contact Person</label>
-                    <input type="text" id="m_contact">
-                </div>
-                <div class="form-group">
-                    <label>Phone Number</label>
-                    <input type="text" id="m_phone">
+                    <input type="text" placeholder="e.g. ABC Traders">
                 </div>
                 <div class="form-group">
                     <label>GST Number</label>
-                    <input type="text" id="m_gst">
+                    <input type="text" placeholder="15-digit GST">
+                </div>
+                <div class="form-group">
+                    <label>Contact Person</label>
+                    <input type="text" placeholder="Name">
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="text" placeholder="Mobile">
+                </div>
+            </div>
+            <button class="btn btn-update" onclick="registerSupplier()" style="background: var(--ims-teal); margin-top: 10px;">Register Supplier</button>
+        </div>
+
+        <div id="editModal" class="modal-overlay">
+            <div class="modal-card">
+                <div class="modal-header">
+                    Edit Supplier Info
+                    <span class="close-btn" onclick="closeModal()">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Supplier Name</label>
+                            <input type="hidden" id="m_id">
+                        </div>
+                        <div class="form-group">
+                            <label>Supplier Name</label>
+                            <input type="text" id="m_name">
+                        </div>
+                        <div class="form-group">
+                            <label>Contact Person</label>
+                            <input type="text" id="m_contact">
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="text" id="m_phone">
+                        </div>
+                        <div class="form-group">
+                            <label>GST Number</label>
+                            <input type="text" id="m_gst">
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-actions">
+                    <button class="btn btn-cancel" onclick="closeModal()">Cancel</button>
+                    <button class="btn btn-update" onclick="saveChanges()">Update Details</button>
                 </div>
             </div>
         </div>
-        <div class="footer-actions">
-            <button class="btn btn-cancel" onclick="closeModal()">Cancel</button>
-            <button class="btn btn-update" onclick="saveChanges()">Update Details</button>
-        </div>
-    </div>
-</div>
 
-<script>
-    // Tab Switching Logic
-    function switchTab(type) {
-        const list = document.getElementById('listSection');
-        const add = document.getElementById('addSection');
-        const tabL = document.getElementById('tabList');
-        const tabA = document.getElementById('tabAdd');
+        <script>
+            const BASE_URL = "https://app.pawdli.com";
+const LIST_SUPPLIER_API = `${BASE_URL}/user/supplier/list/`;
 
-        if(type === 'list') {
-            list.style.display = 'block';
-            add.style.display = 'none';
-            tabL.classList.add('active');
-            tabA.classList.remove('active');
-        } else {
-            list.style.display = 'none';
-            add.style.display = 'block';
-            tabL.classList.remove('active');
-            tabA.classList.add('active');
+// ================= AUTH HELPERS =================
+
+function getToken() {
+    return sessionStorage.getItem("accessToken");
+}
+
+function getAuthHeaders() {
+    const token = getToken();
+    if (!token) {
+        alert("Session expired. Please login again.");
+        window.location.href = "/login.html";
+        return {};
+    }
+    return {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${token}`
+    };
+}
+
+// ================= API ACTIONS =================
+
+async function fetchSuppliers() {
+    const tbody = document.querySelector("tbody");
+    tbody.innerHTML = "<tr><td colspan='7' style='text-align:center;'>Loading data...</td></tr>";
+
+    try {
+        const response = await fetch(LIST_SUPPLIER_API, {
+            method: "GET",
+            headers: getAuthHeaders()
+        });
+
+        const data = await response.json();
+        const suppliers = Array.isArray(data) ? data : (data.results || []);
+
+        tbody.innerHTML = ""; 
+
+        if (suppliers.length === 0) {
+            tbody.innerHTML = "<tr><td colspan='7' style='text-align:center;'>No suppliers found.</td></tr>";
+            return;
         }
-    }
 
-    // Modal Functions
-    function openModal(name, contact, phone, gst) {
-        document.getElementById('m_name').value = name;
-        document.getElementById('m_contact').value = contact;
-        document.getElementById('m_phone').value = phone;
-        document.getElementById('m_gst').value = gst;
-        document.getElementById('editModal').style.display = 'flex';
-    }
+        suppliers.forEach(sup => {
+            const sId = sup.id || sup._id || '---';
+            // Mapping: Use supplier_name from API or fallback to name
+            const sName = sup.supplier_name || sup.name || 'Unknown';
+            const sContact = sup.contact_person || 'N/A';
+            const sPhone = sup.phone || sup.mobile || 'N/A';
+            const sGst = sup.gst_number || 'N/A';
 
-    function closeModal() {
-        document.getElementById('editModal').style.display = 'none';
+            const row = `
+                <tr>
+                    <td>${sId}</td>
+                    <td><strong>${sName}</strong></td>
+                    <td>${sContact}</td>
+                    <td>${sPhone}</td>
+                    <td>${sGst}</td>
+                    <td><span class="status-pill">${sup.is_active !== false ? 'Active' : 'Inactive'}</span></td>
+                    <td>
+                        <button class="edit-link" onclick="openModal('${sId}', '${sName}', '${sContact}', '${sPhone}', '${sGst}')">
+                            Edit
+                        </button>
+                    </td>
+                </tr>`;
+            tbody.insertAdjacentHTML('beforeend', row);
+        });
+    } catch (error) {
+        console.error("Fetch Error:", error);
+        tbody.innerHTML = "<tr><td colspan='7' style='text-align:center; color:red;'>Failed to load data.</td></tr>";
     }
+}
 
-    function saveChanges() {
-        alert("Changes Saved Successfully!");
-        closeModal();
+async function registerSupplier() {
+    const inputs = document.querySelectorAll("#addSection input");
+    
+    // FIX: Changed 'name' to 'supplier_name' to resolve your 400 error
+    const payload = {
+        supplier_name: inputs[0].value,
+        gst_number: inputs[1].value,
+        contact_person: inputs[2].value,
+        phone: inputs[3].value
+    };
+
+    try {
+        const response = await fetch(`${BASE_URL}/user/supplier/create/`, {
+            method: "POST",
+            headers: getAuthHeaders(),
+            body: JSON.stringify(payload)
+        });
+
+        if (response.ok) {
+            alert("Supplier Registered Successfully!");
+            document.querySelectorAll("#addSection input").forEach(input => input.value = "");
+            switchTab('list'); 
+            // List is refreshed automatically by switchTab('list')
+        } else {
+            const errorData = await response.json();
+            console.error("Registration Error (400):", errorData);
+            alert("Failed to register: " + JSON.stringify(errorData));
+        }
+    } catch (error) {
+        console.error("Connection error:", error);
     }
-</script>
+}
 
+async function saveChanges() {
+    const id = document.getElementById('m_id').value;
+    
+    // FIX: Also updated key here for consistency
+    const payload = {
+        supplier_name: document.getElementById('m_name').value,
+        contact_person: document.getElementById('m_contact').value,
+        phone: document.getElementById('m_phone').value,
+        gst_number: document.getElementById('m_gst').value
+    };
+
+    try {
+        const response = await fetch(`${BASE_URL}/user/supplier/${id}/update/`, {
+            method: "PUT", 
+            headers: getAuthHeaders(),
+            body: JSON.stringify(payload)
+        });
+
+        if (response.ok) {
+            alert("Supplier Updated Successfully!");
+            closeModal();
+            fetchSuppliers();
+        } else {
+            const errorData = await response.json();
+            console.error("Update Error:", errorData);
+            alert("Update Failed: " + JSON.stringify(errorData));
+        }
+    } catch (error) {
+        console.error("Update Error:", error);
+    }
+}
+
+// ================= UI CONTROLS =================
+
+function switchTab(type) {
+    const list = document.getElementById('listSection');
+    const add = document.getElementById('addSection');
+    const tabL = document.getElementById('tabList');
+    const tabA = document.getElementById('tabAdd');
+
+    if (type === 'list') {
+        list.style.display = 'block';
+        add.style.display = 'none';
+        tabL.classList.add('active');
+        tabA.classList.remove('active');
+        fetchSuppliers(); 
+    } else {
+        list.style.display = 'none';
+        add.style.display = 'block';
+        tabL.classList.remove('active');
+        tabA.classList.add('active');
+    }
+}
+
+function openModal(id, name, contact, phone, gst) {
+    const idField = document.getElementById('m_id');
+    if(idField) idField.value = id;
+    
+    document.getElementById('m_name').value = name !== 'Unknown' ? name : "";
+    document.getElementById('m_contact').value = contact !== 'N/A' ? contact : "";
+    document.getElementById('m_phone').value = phone !== 'N/A' ? phone : "";
+    document.getElementById('m_gst').value = gst !== 'N/A' ? gst : "";
+    document.getElementById('editModal').style.display = 'flex';
+}
+
+function closeModal() {
+    document.getElementById('editModal').style.display = 'none';
+}
+
+document.addEventListener("DOMContentLoaded", fetchSuppliers);
+        </script>
 </body>
+
 </html>
