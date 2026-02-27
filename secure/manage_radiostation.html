@@ -163,13 +163,20 @@
                     </div>
                   </div>
                 </div>
+
                 <div class="card-footer text-right">
-                  <button id="search_button" type="button" class="btn btn-primary">Search</button>
+                  <button type="button" id="saveChanges" class="btn btn-success">
+                    Save Changes
+                  </button>
+                 </div>
+
+                <!-- <div class="card-footer text-right">
+                <button type= "button" id="search" type="button" class="btn btn-primary">Search</button>
 
                 </div>
+                 -->
                 
-                
-                <div class="card-footer text-right">
+                <!-- <div class="card-footer text-right">
                   <button type="button" id="saveChanges" class="btn btn-success" style="display: none;">Save
                     Changes</button>
                   <button type="button" id="resetForm" class="btn btn-primary" style="display: none;">Reset</button>
@@ -179,11 +186,10 @@
             </div>
           </div>
         </div>
-      </div>
+      </div> -->
 
       
-      <section class="content">
-        <div class="container-fluid">
+        <!-- <div class="container-fluid">
           <div class="row">
             <div class="col-md-12">
               <div class="card">
@@ -198,13 +204,13 @@
                       <th>ID</th>
                       <th>Name</th>
                       <th>Language</th>
-                      <!-- <th>Subscription Amount</th> -->
+                      <th>Subscription Amount</th> 
                       <th>Active</th>
                       <th>Actions</th>
                     </tr>
                   </thead>
                   <tbody id="radioTable">
-                    <!-- Dynamically added rows appear here -->
+                    Dynamically added rows appear here
                   </tbody>
                 </table>
               </div>
@@ -212,7 +218,7 @@
           </div>
         </div>
     </div>
-    </section>
+    </section> -->
   </div>
   <div id="footer" class="main-footer"></div>
 
@@ -247,7 +253,7 @@
   <!-- AdminLTE App -->
   <script src="../dist/js/adminlte.js"></script>
   <!-- AdminLTE dashboard demo (This is only for demo purposes) -->
-  <script src="../dist/js/pages/dashboard.js"></script>
+  <!-- <script src="../dist/js/pages/dashboard.js"></script> -->
   <!-- AdminLTE for demo purposes -->
   <script src="../dist/js/demo.js"></script>
   <script>
@@ -273,240 +279,136 @@
       });
   </script>
 
- 
-      
-  <script>
-    document.addEventListener("DOMContentLoaded", function () {
-        const tableBody = document.getElementById("radioTable");
-        const form = document.getElementById("radioStationForm");
-        const saveBtn = document.getElementById("saveChanges");
-        const resetBtn = document.getElementById("resetForm");
-        const searchBtn = document.getElementById("search_button");
-        const tableContainer = document.querySelector(".card-body.p-0");
-        const dropdown = document.getElementById("radioStationDropdown");
-        
-        tableContainer.style.display = "none"; 
-    
-        let currentEditId = null;
-        let fullData = [];
-        let isDropdownLoaded = false; // Track if data is already loaded
-    
-        const accessToken = sessionStorage.getItem("accessToken");
-				
-        if (!accessToken) {
-            alert("Access token not found. Please login.");
-            return;
-        }
-    
-        // Fetch radio stations ONLY when dropdown is clicked
-        dropdown.addEventListener("focus", function() {
-            if (isDropdownLoaded) return; // Don't fetch again if already loaded
-            
-            console.log("Dropdown clicked! Fetching radio stations...");
-            
-            fetch("http://localhost:8000/user/get_all_radio_stations/", {
-                headers: {
-                    "Authorization": `Bearer ${accessToken}`
-                }
-            })
-            .then(response => {
-                if (!response.ok) throw new Error(`HTTP error! Status: ${response.status}`);
-                return response.json();
-            })
-            .then(data => {
-                if (data && data.data) {
-                    fullData = data.data;
-                    console.log("Fetched data:", fullData);
-                    populateDropdown(fullData);
-                    isDropdownLoaded = true; // Mark as loaded
-                } else {
-                    console.error("Unexpected data format:", data);
-                }
-            })
-            .catch(error => {
-                console.error("Fetch error:", error);
-                alert("Failed to load radio stations.");
-            });
-        });
+<script>
+document.addEventListener("DOMContentLoaded", function () {
 
-        // Populate dropdown with station names
-        function populateDropdown(stations) {
-            dropdown.innerHTML = '<option value="" selected disabled>Select a radio station</option>';
-            
-            if (!stations || stations.length === 0) {
-                dropdown.innerHTML = '<option value="" disabled>No stations available</option>';
-                return;
-            }
+    const form = document.getElementById("radioStationForm");
+    const saveBtn = document.getElementById("saveChanges");
+    const dropdown = document.getElementById("radioStationDropdown");
 
-            stations.forEach(station => {
-                const option = document.createElement("option");
-                option.value = station.radiostation_id;
-                option.textContent = station.name;
-                dropdown.appendChild(option);
-            });
-        }
+    let currentEditId = null;
+    let fullData = [];
+    let isDropdownLoaded = false;
 
-        // When a station is selected from dropdown, populate the form
-        dropdown.addEventListener("change", function() {
-            const selectedId = dropdown.value;
-            const station = fullData.find(s => s.radiostation_id == selectedId);
-            
-            if (station) {
-                populateForm(station, false);
-                // Also show it in the table
-                populateTable([station]);
-                tableContainer.style.display = "block";
-            }
-        });
-    
-        function populateTable(radioStations) {
-            tableBody.innerHTML = "";
-            if (!radioStations || radioStations.length === 0) {
-                const row = document.createElement("tr");
-                row.innerHTML = `<td colspan="6" class="text-center">No data available</td>`;
-                tableBody.appendChild(row);
-                return;
-            }
-    
-            radioStations.forEach(station => {
-                const row = document.createElement("tr");
-                row.innerHTML = `
-                    <td>${station.radiostation_id}</td>
-                    <td>${station.name}</td>
-                    <td>${station.language}</td>
-                    
-                    <td>${station.is_active ? '<span class="badge badge-success">Active</span>' : '<span class="badge badge-danger">Inactive</span>'}</td>
-                    <td>
-                        <button class="btn btn-primary btn-sm view-btn" data-id="${station.radiostation_id}">View</button>
-                        <button class="btn btn-info btn-sm edit-btn" data-id="${station.radiostation_id}">Edit</button>
-                    </td>
-                `;
-                tableBody.appendChild(row);
-            });
-    
-            document.querySelectorAll(".view-btn").forEach(button => {
-                button.addEventListener("click", handleView);
-            });
-    
-            document.querySelectorAll(".edit-btn").forEach(button => {
-                button.addEventListener("click", handleEdit);
-            });
-        }
-    
-        function populateForm(data, isEdit = false) {
-            document.getElementById("name").value = data.name;
-            document.getElementById("language").value = data.language;
-            // document.getElementById("subscription_amount").value = data.subscription_amount;
-            document.getElementById("description").value = data.description;
-            document.getElementById("is_active").value = data.is_active ? "true" : "false";
-            // Show image preview if image exists
-            if (data.image) {
-                document.getElementById("imagePreview").src = data.image;
-                document.getElementById("imagePreviewContainer").style.display = "block";
-            } else {
-                document.getElementById("imagePreviewContainer").style.display = "none";
-            }
-    
-            document.getElementById("image").required = isEdit;
-    
-            if (isEdit) {
-                saveBtn.style.display = "inline-block";
-                resetBtn.style.display = "inline-block";
-                currentEditId = data.radiostation_id;
-            } else {
-                saveBtn.style.display = "none";
-                resetBtn.style.display = "none";
-            }
-        }
-    
-        function handleView(event) {
-            const id = event.target.dataset.id;
-            const station = fullData.find(s => s.radiostation_id == id);
-            if (station) populateForm(station, false);
-        }
-    
-        function handleEdit(event) {
-            const id = event.target.dataset.id;
-            const station = fullData.find(s => s.radiostation_id == id);
-            if (station) populateForm(station, true);
-        }
-    
-        saveBtn.addEventListener("click", function () {
-            const formData = new FormData(form);
-            if (!currentEditId) return alert("No station selected for update.");
-            const isActiveValue = formData.get("is_active");
-            if (isActiveValue === "true") {
-                formData.set("is_active", true);
-            } else if (isActiveValue === "false") {
-                formData.set("is_active", false);
-            }
+    const accessToken = sessionStorage.getItem("accessToken");
 
-    
-            fetch(`http://localhost:8000/user/update_radio_station/${currentEditId}/`, {
-                method: "POST",
-                headers: {
-                    "Authorization": `Bearer ${accessToken}`
-                },
-                body: formData
-            })
-                .then(response => response.json())
-                .then(data => {
-                    alert("Radio Station updated successfully!");
-                    location.reload();
-                })
-                .catch(error => {
-                    console.error("Update error:", error);
-                    alert("Failed to update station.");
+    if (!accessToken) {
+        alert("Access token not found. Please login again.");
+        return;
+    }
+
+    // ==============================
+    // FETCH RADIO STATIONS
+    // ==============================
+    dropdown.addEventListener("focus", function () {
+
+        if (isDropdownLoaded) return;
+
+        fetch("https://app.pawdli.com/user/get_all_radio_stations/", {
+            headers: {
+                "Authorization": `Bearer ${accessToken}`
+            }
+        })
+        .then(async res => {
+            if (!res.ok) {
+                const text = await res.text();
+                throw new Error(text);
+            }
+            return res.json();
+        })
+        .then(data => {
+            if (data && data.data) {
+                fullData = data.data;
+                dropdown.innerHTML = '<option value="" disabled selected>Select station</option>';
+
+                data.data.forEach(station => {
+                    const option = document.createElement("option");
+                    option.value = station.radiostation_id;
+                    option.textContent = station.name;
+                    dropdown.appendChild(option);
                 });
-        });
-    
-        resetBtn.addEventListener("click", () => {
-            form.reset();
-            dropdown.value = "";
-            saveBtn.style.display = "none";
-            resetBtn.style.display = "none";
-            currentEditId = null;
-        });
-    
-        // 🔍 Search logic
-        searchBtn.addEventListener("click", function (event) {
-            event.preventDefault();
-            
-            if (!isDropdownLoaded) {
-                alert("Please click the dropdown first to load radio stations.");
-                return;
+
+                isDropdownLoaded = true;
             }
-            
-            console.log("Search button clicked!");
-    
-            const nameInput = document.getElementById("name").value.toLowerCase().trim();
-            const languageInput = document.getElementById("language").value.toLowerCase().trim();
-            const languageKeywords = languageInput.split("and").map(lang => lang.trim());
-    
-            console.log("Search Name Input:", nameInput);
-            console.log("Search Language Input:", languageInput);
-            console.log("Language Keywords:", languageKeywords);
-    
-            const filtered = fullData.filter(station => {
-                const stationName = station.name.toLowerCase();
-                const stationLang = station.language ? station.language.toLowerCase() : '';
-    
-                const nameMatch = nameInput === "" || stationName.includes(nameInput);
-                const languageMatch = languageKeywords.every(keyword => stationLang.includes(keyword));
-                const isMatch = nameMatch && languageMatch;
-    
-                return isMatch;
-            });
-    
-            console.log("Filtered data:", filtered);
-            if (filtered.length === 0) {
-                console.log("No matching data found.");
-            }
-            tableContainer.style.display = "block";
-            populateTable(filtered);
+        })
+        .catch(error => {
+            console.error("Fetch Error:", error);
+            alert("Failed to load stations: " + error.message);
         });
     });
-    </script>
-</body>
 
-</html>
+    // ==============================
+    // POPULATE FORM
+    // ==============================
+    dropdown.addEventListener("change", function () {
+
+        const selectedId = dropdown.value;
+        const station = fullData.find(s => s.radiostation_id == selectedId);
+
+        if (!station) return;
+
+        document.getElementById("name").value = station.name || "";
+        document.getElementById("language").value = station.language || "";
+        document.getElementById("description").value = station.description || "";
+        document.getElementById("is_active").value = station.is_active ? "true" : "false";
+
+        currentEditId = station.radiostation_id;
+
+        if (station.image) {
+            document.getElementById("imagePreview").src = station.image;
+            document.getElementById("imagePreviewContainer").style.display = "block";
+        } else {
+            document.getElementById("imagePreviewContainer").style.display = "none";
+        }
+    });
+
+    // ==============================
+    // SAVE BUTTON (FINAL FIXED)
+    // ==============================
+    saveBtn.addEventListener("click", function () {
+
+        if (!currentEditId) {
+            alert("Please select a radio station first.");
+            return;
+        }
+
+        const formData = new FormData(form);
+
+        fetch(`https://app.pawdli.com/user/update_radio_station/${currentEditId}/`, {
+            method: "PUT",   // Backend accepts POST
+            headers: {
+                "Authorization": `Bearer ${accessToken}`
+                // DO NOT set Content-Type manually
+            },
+            body: formData
+        })
+        .then(async response => {
+
+            const contentType = response.headers.get("content-type");
+
+            if (!response.ok) {
+                const text = await response.text();
+                throw new Error(text);
+            }
+
+            // If backend returns JSON
+            if (contentType && contentType.includes("application/json")) {
+                return response.json();
+            } else {
+                const text = await response.text();
+                throw new Error("Server returned HTML instead of JSON: " + text.substring(0, 100));
+            }
+        })
+        .then(data => {
+            alert("Radio Station updated successfully!");
+            location.reload();
+        })
+        .catch(error => {
+            console.error("Update Error:", error);
+            alert("Backend Error:\n" + error.message);
+        });
+
+    });
+
+});
+</script>
