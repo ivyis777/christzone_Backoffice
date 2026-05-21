@@ -510,7 +510,7 @@ async function registerSupplier() {
         supplier_name: inputs[0].value,
         gst_number: inputs[1].value,
         contact_person: inputs[2].value,
-        phone: inputs[3].value
+        phone_number: inputs[3].value
     };
 
     try {
@@ -542,7 +542,7 @@ async function saveChanges() {
     const payload = {
         supplier_name: document.getElementById('m_name').value,
         contact_person: document.getElementById('m_contact').value,
-        phone: document.getElementById('m_phone').value,
+        phone_number: document.getElementById('m_phone').value,
         gst_number: document.getElementById('m_gst').value
     };
 
@@ -606,6 +606,26 @@ function closeModal() {
 
 document.addEventListener("DOMContentLoaded", fetchSuppliers);
         </script>
+        <!-- REQUIRED ADMINLTE SCRIPTS -->
+
+<!-- jQuery -->
+<script src="../plugins/jquery/jquery.min.js"></script>
+
+<!-- jQuery UI -->
+<script src="../plugins/jquery-ui/jquery-ui.min.js"></script>
+
+<script>
+$.widget.bridge('uibutton', $.ui.button)
+</script>
+
+<!-- Bootstrap 4 -->
+<script src="../plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+<!-- overlayScrollbars -->
+<script src="../plugins/overlayScrollbars/js/jquery.overlayScrollbars.min.js"></script>
+
+<!-- AdminLTE -->
+<script src="../dist/js/adminlte.js"></script>
         <!-- SIDEBAR LOADER SCRIPT -->
 <script>
 fetch('asidebar.html')

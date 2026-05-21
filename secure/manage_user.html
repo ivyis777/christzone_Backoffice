@@ -270,7 +270,7 @@
 												</tr>
 											</thead>
 											 <tbody id="userTableBody">
-                                                   <!-- Data will be populated here -->
+                                         <!-- Data will be populated here -->
                                             </tbody>
 										</table>
 									</div>
@@ -445,7 +445,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     searchButton.addEventListener("click", function () {
         searchButton.innerText = "Loading...";
-        fetch("http://localhost:8000/user/get_all_users_view/", {
+        fetch("https://app.pawdli.com/user/get_all_users_view/", {
             headers: {
                 "Authorization": `Bearer ${accessToken}`
             }
@@ -568,7 +568,7 @@ document.addEventListener("DOMContentLoaded", function () {
             pincode: pincodeInput.value
         };
 
-        fetch(`http://localhost:8000/user/profile/update/${userId}/`, {
+        fetch(`https://app.pawdli.com/user/profile/update/${userId}/`, {
             method: "PUT",
             headers: {
                 "Authorization": `Bearer ${accessToken}`,

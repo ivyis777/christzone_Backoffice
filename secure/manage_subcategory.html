@@ -330,7 +330,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Fetch and populate categories dropdown
   const fetchCategories = () => {
-    fetch("http://localhost:8000/user/AllCategoriesList/", {
+    fetch("https://app.pawdli.com/user/AllCategoriesList/", {
       method: "GET",
       headers: {
         "Content-Type": "application/json",
@@ -374,7 +374,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Fetch subcategories for selected category
   const fetchSubcategories = (categoryId) => {
-    fetch(`http://localhost:8000/user/all_subcategories/${categoryId}/`, {
+    fetch(`https://app.pawdli.com/user/all_subcategories/${categoryId}/`, {
       method: "GET",
       headers: {
         "Content-Type": "application/json",
@@ -500,7 +500,7 @@ document.addEventListener("DOMContentLoaded", () => {
       formData.append("image", imageInput.files[0]);
     }
 
-    fetch(`http://localhost:8000/user/categories/${selectedCategoryId}/subcategories/${id}/update/`, {
+    fetch(`https://app.pawdli.com/user/categories/${selectedCategoryId}/subcategories/${id}/update/`, {
       method: "POST",
       headers: {
         "Authorization": `Bearer ${accessToken}`

@@ -1,37 +1,42 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>pawdli Back Office | GRN Management</title>
-	<!-- Tell the browser to be responsive to screen width -->
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<!-- Font Awesome -->
-	<link rel="stylesheet" href="../plugins/fontawesome-free/css/all.min.css">
-	<!-- Ionicons -->
-	<link rel="stylesheet" href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css">
-	<!-- Tempusdominus Bbootstrap 4 -->
-	<link rel="stylesheet" href="../plugins/tempusdominus-bootstrap-4/css/tempusdominus-bootstrap-4.min.css">
-	<!-- iCheck -->
-	<link rel="stylesheet" href="../plugins/icheck-bootstrap/icheck-bootstrap.min.css">
-	<!-- JQVMap -->
-	<link rel="stylesheet" href="../plugins/jqvmap/jqvmap.min.css">
-	<!-- Theme style -->
-	<link rel="stylesheet" href="../dist/css/adminlte.min.css">
-	<!-- overlayScrollbars -->
-	<link rel="stylesheet" href="../plugins/overlayScrollbars/css/OverlayScrollbars.min.css">
-	<!-- Daterange picker -->
-	<link rel="stylesheet" href="../plugins/daterangepicker/daterangepicker.css">
-	<!-- summernote -->
-	<link rel="stylesheet" href="../plugins/summernote/summernote-bs4.css">
-	<!-- Google Font: Source Sans Pro -->
-	<link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700" rel="stylesheet">
+    <title> Create GRN Management</title>
+    <!-- Tell the browser to be responsive to screen width -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="../plugins/fontawesome-free/css/all.min.css">
+    <!-- Ionicons -->
+    <link rel="stylesheet" href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css">
+    <!-- Tempusdominus Bbootstrap 4 -->
+    <link rel="stylesheet" href="../plugins/tempusdominus-bootstrap-4/css/tempusdominus-bootstrap-4.min.css">
+    <!-- iCheck -->
+    <link rel="stylesheet" href="../plugins/icheck-bootstrap/icheck-bootstrap.min.css">
+    <!-- JQVMap -->
+    <link rel="stylesheet" href="../plugins/jqvmap/jqvmap.min.css">
+    <!-- Theme style -->
+    <link rel="stylesheet" href="../dist/css/adminlte.min.css">
+    <!-- overlayScrollbars -->
+    <link rel="stylesheet" href="../plugins/overlayScrollbars/css/OverlayScrollbars.min.css">
+    <!-- Daterange picker -->
+    <link rel="stylesheet" href="../plugins/daterangepicker/daterangepicker.css">
+    <!-- summernote -->
+    <link rel="stylesheet" href="../plugins/summernote/summernote-bs4.css">
+    <!-- Google Font: Source Sans Pro -->
+    <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700" rel="stylesheet">
     <style>
+
+        .field-group {
+    position: relative;
+}
         :root {
             --primary-orange: #7a5648;
             --secondary-blue: #7a5648;
             --pending-yellow: #f1c40f;
-            --approved-green: #7a5648; 
+            --approved-green: #7a5648;
             --text-gray: #494949;
             --dark-header: #2d3436;
         }
@@ -40,10 +45,13 @@
             font-family: 'Segoe UI', sans-serif;
             background-color: #e9ecef;
             margin: 0;
-            padding: 0px;
+            padding: 20px;
         }
 
-        .page-wrapper { max-width: 98%; margin: 0 auto; }
+        .page-wrapper {
+            max-width: 98%;
+            margin: 0 auto;
+        }
 
         .page-header {
             width: 100%;
@@ -53,13 +61,23 @@
             align-items: flex-end;
         }
 
-        .page-header h1 { margin: 0; color: var(--dark-header); font-size: 1.8rem; font-weight: 700; }
-        .page-header p { margin: 5px 0 0 0; color: #7f8c8d; font-size: 0.9rem; }
+        .page-header h1 {
+            margin: 0;
+            color: var(--dark-header);
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .page-header p {
+            margin: 5px 0 0 0;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
 
         .dashboard-container {
             width: 100%;
             background: #f2a623;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
             border-radius: 8px;
             overflow: hidden;
             margin-bottom: 30px;
@@ -74,13 +92,56 @@
             border-bottom: 1px solid #ddd;
         }
 
-        .toggle-container { display: flex; align-items: center; gap: 15px; }
-        .switch { position: relative; display: inline-block; width: 50px; height: 24px; }
-        .switch input { opacity: 0; width: 0; height: 0; }
-        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; transition: .4s; border-radius: 24px; }
-        .slider:before { position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%; }
-        input:checked + .slider { background-color: var(--secondary-blue); }
-        input:checked + .slider:before { transform: translateX(26px); }
+        .toggle-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 24px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked+.slider {
+            background-color: var(--secondary-blue);
+        }
+
+        input:checked+.slider:before {
+            transform: translateX(26px);
+        }
 
         .section-header {
             background-color: var(--primary-orange);
@@ -92,223 +153,520 @@
             border-bottom: 4px solid var(--secondary-blue);
         }
 
-        .info-grid { display: grid; grid-template-columns: 1fr 1fr; padding: 0 40px 20px 40px; gap: 40px; }
-        .info-group { display: grid; grid-template-columns: 140px 1fr; margin-bottom: 10px; font-size: 0.85rem; align-items: center; }
-        .label { font-weight: bold; color: #333; }
-        
-        input, textarea { border: 1px solid #ccc; padding: 8px; border-radius: 4px; width: 100%; box-sizing: border-box; font-size: 0.85rem; }
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            padding: 0 40px 20px 40px;
+            gap: 40px;
+        }
 
-        .table-responsive { width: 100%; overflow-x: auto; margin-bottom: 10px; }
-        .order-table { width: 96%; margin: 0 auto; border-collapse: collapse; font-size: 0.75rem; min-width: 1100px; }
-        .order-table th { background-color: #f2a623; padding: 12px 5px; border: 1px solid #fff; }
-        .order-table td { padding: 8px 3px; border-bottom: 1px solid #eee; text-align: center; }
-        
-        .add-row-btn { margin-left: 2%; color: #3498db; cursor: pointer; font-weight: bold; font-size: 0.9rem; border: none; background: none; margin: 15px 0 20px 2%; }
+        .info-group {
+            display: grid;
+            grid-template-columns: 140px 1fr;
+            margin-bottom: 10px;
+            font-size: 0.85rem;
+            align-items: center;
+        }
 
-        .summary-section { display: flex; justify-content: space-between; padding: 20px 60px; align-items: flex-start; }
-        .notes-area { width: 50%; }
-        .total-box { width: 300px; font-size: 1rem; }
-        .total-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #eee; }
-        .grand-total { border-top: 2px solid #333; margin-top: 10px; padding-top: 10px; font-weight: bold; font-size: 1.3rem; color: var(--primary-orange); border-bottom: none; }
+        .label {
+            font-weight: bold;
+            color: #333;
+        }
 
-        .footer-actions { padding: 25px 40px; display: flex; justify-content: flex-end; gap: 15px; background: #f2a623; }
-        .btn-approve { background: var(--approved-green); color: white; border: none; padding: 12px 30px; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 1rem; }
-        .btn-save { background: #7a5648; color: white; border: none; padding: 12px 30px; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 1rem; }
-        .btn-draft-check { background: #7f8c8d; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 0.9rem; }
+        input,
+        textarea {
+            border: 1px solid #ccc;
+            padding: 8px;
+            border-radius: 4px;
+            width: 100%;
+            box-sizing: border-box;
+            font-size: 0.85rem;
+        }
 
-        .status-badge { padding: 6px 18px; border-radius: 20px; color: white; font-weight: bold; font-size: 0.85rem; }
-        .status-pending { background-color: var(--pending-yellow); }
-        .status-approved { background-color: var(--approved-green); }
+        .table-responsive {
+            width: 100%;
+            overflow-x: visible;
+            overflow-y: visible !important;
+            /* 🔥 ADD THIS LINE */
+            margin-bottom: 10px;
+        }
+
+        /* .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            margin-bottom: 10px;
+        } */
+
+        .order-table {
+            width: 96%;
+            margin: 0 auto;
+            border-collapse: collapse;
+            font-size: 0.75rem;
+            min-width: 1100px;
+        }
+
+        .order-table th {
+            background-color: #f2a623;
+            padding: 12px 5px;
+            border: 1px solid #fff;
+        }
+
+        .order-table td {
+            padding: 8px 3px;
+            border-bottom: 1px solid #eee;
+            text-align: center;
+        }
+
+        .add-row-btn {
+            margin-left: 2%;
+            color: #3498db;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.9rem;
+            border: none;
+            background: none;
+            margin: 15px 0 20px 2%;
+        }
+
+        .summary-section {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px 60px;
+            align-items: flex-start;
+        }
+
+        .notes-area {
+            width: 50%;
+        }
+
+        .total-box {
+            width: 300px;
+            font-size: 1rem;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .grand-total {
+            border-top: 2px solid #333;
+            margin-top: 10px;
+            padding-top: 10px;
+            font-weight: bold;
+            font-size: 1.3rem;
+            color: var(--primary-orange);
+            border-bottom: none;
+        }
+
+        .footer-actions {
+            padding: 25px 40px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            background: #f2a623;
+        }
+
+        .btn-approve {
+            background: var(--approved-green);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        .btn-save {
+            background: #7a5648;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        .btn-draft-check {
+            background: #7f8c8d;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .status-badge {
+            padding: 6px 18px;
+            border-radius: 20px;
+            color: white;
+            font-weight: bold;
+            font-size: 0.85rem;
+        }
+
+        .status-pending {
+            background-color: var(--pending-yellow);
+        }
+
+        .status-approved {
+            background-color: var(--approved-green);
+        }
 
         /* Modal Styles */
         .modal-overlay {
-            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.6); z-index: 1000; justify-content: center; align-items: center;
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
         }
+
         .modal-content {
-            background: white; width: 900px; max-height: 80vh; border-radius: 10px;
-            overflow: hidden; display: flex; flex-direction: column;
+            background: white;
+            width: 900px;
+            max-height: 80vh;
+            border-radius: 10px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
         }
-        .modal-header { padding: 15px 25px; background: var(--dark-header); color: white; display: flex; justify-content: space-between; align-items: center; }
-        .modal-body { padding: 20px; overflow-y: auto; }
+
+        .modal-header {
+            padding: 15px 25px;
+            background: var(--dark-header);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-body {
+            padding: 20px;
+            overflow-y: auto;
+        }
 
         /* History Log Section */
-        .history-container { background: #f2a623; padding: 25px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
-        .history-title { background-color: #7a5648 ;font-size: 1.2rem; font-weight: bold; color: var(--dark-header); margin-bottom: 20px; display: flex; align-items: center; gap: 10px; border-left: 5px solid var(--secondary-blue); padding-left: 15px; }
+        .history-container {
+            background: #f2a623;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .history-title {
+            background-color: #7a5648;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--dark-header);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-left: 5px solid var(--secondary-blue);
+            padding-left: 15px;
+        }
+
+        /* dropdown style 
+     .search-results-dropdown {
+    position: absolute;
+    top: calc(100% + 4px); /* small gap like select 
+    left: 0;
+    width: 100%;
+    max-height: 180px;
+    overflow-y: auto;
+
+    background: #ffffff;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    z-index: 9999;
+
+    padding: 5px 0;
+}
+
+.search-item {
+    padding: 8px 12px;
+    font-size: 13px;
+    color: #333;
+    cursor: pointer;
+    text-align: left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+
+.search-item:hover {
+    background-color: #007bff;
+    color: white;
+}
+
+ Optional: active feel 
+.search-item:active {
+    background-color: #0056b3;
+} */
+
+        /* Parent container must be relative */
+        td[style*="position:relative"] {
+            position: relative;
+        }
+
+        /* Dropdown */
+        .search-results-dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+
+            max-height: 180px;
+            overflow-y: auto;
+
+            background: #fff;
+
+            border: 1px solid #ccc;
+            border-top: none;
+
+            border-radius: 0 0 6px 6px;
+
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+            z-index: 9999;
+
+            display: none;
+        }
+
+        /* Input focus effect */
+        .p-name:focus {
+            border-bottom-left-radius: 0;
+            border-bottom-right-radius: 0;
+        }
+
+        /* Dropdown items */
+        .search-item {
+            padding: 10px 12px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        /* Hover */
+        .search-item:hover {
+            background: #007bff;
+            color: white;
+        }
     </style>
 </head>
 
-<body>
-    	<!-- Navbar -->
-		<nav class="main-header navbar navbar-expand navbar-white navbar-light">
-			<!-- Left navbar links -->
-			<ul class="navbar-nav">
-				<li class="nav-item"><a class="nav-link" data-widget="pushmenu" href="#"><i class="fas fa-bars"></i></a>
-				</li>
-				<li class="nav-item d-none d-sm-inline-block"><a href="#" class="nav-link">Home</a></li>
+<body class="hold-transition sidebar-mini layout-fixed">
+    <div class="wrapper">
+        <!-- Navbar -->
+        <nav class="main-header navbar navbar-expand navbar-white navbar-light">
+            <!-- Left navbar links -->
+            <ul class="navbar-nav">
+                <li class="nav-item"><a class="nav-link" data-widget="pushmenu" href="#"><i class="fas fa-bars"></i></a>
+                </li>
+                <li class="nav-item d-none d-sm-inline-block"><a href="#" class="nav-link">Home</a></li>
 
-			</ul>
-
-
-
-			<!-- Right navbar links -->
-			<ul class="navbar-nav ml-auto">
-
-				<li class="nav-item d-none d-sm-inline-block"><a href="../index.html" class="nav-link">LOGOUT</a></li>
-
-				<!-- Notifications Dropdown Menu -->
-				<li class="nav-item dropdown"><a class="nav-link" data-toggle="dropdown" href="#"> <i
-							class="far fa-bell"></i> <span class="badge badge-warning navbar-badge">15</span>
-					</a>
-					<div class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
-						<span class="dropdown-item dropdown-header">15
-							Notifications</span>
-						<div class="dropdown-divider"></div>
-						<a href="#" class="dropdown-item"> <i class="fas fa-file mr-2"></i>
-							Task 1 <span class="float-right text-muted text-sm">2 days</span>
-						</a>
-						<div class="dropdown-divider"></div>
-						<a href="#" class="dropdown-item"> <i class="fas fa-file mr-2"></i>
-							Task 2 <span class="float-right text-muted text-sm">2 days</span>
-						</a>
-						<div class="dropdown-divider"></div>
-						<a href="#" class="dropdown-item"> <i class="fas fa-file mr-2"></i>
-							Task 3 <span class="float-right text-muted text-sm">2 days</span>
-						</a>
-						<div class="dropdown-divider"></div>
-						<a href="#" class="dropdown-item dropdown-footer">See All
-							Notifications</a>
-					</div>
-				</li>
-
-			</ul>
-		</nav>
-		<!-- /.navbar -->
-
-		<!-- Main Sidebar Container -->
-		<div id="sidebar-container"></div>
+            </ul>
 
 
 
-		<!-- Content Wrapper. Contains page content -->
-        <body class="hold-transition sidebar-mini layout-fixed">
-		<div class="content-wrapper">
-			<!-- Content Header (Page header) -->
-			<div class="content-header">
-				<div class="container-fluid">
-					<div class="row mb-2">
-						<div class="col-sm-6">
-							<!-- <h1 class="m-0 text-dark">Search and Manage Backoffice Users</h1> -->
-						</div>
-						<!-- /.col -->
-						<div class="col-sm-6">
-							<!-- <ol class="breadcrumb float-sm-right">
-								<li class="breadcrumb-item"><a href="#">Home</a></li>
-								<li class="breadcrumb-item active">Search and Manage Backoffice User</li>
-							</ol> -->
-						</div>
-						<!-- /.col -->
-					</div>
-					<!-- /.row -->
-				</div>
-				<!-- /.container-fluid -->
-			</div>
-			<!-- /.content-header -->
+            <!-- Right navbar links -->
+            <ul class="navbar-nav ml-auto">
+
+                <li class="nav-item d-none d-sm-inline-block"><a href="../index.html" class="nav-link">LOGOUT</a></li>
+
+                <!-- Notifications Dropdown Menu -->
+                <li class="nav-item dropdown"><a class="nav-link" data-toggle="dropdown" href="#"> <i
+                            class="far fa-bell"></i> <span class="badge badge-warning navbar-badge">15</span>
+                    </a>
+                    <div class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
+                        <span class="dropdown-item dropdown-header">15
+                            Notifications</span>
+                        <div class="dropdown-divider"></div>
+                        <a href="#" class="dropdown-item"> <i class="fas fa-file mr-2"></i>
+                            Task 1 <span class="float-right text-muted text-sm">2 days</span>
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <a href="#" class="dropdown-item"> <i class="fas fa-file mr-2"></i>
+                            Task 2 <span class="float-right text-muted text-sm">2 days</span>
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <a href="#" class="dropdown-item"> <i class="fas fa-file mr-2"></i>
+                            Task 3 <span class="float-right text-muted text-sm">2 days</span>
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <a href="#" class="dropdown-item dropdown-footer">See All
+                            Notifications</a>
+                    </div>
+                </li>
+
+            </ul>
+        </nav>
+        <!-- /.navbar -->
+        <!-- Main Sidebar Container -->
+        <!-- Sidebar -->
+        <div id="sidebar-container"></div>
+        <div class="content-wrapper">
+            <div class="page-wrapper">
 
 
-    <div class="page-wrapper">
-        <header class="page-header">
-            <div>
-                <h1>GRN Management</h1>
-                <p>Goods Receipt Note | Inventory Inward Processing</p>
-            </div>
-            <button class="btn-draft-check" onclick="toggleDraftModal(true)">📋 Check Saved Drafts</button>
-        </header>
+                <header class="page-header">
+                    <div>
+                        <h1>Create GRN Management</h1>
+                    </div>
+                </header>
 
-        <div class="dashboard-container" id="mainDashboard">
-            <div class="admin-bar">
-                <div class="toggle-container">
-                    <span class="label" id="typeLabel" style="min-width: 100px;">With PO</span>
-                    <label class="switch">
-                        <input type="checkbox" id="grnToggle" onchange="handleToggle()">
-                        <span class="slider"></span>
-                    </label>
+                <div class="dashboard-container" id="mainDashboard">
+                    <div class="admin-bar">
+                        <div class="toggle-container">
+                            <span class="label" id="typeLabel" style="min-width: 100px;">With PO</span>
+                            <label class="switch">
+                                <input type="checkbox" id="grnToggle" onchange="handleToggle()">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div id="statusIndicator" class="status-badge status-pending">Status: Pending</div>
+                    </div>
+                    <div class="section-header">Master Information</div>
+                    <div class="info-grid">
+                        <div>
+
+                            <div class="info-group">
+                                <span class="label">GRN No.</span>
+                                <input type="text" id="grn_no">
+                            </div>
+
+                            <input type="hidden" id="po_no">
+
+                            <div class="info-group po-field">
+                                <span class="label">Purchase Order</span>
+                                <select id="po_no_select" onchange="handlePOSelection(this)" class="po-field"
+                                    style="width: 100%; padding: 8px;">
+                                    <option value="">Loading POs...</option>
+                                </select>
+                            </div>
+                            <input type="hidden" id="po_no">
+
+                            <div class="info-group po-field">
+                                <span class="label">PO Date</span>
+                                <input type="date" id="po_date" readonly style="background: #eee;">
+                            </div>
+
+                            <div class="info-group">
+                                <span class="label">Supplier ID</span>
+                                <input type="text" id="supplier_id_display" readonly style="background: #eee;">
+                            </div>
+
+                            <div class="field-group">
+                                <label>Supplier Name</label>
+                                <input type="text" id="supplier_name" oninput="searchSupplier(this)" autocomplete="off">
+                                <div id="supplierResults" class="search-results-dropdown">
+
+                                </div>
+
+                                <input type="hidden" id="supplier_id">
+                            </div>
+                        </div>
+                        <div>
+                            <div class="info-group">
+                                <span class="label">Invoice No</span>
+                                <input type="text" id="invoice_no">
+                            </div>
+                            <div class="info-group">
+                                <span class="label">Invoice Date</span>
+                                <input type="date" id="invoice_date">
+                            </div>
+                            <div class="info-group">
+                                <span class="label">Received By</span>
+                                <input type="text" id="received_by" placeholder="Employee Name">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="section-header">Product Details</div>
+                    <div class="table-responsive">
+                        <table class="order-table" id="itemsTable">
+                            <thead>
+                                <tr>
+                                    <th>S.No</th>
+                                    <th>ID</th>
+                                    <th style="width: 250px;">Product Name</th>
+                                    <th>Inv Qty</th>
+                                    <th>Actual Qty</th>
+                                    <th>Batch No.</th>
+                                    <th>Expiry</th>
+                                    <th>Cost/Unit (₹)</th>
+                                    <th>MRP (₹)</th>
+                                    <th>GST %</th>
+                                    <th>Total Amt (₹)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tableBody">
+                                <tr>
+                                    <td class="row-index">1</td>
+                                    <td><input type="text" class="p-id" placeholder="ID"></td>
+                                    <td><input type="text" class="p-name" placeholder="Name"></td>
+                                    <td><input type="number" class="inv-qty" value="0"></td>
+                                    <td><input type="number" class="qty" oninput="calculateRow(this)" value="0"></td>
+                                    <td><input type="text" class="batch" placeholder="Batch"></td>
+                                    <td><input type="date" class="expiry"></td>
+                                    <td><input type="number" class="cost" oninput="calculateRow(this)" value="0"
+                                            step="0.01">
+                                    </td>
+                                    <td><input type="number" class="mrp" value="0" step="0.01"></td>
+                                    <td><input type="number" oninput="calculateRow(this)" class="gst" value="0"></td>
+                                    <td><input type="text" class="row-amount" value="0.00" readonly></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <button class="add-row-btn" onclick="addRow()">+ Add New Product Row</button>
+
+                    <div class="summary-section">
+                        <div class="notes-area">
+                            <span class="label">Notes / Remarks:</span>
+                            <textarea id="remarks" rows="4" style="margin-top:10px;"
+                                placeholder="Add delivery notes..."></textarea>
+                        </div>
+
+                        <div class="total-box">
+                            <div class="total-row">
+                                <span>Subtotal</span>
+                                <span id="subTotalDisplay">₹ 0.00</span>
+                            </div>
+
+                            <div class="total-row">
+                                <span>Total GST</span>
+                                <span id="gstTotalDisplay">₹ 0.00</span>
+                            </div>
+
+                            <!-- ✅ ADDED GRAND TOTAL -->
+                            <div class="total-row grand-total">
+                                <span>Grand Total</span>
+                                <span id="grandTotalDisplay">₹ 0.00</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="footer-actions">
+                        <button class="btn-save" onclick="saveData('Draft')">Save Draft</button>
+                        <button class="btn-action btn-approve" onclick="saveData('approved')">Approve &
+                            Finalize</button>
+                    </div>
                 </div>
-                <div id="statusIndicator" class="status-badge status-pending">Status: Pending</div>
-            </div>
-            
-            <div class="section-header">Master Information</div>
-            <div class="info-grid">
-                <div>
-                    <div class="info-group"><span class="label">GRN No.</span><input type="text" id="grn_no" value="GRN-2024-0001"></div>
-                    <div class="info-group po-field"><span class="label">PO No.</span><input type="text" id="po_no" placeholder="PO Reference"></div>
-                    <div class="info-group po-field"><span class="label">PO Date</span><input type="date" id="po_date"></div>
-                    <div class="info-group"><span class="label">Supplier Name</span><input type="text" id="supplier_name"></div>
-                    <div class="info-group"><span class="label">Supplier ID</span><input type="text" id="supplier_id"></div>
-                </div>
-                <div>
-                    <div class="info-group"><span class="label">Invoice No</span><input type="text" id="invoice_no"></div>
-                    <div class="info-group"><span class="label">Invoice Date</span><input type="date" id="invoice_date"></div>
-                    <div class="info-group"><span class="label">Received By</span><input type="text" id="received_by" placeholder="Employee Name"></div>
-                </div>
-            </div>
 
-            <div class="section-header">Product Details</div>
-            <div class="table-responsive">
-                <table class="order-table" id="itemsTable">
-                    <thead>
-                        <tr>
-                            <th width="40">S.No</th>
-                            <th>Product ID</th>
-                            <th>Product Name</th>
-                            <th>Inv Qty</th>
-                            <th>Actual Qty</th>
-                            <th>Batch No.</th>
-                            <th>Expiry</th>
-                            <th>Cost/Unit (₹)</th>
-                            <th>MRP (₹)</th>
-                            <th>GST %</th>
-                            <th>Total Amt (₹)</th>
-                        </tr>
-                    </thead>
-                    <tbody id="tableBody">
-                        <tr>
-                            <td class="row-index">1</td>
-                            <td><input type="text" class="p-id" placeholder="ID"></td>
-                            <td><input type="text" class="p-name" placeholder="Name"></td>
-                            <td><input type="number" class="inv-qty" value="0"></td>
-                            <td><input type="number" class="qty" oninput="calculateRow(this)" value="0"></td>
-                            <td><input type="text" class="batch" placeholder="Batch"></td>
-                            <td><input type="date" class="expiry"></td>
-                            <td><input type="number" class="cost" oninput="calculateRow(this)" value="0" step="0.01"></td>
-                            <td><input type="number" class="mrp" value="0" step="0.01"></td>
-                            <td><input type="number" oninput="calculateRow(this)" class="gst" value="0"></td>
-                            <td><input type="text" class="row-amount" value="0.00" readonly></td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-            <button class="add-row-btn" onclick="addRow()">+ Add New Product Row</button>
-
-            <div class="summary-section">
-                <div class="notes-area">
-                    <span class="label">Notes / Remarks:</span>
-                    <textarea id="remarks" rows="4" style="margin-top:10px;" placeholder="Add delivery notes..."></textarea>
-                </div>
-                <div class="total-box">
-                    <div class="total-row"><span>Subtotal</span><span id="subTotalDisplay">₹ 0.00</span></div>
-                    <div class="total-row"><span>Total GST</span><span id="gstTotalDisplay">₹ 0.00</span></div>
-                    <div class="total-row grand-total"><span>Grand Total</span><span id="grandTotalDisplay">₹ 0.00</span></div>
-                </div>
-            </div>
-
-            <div class="footer-actions">
-                <button class="btn-save" onclick="saveData('Draft')">Save Draft</button>
-                <button class="btn-approve" onclick="approveAndReset()">Approve & Finalize Stock</button>
-            </div>
-        </div>
-
-        <div class="history-container">
+                <!-- <div class="history-container">
             <div class="history-title">📋 Recently Approved Transactions</div>
             <table class="order-table" style="min-width: 100%;">
                 <thead>
@@ -322,192 +680,547 @@
                     </tr>
                 </thead>
                 <tbody id="historyBody">
-                    </tbody>
+                </tbody>
             </table>
         </div>
-    </div>
+    </div> -->
 
-    <div class="modal-overlay" id="draftsModal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2>Saved GRN Drafts</h2>
-                <span style="cursor:pointer; font-size:24px" onclick="toggleDraftModal(false)">&times;</span>
-            </div>
-            <div class="modal-body">
-                <table class="order-table" style="min-width: 100%;">
-                    <thead>
-                        <tr>
-                            <th>Date</th>
-                            <th>GRN No.</th>
-                            <th>Supplier</th>
-                            <th>Total Amount</th>
-                            <th>Action</th>
-                        </tr>
-                    </thead>
-                    <tbody id="draftsList"></tbody>
-                </table>
+                <div class="modal-overlay" id="draftsModal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h2>Saved GRN Drafts</h2>
+                            <span style="cursor:pointer; font-size:24px"
+                                onclick="toggleDraftModal(false)">&times;</span>
+                        </div>
+                        <div class="modal-body">
+                            <table class="order-table" style="min-width: 100%;">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>GRN No.</th>
+                                        <th>Supplier</th>
+                                        <th>Total Amount</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="draftsList"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
-    </div>
+        <!-- REQUIRED ADMINLTE SCRIPTS -->
 
-    <script>
-        // Load tables on page start
-        window.onload = function() {
-            updateHistoryTable();
-        };
+        <!-- jQuery -->
+        <script src="../plugins/jquery/jquery.min.js"></script>
 
-        function handleToggle() {
-            const isWithoutPO = document.getElementById('grnToggle').checked;
-            document.getElementById('typeLabel').innerText = isWithoutPO ? "Without PO" : "With PO";
-            document.querySelectorAll('.po-field').forEach(f => f.style.display = isWithoutPO ? 'none' : 'grid');
-        }
+        <!-- jQuery UI -->
+        <script src="../plugins/jquery-ui/jquery-ui.min.js"></script>
 
-        function addRow() {
-            const tbody = document.getElementById('tableBody');
-            const newRow = tbody.rows[0].cloneNode(true);
-            newRow.querySelector('.row-index').innerText = tbody.rows.length + 1;
-            newRow.querySelectorAll('input').forEach(i => i.value = i.className === 'row-amount' ? "0.00" : (i.type === "number" ? 0 : ""));
-            tbody.appendChild(newRow);
-        }
+        <script>
+            $.widget.bridge('uibutton', $.ui.button)
+        </script>
 
-        function calculateRow(el) {
-            const row = el.closest('tr');
-            const qty = parseFloat(row.querySelector('.qty').value) || 0;
-            const cost = parseFloat(row.querySelector('.cost').value) || 0;
-            const gst = parseFloat(row.querySelector('.gst').value) || 0;
-            const total = (qty * cost) * (1 + gst / 100);
-            row.querySelector('.row-amount').value = total.toFixed(2);
-            updateTotals();
-        }
+        <!-- Bootstrap 4 -->
+        <script src="../plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
 
-        function updateTotals() {
-            let sub = 0, gst = 0;
-            document.querySelectorAll('#tableBody tr').forEach(r => {
-                const q = parseFloat(r.querySelector('.qty').value) || 0;
-                const c = parseFloat(r.querySelector('.cost').value) || 0;
-                const g = parseFloat(r.querySelector('.gst').value) || 0;
-                sub += (q * c);
-                gst += (q * c * g / 100);
-            });
-            document.getElementById('subTotalDisplay').innerText = "₹ " + sub.toFixed(2);
-            document.getElementById('gstTotalDisplay').innerText = "₹ " + gst.toFixed(2);
-            document.getElementById('grandTotalDisplay').innerText = "₹ " + (sub + gst).toFixed(2);
-        }
+        <!-- overlayScrollbars -->
+        <script src="../plugins/overlayScrollbars/js/jquery.overlayScrollbars.min.js"></script>
 
-        function saveData(status) {
-            const grnData = {
-                id: Date.now(),
-                status: status,
-                grnNo: document.getElementById('grn_no').value,
-                poNo: document.getElementById('po_no').value,
-                supplier: document.getElementById('supplier_name').value,
-                invoice: document.getElementById('invoice_no').value,
-                total: document.getElementById('grandTotalDisplay').innerText,
-                date: new Date().toLocaleDateString()
+        <!-- AdminLTE -->
+        <script src="../dist/js/adminlte.js"></script>
+        <!-- Sidebar Loader -->
+        <script>
+            fetch('asidebar.html')
+                .then(response => response.text())
+                .then(html => {
+                    document.getElementById('sidebar-container').innerHTML = html;
+
+                    if ($.fn.overlayScrollbars) {
+                        $('.sidebar').overlayScrollbars({
+                            className: "os-theme-light",
+                            resize: "none",
+                            scrollbars: { autoHide: "leave" }
+                        });
+                    }
+
+                    $.getScript("../dist/js/adminlte.js", function () {
+                        console.log("AdminLTE reinitialized");
+                    });
+
+                    document.querySelectorAll('.nav-item.has-treeview > a').forEach(item => {
+                        item.addEventListener('click', function (e) {
+                            e.preventDefault();
+                            const parent = item.parentElement;
+                            const isOpen = parent.classList.contains('menu-open');
+
+                            document.querySelectorAll('.nav-item.has-treeview')
+                                .forEach(el => el.classList.remove('menu-open'));
+
+                            if (!isOpen) parent.classList.add('menu-open');
+                        });
+                    });
+                })
+                .catch(error => {
+                    console.error('Error loading sidebar:', error);
+                });
+        </script>
+
+        <script>
+            const BASE_URL = "https://app.pawdli.com";
+            const API = {
+                PRODUCTS: `${BASE_URL}/user/all_storeproducts/`,
+                SUPPLIERS: `${BASE_URL}/user/supplier/list/`,
+                PO_LIST: `${BASE_URL}/user/po/list/`,
+                PO_DETAILS: (id) => `${BASE_URL}/user/po/${id}/`,
+                GRN_LIST: `${BASE_URL}/user/grn/list/`,
+                GRN_CREATE: `${BASE_URL}/user/grn/create/`,
+                GRN_APPROVE: (id) => `${BASE_URL}/user/grn/${id}/approve/`,
             };
-            const storage = JSON.parse(localStorage.getItem('grn_master_storage') || '[]');
-            storage.unshift(grnData); // Add to top
-            localStorage.setItem('grn_master_storage', JSON.stringify(storage));
-            
-            if(status === 'Draft') {
-                alert("Draft Saved Successfully!");
-                toggleDraftModal(false);
-            }
-        }
 
-        function approveAndReset() {
-            if(confirm("Approve this GRN? Stock will be updated and form will reset.")) {
-                saveData('Approved');
-                alert("GRN Approved! Form will now reset.");
-                window.location.reload();
-            }
-        }
-
-        function toggleDraftModal(show) {
-            const modal = document.getElementById('draftsModal');
-            modal.style.display = show ? 'flex' : 'none';
-            if(show) {
-                const storage = JSON.parse(localStorage.getItem('grn_master_storage') || '[]');
-                const drafts = storage.filter(i => i.status === 'Draft');
-                document.getElementById('draftsList').innerHTML = drafts.map(d => `
-                    <tr>
-                        <td>${d.date}</td>
-                        <td>${d.grnNo}</td>
-                        <td>${d.supplier}</td>
-                        <td>${d.total}</td>
-                        <td><button onclick="resumeDraft(${d.id})" style="background:#4ecdc4; border:none; padding:5px 12px; color:white; cursor:pointer; border-radius:3px;">Resume</button></td>
-                    </tr>
-                `).join('') || '<tr><td colspan="5">No Drafts Found</td></tr>';
-            }
-        }
-
-        function resumeDraft(id) {
-            const storage = JSON.parse(localStorage.getItem('grn_master_storage') || '[]');
-            const data = storage.find(i => i.id === id);
-            if(data) {
-                document.getElementById('grn_no').value = data.grnNo;
-                document.getElementById('supplier_name').value = data.supplier;
-                document.getElementById('invoice_no').value = data.invoice;
-                document.getElementById('po_no').value = data.poNo;
-                toggleDraftModal(false);
-            }
-        }
-
-        function updateHistoryTable() {
-            const storage = JSON.parse(localStorage.getItem('grn_master_storage') || '[]');
-            const approved = storage.filter(i => i.status === 'Approved');
-            const tbody = document.getElementById('historyBody');
-            tbody.innerHTML = approved.map(h => `
-                <tr>
-                    <td>${h.date}</td>
-                    <td>${h.grnNo}</td>
-                    <td>${h.supplier}</td>
-                    <td>${h.invoice}</td>
-                    <td><b>${h.total}</b></td>
-                    <td><span class="status-badge status-approved">Approved</span></td>
-                </tr>
-            `).join('') || '<tr><td colspan="6">No approved transactions yet.</td></tr>';
-        }
-    </script>
-    <script src="../plugins/jquery/jquery.min.js"></script>
-<script src="../plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
-<script src="../plugins/overlayScrollbars/js/jquery.overlayScrollbars.min.js"></script>
-<script src="../dist/js/adminlte.js"></script>
-
-<!-- SIDEBAR LOADER SCRIPT -->
-<script>
-fetch('asidebar.html')
-    .then(response => response.text())
-    .then(html => {
-        document.getElementById('sidebar-container').innerHTML = html;
-
-        if ($.fn.overlayScrollbars) {
-            $('.sidebar').overlayScrollbars({
-                className: "os-theme-light",
-                resize: "none",
-                scrollbars: { autoHide: "leave" }
+            const getHeaders = () => ({
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${sessionStorage.getItem("accessToken")}`
             });
-        }
 
-        $.getScript("../dist/js/adminlte.js");
+            let productCatalog = [];
+            let supplierCatalog = [];
 
-        document.querySelectorAll('.nav-item.has-treeview > a').forEach(item => {
-            item.addEventListener('click', function (e) {
-                e.preventDefault();
-                const parent = item.parentElement;
-                const isOpen = parent.classList.contains('menu-open');
+            async function initializePage() {
+                try {
+                    const headers = getHeaders();
+                    const [prodRes, suppRes, grnRes, poRes] = await Promise.all([
+                        fetch(API.PRODUCTS, { headers }),
+                        fetch(API.SUPPLIERS, { headers }),
+                        fetch(API.GRN_LIST, { headers }),
+                        fetch(API.PO_LIST, { headers })
+                    ]);
 
-                document.querySelectorAll('.nav-item.has-treeview')
-                    .forEach(el => el.classList.remove('menu-open'));
+                    if (prodRes.ok) {
+                        const pJson = await prodRes.json();
+                        productCatalog = pJson.results || pJson.data || pJson;
+                    }
 
-                if (!isOpen) parent.classList.add('menu-open');
+                    if (suppRes.ok) {
+                        const sJson = await suppRes.json();
+
+                        console.log("Supplier API Response:", sJson);
+
+                        supplierCatalog = Array.isArray(sJson)
+                            ? sJson
+                            : (sJson.data || sJson.results || []);
+
+                        console.log("Final supplierCatalog:", supplierCatalog);
+                    }
+
+                    // if (suppRes.ok) {
+                    //     const sJson = await suppRes.json();
+                    //     supplierCatalog = sJson.data || sJson.results || sJson;
+                    //     populateSupplierDropdown();
+                    // }
+
+                    if (poRes.ok) {
+                        const poListResponse = await poRes.json();
+                        populatePODropdown(poListResponse.data || []);
+                    }
+                    if (grnRes.ok) {
+                        const grnData = await grnRes.json();
+                        renderHistory(Array.isArray(grnData) ? grnData : (grnData.data || []));
+                    }
+                    clearTable();
+                } catch (err) { console.error("Init Error:", err); }
+            }
+
+            function handleToggle() {
+                const isManual = document.getElementById('grnToggle').checked;
+                const typeLabel = document.getElementById('typeLabel');
+                const poFields = document.querySelectorAll('.po-field');
+                const supplierInput = document.getElementById('supplier_name');
+
+                if (isManual) {
+                    typeLabel.innerText = "Without PO";
+                    poFields.forEach(el => el.style.display = 'none');
+                    supplierInput.readOnly = false;
+                    supplierInput.placeholder = "Search supplier...";
+                } else {
+                    typeLabel.innerText = "With PO";
+                    poFields.forEach(el => el.style.display = 'grid');
+                    supplierInput.readOnly = true;
+                    supplierInput.placeholder = "Auto-filled from PO";
+                }
+                clearTable();
+            }
+
+            function searchSupplier(input) {
+                const val = input.value.toLowerCase();
+                const results = document.getElementById('supplierResults');
+                if (val.length < 2) { results.style.display = 'none'; return; }
+
+
+                const matches = supplierCatalog.filter(s => {
+                    const name = (s.supplier_name || s.name || s.supplier || "").toLowerCase();
+                    return name.includes(val);
+                }).slice(0, 5);
+
+                // const matches = supplierCatalog.filter(s =>
+                //     s.supplier_name.toLowerCase().includes(val)
+                // ).slice(0, 5);
+
+                if (matches.length > 0) {
+                    //         results.innerHTML = matches.map(s => `
+                    //     <div class="search-item" onclick="selectSupplier(${s.supplier_id || s.id}, '${s.supplier_name || s.name}')"
+                    //     ${s.supplier_name || s.name}
+                    //     </div>
+                    // `).join('');
+                    results.innerHTML = matches.map(s => {
+                        const id = s.supplier_id || s.id;
+                        const name = s.supplier_name || s.name;
+
+                        return '<div class="search-item" onclick="selectSupplier(' + id + ', \'' + name + '\')">'
+                            + name +
+                            '</div>';
+                    }).join('');
+                    results.style.display = 'block';
+                }
+            }
+
+            function selectSupplier(id, name) {
+                document.getElementById('supplier_id').value = id;
+                document.getElementById('supplier_name').value = name;
+                document.getElementById('supplierResults').style.display = 'none';
+            }
+
+            // function populateSupplierDropdown() {
+            //     const input = document.getElementById('supplier_name');
+            //     input.addEventListener('input', function () {
+            //         if (!document.getElementById('grnToggle').checked) return;
+            //         const val = this.value.toLowerCase();
+            //         const match = supplierCatalog.find(s => s.supplier_name.toLowerCase().includes(val));
+            //         if (match) document.getElementById('supplier_id').value = match.supplier_id || match.id;
+            //     });
+            // }
+
+            function populatePODropdown(poArray) {
+                const poSelect = document.getElementById('po_no_select');
+                poSelect.innerHTML = '<option value="">-- Select Purchase Order --</option>';
+                poArray.forEach(po => {
+                    const option = document.createElement('option');
+                    option.value = po.po_id || po.id;
+                    option.textContent = `${po.po_number} | ${po.supplier}`;
+                    poSelect.appendChild(option);
+                });
+            }
+
+            async function handlePOSelection(select) {
+                const poId = select.value;
+                if (!poId) return;
+                try {
+                    const res = await fetch(API.PO_DETAILS(poId), { headers: getHeaders() });
+                    const result = await res.json();
+                    const poData = result.data;
+
+                    document.getElementById('po_no').value = poData.po_number || "";
+                    document.getElementById('po_date').value = poData.po_date || "";
+                    document.getElementById('supplier_name').value = poData.supplier || "";
+
+                    const supp = supplierCatalog.find(s => s.supplier_name === poData.supplier);
+                    if (supp) document.getElementById('supplier_id').value = supp.supplier_id || supp.id;
+
+                    const tbody = document.getElementById('tableBody');
+                    tbody.innerHTML = "";
+                    poData.items.forEach((item, index) => {
+                        const productMatch = productCatalog.find(p => p.product_name === item.product);
+                        const mappedItem = {
+                            product_id: productMatch ? (productMatch.storeproduct_id || productMatch.id) : '',
+                            product_name: item.product,
+                            ordered_qty: item.ordered_quantity || 0,
+                            unit_price: item.cost_price || 0,
+                            gst: item.gst || 0,
+                            mrp: productMatch ? productMatch.mrp : 0
+                        };
+                        tbody.insertAdjacentHTML('beforeend', createRowMarkup(index + 1, mappedItem));
+                    });
+                    updateTotals();
+                } catch (err) { console.error(err); }
+            }
+
+            // function searchProductInRow(input) {
+            //     const row = input.closest('tr');
+            //     const results = row.querySelector('.search-results-dropdown');
+            //     const val = input.value.toLowerCase();
+            //     if (val.length < 2) { results.style.display = 'none'; return; }
+
+            //     const matches = productCatalog.filter(p =>
+            //         p.product_name.toLowerCase().includes(val)
+            //     ).slice(0, 5);
+
+            //     if (matches.length > 0) {
+            //         results.innerHTML = matches.map(p => `
+            //         <div class="search-item" onclick="selectProduct(this, ${p.storeproduct_id || p.id}, '${p.product_name}', ${p.cost_price || 0}, ${p.mrp || 0}, ${p.gst_percentage || 0})">
+            //             ${p.product_name}
+            //         </div>
+            //     `).join('');
+            //         results.style.display = 'block';
+            //     }
+            // }
+            function searchProductInRow(input) {
+                const row = input.closest('tr');
+                const results = row.querySelector('.search-results-dropdown');
+                const val = input.value.toLowerCase();
+
+                if (val.length < 2) {
+                    results.style.display = 'none';
+                    return;
+                }
+
+                const selectedProducts = Array.from(document.querySelectorAll('.p-id'))
+                    .map(el => el.value)
+                    .filter(v => v !== "");
+
+                const matches = productCatalog.filter(p => {
+                    const id = (p.storeproduct_id || p.id).toString();
+                    const name = p.product_name.toLowerCase();
+
+                    return name.includes(val) && !selectedProducts.includes(id);
+                }).slice(0, 5);
+
+                if (matches.length > 0) {
+                    results.innerHTML = matches.map(p => `
+            <div class="search-item" onclick="selectProduct(this, ${p.storeproduct_id || p.id}, '${p.product_name}', ${p.cost_price || 0}, ${p.mrp || 0}, ${p.gst_percentage || 0})">
+                ${p.product_name}
+            </div>
+        `).join('');
+
+                    // results.style.display = 'block';
+                    results.style.display = 'block';
+                    results.style.marginTop = '-1px'; // removes border gap
+                } else {
+                    results.innerHTML = `<div class="search-item">No products available</div>`;
+                    // results.style.display = 'block';
+                    results.style.display = 'block';
+                    results.style.marginTop = '-1px'; // removes border gap
+                }
+            }
+
+            function selectProduct(element, id, name, cost, mrp, gst) {
+                const row = element.closest('tr');
+                row.querySelector('.p-id').value = id;
+                row.querySelector('.p-name').value = name;
+                row.querySelector('.cost').value = cost;
+                row.querySelector('.mrp').value = mrp;
+                row.querySelector('.gst').value = gst;
+                row.querySelector('.search-results-dropdown').style.display = 'none';
+                calculateRow(row.querySelector('.qty'));
+            }
+            function addRow() {
+                const tbody = document.getElementById('tableBody');
+                tbody.insertAdjacentHTML('beforeend', createRowMarkup(tbody.rows.length + 1, {}));
+            }
+
+            function clearTable() {
+                document.getElementById('tableBody').innerHTML = "";
+                addRow();
+                updateTotals();
+            }
+
+            function createRowMarkup(index, data) {
+                const isManual = document.getElementById('grnToggle')?.checked;
+
+                return `
+        <tr>
+            <td>${index}</td>
+            <td><input type="text" class="p-id" value="${data.product_id || ''}" readonly style="width:50px; background:#eee;"></td>
+           <td style="position:relative;">
+    <input type="text" class="p-name"
+        oninput="searchProductInRow(this)"
+        placeholder="Search Product..."
+        style="width:100%; border-radius:6px;">
+
+    <div class="search-results-dropdown"></div>
+</td>
+</td>
+            <td><input type="number" class="inv-qty" value="${data.ordered_qty || 0}" style="width:60px;"></td>
+            <td><input type="number" class="qty" value="0" oninput="calculateRow(this)" style="width:60px;"></td>
+            <td><input type="text" class="batch" placeholder="Batch" style="width:80px;"></td>
+            <td><input type="date" class="expiry"></td>
+            <td><input type="number" class="cost" value="${data.unit_price || 0}" oninput="calculateRow(this)" step="0.01" style="width:80px;"></td>
+            <td><input type="number" class="mrp" value="${data.mrp || 0}" style="width:80px;"></td>
+            <td><input type="number" class="gst" value="${data.gst || 0}" oninput="calculateRow(this)" style="width:50px;"></td>
+            <td><input type="text" class="row-amount" value="0.00" readonly style="width:90px; background:#eee;"></td>
+            </tr>`;
+            }
+
+            function calculateRow(el) {
+                const row = el.closest('tr');
+                const qty = parseFloat(row.querySelector('.qty').value) || 0;
+                const cost = parseFloat(row.querySelector('.cost').value) || 0;
+                const gst = parseFloat(row.querySelector('.gst').value) || 0;
+                const total = (qty * cost) * (1 + gst / 100);
+                row.querySelector('.row-amount').value = total.toFixed(2);
+                updateTotals();
+            }
+
+            function updateTotals() {
+                let sub = 0, tax = 0, grand = 0;
+
+                document.querySelectorAll('#tableBody tr').forEach(row => {
+                    const qty = parseFloat(row.querySelector('.qty').value) || 0;
+                    const cost = parseFloat(row.querySelector('.cost').value) || 0;
+                    const gst = parseFloat(row.querySelector('.gst').value) || 0;
+
+                    const rowTaxable = qty * cost;
+                    sub += rowTaxable;
+                    tax += rowTaxable * (gst / 100);
+                    grand += parseFloat(row.querySelector('.row-amount').value) || 0;
+                });
+
+                document.getElementById('subTotalDisplay').innerText = `₹ ${sub.toFixed(2)}`;
+                document.getElementById('gstTotalDisplay').innerText = `₹ ${tax.toFixed(2)}`;
+
+                // ✅ SAFE CHECK (prevents null crash)
+                const grandEl = document.getElementById('grandTotalDisplay');
+                if (grandEl) {
+                    grandEl.innerText = `₹ ${grand.toFixed(2)}`;
+                }
+            }
+
+            async function saveData(finalStatus) {
+                const isManual = document.getElementById('grnToggle').checked;
+                const supplierId = document.getElementById('supplier_id').value;
+                const invNo = document.getElementById('invoice_no').value;
+                const invDate = document.getElementById('invoice_date').value;
+
+                // Validation
+                if (!supplierId) return alert("Please select a supplier first.");
+                if (!invNo || !invDate) return alert("Invoice Number and Date are required.");
+
+                const items = [];
+                const rows = document.querySelectorAll('#tableBody tr');
+
+                rows.forEach(row => {
+                    const pId = row.querySelector('.p-id').value;
+                    if (pId && pId.trim() !== "") {
+                        const qty = parseInt(row.querySelector('.qty').value) || 0;
+                        if (qty > 0) {
+                            items.push({
+                                "store_product": parseInt(pId),
+                                "invoice_quantity": qty,
+                                "actual_stock_quantity": qty,
+                                "cost_per_unit": parseFloat(row.querySelector('.cost').value) || 0,
+                                "gst_percentage": parseFloat(row.querySelector('.gst').value) || 0,
+                                "mrp": parseFloat(row.querySelector('.mrp').value) || 0,
+                                "batch_number": row.querySelector('.batch').value || "NA",
+                                "expiry_date": row.querySelector('.expiry').value || ""
+                            });
+                        }
+                    }
+                });
+
+                if (items.length === 0) return alert("Please add at least one product with a quantity greater than 0.");
+
+                const payload = {
+                    "grn_type": isManual ? "without_po" : "with_po",
+                    "supplier": parseInt(supplierId),
+                    "invoice_no": invNo,
+                    "invoice_date": invDate,
+                    "purchase_order": isManual ? null : (parseInt(document.getElementById('po_no_select').value) || null),
+                    "status": "pending",
+                    "notes": document.getElementById('remarks').value || "",
+                    "items": items // The backend pops this key specifically
+                };
+
+                try {
+                    console.log("Final Payload Check:", payload);
+
+                    const response = await fetch(API.GRN_CREATE, {
+                        method: 'POST',
+                        headers: {
+                            "Content-Type": "application/json",
+                            "Authorization": `Bearer ${sessionStorage.getItem("accessToken")}`,
+                            "Accept": "application/json"
+                        },
+                        body: JSON.stringify(payload)
+                    });
+
+                    const result = await response.json();
+
+                    if (!response.ok) {
+                        console.error("Server 400 Detail:", result);
+                        alert("Save Failed: " + JSON.stringify(result));
+                        return;
+                    }
+
+                    const grnId = result.grn_id || result.id;
+
+                    if (finalStatus === 'approved') {
+                        const appRes = await fetch(API.GRN_APPROVE(grnId), {
+                            method: 'POST',
+                            headers: { "Authorization": `Bearer ${sessionStorage.getItem("accessToken")}` }
+                        });
+                        if (appRes.ok) alert("GRN Created and Stock Updated!");
+                        else alert("GRN Saved, but Stock Update failed.");
+                    } else {
+                        alert("GRN Saved as Pending.");
+                    }
+
+                    location.reload();
+                } catch (err) {
+                    alert("System Error: " + err.message);
+                }
+            }
+
+            function renderHistory(data) {
+                const tbody = document.getElementById('historyBody');
+                if (!tbody) return;
+
+                tbody.innerHTML = data.map(h => `
+        <tr>
+            <td>${new Date(h.created_at).toLocaleDateString()}</td>
+            <td>${h.grn_number}</td>
+            <td>${h.supplier_name || h.supplier || 'N/A'}</td>
+            <td>${h.invoice_no}</td>
+            <td><b>₹ ${h.total_amount || 0}</b></td>
+            <td>
+                <span class="status-badge status-${h.status}">${h.status}</span>
+                ${h.status === 'pending' ? `<button onclick="loadGRNForEdit(${h.grn_id || h.id})" style="margin-left:10px; padding:2px 5px; font-size:10px;">Edit</button>` : ''}
+            </td>
+        </tr>
+    `).join('') || '<tr><td colspan="6">No records found.</td></tr>';
+            }
+
+            // function renderHistory(data) {
+
+            //     const tbody = document.getElementById('historyBody');
+            //     tbody.innerHTML = data.map(h => `
+            //     <tr>
+            //         <td>${new Date(h.created_at).toLocaleDateString()}</td>
+            //         <td>${h.grn_number}</td>
+            //         <td>${h.supplier_name || h.supplier || 'N/A'}</td>
+            //         <td>${h.invoice_no}</td>
+            //         <td><b>₹ ${h.total_amount || 0}</b></td>
+            //         <td>
+            //             <span class="status-badge status-${h.status}">${h.status}</span>
+            //             ${h.status === 'pending' ? `<button onclick="loadGRNForEdit(${h.grn_id || h.id})" style="margin-left:10px; padding:2px 5px; font-size:10px;">Edit</button>` : ''}
+            //         </td>
+            //     </tr>`).join('') || '<tr><td colspan="6">No records found.</td></tr>';
+            // }
+
+            async function loadGRNForEdit(id) {
+                // This would involve fetching single GRN and populating fields
+                // Since the requirement says "Before approval user should be able to update"
+                alert("Loading GRN #" + id + " for editing. (Feature can be implemented using API.GET_GRN)");
+            }
+            document.addEventListener('click', function (e) {
+                document.querySelectorAll('.search-results-dropdown').forEach(drop => {
+                    if (!drop.contains(e.target) && !e.target.classList.contains('p-name')) {
+                        drop.style.display = 'none';
+                    }
+                });
             });
-        });
-    })
-    .catch(error => {
-        console.error('Error loading sidebar:', error);
-    });
-</script>
-</div>
+
+            window.onload = initializePage;
+        </script>
 </body>
+
 </html>

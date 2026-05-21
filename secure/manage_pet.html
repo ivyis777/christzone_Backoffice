@@ -396,7 +396,11 @@
   
       async function populateCategories() {
         try {
-          const res = await fetch('https://app.pawdli.com/user/AllCategoriesList/');
+          const token = sessionStorage.getItem("accessToken");
+          const res = await fetch('https://app.pawdli.com/user/AllCategoriesList/',{
+          method:'GET',
+          headers:{ 'Authorization': `Bearer ${token}` }
+          });
           const result = await res.json();
           const categories = result.data;
           categoryDropdown.innerHTML = '<option value="">Select Category</option>';
