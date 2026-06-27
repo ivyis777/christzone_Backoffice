@@ -411,7 +411,7 @@
 			if (!categoryId) return;
 
 			try {
-				const response = await fetch(`https://app.pawdli.com/user/storesubcategories/${categoryId}/`, {
+				const response = await fetch(`https://app.pawdli.com/user/storesubcategories/${categoryId}`, {
 					method: 'GET',
 					headers: {
 						'Authorization': `Bearer ${token}`,
