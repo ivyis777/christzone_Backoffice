@@ -59,15 +59,6 @@
             /* ✅ FIX */
         }
 
-        /* .dashboard-container {
-            width: 100%;
-            background: #f2a623;
-            border-radius: 8px;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
-            overflow: hidden;
-            margin-bottom: 30px;
-        } */
-
         /* TOP BAR */
 
         .admin-bar {
@@ -206,12 +197,6 @@
             padding: 0 20px;
         }
 
-        /* .table-responsive {
-            width: 100%;
-            overflow-x: auto;
-            padding: 0 20px;
-        } */
-
         .order-table {
             width: 100%;
             border-collapse: collapse;
@@ -260,6 +245,7 @@
         /* SEARCH DROPDOWN */
 
         .search-results-dropdown {
+            display: none; /* ✅ FIX: hidden until there are matches to show */
             position: absolute;
             top: 100%;
             left: 0;
@@ -275,16 +261,6 @@
 
             box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
         }
-
-        /* .search-results-dropdown {
-            position: absolute;
-            background: white;
-            border: 1px solid #ccc;
-            width: 100%;
-            max-height: 200px;
-            overflow-y: auto;
-            z-index: 1000;
-        } */
 
         .search-results-dropdown div {
             padding: 8px;
@@ -363,7 +339,6 @@
                 </ul>
             </nav>
             <!-- /.navbar -->
-            <!-- /.navbar -->
             <!-- Main Sidebar Container -->
             <!-- Sidebar -->
             <div id="sidebar-container"></div>
@@ -375,11 +350,6 @@
 
                             <!-- Top Bar -->
                             <div class="admin-bar">
-
-
-
-
-
                             </div>
 
 
@@ -401,15 +371,6 @@
 
                                         <input type="text" id="po_no_select" readonly>
                                     </div>
-
-                                    <!-- <div class="info-group po-field">
-                                        <span class="label">Purchase Order</span>
-
-                                        <select id="po_no_select" onchange="handlePOSelection(this)">
-                                            <option value="">Select PO</option>
-                                        </select>
-                                    </div> -->
-
 
                                     <div class="info-group po-field">
                                         <span class="label">PO Date</span>
@@ -499,8 +460,10 @@
                                                 <input type="text" class="p-id" placeholder="ID">
                                             </td>
 
-                                            <td>
-                                                <input type="text" class="p-name" placeholder="Product Name">
+                                            <td style="position:relative;">
+                                                <input type="text" class="p-name" placeholder="Product Name"
+                                                    oninput="searchProductInRow(this)" autocomplete="off">
+                                                <div class="search-results-dropdown"></div>
                                             </td>
 
                                             <td>
@@ -691,9 +654,12 @@
 
         <script>
 
+            const BASE_URL = "https://app.pawdli.com/user";
+
             let grnData = []
             let editingGRN = null
-            let productCatalog = [];   // 🔥 ADD HERE
+            let productCatalog = [];
+            let supplierCatalog = [];   // ✅ FIX: was referenced by searchSupplier but never declared/loaded
 
             function calculateRow(el) {
 
@@ -749,7 +715,7 @@
 
                     const token = sessionStorage.getItem("accessToken")
 
-                    const response = await fetch("https://app.pawdli.com/user/grn/list/", {
+                    const response = await fetch(`${BASE_URL}/grn/list/`, {
                         method: "GET",
                         headers: {
                             "Authorization": "Bearer " + token
@@ -758,7 +724,7 @@
 
                     const result = await response.json()
 
-                    grnData = result
+                    grnData = result.data || result.results || result
 
                     renderTable(grnData)
 
@@ -782,16 +748,6 @@
                     const supplier = grn.supplier_details
                         ? grn.supplier_details.supplier_name
                         : "-"
-
-                    // let total = 0
-
-                    // if (grn.items) {
-
-                    //     grn.items.forEach(item => {
-                    //         total += parseFloat(item.cost_per_unit || 0)
-                    //     })
-
-                    // }
 
                     let total = 0
 
@@ -866,12 +822,7 @@ Edit
                 document.getElementById("po_no_select").value =
                     grn.po_details?.po_number || grn.purchase_order || "";
 
-                // document.getElementById("po_no_select").value =
-                //     grn.po_details ? grn.po_details.po_number : "";
-
-
                 // PO Date
-                console.log(grn);
                 document.getElementById("po_date").value = grn.po_details?.po_date || "";
 
                 // Received By
@@ -905,17 +856,17 @@ Edit
 
 <td><input class="inv-qty" value="${item.invoice_quantity || 0}"></td>
 
-<td><input class="qty" value="${item.actual_stock_quantity || 0}"></td>
+<td><input class="qty" value="${item.actual_stock_quantity || 0}" oninput="calculateRow(this)"></td>
 
 <td><input class="batch" value="${item.batch_number || ''}"></td>
 
 <td><input type="date" class="expiry" value="${item.expiry_date || ''}"></td>
 
-<td><input class="cost" value="${item.cost_per_unit || 0}"></td>
+<td><input class="cost" value="${item.cost_per_unit || 0}" oninput="calculateRow(this)"></td>
 
 <td><input class="mrp" value="${item.mrp || 0}"></td>
 
-<td><input class="gst" value="${item.gst_percentage || 0}"></td>
+<td><input class="gst" value="${item.gst_percentage || 0}" oninput="calculateRow(this)"></td>
 
 <td><input class="row-amount" value="0.00" readonly></td>
 
@@ -973,159 +924,79 @@ Edit
 
 
             // UPDATE GRN
-            // async function updateGRN() {
-
-            //     if (!editingGRN) {
-            //         alert("Please select GRN to edit")
-            //         return
-            //     }
-
-            //     const token = sessionStorage.getItem("accessToken")
-
-            //     const items = [];
-
-            //     document.querySelectorAll("#tableBody tr").forEach(row => {
-
-            //         const productId = row.querySelector(".p-id").value;
-            //         const qty = parseInt(row.querySelector(".qty").value) || 0;
-
-            //         if (productId && qty > 0) {
-            //             items.push({
-            //                 store_product: parseInt(productId),
-            //                 invoice_quantity: qty,
-            //                 actual_stock_quantity: qty,
-            //                 cost_per_unit: parseFloat(row.querySelector(".cost").value) || 0,
-            //                 gst_percentage: parseFloat(row.querySelector(".gst").value) || 0,
-            //                 mrp: parseFloat(row.querySelector(".mrp").value) || 0,
-            //                 batch_number: row.querySelector(".batch").value || "NA",
-            //                 expiry_date: row.querySelector(".expiry").value || ""
-            //             });
-            //         }
-            //     });
-
-            //     // const payload = {
-
-            //     //     grn_number: document.getElementById("grn_no").value,
-            //     //     invoice_no: document.getElementById("invoice_no").value,
-            //     //     invoice_date: document.getElementById("invoice_date").value,
-            //     //     po_number: document.getElementById("po_no_select").value,
-            //     //     po_date: document.getElementById("po_date").value,
-            //     //     received_by: document.getElementById("received_by").value,
-
-            //     //     status: "approved"
-
-
-            //     // }
-
-            //     try {
-
-            //         const response = await fetch(
-            //             `https://app.pawdli.com/user/grn/${editingGRN}/update/`,
-            //             {
-            //                 method: "PUT",
-            //                 headers: {
-            //                     "Authorization": "Bearer " + token,
-            //                     "Content-Type": "application/json"
-            //                 },
-            //                 body: JSON.stringify(payload)
-            //             }
-            //         )
-
-            //         if (!response.ok) {
-
-            //             const text = await response.text()
-
-            //             alert("Update failed : " + text)
-
-            //             return
-
-            //         }
-
-            //         alert("GRN Updated Successfully")
-
-            //         loadGRNList()
-
-            //     }
-            //     catch (error) {
-
-            //         console.error(error)
-
-            //     }
-
-            // }
-
             async function updateGRN() {
 
-    if (!editingGRN) {
-        alert("Please select GRN to edit");
-        return;
-    }
+                if (!editingGRN) {
+                    alert("Please select GRN to edit");
+                    return;
+                }
 
-    const token = sessionStorage.getItem("accessToken");
+                const token = sessionStorage.getItem("accessToken");
 
-    // ✅ STEP 1: collect items
-    const items = [];
+                // STEP 1: collect items
+                const items = [];
 
-    document.querySelectorAll("#tableBody tr").forEach(row => {
+                document.querySelectorAll("#tableBody tr").forEach(row => {
 
-        const productId = row.querySelector(".p-id").value;
-        const qty = parseInt(row.querySelector(".qty").value) || 0;
+                    const productId = row.querySelector(".p-id").value;
+                    const qty = parseInt(row.querySelector(".qty").value) || 0;
 
-        if (productId && qty > 0) {
-            items.push({
-                store_product: parseInt(productId),
-                invoice_quantity: qty,
-                actual_stock_quantity: qty,
-                cost_per_unit: parseFloat(row.querySelector(".cost").value) || 0,
-                gst_percentage: parseFloat(row.querySelector(".gst").value) || 0,
-                mrp: parseFloat(row.querySelector(".mrp").value) || 0,
-                batch_number: row.querySelector(".batch").value || "NA",
-                expiry_date: row.querySelector(".expiry").value || ""
-            });
-        }
-    });
+                    if (productId && qty > 0) {
+                        items.push({
+                            store_product: parseInt(productId),
+                            invoice_quantity: qty,
+                            actual_stock_quantity: qty,
+                            cost_per_unit: parseFloat(row.querySelector(".cost").value) || 0,
+                            gst_percentage: parseFloat(row.querySelector(".gst").value) || 0,
+                            mrp: parseFloat(row.querySelector(".mrp").value) || 0,
+                            batch_number: row.querySelector(".batch").value || "NA",
+                            expiry_date: row.querySelector(".expiry").value || ""
+                        });
+                    }
+                });
 
-    // ✅ STEP 2: CREATE PAYLOAD (🔥 THIS WAS MISSING / WRONG PLACE)
-    const payload = {
-        grn_number: document.getElementById("grn_no").value,
-        invoice_no: document.getElementById("invoice_no").value,
-        invoice_date: document.getElementById("invoice_date").value,
-        po_number: document.getElementById("po_no_select").value,
-        po_date: document.getElementById("po_date").value,
-        received_by: document.getElementById("received_by").value,
+                // STEP 2: build payload
+                const payload = {
+                    grn_number: document.getElementById("grn_no").value,
+                    invoice_no: document.getElementById("invoice_no").value,
+                    invoice_date: document.getElementById("invoice_date").value,
+                    supplier: parseInt(document.getElementById("supplier_id").value) || null,
+                    po_number: document.getElementById("po_no_select").value,
+                    po_date: document.getElementById("po_date").value,
+                    received_by: document.getElementById("received_by").value,
 
-        status: "approved",
-        items: items
-    };
+                    status: "approved",
+                    items: items
+                };
 
-    console.log("FINAL PAYLOAD:", payload); // ✅ debug
+                console.log("FINAL PAYLOAD:", payload);
 
-    try {
-        const response = await fetch(
-            `https://app.pawdli.com/user/grn/${editingGRN}/update/`,
-            {
-                method: "PUT",
-                headers: {
-                    "Authorization": "Bearer " + token,
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify(payload)
+                try {
+                    const response = await fetch(
+                        `${BASE_URL}/grn/${editingGRN}/update/`,
+                        {
+                            method: "PUT",
+                            headers: {
+                                "Authorization": "Bearer " + token,
+                                "Content-Type": "application/json"
+                            },
+                            body: JSON.stringify(payload)
+                        }
+                    );
+
+                    if (!response.ok) {
+                        const text = await response.text();
+                        alert("Update failed: " + text);
+                        return;
+                    }
+
+                    alert("GRN Updated Successfully");
+                    loadGRNList();
+
+                } catch (error) {
+                    console.error(error);
+                }
             }
-        );
-
-        if (!response.ok) {
-            const text = await response.text();
-            alert("Update failed: " + text);
-            return;
-        }
-
-        alert("GRN Updated Successfully");
-        loadGRNList();
-
-    } catch (error) {
-        console.error(error);
-    }
-}
 
 
             // SEARCH
@@ -1185,17 +1056,86 @@ Edit
 
                 loadGRNList()
                 loadProducts();
+                loadSuppliers();   // ✅ FIX: was never called, supplierCatalog stayed empty
 
             })
+
             async function loadProducts() {
                 const token = sessionStorage.getItem("accessToken");
 
-                const res = await fetch("https://app.pawdli.com/user/all_storeproducts/", {
-                    headers: { Authorization: "Bearer " + token }
-                });
+                try {
+                    const res = await fetch(`${BASE_URL}/all_storeproducts/`, {
+                        headers: { Authorization: "Bearer " + token }
+                    });
 
-                const data = await res.json();
-                productCatalog = data.results || data.data || data;
+                    if (!res.ok) {
+                        console.error("Failed to load products:", res.status);
+                        return;
+                    }
+
+                    const data = await res.json();
+                    productCatalog = data.results || data.data || data;
+                    console.log("Product Catalog Loaded:", productCatalog.length, "items");
+                } catch (error) {
+                    console.error("Product load error:", error);
+                }
+            }
+
+            // ✅ FIX: this whole function was missing even though "Supplier Name" input calls it
+            async function loadSuppliers() {
+                const token = sessionStorage.getItem("accessToken");
+
+                try {
+                    const res = await fetch(`${BASE_URL}/supplier/list/`, {
+                        headers: { Authorization: "Bearer " + token }
+                    });
+
+                    if (!res.ok) {
+                        console.error("Failed to load suppliers:", res.status);
+                        return;
+                    }
+
+                    const data = await res.json();
+                    supplierCatalog = Array.isArray(data) ? data : (data.data || data.results || []);
+                    console.log("Supplier Catalog Loaded:", supplierCatalog.length, "items");
+                } catch (error) {
+                    console.error("Supplier load error:", error);
+                }
+            }
+
+            // ✅ FIX: was referenced in HTML (oninput="searchSupplier(this)") but never defined
+            function searchSupplier(input) {
+                const val = input.value.toLowerCase();
+                const results = document.getElementById("supplierResults");
+
+                if (val.length < 2) {
+                    results.style.display = "none";
+                    return;
+                }
+
+                const matches = supplierCatalog.filter(s => {
+                    const name = (s.supplier_name || s.name || "").toLowerCase();
+                    return name.includes(val);
+                }).slice(0, 5);
+
+                if (matches.length === 0) {
+                    results.innerHTML = `<div>No suppliers found</div>`;
+                } else {
+                    results.innerHTML = matches.map(s => {
+                        const id = s.supplier_id || s.id;
+                        const name = s.supplier_name || s.name;
+                        return `<div onclick="selectSupplier(${id}, '${name}')">${name}</div>`;
+                    }).join('');
+                }
+
+                results.style.display = "block";
+            }
+
+            // ✅ FIX: was referenced but never defined
+            function selectSupplier(id, name) {
+                document.getElementById("supplier_id").value = id;
+                document.getElementById("supplier_name").value = name;
+                document.getElementById("supplierResults").style.display = "none";
             }
 
             function searchProductInRow(input) {
@@ -1245,8 +1185,16 @@ Edit
                 calculateRow(row.querySelector('.qty'));
             }
 
-
-
+            // Close dropdowns when clicking outside
+            document.addEventListener('click', function (e) {
+                document.querySelectorAll('.search-results-dropdown').forEach(drop => {
+                    if (!drop.contains(e.target) &&
+                        !e.target.classList.contains('p-name') &&
+                        e.target.id !== 'supplier_name') {
+                        drop.style.display = 'none';
+                    }
+                });
+            });
 
         </script>
         </div>

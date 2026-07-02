@@ -27,6 +27,8 @@
 	<link rel="stylesheet" href="../plugins/summernote/summernote-bs4.css">
 	<!-- Google Font: Source Sans Pro -->
 	<link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700" rel="stylesheet">
+    
+    <link rel="icon" href="data:,">
     <style>
         :root {
             --primary-orange: #7a5648;
@@ -458,7 +460,7 @@
                             <option value="">Loading POs...</option>
                         </select>
                     </div>
-                    <input type="hidden" id="po_no">
+                    
 
                     <div class="info-group po-field">
                         <span class="label">PO Date</span>
@@ -467,7 +469,7 @@
 
                     <div class="info-group">
                         <span class="label">Supplier ID</span>
-                        <input type="text" id="supplier_id" readonly style="background: #eee;">
+                        <input type="text" id="supplier_display_id" readonly ="background: #eee;">
                     </div>
 
                     <div class="field-group">
@@ -561,25 +563,7 @@
             </div>
         </div>
 
-        <!-- <div class="history-container">
-            <div class="history-title">📋 Recently Approved Transactions</div>
-            <table class="order-table" style="min-width: 100%;">
-                <thead>
-                    <tr>
-                        <th>Date</th>
-                        <th>GRN No.</th>
-                        <th>Supplier</th>
-                        <th>Invoice No</th>
-                        <th>Grand Total</th>
-                        <th>Status</th>
-                    </tr>
-                </thead>
-                <tbody id="historyBody">
-                </tbody>
-            </table>
-        </div>
-    </div> -->
-
+       
     <div class="modal-overlay" id="draftsModal">
         <div class="modal-content">
             <div class="modal-header">
@@ -660,362 +644,287 @@ fetch('asidebar.html')
     console.error('Error loading sidebar:', error);
 });
 </script>
+<script>
+const BASE_URL = "https://app.pawdli.com/user";
+const API = {
+    PRODUCTS: `${BASE_URL}all_storeproducts/`,
+    SUPPLIERS: `${BASE_URL}supplier/list/`,
+    PO_LIST: `${BASE_URL}po/list/`,
+    PO_DETAILS: (id) => `${BASE_URL}po/${id}/`,
+    GRN_LIST: `${BASE_URL}grn/list/`,
+    GRN_CREATE: `${BASE_URL}grn/create/`,
+    GRN_APPROVE: (id) => `${BASE_URL}grn/${id}/approve/`,
+};
 
-    <script>
-        const BASE_URL = "https://app.pawdli.com/user";
-        const API = {
-            PRODUCTS: `${BASE_URL}/user/all_storeproducts/`,
-            SUPPLIERS: `${BASE_URL}/user/supplier/list/`,
-            PO_LIST: `${BASE_URL}/user/po/list/`,
-            PO_DETAILS: (id) => `${BASE_URL}/user/po/${id}/`,
-            GRN_LIST: `${BASE_URL}/user/grn/list/`,
-            GRN_CREATE: `${BASE_URL}/user/grn/create/`,
-            GRN_APPROVE: (id) => `${BASE_URL}/user/grn/${id}/approve/`,
-        };
+const getHeaders = () => ({
+    "Content-Type": "application/json",
+    "Authorization": `Bearer ${sessionStorage.getItem("accessToken")}`,
+    "Accept": "application/json"
+});
 
-        const getHeaders = () => ({
-            "Content-Type": "application/json",
-            "Authorization": `Bearer ${sessionStorage.getItem("accessToken")}`
-        });
+let productCatalog = [];
+let supplierCatalog = [];
 
-        let productCatalog = [];
-        let supplierCatalog = [];
+async function initializePage() {
+    try {
+        console.log("API Routes:", API);
 
-        async function initializePage() {
-            try {
-                const headers = getHeaders();
-                const [prodRes, suppRes, grnRes, poRes] = await Promise.all([
-                    fetch(API.PRODUCTS, { headers }),
-                    fetch(API.SUPPLIERS, { headers }),
-                    fetch(API.GRN_LIST, { headers }),
-                    fetch(API.PO_LIST, { headers })
-                ]);
+        const [prodRes, suppRes, grnRes, poRes] = await Promise.all([
+            fetch(API.PRODUCTS, { headers: getHeaders() }),
+            fetch(API.SUPPLIERS, { headers: getHeaders() }),
+            fetch(API.GRN_LIST, { headers: getHeaders() }),
+            fetch(API.PO_LIST, { headers: getHeaders() })
+        ]);
 
-                if (prodRes.ok) {
-                    const pJson = await prodRes.json();
-                    productCatalog = pJson.results || pJson.data || pJson;
-                }
-                if (suppRes.ok) {
-                    const sJson = await suppRes.json();
-                    supplierCatalog = sJson.data || sJson.results || sJson;
-                    populateSupplierDropdown();
-                }
-                if (poRes.ok) {
-                    const poListResponse = await poRes.json();
-                    populatePODropdown(poListResponse.data || []);
-                }
-                if (grnRes.ok) {
-                    const grnData = await grnRes.json();
-                    renderHistory(Array.isArray(grnData) ? grnData : (grnData.data || []));
-                }
-                clearTable();
-            } catch (err) { console.error("Init Error:", err); }
+        if (prodRes.ok) {
+            const data = await prodRes.json();
+            productCatalog = data.results || data.data || data;
         }
 
-        function handleToggle() {
-            const isManual = document.getElementById('grnToggle').checked;
-            const typeLabel = document.getElementById('typeLabel');
-            const poFields = document.querySelectorAll('.po-field');
-            const supplierInput = document.getElementById('supplier_name');
-
-            if (isManual) {
-                typeLabel.innerText = "Without PO";
-                poFields.forEach(el => el.style.display = 'none');
-                supplierInput.readOnly = false;
-                supplierInput.placeholder = "Search supplier...";
-            } else {
-                typeLabel.innerText = "With PO";
-                poFields.forEach(el => el.style.display = 'grid');
-                supplierInput.readOnly = true;
-                supplierInput.placeholder = "Auto-filled from PO";
-            }
-            clearTable();
+        if (suppRes.ok) {
+            const data = await suppRes.json();
+            supplierCatalog = data.results || data.data || data;
         }
 
-        function searchSupplier(input) {
-            const val = input.value.toLowerCase();
-            const results = document.getElementById('supplierResults');
-            if (val.length < 2) { results.style.display = 'none'; return; }
-
-            const matches = supplierCatalog.filter(s =>
-                s.supplier_name.toLowerCase().includes(val)
-            ).slice(0, 5);
-
-            if (matches.length > 0) {
-                results.innerHTML = matches.map(s => `
-                <div class="search-item" onclick="selectSupplier(${s.supplier_id || s.id}, '${s.supplier_name}')">
-                    ${s.supplier_name}
-                </div>
-            `).join('');
-                results.style.display = 'block';
-            }
+        if (poRes.ok) {
+            const data = await poRes.json();
+            populatePODropdown(data.data || data.results || data);
         }
 
-        function selectSupplier(id, name) {
-            document.getElementById('supplier_id').value = id;
-            document.getElementById('supplier_name').value = name;
-            document.getElementById('supplierResults').style.display = 'none';
-        }
+        clearTable();
 
-        function populateSupplierDropdown() {
-            const input = document.getElementById('supplier_name');
-            input.addEventListener('input', function () {
-                if (!document.getElementById('grnToggle').checked) return;
-                const val = this.value.toLowerCase();
-                const match = supplierCatalog.find(s => s.supplier_name.toLowerCase().includes(val));
-                if (match) document.getElementById('supplier_id').value = match.supplier_id || match.id;
-            });
-        }
-
-        function populatePODropdown(poArray) {
-            const poSelect = document.getElementById('po_no_select');
-            poSelect.innerHTML = '<option value="">-- Select Purchase Order --</option>';
-            poArray.forEach(po => {
-                const option = document.createElement('option');
-                option.value = po.po_id || po.id;
-                option.textContent = `${po.po_number} | ${po.supplier}`;
-                poSelect.appendChild(option);
-            });
-        }
-
-        async function handlePOSelection(select) {
-            const poId = select.value;
-            if (!poId) return;
-            try {
-                const res = await fetch(API.PO_DETAILS(poId), { headers: getHeaders() });
-                const result = await res.json();
-                const poData = result.data;
-
-                document.getElementById('po_no').value = poData.po_number || "";
-                document.getElementById('po_date').value = poData.po_date || "";
-                document.getElementById('supplier_name').value = poData.supplier || "";
-
-                const supp = supplierCatalog.find(s => s.supplier_name === poData.supplier);
-                if (supp) document.getElementById('supplier_id').value = supp.supplier_id || supp.id;
-
-                const tbody = document.getElementById('tableBody');
-                tbody.innerHTML = "";
-                poData.items.forEach((item, index) => {
-                    const productMatch = productCatalog.find(p => p.product_name === item.product);
-                    const mappedItem = {
-                        product_id: productMatch ? (productMatch.storeproduct_id || productMatch.id) : '',
-                        product_name: item.product,
-                        ordered_qty: item.ordered_quantity || 0,
-                        unit_price: item.cost_price || 0,
-                        gst: item.gst || 0,
-                        mrp: productMatch ? productMatch.mrp : 0
-                    };
-                    tbody.insertAdjacentHTML('beforeend', createRowMarkup(index + 1, mappedItem));
-                });
-                updateTotals();
-            } catch (err) { console.error(err); }
-        }
-
-        function searchProductInRow(input) {
-            const row = input.closest('tr');
-            const results = row.querySelector('.search-results-dropdown');
-            const val = input.value.toLowerCase();
-            if (val.length < 2) { results.style.display = 'none'; return; }
-
-            const matches = productCatalog.filter(p =>
-                p.product_name.toLowerCase().includes(val)
-            ).slice(0, 5);
-
-            if (matches.length > 0) {
-                results.innerHTML = matches.map(p => `
-                <div class="search-item" onclick="selectProduct(this, ${p.storeproduct_id || p.id}, '${p.product_name}', ${p.cost_price || 0}, ${p.mrp || 0}, ${p.gst_percentage || 0})">
-                    ${p.product_name}
-                </div>
-            `).join('');
-                results.style.display = 'block';
-            }
-        }
-
-        function selectProduct(element, id, name, cost, mrp, gst) {
-            const row = element.closest('tr');
-            row.querySelector('.p-id').value = id;
-            row.querySelector('.p-name').value = name;
-            row.querySelector('.cost').value = cost;
-            row.querySelector('.mrp').value = mrp;
-            row.querySelector('.gst').value = gst;
-            row.querySelector('.search-results-dropdown').style.display = 'none';
-            calculateRow(row.querySelector('.qty'));
-        }
-        function addRow() {
-            const tbody = document.getElementById('tableBody');
-            tbody.insertAdjacentHTML('beforeend', createRowMarkup(tbody.rows.length + 1, {}));
-        }
-
-        function clearTable() {
-            document.getElementById('tableBody').innerHTML = "";
-            addRow();
-            updateTotals();
-        }
-
-        function createRowMarkup(index, data) {
-    const isManual = document.getElementById('grnToggle')?.checked;
-    
-    return `
-        <tr>
-            <td>${index}</td>
-            <td><input type="text" class="p-id" value="${data.product_id || ''}" readonly style="width:50px; background:#eee;"></td>
-            <td>
-                <input type="text" class="p-name" value="${data.product_name || ''}" oninput="searchProductInRow(this)" placeholder="Search Product...">
-                <div class="search-results-dropdown"></div>
-            </td>
-            <td><input type="number" class="inv-qty" value="${data.ordered_qty || 0}" style="width:60px;"></td>
-            <td><input type="number" class="qty" value="0" oninput="calculateRow(this)" style="width:60px;"></td>
-            <td><input type="text" class="batch" placeholder="Batch" style="width:80px;"></td>
-            <td><input type="date" class="expiry"></td>
-            <td><input type="number" class="cost" value="${data.unit_price || 0}" oninput="calculateRow(this)" step="0.01" style="width:80px;"></td>
-            <td><input type="number" class="mrp" value="${data.mrp || 0}" style="width:80px;"></td>
-            <td><input type="number" class="gst" value="${data.gst || 0}" oninput="calculateRow(this)" style="width:50px;"></td>
-            <td><input type="text" class="row-amount" value="0.00" readonly style="width:90px; background:#eee;"></td>
-            </tr>`;
-}
-
-        function calculateRow(el) {
-            const row = el.closest('tr');
-            const qty = parseFloat(row.querySelector('.qty').value) || 0;
-            const cost = parseFloat(row.querySelector('.cost').value) || 0;
-            const gst = parseFloat(row.querySelector('.gst').value) || 0;
-            const total = (qty * cost) * (1 + gst / 100);
-            row.querySelector('.row-amount').value = total.toFixed(2);
-            updateTotals();
-        }
-
-        function updateTotals() {
-    let sub = 0, tax = 0, grand = 0;
-
-    document.querySelectorAll('#tableBody tr').forEach(row => {
-        const qty = parseFloat(row.querySelector('.qty').value) || 0;
-        const cost = parseFloat(row.querySelector('.cost').value) || 0;
-        const gst = parseFloat(row.querySelector('.gst').value) || 0;
-
-        const rowTaxable = qty * cost;
-        sub += rowTaxable;
-        tax += rowTaxable * (gst / 100);
-        grand += parseFloat(row.querySelector('.row-amount').value) || 0;
-    });
-
-    document.getElementById('subTotalDisplay').innerText = `₹ ${sub.toFixed(2)}`;
-    document.getElementById('gstTotalDisplay').innerText = `₹ ${tax.toFixed(2)}`;
-
-    // ✅ SAFE CHECK (prevents null crash)
-    const grandEl = document.getElementById('grandTotalDisplay');
-    if (grandEl) {
-        grandEl.innerText = `₹ ${grand.toFixed(2)}`;
+    } catch (error) {
+        console.error("Initialization failed:", error);
     }
 }
 
-        async function saveData(finalStatus) {
-    const isManual = document.getElementById('grnToggle').checked;
-    const supplierId = document.getElementById('supplier_id').value;
-    const invNo = document.getElementById('invoice_no').value;
-    const invDate = document.getElementById('invoice_date').value;
+function handleToggle() {
+    const isWithoutPO = document.getElementById("grnToggle").checked;
+    const poFields = document.querySelectorAll(".po-field");
+    const label = document.getElementById("typeLabel");
 
-    // Validation
-    if (!supplierId) return alert("Please select a supplier first.");
-    if (!invNo || !invDate) return alert("Invoice Number and Date are required.");
+    if (isWithoutPO) {
+        label.innerText = "Without PO";
+        poFields.forEach(field => field.style.display = "none");
+    } else {
+        label.innerText = "With PO";
+        poFields.forEach(field => field.style.display = "grid");
+    }
 
-    const items = [];
-    const rows = document.querySelectorAll('#tableBody tr');
-    
-    rows.forEach(row => {
-        const pId = row.querySelector('.p-id').value;
-        if (pId && pId.trim() !== "") {
-            const qty = parseInt(row.querySelector('.qty').value) || 0;
-            if (qty > 0) {
-                items.push({
-                    "store_product": parseInt(pId),
-                    "invoice_quantity": qty,
-                    "actual_stock_quantity": qty,
-                    "cost_per_unit": parseFloat(row.querySelector('.cost').value) || 0,
-                    "gst_percentage": parseFloat(row.querySelector('.gst').value) || 0,
-                    "mrp": parseFloat(row.querySelector('.mrp').value) || 0,
-                    "batch_number": row.querySelector('.batch').value || "NA",
-                    "expiry_date": row.querySelector('.expiry').value || ""
-                });
-            }
+    clearTable();
+}
+
+function populatePODropdown(poArray) {
+    const poSelect = document.getElementById("po_no_select");
+
+    poSelect.innerHTML = `<option value="">Select Purchase Order</option>`;
+
+    poArray.forEach(po => {
+        poSelect.innerHTML += `
+            <option value="${po.po_id}">
+                ${po.po_number}
+            </option>
+        `;
+    });
+}
+
+async function handlePOSelection(select) {
+    const poId = select.value;
+    if (!poId) return;
+
+    try {
+        const res = await fetch(API.PO_DETAILS(poId), {
+            headers: getHeaders()
+        });
+
+        const result = await res.json();
+        const poData = result.data;
+
+        document.getElementById("po_date").value = poData.po_date;
+        document.getElementById("supplier_name").value = poData.supplier_name;
+        document.getElementById("supplier_id").value = poData.supplier;
+
+        const tbody = document.getElementById("tableBody");
+        tbody.innerHTML = "";
+
+        poData.items.forEach((item, index) => {
+            tbody.insertAdjacentHTML("beforeend", createRowMarkup(index + 1, {
+                product_id: item.store_product,
+                product_name: item.product_name,
+                ordered_qty: item.quantity,
+                unit_price: item.cost_per_unit,
+                mrp: item.mrp,
+                gst: item.gst_percentage
+            }));
+        });
+
+        updateTotals();
+
+    } catch (error) {
+        console.error("PO fetch failed:", error);
+    }
+}
+
+function searchSupplier(input) {
+    const val = input.value.toLowerCase();
+    const results = document.getElementById("supplierResults");
+
+    if (val.length < 2) {
+        results.style.display = "none";
+        return;
+    }
+
+    const matches = supplierCatalog.filter(s =>
+        s.name.toLowerCase().includes(val)
+    );
+
+    results.innerHTML = matches.map(s => `
+        <div onclick="selectSupplier(${s.supplier_id}, '${s.name}')">
+            ${s.name}
+        </div>
+    `).join("");
+
+    results.style.display = "block";
+}
+
+function selectSupplier(id, name) {
+    document.getElementById("supplier_id").value = id;
+    document.getElementById("supplier_name").value = name;
+    document.getElementById("supplierResults").style.display = "none";
+}
+
+function addRow() {
+    const tbody = document.getElementById("tableBody");
+    tbody.insertAdjacentHTML("beforeend", createRowMarkup(tbody.rows.length + 1));
+}
+
+function clearTable() {
+    document.getElementById("tableBody").innerHTML = "";
+    addRow();
+}
+
+function createRowMarkup(index, data = {}) {
+    return `
+    <tr>
+        <td>${index}</td>
+        <td><input class="p-id" value="${data.product_id || ''}" readonly></td>
+        <td><input class="p-name" value="${data.product_name || ''}"></td>
+        <td><input class="inv-qty" type="number" value="${data.ordered_qty || 0}"></td>
+        <td><input class="qty" type="number" value="0" oninput="calculateRow(this)"></td>
+        <td><input class="batch"></td>
+        <td><input class="expiry" type="date"></td>
+        <td><input class="cost" type="number" value="${data.unit_price || 0}" oninput="calculateRow(this)"></td>
+        <td><input class="mrp" type="number" value="${data.mrp || 0}"></td>
+        <td><input class="gst" type="number" value="${data.gst || 0}" oninput="calculateRow(this)"></td>
+        <td><input class="row-amount" readonly value="0.00"></td>
+    </tr>
+    `;
+}
+
+function calculateRow(el) {
+    const row = el.closest("tr");
+
+    const qty = parseFloat(row.querySelector(".qty").value) || 0;
+    const cost = parseFloat(row.querySelector(".cost").value) || 0;
+    const gst = parseFloat(row.querySelector(".gst").value) || 0;
+
+    const total = (qty * cost) + ((qty * cost * gst) / 100);
+
+    row.querySelector(".row-amount").value = total.toFixed(2);
+
+    updateTotals();
+}
+
+function updateTotals() {
+    let subtotal = 0;
+    let gstTotal = 0;
+    let grandTotal = 0;
+
+    document.querySelectorAll("#tableBody tr").forEach(row => {
+        const qty = parseFloat(row.querySelector(".qty").value) || 0;
+        const cost = parseFloat(row.querySelector(".cost").value) || 0;
+        const gst = parseFloat(row.querySelector(".gst").value) || 0;
+
+        subtotal += qty * cost;
+        gstTotal += (qty * cost * gst) / 100;
+        grandTotal += parseFloat(row.querySelector(".row-amount").value) || 0;
+    });
+
+    document.getElementById("subTotalDisplay").innerText = `₹ ${subtotal.toFixed(2)}`;
+    document.getElementById("gstTotalDisplay").innerText = `₹ ${gstTotal.toFixed(2)}`;
+    document.getElementById("grandTotalDisplay").innerText = `₹ ${grandTotal.toFixed(2)}`;
+}
+
+async function saveData(finalStatus) {
+    const isWithoutPO = document.getElementById("grnToggle").checked;
+
+    const payload = {
+        grn_type: isWithoutPO ? "without_po" : "with_po",
+        supplier: parseInt(document.getElementById("supplier_id").value),
+        purchase_order: isWithoutPO ? null : parseInt(document.getElementById("po_no_select").value),
+        invoice_no: document.getElementById("invoice_no").value,
+        invoice_date: document.getElementById("invoice_date").value,
+        notes: document.getElementById("remarks").value,
+        items: []
+    };
+
+    document.querySelectorAll("#tableBody tr").forEach(row => {
+        const productId = row.querySelector(".p-id").value;
+        const qty = parseInt(row.querySelector(".qty").value);
+
+        if (productId && qty > 0) {
+            payload.items.push({
+                store_product: parseInt(productId),
+                quantity_received: qty,
+                quantity_accepted: qty,
+                quantity_rejected: 0,
+                cost_per_unit: parseFloat(row.querySelector(".cost").value),
+                mrp: parseFloat(row.querySelector(".mrp").value),
+                gst_percentage: parseFloat(row.querySelector(".gst").value),
+                batch_number: row.querySelector(".batch").value,
+                expiry_date: row.querySelector(".expiry").value
+            });
         }
     });
 
-    if (items.length === 0) return alert("Please add at least one product with a quantity greater than 0.");
-
-    const payload = {
-        "grn_type": isManual ? "without_po" : "with_po",
-        "supplier": parseInt(supplierId),
-        "invoice_no": invNo,
-        "invoice_date": invDate,
-        "purchase_order": isManual ? null : (parseInt(document.getElementById('po_no_select').value) || null),
-        "status": "pending",
-        "notes": document.getElementById('remarks').value || "",
-        "items": items // The backend pops this key specifically
-    };
+    console.log("Sending payload:", payload);
 
     try {
-        console.log("Final Payload Check:", payload);
-
         const response = await fetch(API.GRN_CREATE, {
-            method: 'POST',
-            headers: {
-                "Content-Type": "application/json",
-                "Authorization": `Bearer ${sessionStorage.getItem("accessToken")}`,
-                "Accept": "application/json"
-            },
+            method: "POST",
+            headers: getHeaders(),
             body: JSON.stringify(payload)
         });
 
         const result = await response.json();
 
         if (!response.ok) {
-            console.error("Server 400 Detail:", result);
-            alert("Save Failed: " + JSON.stringify(result));
+            alert(JSON.stringify(result));
             return;
         }
 
-        const grnId = result.grn_id || result.id;
+        const grnId = result.grn_id;
 
-        if (finalStatus === 'approved') {
-            const appRes = await fetch(API.GRN_APPROVE(grnId), {
-                method: 'POST',
-                headers: { "Authorization": `Bearer ${sessionStorage.getItem("accessToken")}` }
+        if (finalStatus === "approved") {
+            await fetch(API.GRN_APPROVE(grnId), {
+                method: "POST",
+                headers: getHeaders()
             });
-            if (appRes.ok) alert("GRN Created and Stock Updated!");
-            else alert("GRN Saved, but Stock Update failed.");
+
+            alert("GRN Approved Successfully");
         } else {
-            alert("GRN Saved as Pending.");
+            alert("GRN Saved Successfully");
         }
 
         location.reload();
-    } catch (err) {
-        alert("System Error: " + err.message);
+
+    } catch (error) {
+        console.error("Save failed:", error);
     }
 }
 
-        function renderHistory(data) {
-            const tbody = document.getElementById('historyBody');
-            tbody.innerHTML = data.map(h => `
-            <tr>
-                <td>${new Date(h.created_at).toLocaleDateString()}</td>
-                <td>${h.grn_number}</td>
-                <td>${h.supplier_name || h.supplier || 'N/A'}</td>
-                <td>${h.invoice_no}</td>
-                <td><b>₹ ${h.total_amount || 0}</b></td>
-                <td>
-                    <span class="status-badge status-${h.status}">${h.status}</span>
-                    ${h.status === 'pending' ? `<button onclick="loadGRNForEdit(${h.grn_id || h.id})" style="margin-left:10px; padding:2px 5px; font-size:10px;">Edit</button>` : ''}
-                </td>
-            </tr>`).join('') || '<tr><td colspan="6">No records found.</td></tr>';
-        }
+window.onload = initializePage;
 
-        async function loadGRNForEdit(id) {
-            // This would involve fetching single GRN and populating fields
-            // Since the requirement says "Before approval user should be able to update"
-            alert("Loading GRN #" + id + " for editing. (Feature can be implemented using API.GET_GRN)");
-        }
-
-        window.onload = initializePage;
     </script>
 </body>
 </html>

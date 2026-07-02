@@ -123,12 +123,17 @@
             align-items: center;
         }
 
-        input {
+        input, textarea {
             padding: 10px;
             border: 1px solid #dfe6e9;
             border-radius: 6px;
             width: 100%;
             box-sizing: border-box;
+            font-family: inherit;
+        }
+
+        textarea {
+            resize: vertical;
         }
 
         /* Table Styling */
@@ -295,17 +300,25 @@
                     </div>
                 </div>
 
+                <div class="info-grid" style="grid-template-columns: 1fr; padding-top:0;">
+                    <div class="info-group" style="grid-template-columns: 140px 1fr; align-items: start;">
+                        <label style="padding-top:10px;">Remarks</label>
+                        <textarea id="poRemarks" rows="2" placeholder="e.g. Monthly inventory replenishment for pet food and accessories."></textarea>
+                    </div>
+                </div>
+
                 <div class="section-header">Item Details</div>
                 <table class="order-table">
                     <thead>
                         <tr>
-                            <th width="50">#</th>
+                            <th width="40">#</th>
                             <th>Product Selection</th>
-                            <th width="100">ID</th>
-                            <th width="80">Qty</th>
-                            <th width="120">Price (₹)</th>
-                            <th width="80">GST %</th>
-                            <th width="120">Total (₹)</th>
+                            <th width="90">Product ID</th>
+                            <th width="90">Variant ID</th>
+                            <th width="70">Qty</th>
+                            <th width="110">Price (₹)</th>
+                            <th width="70">GST %</th>
+                            <th width="110">Total (₹)</th>
                             <th width="40"></th>
                         </tr>
                     </thead>
@@ -314,6 +327,7 @@
                             <td>1</td>
                             <td><input type="text" class="productSearch" list="productOptions" placeholder="Search product..."></td>
                             <td><input type="text" class="productId" readonly style="background:#f9f9f9;"></td>
+                            <td><input type="number" class="variantId" placeholder="optional"></td>
                             <td><input type="number" class="qty" value="1" min="1"></td>
                             <td><input type="number" class="price" value="0.00" step="0.01"></td>
                             <td><input type="number" class="gst" value="0"></td>
@@ -446,29 +460,32 @@
         async function submitPO() {
             const items = [];
             document.querySelectorAll("#poItemsBody tr").forEach(row => {
-                const id = row.querySelector(".productId").value;
-                if (id) {
-                    items.push({
-                        "product_id": id.toString(),
-                        "product_name": row.querySelector(".productSearch").value,
-                        "ordered_quantity": parseInt(row.querySelector(".qty").value) || 0,
-                        "cost_price": parseFloat(row.querySelector(".price").value) || 0,
-                        "gst": parseFloat(row.querySelector(".gst").value) || 0
-                    });
+                const productId = row.querySelector(".productId").value;
+                const variantIdVal = row.querySelector(".variantId").value;
+                if (productId) {
+                    const item = {
+                        "product_id": parseInt(productId),
+                        "quantity": parseInt(row.querySelector(".qty").value) || 0,
+                        "unit_price": parseFloat(row.querySelector(".price").value) || 0
+                    };
+                    // Only include variant_id if the user actually provided one
+                    if (variantIdVal !== "" && variantIdVal !== null) {
+                        item.variant_id = parseInt(variantIdVal);
+                    }
+                    items.push(item);
                 }
             });
 
+            const supplierIdVal = document.getElementById("supplierId").value;
+
             const payload = {
-                "po_number": document.getElementById("poNumber").value,
-                "supplier_id": document.getElementById("supplierId").value,
-                "supplier_name": document.getElementById("supplierSearch").value,
+                "supplier_id": parseInt(supplierIdVal),
                 "po_date": document.getElementById("poDate").value,
-                "expected_date": document.getElementById("expectedDate").value,
-                "raised_by": document.getElementById("raisedBy").value,
+                "remarks": document.getElementById("poRemarks").value,
                 "items": items
             };
 
-            if (!payload.supplier_id || items.length === 0) return alert("Please select a valid supplier and at least one item!");
+            if (!supplierIdVal || items.length === 0) return alert("Please select a valid supplier and at least one item!");
 
             try {
                 const res = await fetch(`${BASE_URL}/user/po/create/`, {
