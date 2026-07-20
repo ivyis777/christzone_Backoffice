@@ -313,8 +313,8 @@
                         <tr>
                             <th width="40">#</th>
                             <th>Product Selection</th>
-                            <th width="90">Product ID</th>
-                            <th width="90">Variant ID</th>
+                            <th width="100">Product ID</th>
+                            <th width="110">Variant ID (optional)</th>
                             <th width="70">Qty</th>
                             <th width="110">Price (₹)</th>
                             <th width="70">GST %</th>
@@ -326,8 +326,8 @@
                         <tr>
                             <td>1</td>
                             <td><input type="text" class="productSearch" list="productOptions" placeholder="Search product..."></td>
-                            <td><input type="text" class="productId" readonly style="background:#f9f9f9;"></td>
-                            <td><input type="number" class="variantId" placeholder="optional"></td>
+                            <td><input type="text" class="productId" readonly style="background:#f9f9f9;" placeholder="auto-filled"></td>
+                            <td><input type="text" class="variantId" placeholder="optional"></td>
                             <td><input type="number" class="qty" value="1" min="1"></td>
                             <td><input type="number" class="price" value="0.00" step="0.01"></td>
                             <td><input type="number" class="gst" value="0"></td>
@@ -362,6 +362,21 @@
         let productCatalog = [];
         let supplierCatalog = [];
 
+        // Helper: normalize whichever key the API uses for the product id
+        function getProductId(prod) {
+            return prod.storeproduct_id ?? prod.product_id ?? prod.id ?? "";
+        }
+
+        // Helper: normalize whichever key the API uses for the store product variant id (optional)
+        // The list endpoint only exposes the cheapest variant's id — treat it as a default,
+        // the field stays editable in the row so the user can override it.
+        function getVariantId(prod) {
+            return prod.cheapest_variant?.variant_id
+                ?? prod.store_product_variant_id
+                ?? prod.storeproduct_variant_id
+                ?? "";
+        }
+
         async function initData() {
             try {
                 const headers = getHeaders();
@@ -378,7 +393,7 @@
                 const pJson = await pRes.json();
                 productCatalog = pJson.results || pJson.data || (Array.isArray(pJson) ? pJson : []);
                 document.getElementById('productOptions').innerHTML = productCatalog.map(p =>
-                    `<option value="${p.product_name}" data-id="${p.storeproduct_id}">Price: ${p.regular_price}</option>`
+                    `<option value="${p.product_name}" data-id="${getProductId(p)}">Price: ${p.regular_price}</option>`
                 ).join('');
 
                 updateStats();
@@ -429,8 +444,12 @@
                 const val = e.target.value;
                 const prod = productCatalog.find(p => p.product_name === val);
                 if (prod) {
-                    row.querySelector(".productId").value = prod.storeproduct_id;
+                    row.querySelector(".productId").value = getProductId(prod);
+                    row.querySelector(".variantId").value = getVariantId(prod);
                     row.querySelector(".price").value = prod.regular_price || 0;
+                } else {
+                    // No exact match yet (still typing) — clear the auto-filled product id
+                    row.querySelector(".productId").value = "";
                 }
             }
             calculateRow(row);
@@ -459,24 +478,39 @@
 
         async function submitPO() {
             const items = [];
+            let hasInvalidRow = false;
+
             document.querySelectorAll("#poItemsBody tr").forEach(row => {
-                const productId = row.querySelector(".productId").value;
+                const productIdVal = row.querySelector(".productId").value;
                 const variantIdVal = row.querySelector(".variantId").value;
-                if (productId) {
-                    const item = {
-                        "product_id": parseInt(productId),
-                        "quantity": parseInt(row.querySelector(".qty").value) || 0,
-                        "unit_price": parseFloat(row.querySelector(".price").value) || 0
-                    };
-                    // Only include variant_id if the user actually provided one
-                    if (variantIdVal !== "" && variantIdVal !== null) {
-                        item.variant_id = parseInt(variantIdVal);
-                    }
-                    items.push(item);
+                const qtyVal = parseInt(row.querySelector(".qty").value) || 0;
+                const priceVal = parseFloat(row.querySelector(".price").value) || 0;
+
+                if (!productIdVal) return; // skip empty rows
+
+                if (!qtyVal || !priceVal) {
+                    hasInvalidRow = true;
+                    return;
                 }
+
+                const item = {
+                    "product_id": parseInt(productIdVal),
+                    "quantity": qtyVal,
+                    "unit_price": priceVal
+                };
+
+                // variant_id is optional — only include it if the user provided one
+                if (variantIdVal) {
+                    item.variant_id = parseInt(variantIdVal);
+                }
+
+                items.push(item);
             });
 
             const supplierIdVal = document.getElementById("supplierId").value;
+
+            if (!supplierIdVal || items.length === 0) return alert("Please select a valid supplier and at least one item!");
+            if (hasInvalidRow) return alert("Each item needs a valid quantity and unit price!");
 
             const payload = {
                 "supplier_id": parseInt(supplierIdVal),
@@ -484,8 +518,6 @@
                 "remarks": document.getElementById("poRemarks").value,
                 "items": items
             };
-
-            if (!supplierIdVal || items.length === 0) return alert("Please select a valid supplier and at least one item!");
 
             try {
                 const res = await fetch(`${BASE_URL}/user/po/create/`, {

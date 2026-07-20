@@ -374,7 +374,7 @@
 
                                     <div class="info-group po-field">
                                         <span class="label">PO Date</span>
-                                        <input type="date" id="po_date" class="form-control">
+                                        <input type="date" id="po_date" class="form-control" readonly>
                                     </div>
 
                                     <div class="info-group">
@@ -661,6 +661,86 @@
             let productCatalog = [];
             let supplierCatalog = [];   // ✅ FIX: was referenced by searchSupplier but never declared/loaded
 
+            // ✅ NEW: cache PO details by po_id so we don't refetch the same PO
+            // every time a GRN using it is opened.
+            const poDetailsCache = {};
+
+            // ✅ NEW: GRN objects only carry `purchase_order` (an ID) — no
+            // po_number / po_date. Fetch the actual PO record from
+            // GET /po/<id>/ and cache it.
+            async function fetchPODetails(poId) {
+                if (!poId) return null;
+
+                if (poDetailsCache[poId]) {
+                    return poDetailsCache[poId];
+                }
+
+                const token = sessionStorage.getItem("accessToken");
+
+                try {
+                    const res = await fetch(`${BASE_URL}/po/${poId}/`, {
+                        headers: { Authorization: "Bearer " + token }
+                    });
+
+                    if (!res.ok) {
+                        console.error("Failed to load PO", poId, res.status);
+                        return null;
+                    }
+
+                    const data = await res.json();
+                    const po = data.data || data;
+
+                    poDetailsCache[poId] = po;
+                    return po;
+
+                } catch (error) {
+                    console.error("PO load error:", error);
+                    return null;
+                }
+            }
+
+            // ✅ FIX: normalize any date-ish string into yyyy-mm-dd for <input type="date">
+            function toDateInputValue(raw) {
+                if (!raw) return "";
+                if (/^\d{4}-\d{2}-\d{2}/.test(raw)) return raw.slice(0, 10);
+                const d = new Date(raw);
+                if (isNaN(d.getTime())) return "";
+                const pad = n => String(n).padStart(2, '0');
+                return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+            }
+
+            // ✅ FIX: the GRN list/detail response does NOT reliably contain
+            // grn.supplier_details, which is why Supplier always showed "-"
+            // and the edit form left Supplier ID/Name blank. This checks every
+            // shape we've seen the API use (nested object, flat id, flat name)
+            // and falls back to looking the id up in supplierCatalog.
+            function resolveSupplier(grn) {
+                if (grn.supplier_details && (grn.supplier_details.supplier_name || grn.supplier_details.supplier_id)) {
+                    return {
+                        id: grn.supplier_details.supplier_id ?? '',
+                        name: grn.supplier_details.supplier_name ?? ''
+                    };
+                }
+
+                if (grn.supplier && typeof grn.supplier === 'object') {
+                    return {
+                        id: grn.supplier.supplier_id ?? grn.supplier.id ?? '',
+                        name: grn.supplier.supplier_name ?? grn.supplier.name ?? ''
+                    };
+                }
+
+                const supId = grn.supplier ?? grn.supplier_id ?? '';
+                if (supId !== '' && supId !== null && supId !== undefined) {
+                    const match = supplierCatalog.find(s => String(s.supplier_id ?? s.id) === String(supId));
+                    return {
+                        id: supId,
+                        name: match ? (match.supplier_name || match.name || '') : (grn.supplier_name || '')
+                    };
+                }
+
+                return { id: '', name: grn.supplier_name || '' };
+            }
+
             function calculateRow(el) {
 
                 const row = el.closest("tr")
@@ -726,6 +806,10 @@
 
                     grnData = result.data || result.results || result
 
+                    if (grnData.length) {
+                        console.log("Sample GRN record:", grnData[0]);
+                    }
+
                     renderTable(grnData)
 
                 }
@@ -745,9 +829,7 @@
 
                 data.forEach((grn, index) => {
 
-                    const supplier = grn.supplier_details
-                        ? grn.supplier_details.supplier_name
-                        : "-"
+                    const supplier = resolveSupplier(grn).name || "-"
 
                     let total = 0
 
@@ -807,26 +889,54 @@ Edit
 
 
             // FILL FORM
-            function fillGRNForm(grn) {
+            // ✅ NOW ASYNC: PO number/date come from a separate GET /po/<id>/
+            // call since the GRN payload only carries the raw `purchase_order` ID.
+            async function fillGRNForm(grn) {
+
+                console.log("Filling form from GRN record:", grn);
 
                 document.getElementById("grn_no").value = grn.grn_number || ""
                 document.getElementById("invoice_no").value = grn.invoice_no || ""
-                document.getElementById("invoice_date").value = grn.invoice_date || ""
+                document.getElementById("invoice_date").value = toDateInputValue(grn.invoice_date)
 
-                document.getElementById("supplier_name").value =
-                    grn.supplier_details ? grn.supplier_details.supplier_name : ""
+                const supplierInfo = resolveSupplier(grn)
+                document.getElementById("supplier_name").value = supplierInfo.name
+                document.getElementById("supplier_id").value = supplierInfo.id
 
-                document.getElementById("supplier_id").value =
-                    grn.supplier_details ? grn.supplier_details.supplier_id : ""
+                // Received By — GRN only stores the raw user id (e.g. 16).
+                // Show a placeholder while we don't have a name-lookup endpoint,
+                // rather than silently displaying a bare ID as if it were a name.
+                document.getElementById("received_by").value = grn.received_by ?? "";
 
-                document.getElementById("po_no_select").value =
-                    grn.po_details?.po_number || grn.purchase_order || "";
+                // --- PO NUMBER / PO DATE ---
+                // Clear fields first so stale values from a previously
+                // viewed GRN don't linger while the fetch is in flight.
+                document.getElementById("po_no_select").value = "Loading...";
+                document.getElementById("po_date").value = "";
 
-                // PO Date
-                document.getElementById("po_date").value = grn.po_details?.po_date || "";
+                const poId = grn.purchase_order;
 
-                // Received By
-                document.getElementById("received_by").value = grn.received_by || "";
+                if (poId) {
+                    const po = await fetchPODetails(poId);
+
+                    if (po) {
+                        // Adjust these keys if your /po/<id>/ response uses
+                        // different field names — log `po` below to check.
+                        console.log("PO details loaded:", po);
+
+                        document.getElementById("po_no_select").value =
+                            po.po_number || po.purchase_order_number || po.po_no || poId;
+
+                        const rawPoDate = po.po_date || po.order_date || po.created_at;
+                        document.getElementById("po_date").value = toDateInputValue(rawPoDate);
+                    } else {
+                        document.getElementById("po_no_select").value = poId;
+                        document.getElementById("po_date").value = "";
+                    }
+                } else {
+                    document.getElementById("po_no_select").value = "";
+                    document.getElementById("po_date").value = "";
+                }
 
 
                 // ITEMS TABLE
@@ -860,7 +970,7 @@ Edit
 
 <td><input class="batch" value="${item.batch_number || ''}"></td>
 
-<td><input type="date" class="expiry" value="${item.expiry_date || ''}"></td>
+<td><input type="date" class="expiry" value="${toDateInputValue(item.expiry_date)}"></td>
 
 <td><input class="cost" value="${item.cost_per_unit || 0}" oninput="calculateRow(this)"></td>
 
@@ -886,7 +996,7 @@ Edit
 
 
             // VIEW
-            function viewGRN(id) {
+            async function viewGRN(id) {
 
                 const grn = grnData.find(g => g.grn_id === id)
 
@@ -897,7 +1007,7 @@ Edit
 
                 editingGRN = null
 
-                fillGRNForm(grn)
+                await fillGRNForm(grn)
 
                 window.scrollTo(0, 0)
 
@@ -905,7 +1015,7 @@ Edit
 
 
             // EDIT
-            function editGRN(id) {
+            async function editGRN(id) {
 
                 const grn = grnData.find(g => g.grn_id === id)
 
@@ -916,7 +1026,7 @@ Edit
 
                 editingGRN = id
 
-                fillGRNForm(grn)
+                await fillGRNForm(grn)
 
                 window.scrollTo(0, 0)
 
@@ -956,13 +1066,14 @@ Edit
                 });
 
                 // STEP 2: build payload
+                // NOTE: po_number/po_date are read-only display fields sourced
+                // from GET /po/<id>/ — they're not part of this GRN's own
+                // editable fields, so we don't send them back on update.
                 const payload = {
                     grn_number: document.getElementById("grn_no").value,
                     invoice_no: document.getElementById("invoice_no").value,
                     invoice_date: document.getElementById("invoice_date").value,
                     supplier: parseInt(document.getElementById("supplier_id").value) || null,
-                    po_number: document.getElementById("po_no_select").value,
-                    po_date: document.getElementById("po_date").value,
                     received_by: document.getElementById("received_by").value,
 
                     status: "approved",
@@ -1011,9 +1122,7 @@ Edit
 
                     const invoiceNo = (grn.invoice_no || "").toLowerCase()
 
-                    const supplierName = grn.supplier_details
-                        ? grn.supplier_details.supplier_name.toLowerCase()
-                        : ""
+                    const supplierName = resolveSupplier(grn).name.toLowerCase()
 
                     let dateMatch = true
 
@@ -1052,11 +1161,14 @@ Edit
             }
 
 
-            document.addEventListener("DOMContentLoaded", () => {
+            document.addEventListener("DOMContentLoaded", async () => {
 
-                loadGRNList()
-                loadProducts();
-                loadSuppliers();   // ✅ FIX: was never called, supplierCatalog stayed empty
+                // ✅ FIX: load products & suppliers FIRST — the GRN list/table render
+                // depends on supplierCatalog being populated for id -> name lookups.
+                // Previously these fired in parallel and the table could render
+                // before supplierCatalog was ready, always falling back to "-".
+                await Promise.all([loadProducts(), loadSuppliers()]);
+                await loadGRNList();
 
             })
 

@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <title>pawdli Back Office | Create Backoffice User</title>
+  <title>pawdli Back Office | Manage Pet</title>
   <!-- Tell the browser to be responsive to screen width -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- Font Awesome -->
@@ -43,12 +43,10 @@
 
       </ul>
 
-
-
       <!-- Right navbar links -->
       <ul class="navbar-nav ml-auto">
 
-        <li class="nav-item d-none d-sm-inline-block"><a href="../index.html" class="nav-link">LOGOUT</a></li>
+        <li class="nav-item d-none d-sm-inline-block"><a href="#" id="logoutLink" class="nav-link">LOGOUT</a></li>
 
         <!-- Notifications Dropdown Menu -->
         <li class="nav-item dropdown"><a class="nav-link" data-toggle="dropdown" href="#"> <i class="far fa-bell"></i>
@@ -82,8 +80,6 @@
     <!-- Main Sidebar Container -->
     <div id="sidebar-container"></div>
 
-
-
     <!-- Content Wrapper. Contains page content -->
     <div class="content-wrapper">
       <!-- Content Header (Page header) -->
@@ -93,18 +89,8 @@
             <div class="col-sm-6">
               <!-- <h1 class="m-0 text-dark">Create Backoffice User</h1> -->
             </div>
-            <!-- /.col -->
-            <!-- <div class="col-sm-6">
-							<ol class="breadcrumb float-sm-right">
-								<li class="breadcrumb-item"><a href="#">Home</a></li>
-								<li class="breadcrumb-item active">Create College</li>
-							</ol>
-						</div> -->
-            <!-- /.col -->
           </div>
-          <!-- /.row -->
         </div>
-        <!-- /.container-fluid -->
       </div>
       <!-- /.content-header -->
 
@@ -122,6 +108,7 @@
                 <!-- /.card-header -->
                 <!-- form start -->
                 <form id="petForm">
+                  <div id="formStatus" class="alert alert-danger mx-3 mt-3" style="display:none;"></div>
                   <div class="card-body">
                     <!--Category and subcategory-->
                     <div class="row">
@@ -135,7 +122,7 @@
                       <div class="form-group col-md-6">
                         <label for="subcategory">Subcategory</label>
                         <select class="form-control" id="subcategoryDropdown" name="subcategory" required style="border-radius: 10px;">
-                          <option value="">Select Subcategory3</option>
+                          <option value="">Select Subcategory</option>
                         </select>
                       </div>
                     </div>
@@ -151,7 +138,6 @@
                         <input type="number" class="form-control" id="age" name="age" maxlength="2" required  style="border-radius: 10px;" />
                       </div>
                     </div>
-
 
                     <div class="row">
                       <div class="form-group col-md-6">
@@ -178,7 +164,7 @@
                       </div>
 
                       <div class="form-group col-md-6">
-                        <label for="weight">Height</label>
+                        <label for="height">Height</label>
                         <input type="number" step="0.1" class="form-control" id="height" name="height"
                           placeholder="Enter height" required style="border-radius: 10px;" />
                       </div>
@@ -193,7 +179,7 @@
                       <div class="form-group col-md-6">
                         <label for="location">Location</label>
                         <input type="text" class="form-control" id="location" name="location"
-                          placeholder="Enter Location" style="border-radius: 10px;" style="border-radius: 10px;" />
+                          placeholder="Enter Location" style="border-radius: 10px;" />
                       </div>
                     </div>
 
@@ -210,9 +196,7 @@
                           pattern="\d{4}-\d{2}-\d{2}" style="border-radius: 10px;" />
                       </div>
 
-                      <input type="hidden" id="pet_id" name="pet_id" style="border-radius: 10px;" />
-
-
+                      <input type="hidden" id="pet_id" name="pet_id" />
                     </div>
                     <div class="card-footer text-right">
                       <button type="submit" class="btn btn-primary">Search</button>
@@ -238,18 +222,15 @@
             </div>
             <!--/.col (left) -->
             <div id="footer" class="main-footer"></div>
-            <!--/.col (right) -->
           </div>
           <!-- /.row -->
         </div>
         <!-- /.container-fluid -->
       </section>
-
       <!-- /.content -->
     </div>
     <!-- /.content-wrapper -->
     <div class="col-md-6"></div>
-
 
     <!-- Control Sidebar -->
     <aside class="control-sidebar control-sidebar-dark">
@@ -261,41 +242,26 @@
 
   <!-- jQuery -->
   <script src="../plugins/jquery/jquery.min.js"></script>
-  <!-- jQuery UI 1.11.4 -->
   <script src="../plugins/jquery-ui/jquery-ui.min.js"></script>
-  <!-- Resolve conflict in jQuery UI tooltip with Bootstrap tooltip -->
   <script>
     $.widget.bridge('uibutton', $.ui.button)
   </script>
-  <!-- Bootstrap 4 -->
   <script src="../plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <!-- ChartJS -->
   <script src="../plugins/chart.js/Chart.min.js"></script>
-  <!-- Sparkline -->
   <script src="../plugins/sparklines/sparkline.js"></script>
-  <!-- JQVMap -->
   <script src="../plugins/jqvmap/jquery.vmap.min.js"></script>
   <script src="../plugins/jqvmap/maps/jquery.vmap.usa.js"></script>
-  <!-- jQuery Knob Chart -->
   <script src="../plugins/jquery-knob/jquery.knob.min.js"></script>
-  <!-- daterangepicker -->
   <script src="../plugins/moment/moment.min.js"></script>
   <script src="../plugins/daterangepicker/daterangepicker.js"></script>
-  <!-- Tempusdominus Bootstrap 4 -->
   <script src="../plugins/tempusdominus-bootstrap-4/js/tempusdominus-bootstrap-4.min.js"></script>
-  <!-- Summernote -->
   <script src="../plugins/summernote/summernote-bs4.min.js"></script>
-  <!-- overlayScrollbars -->
   <script src="../plugins/overlayScrollbars/js/jquery.overlayScrollbars.min.js"></script>
-  <!-- AdminLTE App -->
   <script src="../dist/js/adminlte.js"></script>
-  <!-- AdminLTE dashboard demo (This is only for demo purposes) -->
   <script src="../dist/js/pages/dashboard.js"></script>
-  <!-- AdminLTE for demo purposes -->
   <script src="../dist/js/demo.js"></script>
-
-  <!-- Validation purposes -->
   <script src="../dist/js/validation.js"></script>
+
   <script>
     fetch('./footer.html')
       .then(response => response.text())
@@ -304,13 +270,11 @@
       });
   </script>
   <script>
-    // Load the sidebar HTML into the sidebar container
     fetch('asidebar.html')
       .then(response => response.text())
       .then(html => {
         document.getElementById('sidebar-container').innerHTML = html;
 
-        // Reinitialize overlayScrollbars
         if ($.fn.overlayScrollbars) {
           $('.sidebar').overlayScrollbars({
             className: "os-theme-light",
@@ -319,39 +283,38 @@
           });
         }
 
-        // Reinitialize AdminLTE dropdowns
         $.getScript("../dist/js/adminlte.js", function () {
           console.log("AdminLTE reinitialized");
         });
 
-        // Reattach dropdown click event listeners
         document.querySelectorAll('.nav-item.has-treeview > a').forEach(item => {
           item.addEventListener('click', function (e) {
             e.preventDefault();
             const parent = item.parentElement;
             const isOpen = parent.classList.contains('menu-open');
-
-            // Close other dropdowns
             document.querySelectorAll('.nav-item.has-treeview').forEach(el => el.classList.remove('menu-open'));
-
-            // Toggle current dropdown
             if (!isOpen) parent.classList.add('menu-open');
           });
         });
-
       })
       .catch(error => {
         console.error('Error loading sidebar:', error);
       });
   </script>
+
   <script>
     document.addEventListener("DOMContentLoaded", () => {
+
+      const API_BASE = "https://app.pawdli.com/user";
+      const LOGIN_PAGE = "../index.html";
+
       const categoryDropdown = document.getElementById("categoryDropdown");
       const subcategoryDropdown = document.getElementById("subcategoryDropdown");
       const petTableBody = document.querySelector("#subjectTable tbody");
       const updateBtn = document.getElementById("updateBtn");
-      const token = sessionStorage.getItem("accessToken");
-  
+      const formStatus = document.getElementById("formStatus");
+      const logoutLink = document.getElementById("logoutLink");
+
       const formFields = {
         pet_id: document.getElementById("pet_id"),
         name: document.getElementById("name"),
@@ -366,14 +329,84 @@
         dob: document.getElementById("dob"),
         subcategory: subcategoryDropdown
       };
-  
+
+      // ---------- Auth helpers ----------
+
+      function getToken() {
+        const t = sessionStorage.getItem("accessToken");
+        // TEMP DEBUG: remove once the 401 is resolved.
+        // Confirms whether a token exists at all, and roughly what it looks like,
+        // without dumping the whole thing to the console.
+        if (!t) {
+          console.warn("[auth] No accessToken found in sessionStorage.");
+        } else {
+          console.log("[auth] accessToken present. length=" + t.length + " preview=" + t.slice(0, 12) + "...");
+        }
+        return t;
+      }
+
+      function goToLogin(message) {
+        sessionStorage.removeItem("accessToken");
+        if (message) {
+          // Preserve a short message across the redirect
+          sessionStorage.setItem("loginMessage", message);
+        }
+        window.location.href = LOGIN_PAGE;
+      }
+
+      function showStatus(message, isError = true) {
+        formStatus.textContent = message;
+        formStatus.className = isError ? "alert alert-danger mx-3 mt-3" : "alert alert-success mx-3 mt-3";
+        formStatus.style.display = "block";
+      }
+
+      function clearStatus() {
+        formStatus.style.display = "none";
+        formStatus.textContent = "";
+      }
+
+      // Wrapper around fetch that always attaches the bearer token
+      // and redirects to login on 401 instead of failing silently.
+      async function authFetch(url, options = {}) {
+        const token = getToken();
+
+        if (!token) {
+          goToLogin("Your session has expired. Please log in again.");
+          // Return a never-resolving promise so callers don't continue executing
+          return new Promise(() => {});
+        }
+
+        const headers = Object.assign({}, options.headers, {
+          Authorization: `Bearer ${token}`
+        });
+
+        // TEMP DEBUG: remove once the 401 is resolved.
+        console.log("[auth] Requesting:", url);
+        console.log("[auth] Authorization header:", `Bearer ${token.slice(0, 12)}...`);
+
+        const response = await fetch(url, { ...options, headers });
+
+        console.log("[auth] Response status for", url, "->", response.status);
+
+        if (response.status === 401) {
+          console.error("[auth] 401 received. The token sent was rejected by the server. " +
+            "Compare its value (sessionStorage 'accessToken') against a token you know works in Postman.");
+          goToLogin("Your session has expired. Please log in again.");
+          return new Promise(() => {});
+        }
+
+        return response;
+      }
+
+      // ---------- Form helpers ----------
+
       function setFormDisabled(state) {
         Object.values(formFields).forEach(input => {
           if (input.id !== "image" && input.id !== "subcategoryDropdown") input.disabled = state;
         });
         updateBtn.style.display = state ? "none" : "inline-block";
       }
-  
+
       function populateForm(pet) {
         formFields.pet_id.value = pet.pet_id;
         formFields.name.value = pet.name || "";
@@ -385,24 +418,24 @@
         formFields.location.value = pet.location || "";
         formFields.description.value = pet.description || "";
         formFields.dob.value = pet.date_of_birth || "";
-  
-        // Set selected subcategory if available
+
         if (pet.subcategory_id) {
           formFields.subcategory.value = pet.subcategory_id;
         }
-  
+
         setFormDisabled(true);
       }
-  
+
+      // ---------- API calls ----------
+
       async function populateCategories() {
         try {
-          const token = sessionStorage.getItem("accessToken");
-          const res = await fetch('https://app.pawdli.com/user/AllCategoriesList/',{
-          method:'GET',
-          headers:{ 'Authorization': `Bearer ${token}` }
-          });
+          const res = await authFetch(`${API_BASE}/AllCategoriesList/`, { method: "GET" });
+          if (!res.ok) throw new Error(`Failed to load categories (status ${res.status})`);
+
           const result = await res.json();
-          const categories = result.data;
+          const categories = result.data || [];
+
           categoryDropdown.innerHTML = '<option value="">Select Category</option>';
           categories.forEach(cat => {
             const option = document.createElement("option");
@@ -412,19 +445,20 @@
           });
         } catch (err) {
           console.error("Error fetching categories:", err);
+          showStatus("Could not load categories: " + err.message);
         }
       }
-  
+
       async function populateSubcategories(categoryId, selectedSubId = null) {
         try {
           subcategoryDropdown.innerHTML = '<option value="">Loading...</option>';
-          const res = await fetch(`https://app.pawdli.com/user/all_subcategories/${categoryId}/`, {
-            method: 'GET',
-            headers: { 'Authorization': `Bearer ${token}` }
-          });
+
+          const res = await authFetch(`${API_BASE}/all_subcategories/${categoryId}`, { method: "GET" });
+          if (!res.ok) throw new Error(`Failed to load subcategories (status ${res.status})`);
+
           const result = await res.json();
-          const subcategories = result.data;
-  
+          const subcategories = result.data || [];
+
           subcategoryDropdown.innerHTML = '<option value="">Select Subcategory</option>';
           subcategories.forEach(sub => {
             const option = document.createElement("option");
@@ -437,86 +471,56 @@
           });
         } catch (err) {
           console.error("Error fetching subcategories:", err);
+          showStatus("Could not load subcategories: " + err.message);
         }
       }
-  
-      function fetchPets(subcategoryId) {
+
+      async function fetchPets(subcategoryId) {
         console.log("Fetching pets for subcategory:", subcategoryId);
-        fetch(`https://app.pawdli.com/user/pets/subcategories/${subcategoryId}/`)
-          .then(res => res.json())
-          .then(pets => {
-            petTableBody.innerHTML = "";
-            pets.forEach(pet => {
-              const row = document.createElement("tr");
-              row.innerHTML = `
-                <td>${pet.pet_id}</td>
-                <td>${pet.name}</td>
-                <td>${pet.age || '-'}</td>
-                <td>
-                  <button class="btn btn-info btn-sm view-btn" data-id="${pet.pet_id}">View</button>
-                  <button class="btn btn-warning btn-sm edit-btn" data-id="${pet.pet_id}">Edit</button>
-                </td>
-              `;
-              petTableBody.appendChild(row);
+        try {
+          const res = await authFetch(`${API_BASE}/pets/subcategories/${subcategoryId}/`, { method: "GET" });
+          if (!res.ok) throw new Error(`Failed to load pets (status ${res.status})`);
+
+          const pets = await res.json();
+          petTableBody.innerHTML = "";
+
+          pets.forEach(pet => {
+            const row = document.createElement("tr");
+            row.innerHTML = `
+              <td>${pet.pet_id}</td>
+              <td>${pet.name}</td>
+              <td>${pet.age || '-'}</td>
+              <td>
+                <button class="btn btn-info btn-sm view-btn" data-id="${pet.pet_id}">View</button>
+                <button class="btn btn-warning btn-sm edit-btn" data-id="${pet.pet_id}">Edit</button>
+              </td>
+            `;
+            petTableBody.appendChild(row);
+          });
+
+          document.querySelectorAll(".view-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+              const pet = pets.find(p => p.pet_id == btn.dataset.id);
+              if (pet) populateForm(pet);
             });
-  
-            // View button
-            document.querySelectorAll(".view-btn").forEach(btn => {
-              btn.addEventListener("click", () => {
-                const pet = pets.find(p => p.pet_id == btn.dataset.id);
-                if (pet) populateForm(pet);
-              });
+          });
+
+          document.querySelectorAll(".edit-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+              const pet = pets.find(p => p.pet_id == btn.dataset.id);
+              if (pet) {
+                populateForm(pet);
+                setFormDisabled(false);
+              }
             });
-  
-            // Edit button
-            document.querySelectorAll(".edit-btn").forEach(btn => {
-              btn.addEventListener("click", () => {
-                const pet = pets.find(p => p.pet_id == btn.dataset.id);
-                if (pet) {
-                  populateForm(pet);
-                  setFormDisabled(false);
-                }
-              });
-            });
-          })
-          .catch(err => console.error("Error loading pets:", err));
+          });
+        } catch (err) {
+          console.error("Error loading pets:", err);
+          showStatus("Could not load pets: " + err.message);
+        }
       }
-  
-      categoryDropdown.addEventListener("change", () => {
-        const selectedCategoryId = categoryDropdown.value;
-        console.log("Category changed:", selectedCategoryId);
-        if (selectedCategoryId) {
-          populateSubcategories(selectedCategoryId);
-        } else {
-          subcategoryDropdown.innerHTML = '<option value="">Select Subcategory</option>';
-        }
-      });
-  
-      subcategoryDropdown.addEventListener("change", () => {
-        const subcategoryId = subcategoryDropdown.value;
-        console.log("Subcategory changed:", subcategoryId);
-        petTableBody.innerHTML = "";
-        Object.values(formFields).forEach(field => {
-          if (field.type !== 'file' && field.id !== 'subcategoryDropdown') {
-            field.value = '';
-          }
-        });
-        if (subcategoryId) {
-          fetchPets(subcategoryId);
-        }
-      });
-  
-      document.getElementById("petForm").addEventListener("submit", (e) => {
-        e.preventDefault();
-        const subcategoryId = formFields.subcategory.value;
-        if (!subcategoryId) {
-          alert("Please select a subcategory.");
-          return;
-        }
-        fetchPets(subcategoryId);
-      });
-  
-      updateBtn.addEventListener("click", () => {
+
+      async function updatePet() {
         const petId = formFields.pet_id.value;
         const formData = new FormData();
         formData.append("name", formFields.name.value);
@@ -528,39 +532,86 @@
         formData.append("location", formFields.location.value);
         formData.append("description", formFields.description.value);
         formData.append("date_of_birth", formFields.dob.value);
-  
+
         if (formFields.image.files.length > 0) {
           formData.append("pet_profile_image", formFields.image.files[0]);
         }
-      const tokens = sessionStorage.getItem("accessToken");
-      console.log(tokens)
 
-  
-        fetch(`https://app.pawdli.com/user/pets/${petId}/update/`, {
-          method: "PUT",
-          headers: {
-            Authorization: `Bearer ${tokens}`
-          },
-          body: formData
-        })
-          .then(res => {
-            console.log(res)
-            if (!res.ok) throw new Error("Update failed");
-            alert("Pet updated successfully!");
-            setFormDisabled(true);
-            fetchPets(formFields.subcategory.value);
-          })
-          .catch(err => alert("Error updating pet: " + err));
+        try {
+          const res = await authFetch(`${API_BASE}/pets/${petId}/update/`, {
+            method: "PUT",
+            body: formData
+          });
+
+          if (!res.ok) throw new Error(`Update failed (status ${res.status})`);
+
+          showStatus("Pet updated successfully!", false);
+          setFormDisabled(true);
+          fetchPets(formFields.subcategory.value);
+        } catch (err) {
+          console.error("Error updating pet:", err);
+          showStatus("Error updating pet: " + err.message);
+        }
+      }
+
+      // ---------- Event listeners ----------
+
+      categoryDropdown.addEventListener("change", () => {
+        clearStatus();
+        const selectedCategoryId = categoryDropdown.value;
+        if (selectedCategoryId) {
+          populateSubcategories(selectedCategoryId);
+        } else {
+          subcategoryDropdown.innerHTML = '<option value="">Select Subcategory</option>';
+        }
       });
-  
-      // Initial load
-      populateCategories();
-      fetchPets(9); // Optional default subcategory
+
+      subcategoryDropdown.addEventListener("change", () => {
+        clearStatus();
+        const subcategoryId = subcategoryDropdown.value;
+        petTableBody.innerHTML = "";
+        Object.values(formFields).forEach(field => {
+          if (field.type !== 'file' && field.id !== 'subcategoryDropdown') {
+            field.value = '';
+          }
+        });
+        if (subcategoryId) {
+          fetchPets(subcategoryId);
+        }
+      });
+
+      document.getElementById("petForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        clearStatus();
+        const subcategoryId = formFields.subcategory.value;
+        if (!subcategoryId) {
+          showStatus("Please select a subcategory.");
+          return;
+        }
+        fetchPets(subcategoryId);
+      });
+
+      updateBtn.addEventListener("click", () => {
+        clearStatus();
+        updatePet();
+      });
+
+      logoutLink.addEventListener("click", (e) => {
+        e.preventDefault();
+        sessionStorage.removeItem("accessToken");
+        window.location.href = LOGIN_PAGE;
+      });
+
+      // ---------- Initial load ----------
+
+      if (!getToken()) {
+        goToLogin("Please log in to continue.");
+      } else {
+        populateCategories();
+        fetchPets(9); // Optional default subcategory
+      }
     });
   </script>
-  
-
-
 
 </body>
 

@@ -101,6 +101,7 @@
 
         .content {
             padding: 30px;
+            overflow-x: auto;
         }
 
         /* Table Styling */
@@ -116,6 +117,7 @@
             padding: 15px;
             color: #2d3436;
             border-bottom: 2px solid #eee;
+            white-space: nowrap;
         }
 
         td {
@@ -206,6 +208,10 @@
             margin-bottom: 15px;
         }
 
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
         label {
             display: block;
             margin-bottom: 5px;
@@ -214,12 +220,18 @@
             color: #2d3436;
         }
 
-        input {
+        input,
+        textarea {
             width: 100%;
             padding: 10px;
             border: 1px solid #dfe6e9;
             border-radius: 6px;
             box-sizing: border-box;
+            font-family: inherit;
+        }
+
+        textarea {
+            resize: vertical;
         }
 
         .footer-actions {
@@ -347,6 +359,8 @@
                         <th style="background-color: #f2a623;">Supplier Name</th>
                         <th style="background-color: #f2a623;">Contact Person</th>
                         <th style="background-color: #f2a623;">Phone</th>
+                        <th style="background-color: #f2a623;">Email</th>
+                        <th style="background-color: #f2a623;">Address</th>
                         <th style="background-color: #f2a623;">GST Number</th>
                         <th style="background-color: #f2a623;">Status</th>
                         <th style="background-color: #f2a623;">Action</th>
@@ -358,10 +372,12 @@
                         <td><strong>ABC Traders</strong></td>
                         <td>John Doe</td>
                         <td>9876543210</td>
+                        <td>john@abctraders.com</td>
+                        <td>N/A</td>
                         <td>22AAAAA0000A1Z5</td>
                         <td><span class="status-pill">Active</span></td>
                         <td><button class="edit-link"
-                                onclick="openModal('ABC Traders', 'John Doe', '9876543210', '22AAAAA0000A1Z5')">Edit</button>
+                                onclick="openModal('1', 'ABC Traders', 'John Doe', '9876543210', 'john@abctraders.com', '22AAAAA0000A1Z5', '')">Edit</button>
                         </td>
                     </tr>
                 </tbody>
@@ -372,19 +388,27 @@
             <div class="form-grid">
                 <div class="form-group">
                     <label>Supplier Name</label>
-                    <input type="text" placeholder="e.g. ABC Traders">
+                    <input type="text" id="a_name" placeholder="e.g. ABC Traders">
                 </div>
                 <div class="form-group">
                     <label>GST Number</label>
-                    <input type="text" placeholder="15-digit GST">
+                    <input type="text" id="a_gst" placeholder="15-digit GST">
                 </div>
                 <div class="form-group">
                     <label>Contact Person</label>
-                    <input type="text" placeholder="Name">
+                    <input type="text" id="a_contact" placeholder="Name">
                 </div>
                 <div class="form-group">
                     <label>Phone Number</label>
-                    <input type="text" placeholder="Mobile">
+                    <input type="text" id="a_phone" placeholder="Mobile">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="a_email" placeholder="supplier@example.com">
+                </div>
+                <div class="form-group full-width">
+                    <label>Address</label>
+                    <textarea id="a_address" rows="2" placeholder="Supplier address"></textarea>
                 </div>
             </div>
             <button class="btn btn-update" onclick="registerSupplier()" style="background: var(--ims-teal); margin-top: 10px;">Register Supplier</button>
@@ -397,11 +421,8 @@
                     <span class="close-btn" onclick="closeModal()">&times;</span>
                 </div>
                 <div class="modal-body">
+                    <input type="hidden" id="m_id">
                     <div class="form-grid">
-                        <div class="form-group">
-                            <label>Supplier Name</label>
-                            <input type="hidden" id="m_id">
-                        </div>
                         <div class="form-group">
                             <label>Supplier Name</label>
                             <input type="text" id="m_name">
@@ -415,8 +436,16 @@
                             <input type="text" id="m_phone">
                         </div>
                         <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="m_email">
+                        </div>
+                        <div class="form-group">
                             <label>GST Number</label>
                             <input type="text" id="m_gst">
+                        </div>
+                        <div class="form-group full-width">
+                            <label>Address</label>
+                            <textarea id="m_address" rows="2"></textarea>
                         </div>
                     </div>
                 </div>
@@ -450,11 +479,17 @@ function getAuthHeaders() {
     };
 }
 
+// Escapes single quotes/backslashes so values can be safely embedded
+// inside an inline onclick(...) string.
+function escAttr(val) {
+    return String(val ?? '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+}
+
 // ================= API ACTIONS =================
 
 async function fetchSuppliers() {
     const tbody = document.querySelector("tbody");
-    tbody.innerHTML = "<tr><td colspan='7' style='text-align:center;'>Loading data...</td></tr>";
+    tbody.innerHTML = "<tr><td colspan='9' style='text-align:center;'>Loading data...</td></tr>";
 
     try {
         const response = await fetch(LIST_SUPPLIER_API, {
@@ -465,31 +500,43 @@ async function fetchSuppliers() {
         const data = await response.json();
         const suppliers = Array.isArray(data) ? data : (data.results || []);
 
-        tbody.innerHTML = ""; 
+        tbody.innerHTML = "";
 
         if (suppliers.length === 0) {
-            tbody.innerHTML = "<tr><td colspan='7' style='text-align:center;'>No suppliers found.</td></tr>";
+            tbody.innerHTML = "<tr><td colspan='9' style='text-align:center;'>No suppliers found.</td></tr>";
             return;
         }
 
         suppliers.forEach(sup => {
-            const sId = sup.id || sup._id || '---';
+            // FIX: check every likely ID key the API might return instead of
+            // silently falling back to '---', which produced /supplier/---/update/
+            // and a 404. Log a warning if none are found so it's easy to spot
+            // the real field name in your API response.
+            const sId = sup.id ?? sup._id ?? sup.supplier_id ?? sup.pk ?? sup.uuid ?? null;
+            if (sId === null) {
+                console.warn("Supplier row has no recognizable ID field:", sup);
+            }
+
             // Mapping: Use supplier_name from API or fallback to name
             const sName = sup.supplier_name || sup.name || 'Unknown';
             const sContact = sup.contact_person || 'N/A';
-            const sPhone = sup.phone || sup.mobile || 'N/A';
+            const sPhone = sup.phone || sup.phone_number || sup.mobile || 'N/A';
+            const sEmail = sup.email || sup.email_address || 'N/A';
+            const sAddress = sup.address || 'N/A';
             const sGst = sup.gst_number || 'N/A';
 
             const row = `
                 <tr>
-                    <td>${sId}</td>
+                    <td>${sId ?? '—'}</td>
                     <td><strong>${sName}</strong></td>
                     <td>${sContact}</td>
                     <td>${sPhone}</td>
+                    <td>${sEmail}</td>
+                    <td>${sAddress}</td>
                     <td>${sGst}</td>
                     <td><span class="status-pill">${sup.is_active !== false ? 'Active' : 'Inactive'}</span></td>
                     <td>
-                        <button class="edit-link" onclick="openModal('${sId}', '${sName}', '${sContact}', '${sPhone}', '${sGst}')">
+                        <button class="edit-link" onclick="openModal('${escAttr(sId ?? '')}', '${escAttr(sName)}', '${escAttr(sContact)}', '${escAttr(sPhone)}', '${escAttr(sEmail)}', '${escAttr(sGst)}', '${escAttr(sAddress)}')">
                             Edit
                         </button>
                     </td>
@@ -498,19 +545,18 @@ async function fetchSuppliers() {
         });
     } catch (error) {
         console.error("Fetch Error:", error);
-        tbody.innerHTML = "<tr><td colspan='7' style='text-align:center; color:red;'>Failed to load data.</td></tr>";
+        tbody.innerHTML = "<tr><td colspan='9' style='text-align:center; color:red;'>Failed to load data.</td></tr>";
     }
 }
 
 async function registerSupplier() {
-    const inputs = document.querySelectorAll("#addSection input");
-    
-    // FIX: Changed 'name' to 'supplier_name' to resolve your 400 error
     const payload = {
-        supplier_name: inputs[0].value,
-        gst_number: inputs[1].value,
-        contact_person: inputs[2].value,
-        phone_number: inputs[3].value
+        supplier_name: document.getElementById('a_name').value,
+        gst_number: document.getElementById('a_gst').value,
+        contact_person: document.getElementById('a_contact').value,
+        phone_number: document.getElementById('a_phone').value,
+        email: document.getElementById('a_email').value,
+        address: document.getElementById('a_address').value
     };
 
     try {
@@ -522,8 +568,8 @@ async function registerSupplier() {
 
         if (response.ok) {
             alert("Supplier Registered Successfully!");
-            document.querySelectorAll("#addSection input").forEach(input => input.value = "");
-            switchTab('list'); 
+            document.querySelectorAll("#addSection input, #addSection textarea").forEach(input => input.value = "");
+            switchTab('list');
             // List is refreshed automatically by switchTab('list')
         } else {
             const errorData = await response.json();
@@ -537,18 +583,27 @@ async function registerSupplier() {
 
 async function saveChanges() {
     const id = document.getElementById('m_id').value;
-    
-    // FIX: Also updated key here for consistency
+
+    // FIX: guard against the bad-ID case that caused the 404. If the row's
+    // ID was never resolved, don't fire a PUT to /supplier/---/update/ at all.
+    if (!id || id === '---' || id === 'undefined' || id === 'null') {
+        alert("Cannot update: this supplier's ID could not be determined from the API response. Check the console for the raw record and confirm the ID field name your backend actually returns (id, _id, supplier_id, etc).");
+        console.error("saveChanges aborted: invalid supplier id ->", id);
+        return;
+    }
+
     const payload = {
         supplier_name: document.getElementById('m_name').value,
         contact_person: document.getElementById('m_contact').value,
         phone_number: document.getElementById('m_phone').value,
-        gst_number: document.getElementById('m_gst').value
+        email: document.getElementById('m_email').value,
+        gst_number: document.getElementById('m_gst').value,
+        address: document.getElementById('m_address').value
     };
 
     try {
         const response = await fetch(`${BASE_URL}/user/supplier/${id}/update/`, {
-            method: "PUT", 
+            method: "PUT",
             headers: getAuthHeaders(),
             body: JSON.stringify(payload)
         });
@@ -558,9 +613,9 @@ async function saveChanges() {
             closeModal();
             fetchSuppliers();
         } else {
-            const errorData = await response.json();
-            console.error("Update Error:", errorData);
-            alert("Update Failed: " + JSON.stringify(errorData));
+            const errorData = await response.json().catch(() => ({}));
+            console.error("Update Error:", response.status, errorData);
+            alert(`Update Failed (${response.status}): ` + JSON.stringify(errorData));
         }
     } catch (error) {
         console.error("Update Error:", error);
@@ -580,7 +635,7 @@ function switchTab(type) {
         add.style.display = 'none';
         tabL.classList.add('active');
         tabA.classList.remove('active');
-        fetchSuppliers(); 
+        fetchSuppliers();
     } else {
         list.style.display = 'none';
         add.style.display = 'block';
@@ -589,14 +644,14 @@ function switchTab(type) {
     }
 }
 
-function openModal(id, name, contact, phone, gst) {
-    const idField = document.getElementById('m_id');
-    if(idField) idField.value = id;
-    
-    document.getElementById('m_name').value = name !== 'Unknown' ? name : "";
-    document.getElementById('m_contact').value = contact !== 'N/A' ? contact : "";
-    document.getElementById('m_phone').value = phone !== 'N/A' ? phone : "";
-    document.getElementById('m_gst').value = gst !== 'N/A' ? gst : "";
+function openModal(id, name, contact, phone, email, gst, address) {
+    document.getElementById('m_id').value = id ?? '';
+    document.getElementById('m_name').value = name && name !== 'Unknown' ? name : "";
+    document.getElementById('m_contact').value = contact && contact !== 'N/A' ? contact : "";
+    document.getElementById('m_phone').value = phone && phone !== 'N/A' ? phone : "";
+    document.getElementById('m_email').value = email && email !== 'N/A' ? email : "";
+    document.getElementById('m_gst').value = gst && gst !== 'N/A' ? gst : "";
+    document.getElementById('m_address').value = address && address !== 'N/A' ? address : "";
     document.getElementById('editModal').style.display = 'flex';
 }
 

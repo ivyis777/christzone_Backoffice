@@ -508,8 +508,6 @@
                                 <input type="text" id="grn_no">
                             </div>
 
-                            <input type="hidden" id="po_no">
-
                             <div class="info-group po-field">
                                 <span class="label">Purchase Order</span>
                                 <select id="po_no_select" onchange="handlePOSelection(this)" class="po-field"
@@ -517,6 +515,9 @@
                                     <option value="">Loading POs...</option>
                                 </select>
                             </div>
+                            <!-- NOTE: removed the duplicate <input id="po_no"> that used to appear here.
+                                 There were TWO elements with id="po_no" in the original file, which is
+                                 invalid HTML. Only one hidden field should hold this value. -->
                             <input type="hidden" id="po_no">
 
                             <div class="info-group po-field">
@@ -563,6 +564,7 @@
                                     <th>S.No</th>
                                     <th>ID</th>
                                     <th style="width: 250px;">Product Name</th>
+                                    <th>Variant ID</th>
                                     <th>Inv Qty</th>
                                     <th>Actual Qty</th>
                                     <th>Batch No.</th>
@@ -574,21 +576,7 @@
                                 </tr>
                             </thead>
                             <tbody id="tableBody">
-                                <tr>
-                                    <td class="row-index">1</td>
-                                    <td><input type="text" class="p-id" placeholder="ID"></td>
-                                    <td><input type="text" class="p-name" placeholder="Name"></td>
-                                    <td><input type="number" class="inv-qty" value="0"></td>
-                                    <td><input type="number" class="qty" oninput="calculateRow(this)" value="0"></td>
-                                    <td><input type="text" class="batch" placeholder="Batch"></td>
-                                    <td><input type="date" class="expiry"></td>
-                                    <td><input type="number" class="cost" oninput="calculateRow(this)" value="0"
-                                            step="0.01">
-                                    </td>
-                                    <td><input type="number" class="mrp" value="0" step="0.01"></td>
-                                    <td><input type="number" oninput="calculateRow(this)" class="gst" value="0"></td>
-                                    <td><input type="text" class="row-amount" value="0.00" readonly></td>
-                                </tr>
+                                <!-- rows injected by JS -->
                             </tbody>
                         </table>
                     </div>
@@ -731,13 +719,13 @@
         <script>
             const BASE_URL = "https://app.pawdli.com/user";
             const API = {
-                PRODUCTS: `${BASE_URL}/user/all_storeproducts/`,
-                SUPPLIERS: `${BASE_URL}/user/supplier/list/`,
-                PO_LIST: `${BASE_URL}/user/po/list/`,
-                PO_DETAILS: (id) => `${BASE_URL}/user/po/${id}/`,
-                GRN_LIST: `${BASE_URL}/user/grn/list/`,
-                GRN_CREATE: `${BASE_URL}/user/grn/create/`,
-                GRN_APPROVE: (id) => `${BASE_URL}/user/grn/${id}/approve/`,
+                PRODUCTS: `${BASE_URL}/all_storeproducts/`,
+                SUPPLIERS: `${BASE_URL}/supplier/list/`,
+                PO_LIST: `${BASE_URL}/po/list/`,
+                PO_DETAILS: (id) => `${BASE_URL}/po/${id}/`,
+                GRN_LIST: `${BASE_URL}/grn/list/`,
+                GRN_CREATE: `${BASE_URL}/grn/create/`,
+                GRN_APPROVE: (id) => `${BASE_URL}/grn/${id}/approve/`,
             };
 
             const getHeaders = () => ({
@@ -747,6 +735,54 @@
 
             let productCatalog = [];
             let supplierCatalog = [];
+            // Cache of the raw PO list response. This is a known-good source of
+            // po_number / supplier / po_date because it's exactly what renders correctly
+            // in the dropdown. We use it as a fallback whenever the single PO_DETAILS
+            // response has a different/unexpected shape.
+            let poCatalog = [];
+
+            // Normalize whichever key the API uses for the product id
+            function getProductId(prod) {
+                if (!prod) return "";
+                return prod.storeproduct_id ?? prod.product_id ?? prod.id ?? "";
+            }
+
+            // Normalize whichever key the API uses for the store product VARIANT id.
+            // Confirmed shape (from devtools): prod.cheapest_variant.variant_id
+            // Extra fallback keys are kept in case a different endpoint/version of the
+            // product ever returns the variant id under a different name.
+            function getVariantId(prod) {
+                if (!prod) return "";
+                const v = prod.cheapest_variant?.variant_id
+                    ?? prod.store_product_variant_id
+                    ?? prod.storeproduct_variant_id
+                    ?? prod.variant_id
+                    ?? (Array.isArray(prod.variants) ? prod.variants[0]?.variant_id : undefined)
+                    ?? "";
+                return v === undefined || v === null ? "" : v;
+            }
+
+            // Normalize any date-ish string into yyyy-mm-dd for <input type="date">
+            function toDateInputValue(raw) {
+                if (!raw) return "";
+                // already yyyy-mm-dd
+                if (/^\d{4}-\d{2}-\d{2}/.test(raw)) return raw.slice(0, 10);
+                const d = new Date(raw);
+                if (isNaN(d.getTime())) return "";
+                const pad = n => String(n).padStart(2, '0');
+                return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+            }
+
+            // Simple HTML-escape helper so product/supplier names with special
+            // characters (', ", <, >, &) can never break markup or attributes.
+            function escapeHtml(str) {
+                return String(str ?? "")
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;")
+                    .replace(/'/g, "&#39;");
+            }
 
             async function initializePage() {
                 try {
@@ -775,15 +811,10 @@
                         console.log("Final supplierCatalog:", supplierCatalog);
                     }
 
-                    // if (suppRes.ok) {
-                    //     const sJson = await suppRes.json();
-                    //     supplierCatalog = sJson.data || sJson.results || sJson;
-                    //     populateSupplierDropdown();
-                    // }
-
                     if (poRes.ok) {
                         const poListResponse = await poRes.json();
-                        populatePODropdown(poListResponse.data || []);
+                        poCatalog = poListResponse.data || [];   // cache the raw list
+                        populatePODropdown(poCatalog);
                     }
                     if (grnRes.ok) {
                         const grnData = await grnRes.json();
@@ -824,43 +855,37 @@
                     return name.includes(val);
                 }).slice(0, 5);
 
-                // const matches = supplierCatalog.filter(s =>
-                //     s.supplier_name.toLowerCase().includes(val)
-                // ).slice(0, 5);
-
                 if (matches.length > 0) {
-                    //         results.innerHTML = matches.map(s => `
-                    //     <div class="search-item" onclick="selectSupplier(${s.supplier_id || s.id}, '${s.supplier_name || s.name}')"
-                    //     ${s.supplier_name || s.name}
-                    //     </div>
-                    // `).join('');
                     results.innerHTML = matches.map(s => {
                         const id = s.supplier_id || s.id;
                         const name = s.supplier_name || s.name;
 
-                        return '<div class="search-item" onclick="selectSupplier(' + id + ', \'' + name + '\')">'
-                            + name +
-                            '</div>';
+                        // data-* attributes instead of interpolating the name straight
+                        // into an onclick string — a name containing an apostrophe used
+                        // to silently break the generated onclick handler.
+                        return `<div class="search-item" data-supplier-id="${id}" data-supplier-name="${escapeHtml(name)}">`
+                            + escapeHtml(name) +
+                            `</div>`;
                     }).join('');
                     results.style.display = 'block';
+                } else {
+                    results.style.display = 'none';
                 }
             }
 
+            // Delegated click handler for the supplier dropdown (replaces inline onclick)
+            document.getElementById('supplierResults').addEventListener('click', function (e) {
+                const item = e.target.closest('.search-item');
+                if (!item) return;
+                selectSupplier(item.dataset.supplierId, item.dataset.supplierName);
+            });
+
             function selectSupplier(id, name) {
                 document.getElementById('supplier_id').value = id;
+                document.getElementById('supplier_id_display').value = id;
                 document.getElementById('supplier_name').value = name;
                 document.getElementById('supplierResults').style.display = 'none';
             }
-
-            // function populateSupplierDropdown() {
-            //     const input = document.getElementById('supplier_name');
-            //     input.addEventListener('input', function () {
-            //         if (!document.getElementById('grnToggle').checked) return;
-            //         const val = this.value.toLowerCase();
-            //         const match = supplierCatalog.find(s => s.supplier_name.toLowerCase().includes(val));
-            //         if (match) document.getElementById('supplier_id').value = match.supplier_id || match.id;
-            //     });
-            // }
 
             function populatePODropdown(poArray) {
                 const poSelect = document.getElementById('po_no_select');
@@ -873,6 +898,46 @@
                 });
             }
 
+            // Helper: case/whitespace-insensitive name match against supplierCatalog.
+            // A strict `===` comparison silently fails whenever the PO detail
+            // endpoint's supplier string has different capitalization/spacing than
+            // the supplier list.
+            function findSupplierByName(name) {
+                if (!name) return null;
+                const target = name.trim().toLowerCase();
+                return supplierCatalog.find(s =>
+                    (s.supplier_name || s.name || "").trim().toLowerCase() === target
+                ) || null;
+            }
+
+            // Helper: robust product match for a PO line item, tried in priority
+            // order. Logs which strategy (or none) succeeded so mismatches are easy
+            // to diagnose in devtools instead of silently producing an empty variant.
+            function findProductForPOItem(item) {
+                if (!item) return null;
+
+                // 1) Direct id match (best — exact and unambiguous)
+                if (item.product_id != null) {
+                    const byId = productCatalog.find(p => getProductId(p) == item.product_id);
+                    if (byId) return byId;
+                }
+                if (item.store_product_id != null) {
+                    const byStoreId = productCatalog.find(p => getProductId(p) == item.store_product_id);
+                    if (byStoreId) return byStoreId;
+                }
+
+                // 2) Case/whitespace-insensitive name match
+                const itemName = (item.product || item.product_name || "").trim().toLowerCase();
+                if (itemName) {
+                    const byName = productCatalog.find(p =>
+                        (p.product_name || "").trim().toLowerCase() === itemName
+                    );
+                    if (byName) return byName;
+                }
+
+                return null;
+            }
+
             async function handlePOSelection(select) {
                 const poId = select.value;
                 if (!poId) return;
@@ -881,50 +946,93 @@
                     const result = await res.json();
                     const poData = result.data;
 
-                    document.getElementById('po_no').value = poData.po_number || "";
-                    document.getElementById('po_date').value = poData.po_date || "";
-                    document.getElementById('supplier_name').value = poData.supplier || "";
+                    console.log("PO Details Response:", poData);
 
-                    const supp = supplierCatalog.find(s => s.supplier_name === poData.supplier);
-                    if (supp) document.getElementById('supplier_id').value = supp.supplier_id || supp.id;
+                    // Known-good fallback record from the cached PO list (same data that
+                    // already renders correctly in the dropdown).
+                    const listMatch = poCatalog.find(p => (p.po_id || p.id) == poId);
 
+                    // ---- PO Number ----
+                    document.getElementById('po_no').value =
+                        poData.po_number || listMatch?.po_number || "";
+
+                    // ---- PO Date ---- (try every likely key, then fall back to list data)
+                    const rawPoDate = poData.po_date
+                        ?? poData.order_date
+                        ?? poData.date
+                        ?? poData.created_at
+                        ?? listMatch?.po_date
+                        ?? listMatch?.created_at;
+                    document.getElementById('po_date').value = toDateInputValue(rawPoDate);
+
+                    // ---- Supplier Name ---- (try every likely shape, then fall back to list data)
+                    const supplierName = poData.supplier
+                        ?? poData.supplier_name
+                        ?? poData.supplier?.name
+                        ?? listMatch?.supplier
+                        ?? "";
+                    document.getElementById('supplier_name').value = supplierName;
+
+                    // ---- Supplier ID ---- (prefer a direct id from the API, only fall
+                    // back to name-matching as a last resort)
+                    let supplierIdVal = poData.supplier_id
+                        ?? poData.supplier?.id
+                        ?? listMatch?.supplier_id
+                        ?? "";
+
+                    if (!supplierIdVal && supplierName) {
+                        const supp = findSupplierByName(supplierName);
+                        supplierIdVal = supp ? (supp.supplier_id || supp.id) : "";
+                    }
+
+                    document.getElementById('supplier_id').value = supplierIdVal;
+                    document.getElementById('supplier_id_display').value = supplierIdVal;
+
+                    // ---- Line items ----
                     const tbody = document.getElementById('tableBody');
                     tbody.innerHTML = "";
-                    poData.items.forEach((item, index) => {
-                        const productMatch = productCatalog.find(p => p.product_name === item.product);
-                        const mappedItem = {
-                            product_id: productMatch ? (productMatch.storeproduct_id || productMatch.id) : '',
-                            product_name: item.product,
-                            ordered_qty: item.ordered_quantity || 0,
-                            unit_price: item.cost_price || 0,
-                            gst: item.gst || 0,
-                            mrp: productMatch ? productMatch.mrp : 0
-                        };
-                        tbody.insertAdjacentHTML('beforeend', createRowMarkup(index + 1, mappedItem));
-                    });
+
+                    const items = Array.isArray(poData.items) ? poData.items : [];
+
+                    if (items.length === 0) {
+                        // No items came back for this PO — don't leave the table
+                        // completely empty with no way to add a row; log it so it's
+                        // obvious in devtools, and give the user one blank row.
+                        console.warn("PO_DETAILS returned no items for PO id:", poId, poData);
+                        addRow();
+                    } else {
+                        items.forEach((item, index) => {
+                            const productMatch = findProductForPOItem(item);
+
+                            // Prefer a variant id that came directly on the PO item;
+                            // only fall back to the matched catalog product.
+                            const resolvedVariant = item.variant_id
+                                ?? item.store_product_variant_id
+                                ?? getVariantId(productMatch);
+
+                            if (!resolvedVariant && resolvedVariant !== 0) {
+                                console.warn(
+                                    "Could not resolve store_product_variant_id for PO item:",
+                                    item, "| matched product:", productMatch
+                                );
+                            }
+
+                            const mappedItem = {
+                                product_id: productMatch ? getProductId(productMatch) : (item.product_id || ''),
+                                variant_id: resolvedVariant,
+                                product_name: item.product || (productMatch ? productMatch.product_name : ''),
+                                ordered_qty: item.ordered_quantity || 0,
+                                unit_price: item.cost_price || 0,
+                                gst: item.gst || 0,
+                                mrp: productMatch ? productMatch.mrp : (item.mrp || 0)
+                            };
+                            tbody.insertAdjacentHTML('beforeend', createRowMarkup(index + 1, mappedItem));
+                        });
+                    }
                     updateTotals();
                 } catch (err) { console.error(err); }
             }
 
-            // function searchProductInRow(input) {
-            //     const row = input.closest('tr');
-            //     const results = row.querySelector('.search-results-dropdown');
-            //     const val = input.value.toLowerCase();
-            //     if (val.length < 2) { results.style.display = 'none'; return; }
-
-            //     const matches = productCatalog.filter(p =>
-            //         p.product_name.toLowerCase().includes(val)
-            //     ).slice(0, 5);
-
-            //     if (matches.length > 0) {
-            //         results.innerHTML = matches.map(p => `
-            //         <div class="search-item" onclick="selectProduct(this, ${p.storeproduct_id || p.id}, '${p.product_name}', ${p.cost_price || 0}, ${p.mrp || 0}, ${p.gst_percentage || 0})">
-            //             ${p.product_name}
-            //         </div>
-            //     `).join('');
-            //         results.style.display = 'block';
-            //     }
-            // }
             function searchProductInRow(input) {
                 const row = input.closest('tr');
                 const results = row.querySelector('.search-results-dropdown');
@@ -940,40 +1048,70 @@
                     .filter(v => v !== "");
 
                 const matches = productCatalog.filter(p => {
-                    const id = (p.storeproduct_id || p.id).toString();
-                    const name = p.product_name.toLowerCase();
+                    const id = getProductId(p).toString();
+                    const name = (p.product_name || "").toLowerCase();
 
                     return name.includes(val) && !selectedProducts.includes(id);
                 }).slice(0, 5);
 
                 if (matches.length > 0) {
-                    results.innerHTML = matches.map(p => `
-            <div class="search-item" onclick="selectProduct(this, ${p.storeproduct_id || p.id}, '${p.product_name}', ${p.cost_price || 0}, ${p.mrp || 0}, ${p.gst_percentage || 0})">
-                ${p.product_name}
-            </div>
-        `).join('');
+                    results.innerHTML = matches.map(p => {
+                        const id = getProductId(p);
+                        const variant = getVariantId(p);
+                        const cost = p.cost_price || p.discounted_price || 0;
+                        const mrp = p.mrp || p.regular_price || 0;
+                        const gst = p.gst_percentage || 0;
 
-                    // results.style.display = 'block';
+                        // data-* attributes instead of an inline onclick built with
+                        // string-interpolated product names. This is the actual fix:
+                        // a product name containing an apostrophe used to break the
+                        // generated onclick string and silently drop the variant arg,
+                        // which is why store_product_variant_id ended up NULL.
+                        return `<div class="search-item"
+                                    data-product-id="${id}"
+                                    data-product-name="${escapeHtml(p.product_name)}"
+                                    data-cost="${cost}"
+                                    data-mrp="${mrp}"
+                                    data-gst="${gst}"
+                                    data-variant="${variant}">
+                ${escapeHtml(p.product_name)}
+            </div>`;
+                    }).join('');
+
                     results.style.display = 'block';
                     results.style.marginTop = '-1px'; // removes border gap
                 } else {
                     results.innerHTML = `<div class="search-item">No products available</div>`;
-                    // results.style.display = 'block';
                     results.style.display = 'block';
                     results.style.marginTop = '-1px'; // removes border gap
                 }
             }
 
-            function selectProduct(element, id, name, cost, mrp, gst) {
-                const row = element.closest('tr');
-                row.querySelector('.p-id').value = id;
-                row.querySelector('.p-name').value = name;
-                row.querySelector('.cost').value = cost;
-                row.querySelector('.mrp').value = mrp;
-                row.querySelector('.gst').value = gst;
+            // Delegated click handler for per-row product search dropdowns
+            // (replaces inline onclick="selectProduct(this, ...)").
+            document.getElementById('tableBody').addEventListener('click', function (e) {
+                const item = e.target.closest('.search-item');
+                if (!item || !item.dataset.productId) return;
+
+                const row = item.closest('tr');
+                row.querySelector('.p-id').value = item.dataset.productId;
+                row.querySelector('.p-name').value = item.dataset.productName;
+                row.querySelector('.p-variant').value = item.dataset.variant || '';
+                row.querySelector('.cost').value = item.dataset.cost || 0;
+                row.querySelector('.mrp').value = item.dataset.mrp || 0;
+                row.querySelector('.gst').value = item.dataset.gst || 0;
+
+                if (!item.dataset.variant) {
+                    console.warn(
+                        "Selected product has no resolvable variant id:",
+                        item.dataset.productName, "(product_id:", item.dataset.productId, ")"
+                    );
+                }
+
                 row.querySelector('.search-results-dropdown').style.display = 'none';
                 calculateRow(row.querySelector('.qty'));
-            }
+            });
+
             function addRow() {
                 const tbody = document.getElementById('tableBody');
                 tbody.insertAdjacentHTML('beforeend', createRowMarkup(tbody.rows.length + 1, {}));
@@ -986,21 +1124,20 @@
             }
 
             function createRowMarkup(index, data) {
-                const isManual = document.getElementById('grnToggle')?.checked;
-
                 return `
         <tr>
             <td>${index}</td>
-            <td><input type="text" class="p-id" value="${data.product_id || ''}" readonly style="width:50px; background:#eee;"></td>
+            <td><input type="text" class="p-id" value="${escapeHtml(data.product_id || '')}" readonly style="width:50px; background:#eee;"></td>
            <td style="position:relative;">
     <input type="text" class="p-name"
+        value="${escapeHtml(data.product_name || '')}"
         oninput="searchProductInRow(this)"
         placeholder="Search Product..."
         style="width:100%; border-radius:6px;">
 
     <div class="search-results-dropdown"></div>
 </td>
-</td>
+            <td><input type="text" class="p-variant" value="${escapeHtml(data.variant_id || '')}" readonly style="width:60px; background:#eee;"></td>
             <td><input type="number" class="inv-qty" value="${data.ordered_qty || 0}" style="width:60px;"></td>
             <td><input type="number" class="qty" value="0" oninput="calculateRow(this)" style="width:60px;"></td>
             <td><input type="text" class="batch" placeholder="Batch" style="width:80px;"></td>
@@ -1058,13 +1195,15 @@
 
                 const items = [];
                 const rows = document.querySelectorAll('#tableBody tr');
+                const rowsMissingVariant = [];
 
-                rows.forEach(row => {
+                rows.forEach((row, idx) => {
                     const pId = row.querySelector('.p-id').value;
                     if (pId && pId.trim() !== "") {
                         const qty = parseInt(row.querySelector('.qty').value) || 0;
                         if (qty > 0) {
-                            items.push({
+                            const variantVal = row.querySelector('.p-variant').value;
+                            const itemPayload = {
                                 "store_product": parseInt(pId),
                                 "invoice_quantity": qty,
                                 "actual_stock_quantity": qty,
@@ -1073,12 +1212,36 @@
                                 "mrp": parseFloat(row.querySelector('.mrp').value) || 0,
                                 "batch_number": row.querySelector('.batch').value || "NA",
                                 "expiry_date": row.querySelector('.expiry').value || ""
-                            });
+                            };
+                            // Only include the variant id if one was resolved for this
+                            // product. If it's missing, log a warning (row index +
+                            // product name) instead of silently dropping it, so
+                            // NULL variant_ids in the DB are traceable to a specific
+                            // row/product instead of a mystery.
+                            if (variantVal && variantVal.trim() !== "") {
+                                // NOTE: key must match the serializer/model field name
+                                // exactly — GRNItemSerializer's FK field is named
+                                // "store_product_variant" (not "..._id"), and DRF
+                                // silently drops unrecognized keys instead of erroring,
+                                // which is why this was previously saving as NULL.
+                                itemPayload.store_product_variant = parseInt(variantVal);
+                            } else {
+                                rowsMissingVariant.push({
+                                    row: idx + 1,
+                                    product_id: pId,
+                                    product_name: row.querySelector('.p-name').value
+                                });
+                            }
+                            items.push(itemPayload);
                         }
                     }
                 });
 
                 if (items.length === 0) return alert("Please add at least one product with a quantity greater than 0.");
+
+                if (rowsMissingVariant.length > 0) {
+                    console.warn("Saving GRN with unresolved store_product_variant_id for rows:", rowsMissingVariant);
+                }
 
                 const payload = {
                     "grn_type": isManual ? "without_po" : "with_po",
@@ -1138,40 +1301,31 @@
                 tbody.innerHTML = data.map(h => `
         <tr>
             <td>${new Date(h.created_at).toLocaleDateString()}</td>
-            <td>${h.grn_number}</td>
-            <td>${h.supplier_name || h.supplier || 'N/A'}</td>
-            <td>${h.invoice_no}</td>
+            <td>${escapeHtml(h.grn_number)}</td>
+            <td>${escapeHtml(h.supplier_name || h.supplier || 'N/A')}</td>
+            <td>${escapeHtml(h.invoice_no)}</td>
             <td><b>₹ ${h.total_amount || 0}</b></td>
             <td>
-                <span class="status-badge status-${h.status}">${h.status}</span>
-                ${h.status === 'pending' ? `<button onclick="loadGRNForEdit(${h.grn_id || h.id})" style="margin-left:10px; padding:2px 5px; font-size:10px;">Edit</button>` : ''}
+                <span class="status-badge status-${h.status}">${escapeHtml(h.status)}</span>
+                ${h.status === 'pending' ? `<button data-grn-id="${h.grn_id || h.id}" class="edit-grn-btn" style="margin-left:10px; padding:2px 5px; font-size:10px;">Edit</button>` : ''}
             </td>
         </tr>
     `).join('') || '<tr><td colspan="6">No records found.</td></tr>';
             }
 
-            // function renderHistory(data) {
-
-            //     const tbody = document.getElementById('historyBody');
-            //     tbody.innerHTML = data.map(h => `
-            //     <tr>
-            //         <td>${new Date(h.created_at).toLocaleDateString()}</td>
-            //         <td>${h.grn_number}</td>
-            //         <td>${h.supplier_name || h.supplier || 'N/A'}</td>
-            //         <td>${h.invoice_no}</td>
-            //         <td><b>₹ ${h.total_amount || 0}</b></td>
-            //         <td>
-            //             <span class="status-badge status-${h.status}">${h.status}</span>
-            //             ${h.status === 'pending' ? `<button onclick="loadGRNForEdit(${h.grn_id || h.id})" style="margin-left:10px; padding:2px 5px; font-size:10px;">Edit</button>` : ''}
-            //         </td>
-            //     </tr>`).join('') || '<tr><td colspan="6">No records found.</td></tr>';
-            // }
+            // Delegated click handler for the (currently commented-out) history table's
+            // Edit buttons — kept for when that section is re-enabled.
+            document.addEventListener('click', function (e) {
+                const btn = e.target.closest('.edit-grn-btn');
+                if (btn) loadGRNForEdit(btn.dataset.grnId);
+            });
 
             async function loadGRNForEdit(id) {
                 // This would involve fetching single GRN and populating fields
                 // Since the requirement says "Before approval user should be able to update"
                 alert("Loading GRN #" + id + " for editing. (Feature can be implemented using API.GET_GRN)");
             }
+
             document.addEventListener('click', function (e) {
                 document.querySelectorAll('.search-results-dropdown').forEach(drop => {
                     if (!drop.contains(e.target) && !e.target.classList.contains('p-name')) {

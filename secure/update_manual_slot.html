@@ -522,6 +522,11 @@
                     <label>End Time</label>
                     <input type="time" id="end_time" class="form-control">
                 </div>
+
+                <div class="form-group">
+                    <label>Amount (₹)</label>
+                    <input type="number" id="slot_amount" class="form-control" min="0" step="0.01" placeholder="0.00">
+                </div>
             </div>
 
             <div class="modal-footer">
@@ -579,8 +584,9 @@
 
             pets.forEach(pet => {
 
-                const imgHtml = pet.image
-                    ? `<img class="pet-card-img" src="${pet.image}" alt="${pet.name}" onerror="this.outerHTML='<div class=\\'pet-card-img-placeholder\\'><i class=\\'fas fa-paw\\'></i></div>'">`
+                // FIX: API returns "cover_image", not "image"
+                const imgHtml = pet.cover_image
+                    ? `<img class="pet-card-img" src="${pet.cover_image}" alt="${pet.name}" onerror="this.outerHTML='<div class=\\'pet-card-img-placeholder\\'><i class=\\'fas fa-paw\\'></i></div>'">`
                     : `<div class="pet-card-img-placeholder"><i class="fas fa-paw"></i></div>`;
 
                 const activeClass = pet.is_active ? "badge-active" : "badge-inactive";
@@ -590,7 +596,7 @@
                 card.className = "pet-card";
                 card.dataset.id   = pet.pettherapy_id;
                 card.dataset.name = pet.name;
-                card.dataset.img  = pet.image || "";
+                card.dataset.img  = pet.cover_image || "";
 
                 card.innerHTML = `
                     ${imgHtml}
@@ -629,9 +635,10 @@
         if (activeCard) activeCard.classList.add("active");
 
         // update slots header info
+        // FIX: API returns "cover_image", not "image"
         const avatarEl = document.getElementById("selectedPetAvatar");
-        if (pet.image) {
-            avatarEl.innerHTML = `<img src="${pet.image}" alt="${pet.name}" onerror="this.outerHTML='<span class=\\'pet-avatar-placeholder\\'><i class=\\'fas fa-paw\\'></i></span>'">`;
+        if (pet.cover_image) {
+            avatarEl.innerHTML = `<img src="${pet.cover_image}" alt="${pet.name}" onerror="this.outerHTML='<span class=\\'pet-avatar-placeholder\\'><i class=\\'fas fa-paw\\'></i></span>'">`;
         } else {
             avatarEl.innerHTML = `<span class="pet-avatar-placeholder"><i class="fas fa-paw"></i></span>`;
         }
@@ -770,48 +777,51 @@
     // CREATE SLOT
     // ════════════════════════════════════
     async function createSlot() {
+    const date = document.getElementById("create_date").value;
+    const start_time = document.getElementById("create_start_time").value;
+    const end_time = document.getElementById("create_end_time").value;
 
-        const date       = document.getElementById("create_date").value;
-        const start_time = document.getElementById("create_start_time").value;
-        const end_time   = document.getElementById("create_end_time").value;
-
-        if (!date || !start_time || !end_time) {
-            alert("Please fill in all fields.");
-            return;
-        }
-
-        try {
-
-            const body = { date, start_time, end_time };
-
-            const response = await fetch(
-                `${API_BASE}/pettherapy/${selectedPetId}/slots/`,
-                {
-                    method: "POST",
-                    headers: {
-                        "Content-Type":  "application/json",
-                        "Authorization": `Bearer ${accessToken}`
-                    },
-                    body: JSON.stringify(body)
-                }
-            );
-
-            const result = await response.json();
-
-            if (response.ok) {
-                alert(result.message || "Slot created successfully.");
-                $('#createModal').modal('hide');
-                loadSlots();
-            } else {
-                alert(result.message || "Failed to create slot.");
-            }
-
-        } catch (error) {
-            console.error(error);
-            alert("Something went wrong.");
-        }
-
+    if (!date || !start_time || !end_time) {
+        alert("Please fill all fields");
+        return;
     }
+
+    try {
+        const response = await fetch(
+            `${API_BASE}/pettherapy/${selectedPetId}/create-slots/`,
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${accessToken}`
+                },
+                body: JSON.stringify({
+                    slots: [
+                        {
+                            date: date,
+                            start_time: start_time,
+                            end_time: end_time
+                        }
+                    ]
+                })
+            }
+        );
+
+        const result = await response.json();
+
+        if (response.ok) {
+            alert(result.message || "Slot created successfully");
+            $('#createModal').modal('hide');
+            loadSlots();
+        } else {
+            alert(result.message || "Failed to create slot");
+        }
+
+    } catch (error) {
+        console.error(error);
+        alert("Something went wrong");
+    }
+}
 
     // ════════════════════════════════════
     // OPEN UPDATE MODAL
@@ -831,6 +841,9 @@
         // Convert "HH:MM AM/PM" → "HH:MM" (24h) for time input
         document.getElementById("start_time").value = convertTo24h(slot.start_time);
         document.getElementById("end_time").value   = convertTo24h(slot.end_time);
+
+        // Amount (defaults to 0 if not present on the slot object)
+        document.getElementById("slot_amount").value = slot.amount ?? 0;
 
         $('#updateModal').modal('show');
 
@@ -855,10 +868,13 @@
 
             const slotId = document.getElementById("slot_id").value;
 
+            const amountValue = document.getElementById("slot_amount").value;
+
             const body = {
                 date:       document.getElementById("slot_date").value,
                 start_time: document.getElementById("start_time").value,
-                end_time:   document.getElementById("end_time").value
+                end_time:   document.getElementById("end_time").value,
+                amount:     amountValue === "" ? 0 : parseFloat(amountValue)
             };
 
             const response = await fetch(

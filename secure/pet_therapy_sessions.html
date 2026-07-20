@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Get All Therapy Sessions</title>
+    <title>Get All Pet Therapies</title>
     <link rel="icon" href="data:,">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../plugins/fontawesome-free/css/all.min.css">
@@ -40,17 +40,6 @@
 
         .status-active { background: #d4edda; color: #155724; padding: 5px 12px; border-radius: 30px; font-size: 12px; font-weight: 600; }
         .status-inactive { background: #f8d7da; color: #721c24; padding: 5px 12px; border-radius: 30px; font-size: 12px; font-weight: 600; }
-        .badge-online { background: #d1ecf1; color: #0c5460; padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; }
-        .badge-offline { background: #e8d5ff; color: #4b0082; padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; }
-        .badge-both { background: #fff3cd; color: #856404; padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; }
-
-        .action-btn { border: none; color: white; padding: 7px 12px; border-radius: 8px; font-size: 12px; margin: 2px; cursor: pointer; }
-        .btn-view { background: #17a2b8; }
-        .btn-update { background: #007bff; }
-        .btn-booking { background: #835b4d; }
-        .btn-view:hover { background: #11707f; }
-        .btn-update:hover { background: #0056b3; }
-        .btn-booking:hover { background: #684338; }
 
         .modal-header { background: #835b4d; color: white; }
         .modal-header .close { color: white !important; }
@@ -59,51 +48,28 @@
         .detail-box { background: #f8f9fa; padding: 14px; border-radius: 10px; margin-bottom: 12px; }
         .detail-label { font-weight: 700; color: #835b4d; margin-bottom: 5px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; }
         .detail-value { font-size: 14px; color: #333; }
+        .detail-value a { color: #835b4d; font-weight: 600; word-break: break-all; }
+        .detail-value a:hover { color: #684338; text-decoration: underline; }
 
-        .slot-container { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-        .slot-badge { background: #fff3e0; border: 1px solid #eba317; color: #7a4f00; padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; gap: 5px; }
+        .slot-badge { background: #fff3e0; border: 1px solid #eba317; color: #7a4f00; padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; gap: 5px; margin: 2px; }
         .slot-badge i { color: #eba317; }
-        .date-slot-group { margin-bottom: 14px; }
-        .date-slot-title { font-weight: 600; color: #835b4d; font-size: 13px; margin-bottom: 6px; }
 
-        .amount-badge { background: #e8f5e9; border: 1px solid #43a047; color: #1b5e20; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; margin-left: 6px; }
+        .badge-vaccinated { background: #d4edda; color: #155724; padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; }
+        .badge-not-vaccinated { background: #f8d7da; color: #721c24; padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; }
+        .badge-partially-vaccinated { background: #fff3cd; color: #856404; padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; }
+        .badge-unknown-vax { background: #e2e3e5; color: #383d41; padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; }
 
-        .booking-stat-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
-        .booking-stat { flex: 1; min-width: 100px; background: white; border-radius: 10px; padding: 14px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.08); border: 1px solid #f0f0f0; }
-        .booking-stat .bs-num { font-size: 28px; font-weight: 700; }
-        .booking-stat .bs-label { font-size: 11px; color: #666; font-weight: 600; text-transform: uppercase; }
-        .bs-completed .bs-num { color: #28a745; }
-        .bs-pending .bs-num { color: #ffc107; }
-        .bs-cancelled .bs-num { color: #dc3545; }
-        .bs-online .bs-num { color: #17a2b8; }
-        .bs-offline .bs-num { color: #6f42c1; }
-
-        .booking-table thead { background: #835b4d; color: white; }
-        .booking-table th, .booking-table td { padding: 10px 14px !important; font-size: 13px; }
-        .status-completed { background: #d4edda; color: #155724; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; }
-        .status-pending { background: #fff3cd; color: #856404; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; }
-        .status-cancelled { background: #f8d7da; color: #721c24; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; }
-        .mode-online { background: #d1ecf1; color: #0c5460; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; }
-        .mode-offline { background: #e8d5ff; color: #4b0082; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; }
-
-        .booking-modal-title-name { font-size: 14px; font-weight: 500; opacity: 0.9; margin-left: 6px; }
+        .action-btn { border: none; color: white; padding: 7px 12px; border-radius: 8px; font-size: 12px; margin: 2px; cursor: pointer; }
+        .btn-view { background: #17a2b8; }
+        .btn-view:hover { background: #11707f; }
+        .btn-update { background: #007bff; }
+        .btn-update:hover { background: #0056b3; }
 
         .field-error { color: #e53935; font-size: 12px; font-weight: 500; margin-top: 5px; display: none; }
         .form-control.is-invalid { border-color: #e53935 !important; }
         .alert-validation { background: #fff3f3; border: 1px solid #e53935; border-radius: 10px; padding: 14px 18px; margin-bottom: 20px; color: #c62828; font-size: 14px; display: none; }
         .alert-validation ul { margin: 6px 0 0 0; padding-left: 18px; }
         .section-title { font-weight: 700; color: #835b4d; font-size: 15px; border-left: 4px solid #eba317; padding-left: 10px; margin: 18px 0 12px 0; }
-
-        .slot-builder { background: #f8f9fa; border-radius: 10px; padding: 15px; margin-bottom: 10px; }
-        .slot-row { display: flex; gap: 10px; align-items: flex-end; margin-bottom: 10px; flex-wrap: wrap; }
-        .slot-field { display: flex; flex-direction: column; flex: 1; min-width: 110px; }
-        .slot-field label { font-size: 11px; font-weight: 600; color: #835b4d; text-transform: uppercase; margin-bottom: 4px; letter-spacing: 0.4px; }
-        .slot-field input, .slot-field select { height: 38px; }
-        .btn-add-slot { background: #835b4d; color: white; border: none; padding: 7px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; }
-        .btn-add-slot:hover { background: #684338; }
-        .btn-remove-slot { background: #dc3545; color: white; border: none; padding: 7px 10px; border-radius: 6px; font-size: 12px; cursor: pointer; height: 38px; }
-        .btn-remove-slot:hover { background: #b02a37; }
-
         .req { color: #e53935; margin-left: 2px; }
     </style>
 </head>
@@ -126,11 +92,11 @@
     <div class="content-wrapper">
         <div class="container-fluid">
 
-            <h1 class="page-title">Therapy Sessions</h1>
+            <h1 class="page-title">Pet Therapies</h1>
 
             <div class="stats-row">
                 <div class="stat-card">
-                    <div class="stat-label">Total Sessions</div>
+                    <div class="stat-label">Total Pet Therapies</div>
                     <div class="stat-value" id="therapyCount">0</div>
                 </div>
             </div>
@@ -142,7 +108,7 @@
                         <input type="number" id="searchId" class="form-control" placeholder="Enter Therapy ID">
                     </div>
                     <div class="col-md-4">
-                        <label>Search by Therapy Date</label>
+                        <label>Search by Available Date</label>
                         <input type="date" id="searchDate" class="form-control">
                     </div>
                     <div class="col-md-4">
@@ -153,7 +119,7 @@
             </div>
 
             <div class="card card-custom">
-                <div class="card-header-custom">All Therapy Sessions</div>
+                <div class="card-header-custom">All Pet Therapies</div>
                 <div class="card-body-custom">
                     <div class="table-box">
                         <div class="table-responsive">
@@ -164,10 +130,10 @@
                                         <th>Image</th>
                                         <th>Name</th>
                                         <th>Location</th>
-                                        <th>Pet Type</th>
+                                        <th>Age / Gender</th>
                                         <th>Available Dates</th>
-                                        <th>Booked Slot</th>
-                                        <th>Mode</th>
+                                        <th>Vaccination</th>
+                                        <th>Specialization</th>
                                         <th>Status</th>
                                         <th>Actions</th>
                                     </tr>
@@ -188,26 +154,10 @@
     <div class="modal-dialog modal-xl">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title"><i class="fas fa-eye mr-2"></i>Therapy Session Details</h5>
+                <h5 class="modal-title"><i class="fas fa-eye mr-2"></i>Pet Therapy Details</h5>
                 <button type="button" class="close text-white" data-dismiss="modal">&times;</button>
             </div>
             <div class="modal-body"><div id="viewContent"></div></div>
-        </div>
-    </div>
-</div>
-
-<!-- BOOKING MODAL -->
-<div class="modal fade" id="bookingModal">
-    <div class="modal-dialog modal-xl">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title">
-                    <i class="fas fa-calendar-check mr-2"></i>Booking History
-                    <span class="booking-modal-title-name" id="bookingModalTherapyName"></span>
-                </h5>
-                <button type="button" class="close text-white" data-dismiss="modal">&times;</button>
-            </div>
-            <div class="modal-body"><div id="bookingContent"></div></div>
         </div>
     </div>
 </div>
@@ -217,7 +167,7 @@
     <div class="modal-dialog modal-xl">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title"><i class="fas fa-edit mr-2"></i>Update Therapy Session</h5>
+                <h5 class="modal-title"><i class="fas fa-edit mr-2"></i>Update Pet Therapy</h5>
                 <button type="button" class="close text-white" data-dismiss="modal">&times;</button>
             </div>
             <div class="modal-body">
@@ -229,7 +179,6 @@
 
                 <input type="hidden" id="pettherapy_id">
 
-                <!-- ── BASIC INFORMATION ── -->
                 <div class="section-title"><i class="fas fa-info-circle mr-2"></i>Basic Information</div>
                 <div class="row">
                     <div class="col-md-6">
@@ -263,8 +212,8 @@
                     </div>
                     <div class="col-md-6">
                         <div class="form-group">
-                            <label>Status</label>
-                            <select id="upd_status" class="form-control">
+                            <label>Active Status</label>
+                            <select id="upd_is_active" class="form-control">
                                 <option value="true">Active</option>
                                 <option value="false">Inactive</option>
                             </select>
@@ -275,13 +224,18 @@
                 <div class="row">
                     <div class="col-md-6">
                         <div class="form-group">
-                            <label>Main Image</label>
-                            <input type="file" id="upd_image" class="form-control" accept="image/*">
+                            <label>Status</label>
+                            <input type="text" id="upd_status" class="form-control" placeholder="e.g. Approved / Pending">
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label>Cover Image</label>
+                            <input type="file" id="upd_cover_image" class="form-control" accept="image/*">
                         </div>
                     </div>
                 </div>
 
-                <!-- ── PET INFORMATION ── -->
                 <div class="section-title"><i class="fas fa-paw mr-2"></i>Pet Information</div>
                 <div class="row">
                     <div class="col-md-6">
@@ -289,17 +243,17 @@
                             <label>Gender</label>
                             <select id="upd_gender" class="form-control">
                                 <option value="">-- Select Gender --</option>
-                                <option value="Male">Male</option>
-                                <option value="Female">Female</option>
-                                <option value="Any">Any</option>
-                                <option value="Unknown">Unknown</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                                <option value="any">Any</option>
+                                <option value="unknown">Unknown</option>
                             </select>
                         </div>
                     </div>
                     <div class="col-md-6">
                         <div class="form-group">
                             <label>Age</label>
-                            <input type="number" id="upd_age" class="form-control" placeholder="e.g. 25" min="0">
+                            <input type="number" id="upd_age" class="form-control" min="0">
                         </div>
                     </div>
                 </div>
@@ -307,59 +261,80 @@
                 <div class="row">
                     <div class="col-md-6">
                         <div class="form-group">
-                            <label>Pet Type</label>
-                            <select id="upd_pet_type" class="form-control">
-                                <option value="">-- Select Pet Type --</option>
-                                <option value="Dog">Dog</option>
-                                <option value="Cat">Cat</option>
-                                <option value="Bird">Bird</option>
-                                <option value="Rabbit">Rabbit</option>
-                                <option value="Fish">Fish</option>
-                                <option value="Hamster">Hamster</option>
-                                <option value="Guinea Pig">Guinea Pig</option>
-                                <option value="Turtle">Turtle</option>
-                                <option value="Other">Other</option>
+                            <label>Vaccination Status</label>
+                            <select id="upd_vaccination_status" class="form-control">
+                                <option value="">-- Select --</option>
+                                <option value="vaccinated">Vaccinated</option>
+                                <option value="not_vaccinated">Not Vaccinated</option>
+                                <option value="partially_vaccinated">Partially Vaccinated</option>
+                                <option value="unknown">Unknown</option>
                             </select>
                         </div>
                     </div>
                     <div class="col-md-6">
                         <div class="form-group">
-                            <label>Breed Name</label>
-                            <input type="text" id="upd_breed_name" class="form-control" placeholder="e.g. Golden Retriever">
+                            <label>Pet Specialization</label>
+                            <input type="text" id="upd_pet_specialization" class="form-control" placeholder="e.g. calm_behavior">
                         </div>
                     </div>
                 </div>
 
+                <div class="form-group">
+                    <label>Images</label>
+                    <input type="file" id="upd_images" class="form-control" multiple accept="image/*">
+                </div>
+
+                <div class="section-title"><i class="fas fa-calendar-alt mr-2"></i>Available Dates</div>
                 <div class="row">
                     <div class="col-md-6">
                         <div class="form-group">
-                            <label>Therapy Sessions Attended</label>
-                            <input type="number" id="upd_therapy_sessions_attended" class="form-control" placeholder="e.g. 5" min="0">
+                            <label>Available Start Date</label>
+                            <input type="date" id="upd_available_start_date" class="form-control">
                         </div>
                     </div>
                     <div class="col-md-6">
                         <div class="form-group">
-                            <label>Gallery Images</label>
-                            <input type="file" id="upd_gallery_images" class="form-control" multiple accept="image/*">
+                            <label>Available End Date</label>
+                            <input type="date" id="upd_available_end_date" class="form-control">
                         </div>
                     </div>
                 </div>
 
-                <!-- ── AVAILABLE DATES & TIME SLOTS ── -->
-                <div class="section-title"><i class="fas fa-calendar-alt mr-2"></i>Available Dates &amp; Time Slots</div>
-                <div class="slot-builder">
-                    <div id="slotRows"></div>
-                    <button class="btn-add-slot" onclick="addSlotRow()">
-                        <i class="fas fa-plus mr-1"></i> Add Date &amp; Time Slot
-                    </button>
+                <div class="section-title"><i class="fas fa-umbrella-beach mr-2"></i>Vacation Period</div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label>Vacation Start Date</label>
+                            <input type="date" id="upd_vacation_start_date" class="form-control">
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label>Vacation End Date</label>
+                            <input type="date" id="upd_vacation_end_date" class="form-control">
+                        </div>
+                    </div>
                 </div>
-                <small class="text-muted">Each row = one date + day + start time + end time + amount. Multiple slots on the same date = add another row.</small>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label>Vacation Start Time</label>
+                            <input type="time" id="upd_vacation_start_time" class="form-control">
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label>Vacation End Time</label>
+                            <input type="time" id="upd_vacation_end_time" class="form-control">
+                        </div>
+                    </div>
+                </div>
 
             </div>
             <div class="modal-footer">
                 <button class="btn btn-secondary" data-dismiss="modal">Cancel</button>
                 <button class="btn btn-primary" id="updateBtn" onclick="saveUpdatedTherapy()">
-                    <i class="fas fa-save"></i> Update Therapy Session
+                    <i class="fas fa-save"></i> Update Pet Therapy
                 </button>
             </div>
         </div>
@@ -372,7 +347,7 @@
 
 <script>
 // ── CONFIG ──────────────────────────────
-const API_BASE    = "https://app.pawdli.com/user";
+const API_BASE    = "https://app.pawdli.com/user"; // matches your working legacy pages; adjust if your API prefix differs
 const accessToken = sessionStorage.getItem("accessToken");
 let allTherapies  = [];
 
@@ -386,63 +361,6 @@ async function safeFetch(url, options) {
     return { response, result };
 }
 
-// ── FIELD NORMALIZER ─────────────────────
-function getSlots(therapy) {
-    const rawSlots =
-        therapy.slot_details ||
-        therapy.slots ||
-        therapy.available_slots ||
-        [];
-
-    const rawDates =
-        therapy.available_dates ||
-        therapy.dates ||
-        therapy.therapy_dates ||
-        [];
-
-    if (rawSlots.length > 0) {
-        return { type: "slots", data: rawSlots };
-    }
-    if (rawDates.length > 0) {
-        return { type: "dates", data: rawDates };
-    }
-    return { type: "none", data: [] };
-}
-
-function getMode(therapy) {
-    return (therapy.session_mode || therapy.mode || therapy.therapy_mode || therapy.mode_of_session || "").toLowerCase();
-}
-
-function getPetType(therapy) {
-    return (
-        therapy.pet_type ||
-        therapy.petType ||
-        therapy.slot_details?.[0]?.pet_type ||
-        therapy.slots?.[0]?.pet_type ||
-        "-"
-    );
-}
-
-function getTherapySessions(therapy) {
-    return (
-        therapy.therapy_sessions_attended ??
-        therapy.sessions_attended ??
-        therapy.slot_details?.[0]?.therapy_sessions_attended ??
-        therapy.slots?.[0]?.therapy_sessions_attended ??
-        "-"
-    );
-}
-
-function getBreedName(therapy) {
-    return (
-        therapy.breed_name ||
-        therapy.breedName ||
-        therapy.slot_details?.[0]?.breed_name ||
-        therapy.slots?.[0]?.breed_name ||
-        "-"
-    );
-}
-
 function formatTime(t) {
     if (!t) return "-";
     if (/AM|PM/i.test(t)) return t;
@@ -454,23 +372,102 @@ function formatTime(t) {
     return String(h).padStart(2, "0") + ":" + m + " " + period;
 }
 
+// FIX: backend now returns values like "partially_vaccinated" (snake_case),
+// not just "Vaccinated" / "Not Vaccinated" — badge matcher updated to handle it.
+function renderVaccinationBadge(status) {
+    if (!status) return '<span class="badge-unknown-vax">Unknown</span>';
+    const s = String(status).toLowerCase();
+    const label = status.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+    if (s.includes("partially")) return `<span class="badge-partially-vaccinated"><i class="fas fa-syringe mr-1"></i>${label}</span>`;
+    if (s.includes("not")) return `<span class="badge-not-vaccinated"><i class="fas fa-syringe mr-1"></i>${label}</span>`;
+    if (s.includes("vaccinated")) return `<span class="badge-vaccinated"><i class="fas fa-syringe mr-1"></i>${label}</span>`;
+    return `<span class="badge-unknown-vax">${label}</span>`;
+}
+
+function galleryImageUrl(img) {
+    if (typeof img === "string") return img;
+    return img.image || img.image_url || img.url || "";
+}
+
+// Backend has two serializers in play (list vs create/update/detail) using
+// different field names for the same data — cover image can come back as
+// "image" or "cover_image" (singular in both cases), and the gallery can
+// come back as "gallery_images" or "images". Check every known alias so the
+// image renders no matter which endpoint produced the object.
+function getCoverImageUrl(therapy) {
+    return therapy.image
+        || therapy.cover_image
+        || therapy.cover_image_url
+        || therapy.image_url
+        || "";
+}
+
+function getGalleryImages(therapy) {
+    if (Array.isArray(therapy.gallery_images) && therapy.gallery_images.length) return therapy.gallery_images;
+    if (Array.isArray(therapy.images) && therapy.images.length) return therapy.images;
+    return [];
+}
+
+// Build a Google Maps link if the backend didn't already send one, using
+// latitude/longitude as a fallback so the map link still shows even if
+// google_map_link is missing from a particular endpoint's response.
+function getGoogleMapLink(therapy) {
+    if (therapy.google_map_link) return therapy.google_map_link;
+    if (therapy.latitude != null && therapy.longitude != null && therapy.latitude !== "" && therapy.longitude !== "") {
+        return `https://www.google.com/maps?q=${therapy.latitude},${therapy.longitude}`;
+    }
+    return "";
+}
+
+// Local, network-free placeholder (avoids relying on external services like
+// via.placeholder.com, which may be blocked or unreachable on some networks).
+function placeholderImg(label, size = 80) {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}">
+        <rect width="100%" height="100%" fill="#eeeeee"/>
+        <text x="50%" y="50%" font-size="11" font-family="sans-serif" fill="#999999" text-anchor="middle" dominant-baseline="middle">${label}</text>
+    </svg>`;
+    return "data:image/svg+xml;base64," + btoa(svg);
+}
+
+// Merge fresh detail-endpoint data over row data, but never let a missing/blank
+// field from the detail response wipe out data we already had from the list row.
+function mergeTherapyData(rowData, freshData) {
+    if (!freshData) return rowData || {};
+    const merged = { ...(rowData || {}) };
+    Object.keys(freshData).forEach(key => {
+        const val = freshData[key];
+        if (val !== null && val !== undefined && val !== "") {
+            merged[key] = val;
+        }
+    });
+    return merged;
+}
+
 // ── LOAD ─────────────────────────────────
-async function loadTherapySessions() {
+async function loadPetTherapies() {
     try {
         const { response, result } = await safeFetch(
-            `${API_BASE}/get_all_pet_therapies/`,
+            `${API_BASE}/pettherapy/list/`,
             { method: "GET", headers: { "Authorization": `Bearer ${accessToken}` } }
         );
         allTherapies = result.data || [];
-        document.getElementById("therapyCount").innerText = allTherapies.length;
+        document.getElementById("therapyCount").innerText = result.count ?? allTherapies.length;
         renderTherapyTable(allTherapies);
     } catch(error) {
         console.error(error);
-        alert(error.message || "Failed to load therapy sessions");
+        alert(error.message || "Failed to load pet therapies");
     }
 }
 
 // ── SEARCH ───────────────────────────────
+// FIX: searching by ID hit get_pet_therapy_details/, whose response uses a
+// different shape/field-set than the list endpoint (same root cause as the
+// View/Update modals). That raw detail object was rendered directly, so if
+// the detail endpoint doesn't return the image under "image"/"cover_image",
+// the row showed the placeholder even though the list row had a real image.
+// Fix: look up the matching record already loaded from the list endpoint and
+// merge the fresh detail data over it — same pattern used by openViewModal()
+// and openUpdateModal() — before rendering.
 async function handleSearch() {
     const searchId   = document.getElementById("searchId").value.trim();
     const searchDate = document.getElementById("searchDate").value.trim();
@@ -482,11 +479,13 @@ async function handleSearch() {
                 { method: "GET", headers: { "Authorization": `Bearer ${accessToken}` } }
             );
             if (response.ok && result.data) {
-                const single = Array.isArray(result.data) ? result.data : [result.data];
-                document.getElementById("therapyCount").innerText = single.length;
-                renderTherapyTable(single);
+                const fresh    = Array.isArray(result.data) ? result.data[0] : result.data;
+                const rowMatch = allTherapies.find(t => String(t.pettherapy_id) === String(searchId)) || {};
+                const merged   = mergeTherapyData(rowMatch, fresh);
+                document.getElementById("therapyCount").innerText = 1;
+                renderTherapyTable([merged]);
             } else {
-                alert(result.message || "No therapy found with ID: " + searchId);
+                alert(result.message || "No pet therapy found with ID: " + searchId);
             }
         } catch(e) { console.error(e); alert(e.message); }
         return;
@@ -499,12 +498,19 @@ async function handleSearch() {
                 { method: "GET", headers: { "Authorization": `Bearer ${accessToken}` } }
             );
             if (response.ok) {
-                const therapies = result.data || [];
+                // Same fix applied here: merge each returned record with its
+                // matching list row so a differently-shaped date-search
+                // response can't blank out the image either.
+                const rawTherapies = result.data || [];
+                const therapies = rawTherapies.map(t => {
+                    const rowMatch = allTherapies.find(r => String(r.pettherapy_id) === String(t.pettherapy_id)) || {};
+                    return mergeTherapyData(rowMatch, t);
+                });
                 document.getElementById("therapyCount").innerText = therapies.length;
                 renderTherapyTable(therapies);
-                if (!therapies.length) alert("No sessions found for: " + searchDate);
+                if (!therapies.length) alert("No pet therapies found for: " + searchDate);
             } else {
-                alert(result.message || "No sessions found for this date");
+                alert(result.message || "No pet therapies found for this date");
             }
         } catch(e) { console.error(e); alert(e.message); }
         return;
@@ -520,177 +526,92 @@ function resetSearch() {
     renderTherapyTable(allTherapies);
 }
 
-// ── TABLE RENDER HELPERS ─────────────────
-function renderDatesCompact(therapy) {
-    const slotInfo = getSlots(therapy);
-    if (slotInfo.type === "slots") {
-        const uniqueDates = [...new Set(slotInfo.data.map(s => s.date).filter(Boolean))];
-        if (!uniqueDates.length) return '<span class="text-muted">-</span>';
-        return uniqueDates.slice(0, 2).map(d =>
-            `<span class="slot-badge" style="margin:2px;"><i class="fas fa-calendar-day"></i>${d}</span>`
-        ).join('') + (uniqueDates.length > 2 ? `<span class="text-muted" style="font-size:11px;"> +${uniqueDates.length - 2} more</span>` : '');
-    }
-    if (slotInfo.type === "dates") {
-        const dates = slotInfo.data;
-        return dates.slice(0, 2).map(d =>
-            `<span class="slot-badge" style="margin:2px;"><i class="fas fa-calendar-day"></i>${d.date || d}</span>`
-        ).join('') + (dates.length > 2 ? `<span class="text-muted" style="font-size:11px;"> +${dates.length - 2} more</span>` : '');
-    }
-    if (therapy.therapy_date) return `<span class="slot-badge"><i class="fas fa-calendar-day"></i>${therapy.therapy_date}</span>`;
-    return '<span class="text-muted">-</span>';
-}
-
-function renderTimeSlotsCompact(therapy) {
-    const slotInfo = getSlots(therapy);
-    if (slotInfo.type === "slots") {
-        const allSlots = slotInfo.data;
-        if (!allSlots.length) return '<span class="text-muted">-</span>';
-        return allSlots.slice(0, 2).map(s => {
-            const st = formatTime(s.start_time);
-            const et = formatTime(s.end_time);
-            return `<span class="slot-badge" style="margin:2px;"><i class="fas fa-clock"></i>${st}${et !== "-" ? " - " + et : ""}</span>`;
-        }).join('') + (allSlots.length > 2 ? `<span class="text-muted" style="font-size:11px;"> +${allSlots.length - 2}</span>` : '');
-    }
-    if (slotInfo.type === "dates") {
-        let allTimes = [];
-        slotInfo.data.forEach(d => { if (Array.isArray(d.time_slots)) allTimes = allTimes.concat(d.time_slots); });
-        if (!allTimes.length) return '<span class="text-muted">-</span>';
-        return allTimes.slice(0, 2).map(s =>
-            `<span class="slot-badge" style="margin:2px;"><i class="fas fa-clock"></i>${s}</span>`
-        ).join('') + (allTimes.length > 2 ? `<span class="text-muted" style="font-size:11px;"> +${allTimes.length - 2}</span>` : '');
-    }
-    return '<span class="text-muted">-</span>';
-}
-
-function renderModeBadge(therapy) {
-    const m = getMode(therapy);
-    if (m === "online")  return '<span class="badge-online"><i class="fas fa-wifi mr-1"></i>Online</span>';
-    if (m === "offline") return '<span class="badge-offline"><i class="fas fa-map-marker-alt mr-1"></i>Offline</span>';
-    if (m === "both")    return '<span class="badge-both"><i class="fas fa-layer-group mr-1"></i>Both</span>';
-    return '<span class="text-muted">-</span>';
-}
-
 // ── RENDER TABLE ─────────────────────────
 function renderTherapyTable(therapies) {
-    therapies.sort((a, b) => (a.pettherapy_id || 0) - (b.pettherapy_id || 0));
+    const sorted = [...therapies].sort((a, b) => (a.pettherapy_id || 0) - (b.pettherapy_id || 0));
     const tbody = document.getElementById("therapyTable");
     tbody.innerHTML = "";
-    if (!therapies.length) {
-        tbody.innerHTML = `<tr><td colspan="10" class="text-center">No Therapy Sessions Found</td></tr>`;
+
+    if (!sorted.length) {
+        tbody.innerHTML = `<tr><td colspan="10" class="text-center">No Pet Therapies Found</td></tr>`;
         return;
     }
-    therapies.forEach(therapy => {
+
+    sorted.forEach(therapy => {
         const safeData = JSON.stringify(therapy).replace(/'/g, "&#39;");
-        const petType  = getPetType(therapy);
+        const dates = (therapy.available_start_date || therapy.available_end_date)
+            ? `<span class="slot-badge"><i class="fas fa-calendar-day"></i>${therapy.available_start_date || "-"} to ${therapy.available_end_date || "-"}</span>`
+            : '<span class="text-muted">-</span>';
+
         tbody.innerHTML += `
             <tr>
-                <td><strong>${therapy.pettherapy_id || "-"}</strong></td>
-                <td><img src="${therapy.image || ''}" class="therapy-image" onerror="this.style.display='none'"></td>
+                <td><strong>${therapy.pettherapy_id ?? "-"}</strong></td>
+                <td><img src="${getCoverImageUrl(therapy) || placeholderImg('No Img', 60)}" class="therapy-image" onerror="this.onerror=null;this.src=placeholderImg('Broken', 60);"></td>
                 <td>${therapy.name || "-"}</td>
                 <td>${therapy.location || "-"}</td>
-                <td>${petType}</td>
-                <td>${renderDatesCompact(therapy)}</td>
-                <td>${renderTimeSlotsCompact(therapy)}</td>
-                <td>${renderModeBadge(therapy)}</td>
+                <td>${therapy.age || "-"} / ${therapy.gender || "-"}</td>
+                <td>${dates}</td>
+                <td>${renderVaccinationBadge(therapy.vaccination_status)}</td>
+                <td>${therapy.pet_specialization || "-"}</td>
                 <td>${therapy.is_active ? '<span class="status-active">Active</span>' : '<span class="status-inactive">Inactive</span>'}</td>
                 <td>
                     <button class="action-btn btn-view" onclick='openViewModal(${safeData})'><i class="fas fa-eye"></i> View</button>
                     <button class="action-btn btn-update" onclick='openUpdateModal(${safeData})'><i class="fas fa-edit"></i> Update</button>
-                    <button class="action-btn btn-booking" onclick='openBookingModal(${safeData})'><i class="fas fa-history"></i> Bookings</button>
                 </td>
             </tr>`;
     });
 }
 
 // ── VIEW MODAL ───────────────────────────
-function openViewModal(therapy) {
-    buildDetailsContent(therapy);
-    $('#viewModal').modal('show');
+async function openViewModal(therapyFromRow) {
+    // Fetch fresh details, but merge over row data so a missing field in the
+    // detail response never blanks out data we already had (e.g. cover image).
+    let therapy = therapyFromRow;
+    try {
+        const { response, result } = await safeFetch(
+            `${API_BASE}/get_pet_therapy_details/${therapyFromRow.pettherapy_id}/`,
+            { method: "GET", headers: { "Authorization": `Bearer ${accessToken}` } }
+        );
+        if (response.ok && result.data) {
+            const fresh = Array.isArray(result.data) ? result.data[0] : result.data;
+            console.log("get_pet_therapy_details raw response for ID", therapyFromRow.pettherapy_id, ":", fresh);
+            therapy = mergeTherapyData(therapyFromRow, fresh);
+        }
+    } catch(e) {
+        console.error("Falling back to row data for view modal:", e);
+    }
+    renderViewModal(therapy);
 }
 
-function buildDetailsContent(therapy) {
+function renderViewModal(therapy) {
     let galleryHTML = "";
-
-    if (therapy.gallery_images && therapy.gallery_images.length > 0) {
-        therapy.gallery_images.forEach(img => {
-            let imageUrl = "";
-            if (typeof img === "object" && img !== null) {
-                imageUrl = img.image || img.url || img.path || "";
-            } else {
-                imageUrl = img;
-            }
-            galleryHTML += `<img src="${imageUrl}" class="gallery-image" onerror="this.style.display='none'">`;
+    if (getGalleryImages(therapy).length > 0) {
+        getGalleryImages(therapy).forEach(img => {
+            const url = galleryImageUrl(img);
+            galleryHTML += `<img src="${url}" class="gallery-image" onerror="this.onerror=null;this.src=placeholderImg('Broken', 90);">`;
         });
     } else {
         galleryHTML = `<p class="text-muted">No Gallery Images</p>`;
     }
 
-    const slotInfo = getSlots(therapy);
-    let slotsHTML  = "";
-    if (slotInfo.type === "slots" && slotInfo.data.length) {
-        const byDate = {};
-        slotInfo.data.forEach(s => {
-            const d = s.date || "Unknown Date";
-            if (!byDate[d]) byDate[d] = [];
-            byDate[d].push(s);
-        });
-        Object.keys(byDate).sort().forEach(dateKey => {
-            const dayName = byDate[dateKey][0].day || "";
-            slotsHTML += `<div class="date-slot-group">
-                <div class="date-slot-title">
-                    <i class="fas fa-calendar-day mr-1" style="color:#eba317"></i>${dateKey}
-                    ${dayName ? `<span style="color:#aaa;font-size:11px;margin-left:6px;">(${dayName})</span>` : ""}
-                </div>
-                <div class="slot-container">`;
-            byDate[dateKey].forEach(s => {
-                const st  = formatTime(s.start_time);
-                const et  = formatTime(s.end_time);
-                const amt = s.amount ? `<span class="amount-badge">₹${s.amount}</span>` : "";
-                const booked = s.booked_slot != null ? `<span style="font-size:10px;color:#888;margin-left:4px;">Booked: ${s.booked_slot}</span>` : "";
-                slotsHTML += `<span class="slot-badge"><i class="fas fa-clock"></i>${st} - ${et}${amt}${booked}</span>`;
-            });
-            slotsHTML += `</div></div>`;
-        });
-    } else if (slotInfo.type === "dates" && slotInfo.data.length) {
-        slotInfo.data.forEach(d => {
-            const dateStr = d.date || d;
-            const slots   = d.time_slots || [];
-            slotsHTML += `<div class="date-slot-group">
-                <div class="date-slot-title"><i class="fas fa-calendar-day mr-1" style="color:#eba317"></i>${dateStr}</div>
-                <div class="slot-container">`;
-            if (slots.length) {
-                slots.forEach(s => { slotsHTML += `<span class="slot-badge"><i class="fas fa-clock"></i>${s}</span>`; });
-            } else {
-                slotsHTML += `<span class="text-muted" style="font-size:13px;">No time slots</span>`;
-            }
-            slotsHTML += `</div></div>`;
-        });
-    } else if (therapy.therapy_date) {
-        slotsHTML = `<span class="slot-badge"><i class="fas fa-calendar-day"></i>${therapy.therapy_date}</span>`;
-    } else {
-        slotsHTML = "<p class='text-muted'>No dates available</p>";
-    }
+    const hasVacation = therapy.vacation_start_date || therapy.vacation_end_date;
+    const vacationHTML = hasVacation
+        ? `<span class="slot-badge"><i class="fas fa-umbrella-beach"></i>${therapy.vacation_start_date || "-"} to ${therapy.vacation_end_date || "-"}</span>`
+          + (therapy.vacation_start_time ? `<br><small class="text-muted">${formatTime(therapy.vacation_start_time)} - ${formatTime(therapy.vacation_end_time)}</small>` : "")
+        : `<p class="text-muted mb-0">No vacation scheduled</p>`;
 
-    const m = getMode(therapy);
-    const modeDisplay = m === "online"  ? '<span class="badge-online"><i class="fas fa-wifi mr-1"></i>Online</span>'
-                      : m === "offline" ? '<span class="badge-offline"><i class="fas fa-map-marker-alt mr-1"></i>Offline</span>'
-                      : m === "both"    ? '<span class="badge-both"><i class="fas fa-layer-group mr-1"></i>Both (Online &amp; Offline)</span>'
-                      : '-';
-
-    const petType          = getPetType(therapy);
-    const sessionsAttended = getTherapySessions(therapy);
-    const firstSlot        = (therapy.slots || [])[0] || {};
-    const experienceLevel  = therapy.experience_level || firstSlot.experience_level || "-";
-    const breedName        = getBreedName(therapy) || "-";
-    const petName          = therapy.pet_name || firstSlot.pet_name || "-";
-    const startTime        = therapy.start_time || therapy.start_timings || formatTime(firstSlot.start_time) || "-";
-    const endTime          = therapy.end_time   || therapy.end_timings   || formatTime(firstSlot.end_time)   || "-";
+    // Google Map link — falls back to building the link from lat/long if
+    // google_map_link itself isn't present on this particular response.
+    const mapLink = getGoogleMapLink(therapy);
+    const mapHTML = mapLink
+        ? `<a href="${mapLink}" target="_blank" rel="noopener noreferrer"><i class="fas fa-external-link-alt mr-1"></i>${mapLink}</a>`
+        : "-";
 
     document.getElementById("viewContent").innerHTML = `
         <div class="text-center mb-4">
-            <img src="${therapy.image || 'https://via.placeholder.com/200?text=No+Image'}"
+            <img src="${getCoverImageUrl(therapy) || placeholderImg('No Image', 200)}"
                 style="width:180px;height:180px;border-radius:14px;object-fit:cover;border:4px solid #eba317;"
-                onerror="this.style.display='none'">
+                onerror="this.onerror=null;this.src=placeholderImg('Broken', 200);">
         </div>
         <div class="row">
             <div class="col-md-6">
@@ -706,36 +627,24 @@ function buildDetailsContent(therapy) {
                 <div class="detail-box"><div class="detail-label">Landmark</div><div class="detail-value">${therapy.landmark || "-"}</div></div>
             </div>
             <div class="col-md-6">
-                <div class="detail-box"><div class="detail-label">Session Mode</div><div class="detail-value">${modeDisplay}</div></div>
+                <div class="detail-box"><div class="detail-label">Specialization</div><div class="detail-value">${therapy.pet_specialization || "-"}</div></div>
+            </div>
+        </div>
+        <div class="detail-box">
+            <div class="detail-label"><i class="fas fa-map-marker-alt mr-1"></i>Google Map</div>
+            <div class="detail-value">${mapHTML}</div>
+        </div>
+        <div class="row">
+            <div class="col-md-6">
+                <div class="detail-box"><div class="detail-label"><i class="fas fa-venus-mars mr-1"></i>Gender</div><div class="detail-value">${therapy.gender || "-"}</div></div>
+            </div>
+            <div class="col-md-6">
+                <div class="detail-box"><div class="detail-label"><i class="fas fa-birthday-cake mr-1"></i>Age</div><div class="detail-value">${therapy.age || "-"}</div></div>
             </div>
         </div>
         <div class="row">
             <div class="col-md-6">
-                <div class="detail-box"><div class="detail-label"><i class="fas fa-paw mr-1"></i>Pet Type</div><div class="detail-value">${petType}</div></div>
-            </div>
-            <div class="col-md-6">
-                <div class="detail-box"><div class="detail-label"><i class="fas fa-calendar-check mr-1"></i>Therapy Sessions Attended</div><div class="detail-value">${sessionsAttended}</div></div>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-md-6">
-                <div class="detail-box"><div class="detail-label"><i class="fas fa-venus-mars mr-1"></i>Gender</div><div class="detail-value">${therapy.gender || firstSlot.gender || "-"}</div></div>
-            </div>
-            <div class="col-md-6">
-                <div class="detail-box"><div class="detail-label"><i class="fas fa-birthday-cake mr-1"></i>Age</div><div class="detail-value">${therapy.age || firstSlot.age || "-"}</div></div>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-md-6">
-                <div class="detail-box"><div class="detail-label"><i class="fas fa-dog mr-1"></i>Pet Name</div><div class="detail-value">${petName}</div></div>
-            </div>
-            <div class="col-md-6">
-                <div class="detail-box"><div class="detail-label"><i class="fas fa-dna mr-1"></i>Breed Name</div><div class="detail-value">${breedName}</div></div>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-md-6">
-                <div class="detail-box"><div class="detail-label"><i class="fas fa-layer-group mr-1"></i>Experience Level</div><div class="detail-value">${experienceLevel}</div></div>
+                <div class="detail-box"><div class="detail-label"><i class="fas fa-syringe mr-1"></i>Vaccination Status</div><div class="detail-value">${renderVaccinationBadge(therapy.vaccination_status)}</div></div>
             </div>
             <div class="col-md-6">
                 <div class="detail-box"><div class="detail-label">Status</div><div class="detail-value">
@@ -743,185 +652,48 @@ function buildDetailsContent(therapy) {
                 </div></div>
             </div>
         </div>
-        <div class="row">
-            <div class="col-md-6">
-                <div class="detail-box"><div class="detail-label"><i class="fas fa-play-circle mr-1"></i>Start Time</div><div class="detail-value">${startTime}</div></div>
-            </div>
-            <div class="col-md-6">
-                <div class="detail-box"><div class="detail-label"><i class="fas fa-stop-circle mr-1"></i>End Time</div><div class="detail-value">${endTime}</div></div>
+        <div class="detail-box">
+            <div class="detail-label"><i class="fas fa-calendar-alt mr-1"></i>Available Dates</div>
+            <div style="margin-top:8px;">
+                ${(therapy.available_start_date || therapy.available_end_date)
+                    ? `<span class="slot-badge"><i class="fas fa-calendar-day"></i>${therapy.available_start_date || "-"} to ${therapy.available_end_date || "-"}</span>`
+                    : '<p class="text-muted mb-0">No available dates set</p>'}
             </div>
         </div>
         <div class="detail-box">
-            <div class="detail-label"><i class="fas fa-calendar-alt mr-1"></i>Available Dates &amp; Time Slots</div>
-            <div style="margin-top:8px;">${slotsHTML}</div>
+            <div class="detail-label"><i class="fas fa-umbrella-beach mr-1"></i>Vacation Period</div>
+            <div style="margin-top:8px;">${vacationHTML}</div>
         </div>
         <div class="detail-box">
             <div class="detail-label">Gallery Images</div>
             <div style="margin-top:8px;">${galleryHTML}</div>
+        </div>
+        <div class="row">
+            <div class="col-md-6">
+                <div class="detail-box"><div class="detail-label">Created At</div><div class="detail-value">${therapy.created_at || "-"}</div></div>
+            </div>
+            <div class="col-md-6">
+                <div class="detail-box"><div class="detail-label">Updated At</div><div class="detail-value">${therapy.updated_at || "-"}</div></div>
+            </div>
         </div>`;
+
+    $('#viewModal').modal('show');
 }
 
-// ── BOOKING MODAL ─────────────────────────
-async function openBookingModal(therapy) {
-    document.getElementById("bookingModalTherapyName").textContent =
-        therapy.name ? `— ${therapy.name}` : "";
-
-    try {
-        const { response, result } = await safeFetch(
-            `${API_BASE}/pettherapy/bookings/?pettherapy_id=${therapy.pettherapy_id}`,
-            { method: "GET", headers: { "Authorization": `Bearer ${accessToken}` } }
-        );
-        console.log(result);
-        let bookings = [];
-        if (result.data) { bookings = result.data; }
-        buildBookingContent(bookings);
-        $('#bookingModal').modal('show');
-    } catch(error) {
-        console.error(error);
-        alert("Failed to load booking history");
-    }
+// ── DATE HELPERS (API uses dd-mm-yyyy, <input type=date> needs yyyy-mm-dd) ──
+function toInputDate(ddMmYyyy) {
+    if (!ddMmYyyy) return "";
+    const parts = ddMmYyyy.split("-");
+    if (parts.length !== 3) return "";
+    const [d, m, y] = parts;
+    return `${y}-${m}-${d}`;
 }
 
-function buildBookingContent(bookings) {
-    let completed = 0, pending = 0, cancelled = 0, online = 0, offline = 0;
-
-    bookings.forEach(b => {
-        const s  = (b.status || "").toLowerCase().trim();
-        const bm = (b.mode   || "").toLowerCase().trim();
-
-        if (s === "completed" || s === "booked") completed++;
-        else if (s === "pending") pending++;
-        else if (s === "cancelled" || s === "canceled") cancelled++;
-
-        if (bm === "online") online++;
-        else if (bm === "offline" || bm === "onsite") offline++;
-    });
-
-    let rowsHTML = "";
-
-    if (bookings.length) {
-        bookings.forEach((b, i) => {
-            const s  = (b.status || "").toLowerCase().trim();
-            const bm = (b.mode   || "").toLowerCase().trim();
-
-            const statusBadge = (s === "completed" || s === "booked")
-                ? `<span class="status-completed">Completed</span>`
-                : s === "pending"
-                    ? `<span class="status-pending">Pending</span>`
-                    : `<span class="status-cancelled">Cancelled</span>`;
-
-            const modeBadge = bm === "online"
-                ? `<span class="mode-online">Online</span>`
-                : `<span class="mode-offline">Onsite</span>`;
-
-            let slotTime = "-";
-            if (b.slots && b.slots.length > 0) {
-                const slot = b.slots[0];
-                slotTime = `${formatTime(slot.start_time)} - ${formatTime(slot.end_time)}`;
-            }
-
-            rowsHTML += `
-                <tr>
-                    <td>${i + 1}</td>
-                    <td>${b.booking_id || b.id || "-"}</td>
-                    <td>${b.user_name || b.customer_name || "-"}</td>
-                    <td>${b.booking_date || "-"}</td>
-                    <td>${slotTime}</td>
-                    <td>${modeBadge}</td>
-                    <td>${statusBadge}</td>
-                </tr>`;
-        });
-    } else {
-        rowsHTML = `<tr><td colspan="7" class="text-center text-muted py-3">No bookings found for this therapy session</td></tr>`;
-    }
-
-    document.getElementById("bookingContent").innerHTML = `
-        <div class="booking-stat-row">
-            <div class="booking-stat bs-completed"><div class="bs-num">${completed}</div><div class="bs-label">Completed</div></div>
-            <div class="booking-stat bs-pending"><div class="bs-num">${pending}</div><div class="bs-label">Pending</div></div>
-            <div class="booking-stat bs-cancelled"><div class="bs-num">${cancelled}</div><div class="bs-label">Cancelled</div></div>
-            <div class="booking-stat bs-online"><div class="bs-num">${online}</div><div class="bs-label">Online</div></div>
-            <div class="booking-stat bs-offline"><div class="bs-num">${offline}</div><div class="bs-label">Offline</div></div>
-        </div>
-        <div class="table-responsive">
-            <table class="table table-hover booking-table">
-                <thead>
-                    <tr>
-                        <th>#</th>
-                        <th>Booking ID</th>
-                        <th>Customer</th>
-                        <th>Date</th>
-                        <th>Booked Slot</th>
-                        <th>Mode</th>
-                        <th>Status</th>
-                    </tr>
-                </thead>
-                <tbody>${rowsHTML}</tbody>
-            </table>
-        </div>`;
-}
-
-// ── SLOT ROW BUILDER ──────────────────────
-let slotRowCount = 0;
-const DAYS = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
-
-function addSlotRow(slotObj = {}) {
-    slotRowCount++;
-    const id = slotRowCount;
-    let date = "", day = "", startV = "", endV = "", amount = "";
-    if (typeof slotObj === "object" && slotObj !== null) {
-        date   = slotObj.date        || "";
-        day    = slotObj.day         || "";
-        startV = toInputTime(slotObj.start_time || "");
-        endV   = toInputTime(slotObj.end_time   || "");
-        amount = slotObj.amount      || "";
-    } else if (typeof slotObj === "string") {
-        const parts = slotObj.split(/\s*[-–]\s*/);
-        startV = toInputTime(parts[0] || "");
-        endV   = toInputTime(parts[1] || "");
-    }
-    const dayOptions = DAYS.map(d => `<option value="${d}" ${day === d ? "selected" : ""}>${d}</option>`).join("");
-    const row = document.createElement("div");
-    row.className = "slot-row";
-    row.id        = "slot-row-" + id;
-    row.innerHTML = `
-        <div class="slot-field">
-            <label>Date</label>
-            <input type="date" class="form-control slot-date" value="${date}">
-        </div>
-        <div class="slot-field" style="min-width:130px;">
-            <label>Day</label>
-            <select class="form-control slot-day">
-                <option value="">-- Day --</option>
-                ${dayOptions}
-            </select>
-        </div>
-        <div class="slot-field">
-            <label>Start Time</label>
-            <input type="time" class="form-control slot-start" value="${startV}">
-        </div>
-        <div class="slot-field">
-            <label>End Time</label>
-            <input type="time" class="form-control slot-end" value="${endV}">
-        </div>
-        <div class="slot-field" style="min-width:90px;">
-            <label>Amount (₹)</label>
-            <input type="number" class="form-control slot-amount" value="${amount}" min="0" placeholder="0">
-        </div>
-        <button class="btn-remove-slot" onclick="removeSlotRow(${id})"><i class="fas fa-trash"></i></button>`;
-    document.getElementById("slotRows").appendChild(row);
-}
-
-function removeSlotRow(id) {
-    const el = document.getElementById("slot-row-" + id);
-    if (el) el.remove();
-}
-
-function toInputTime(str) {
-    if (!str) return "";
-    if (/^\d{2}:\d{2}$/.test(str)) return str;
-    if (/^\d{2}:\d{2}:\d{2}/.test(str)) return str.substring(0, 5);
-    const m = str.match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
+function toInputTimeValue(t) {
+    if (!t) return "";
+    if (/^\d{2}:\d{2}$/.test(t)) return t;
+    if (/^\d{2}:\d{2}:\d{2}/.test(t)) return t.substring(0, 5);
+    const m = t.match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
     if (!m) return "";
     let h = parseInt(m[1]), min = m[2], period = m[3].toUpperCase();
     if (period === "AM" && h === 12) h = 0;
@@ -929,77 +701,44 @@ function toInputTime(str) {
     return String(h).padStart(2, "0") + ":" + min;
 }
 
-function to12HourTime(val) {
-    if (!val) return "";
-    const [hStr, min] = val.split(":");
-    let h = parseInt(hStr);
-    const period = h >= 12 ? "PM" : "AM";
-    if (h === 0) h = 12;
-    else if (h > 12) h -= 12;
-    return String(h).padStart(2, "0") + ":" + min + " " + period;
-}
-
-function collectSlots() {
-    const slots = [];
-    document.querySelectorAll('#slotRows .slot-row').forEach(row => {
-        const date   = row.querySelector('.slot-date').value.trim();
-        const day    = row.querySelector('.slot-day').value.trim();
-        const start  = row.querySelector('.slot-start').value.trim();
-        const end    = row.querySelector('.slot-end').value.trim();
-        const amount = row.querySelector('.slot-amount').value.trim();
-        if (!date && !start && !end) return;
-        slots.push({
-            date,
-            day,
-            start_time:  start  ? to12HourTime(start) : "",
-            end_time:    end    ? to12HourTime(end)   : "",
-            amount:      amount || "0"
-        });
-    });
-    return slots;
-}
-
 // ── OPEN UPDATE MODAL ─────────────────────
-function openUpdateModal(therapy) {
+async function openUpdateModal(therapyFromRow) {
     clearUpdateErrors();
 
-    document.getElementById("pettherapy_id").value                = therapy.pettherapy_id || "";
-    document.getElementById("upd_name").value                      = therapy.name          || "";
-    document.getElementById("upd_description").value               = therapy.description   || "";
-    document.getElementById("upd_location").value                  = therapy.location      || "";
-    document.getElementById("upd_landmark").value                  = therapy.landmark      || "";
-    document.getElementById("upd_status").value                    = therapy.is_active ? "true" : "false";
-    document.getElementById("upd_gender").value                    = therapy.gender        || "";
-    document.getElementById("upd_age").value                       = therapy.age           || "";
-    document.getElementById("upd_image").value                     = "";
-    document.getElementById("upd_gallery_images").value            = "";
-    document.getElementById("upd_pet_type").value                  = getPetType(therapy) !== "-" ? getPetType(therapy) : "";
-    document.getElementById("upd_breed_name").value                = getBreedName(therapy) !== "-" ? getBreedName(therapy) : "";
-    document.getElementById("upd_therapy_sessions_attended").value = therapy.therapy_sessions_attended ?? therapy.sessions_attended ?? "";
-
-    // Populate slot rows
-    document.getElementById("slotRows").innerHTML = "";
-    slotRowCount = 0;
-
-    const slotInfo = getSlots(therapy);
-    if (slotInfo.type === "slots" && slotInfo.data.length) {
-        slotInfo.data.forEach(s => addSlotRow(s));
-    } else if (slotInfo.type === "dates" && slotInfo.data.length) {
-        slotInfo.data.forEach(d => {
-            const dateStr = d.date || d;
-            const tSlots  = d.time_slots || [];
-            if (tSlots.length) {
-                tSlots.forEach(ts => {
-                    const parts = ts.split(/\s*[-–]\s*/);
-                    addSlotRow({ date: dateStr, start_time: parts[0] || "", end_time: parts[1] || "" });
-                });
-            } else {
-                addSlotRow({ date: dateStr });
-            }
-        });
-    } else {
-        addSlotRow({ date: therapy.therapy_date || "" });
+    let therapy = therapyFromRow;
+    try {
+        const { response, result } = await safeFetch(
+            `${API_BASE}/get_pet_therapy_details/${therapyFromRow.pettherapy_id}/`,
+            { method: "GET", headers: { "Authorization": `Bearer ${accessToken}` } }
+        );
+        if (response.ok && result.data) {
+            const fresh = Array.isArray(result.data) ? result.data[0] : result.data;
+            therapy = mergeTherapyData(therapyFromRow, fresh);
+        }
+    } catch(e) {
+        console.error("Falling back to row data for update modal:", e);
     }
+
+    document.getElementById("pettherapy_id").value               = therapy.pettherapy_id || "";
+    document.getElementById("upd_name").value                     = therapy.name || "";
+    document.getElementById("upd_description").value              = therapy.description || "";
+    document.getElementById("upd_location").value                 = therapy.location || "";
+    document.getElementById("upd_landmark").value                 = therapy.landmark || "";
+    document.getElementById("upd_is_active").value                = therapy.is_active ? "true" : "false";
+    document.getElementById("upd_status").value                   = therapy.status || "";
+    // FIX: backend returns/expects lowercase values (e.g. "male", not "Male") — normalize on load.
+    document.getElementById("upd_gender").value                   = (therapy.gender || "").toLowerCase();
+    document.getElementById("upd_age").value                      = therapy.age || "";
+    document.getElementById("upd_vaccination_status").value       = (therapy.vaccination_status || "").toLowerCase();
+    document.getElementById("upd_pet_specialization").value       = therapy.pet_specialization || "";
+    document.getElementById("upd_cover_image").value               = "";
+    document.getElementById("upd_images").value                    = "";
+    document.getElementById("upd_available_start_date").value     = toInputDate(therapy.available_start_date);
+    document.getElementById("upd_available_end_date").value       = toInputDate(therapy.available_end_date);
+    document.getElementById("upd_vacation_start_date").value      = toInputDate(therapy.vacation_start_date);
+    document.getElementById("upd_vacation_end_date").value        = toInputDate(therapy.vacation_end_date);
+    document.getElementById("upd_vacation_start_time").value      = toInputTimeValue(therapy.vacation_start_time);
+    document.getElementById("upd_vacation_end_time").value        = toInputTimeValue(therapy.vacation_end_time);
 
     $('#updateModal').modal('show');
 }
@@ -1017,8 +756,8 @@ function showUpdateErrors(errors) {
     const list     = document.getElementById("updateValidationList");
     list.innerHTML = "";
     Object.keys(errors).forEach(field => {
-        const messages  = errors[field];
-        const errorSpan = document.getElementById("error_upd_" + field);
+        const messages   = errors[field];
+        const errorSpan  = document.getElementById("error_upd_" + field);
         const fieldInput = document.getElementById("upd_" + field);
         if (errorSpan)  { errorSpan.textContent = messages[0]; errorSpan.style.display = "block"; }
         if (fieldInput)  fieldInput.classList.add("is-invalid");
@@ -1055,37 +794,49 @@ async function saveUpdatedTherapy() {
         const therapyId = document.getElementById("pettherapy_id").value;
         const formData  = new FormData();
 
-        formData.append("name",            document.getElementById("upd_name").value);
-        formData.append("description",     document.getElementById("upd_description").value);
-        formData.append("location",        document.getElementById("upd_location").value);
-        formData.append("landmark",        document.getElementById("upd_landmark").value);
-        formData.append("is_active",       document.getElementById("upd_status").value === "true");
-        formData.append("available_dates", JSON.stringify(collectSlots()));
-        const slots = collectSlots();
-        if (slots.length > 0 && slots[0].date) {
-            formData.append("therapy_date", slots[0].date);
-        }
+        formData.append("name",        document.getElementById("upd_name").value);
+        formData.append("description", document.getElementById("upd_description").value);
+        formData.append("location",    document.getElementById("upd_location").value);
+        formData.append("landmark",    document.getElementById("upd_landmark").value);
+        formData.append("is_active",   document.getElementById("upd_is_active").value === "true");
 
-        
+        const statusVal = document.getElementById("upd_status").value.trim();
+        if (statusVal) formData.append("status", statusVal);
 
-        const gender   = document.getElementById("upd_gender").value;
-        const age      = document.getElementById("upd_age").value;
+        const gender = document.getElementById("upd_gender").value;
+        const age    = document.getElementById("upd_age").value;
         if (gender) formData.append("gender", gender);
-        if (age)    formData.append("age",    age);
+        if (age)    formData.append("age", age);
 
-        const petType   = document.getElementById("upd_pet_type").value;
-        const breedName = document.getElementById("upd_breed_name").value.trim();
-        const sessions  = document.getElementById("upd_therapy_sessions_attended").value;
-        if (petType)   formData.append("pet_type",                  petType);
-        if (breedName) formData.append("breed_name",                breedName);
-        if (sessions)  formData.append("therapy_sessions_attended", sessions);
+        const vaccinationStatus = document.getElementById("upd_vaccination_status").value;
+        const specialization    = document.getElementById("upd_pet_specialization").value.trim();
+        if (vaccinationStatus) formData.append("vaccination_status", vaccinationStatus);
+        if (specialization)    formData.append("pet_specialization", specialization);
 
-        const imageInput = document.getElementById("upd_image");
-        if (imageInput.files.length) formData.append("image", imageInput.files[0]);
+        const availStart = document.getElementById("upd_available_start_date").value;
+        const availEnd    = document.getElementById("upd_available_end_date").value;
+        if (availStart) formData.append("available_start_date", availStart);
+        if (availEnd)   formData.append("available_end_date", availEnd);
 
-        const galleryInput = document.getElementById("upd_gallery_images");
+        const vacStart     = document.getElementById("upd_vacation_start_date").value;
+        const vacEnd       = document.getElementById("upd_vacation_end_date").value;
+        const vacStartTime = document.getElementById("upd_vacation_start_time").value;
+        const vacEndTime   = document.getElementById("upd_vacation_end_time").value;
+        if (vacStart)     formData.append("vacation_start_date", vacStart);
+        if (vacEnd)       formData.append("vacation_end_date", vacEnd);
+        if (vacStartTime) formData.append("vacation_start_time", vacStartTime);
+        if (vacEndTime)   formData.append("vacation_end_time", vacEndTime);
+
+        // FIX (confirmed via Postman): backend expects the cover image file
+        // under the key "cover_image", NOT "cover_images".
+        const imageInput = document.getElementById("upd_cover_image");
+        if (imageInput.files.length) formData.append("cover_image", imageInput.files[0]);
+
+        // Backend view reads gallery files via request.FILES.getlist("images"),
+        // not "gallery_images" — must match that key or the gallery upload silently does nothing.
+        const galleryInput = document.getElementById("upd_images");
         for (let i = 0; i < galleryInput.files.length; i++) {
-            formData.append("gallery_images", galleryInput.files[i]);
+            formData.append("images", galleryInput.files[i]);
         }
 
         const { response, result } = await safeFetch(
@@ -1096,9 +847,9 @@ async function saveUpdatedTherapy() {
         clearUpdateErrors();
 
         if (response.ok) {
-            alert(result.message || "Therapy session updated successfully");
+            alert(result.message || "Pet therapy updated successfully");
             $('#updateModal').modal('hide');
-            loadTherapySessions();
+            loadPetTherapies();
         } else if (response.status === 400 && result.errors) {
             showUpdateErrors(result.errors);
         } else {
@@ -1110,12 +861,12 @@ async function saveUpdatedTherapy() {
         alert(error.message || "Something went wrong");
     } finally {
         updateBtn.disabled  = false;
-        updateBtn.innerHTML = '<i class="fas fa-save"></i> Update Therapy Session';
+        updateBtn.innerHTML = '<i class="fas fa-save"></i> Update Pet Therapy';
     }
 }
 
 // ── INIT ─────────────────────────────────
-loadTherapySessions();
+loadPetTherapies();
 </script>
 
 <script>
