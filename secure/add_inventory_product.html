@@ -320,12 +320,44 @@
     // ── Init ───────────────────────────────────────────────────────────────
     loadProducts();
 
-    fetch("asidebar.html")
-        .then(r => r.text())
-        .then(html => {
-            document.getElementById("sidebar-container").innerHTML = html;
-        });
+    // fetch("asidebar.html")
+    //     .then(r => r.text())
+    //     .then(html => {
+    //         document.getElementById("sidebar-container").innerHTML = html;
+    //     });
 </script>
+<script>
+    fetch('asidebar.html')
+      .then(response => response.text())
+      .then(html => {
+        document.getElementById('sidebar-container').innerHTML = html;
+
+        if ($.fn.overlayScrollbars) {
+          $('.sidebar').overlayScrollbars({
+            className: "os-theme-light",
+            resize: "none",
+            scrollbars: { autoHide: "leave" }
+          });
+        }
+
+        $.getScript("../dist/js/adminlte.js", function () {
+          console.log("AdminLTE reinitialized");
+        });
+
+        document.querySelectorAll('.nav-item.has-treeview > a').forEach(item => {
+          item.addEventListener('click', function (e) {
+            e.preventDefault();
+            const parent = item.parentElement;
+            const isOpen = parent.classList.contains('menu-open');
+            document.querySelectorAll('.nav-item.has-treeview').forEach(el => el.classList.remove('menu-open'));
+            if (!isOpen) parent.classList.add('menu-open');
+          });
+        });
+      })
+      .catch(error => {
+        console.error('Error loading sidebar:', error);
+      });
+  </script>
 
 </body>
 </html>

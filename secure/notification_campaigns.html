@@ -205,6 +205,15 @@
             border-radius:10px;
         }
 
+        .image-error-text{
+            color:#721c24;
+            background:#f8d7da;
+            padding:10px 14px;
+            border-radius:8px;
+            font-size:13px;
+            display:inline-block;
+        }
+
     </style>
 
 </head>
@@ -638,8 +647,40 @@
     const API_BASE =
     "https://app.pawdli.com/user/admin";
 
+    // Base host used to resolve relative image paths returned by the API.
+    // If your images are served from a different host (e.g. a CDN or S3
+    // bucket), change this value accordingly.
+    const MEDIA_BASE =
+    "https://app.pawdli.com";
+
     const accessToken =
     sessionStorage.getItem("accessToken");
+
+    // =========================
+    // IMAGE URL RESOLVER
+    // =========================
+
+    // Turns whatever the API returns for `image` into a usable, absolute
+    // URL. Handles three cases:
+    //   1. Already a full URL (http/https)   -> used as-is
+    //   2. A path starting with "/"          -> appended to MEDIA_BASE
+    //   3. A bare relative path (no leading /) -> appended to MEDIA_BASE with a slash
+    function resolveImageUrl(path){
+
+        if(!path){
+            return null;
+        }
+
+        if(
+            path.startsWith("http://") ||
+            path.startsWith("https://")
+        ){
+            return path;
+        }
+
+        return `${MEDIA_BASE}/${path.replace(/^\/+/, "")}`;
+
+    }
 
     // =========================
 // LOAD CAMPAIGNS
@@ -973,6 +1014,9 @@ async function loadCampaigns(){
         const campaign =
         data.results?.campaign || {};
 
+        const imageUrl =
+        resolveImageUrl(campaign.image);
+
         document.getElementById(
             "modalContent"
         ).innerHTML = `
@@ -1007,12 +1051,13 @@ async function loadCampaigns(){
                 </div>
 
                 ${
-                    campaign.image
+                    imageUrl
                     ?
                     `
                     <img
-                        src="${campaign.image}"
-                        class="campaign-image">
+                        src="${imageUrl}"
+                        class="campaign-image"
+                        onerror="this.onerror=null; this.replaceWith(Object.assign(document.createElement('div'), { className:'image-error-text', textContent:'Image failed to load (check URL / permissions)' }));">
                     `
                     :
                     "No Image"

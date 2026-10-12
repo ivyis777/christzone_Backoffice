@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAWdLI | Create Grooming One-Time Package</title>
+
+    <!-- FAVICON -->
+    <link rel="icon" href="data:,">
+
+    <!-- GOOGLE FONT -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet" href="../plugins/fontawesome-free/css/all.min.css">
+
+    <!-- BOOTSTRAP -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+
+    <!-- ADMINLTE -->
+    <link rel="stylesheet" href="../dist/css/adminlte.min.css">
+
+    <style>
+        :root {
+            --pawdli-brown: #7A5648;
+            --pawdli-yellow: #F2A623;
+            --pawdli-dark: #35251f;
+        }
+
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        i, .fas, .far, .fab {
+            font-family: "Font Awesome 5 Free", "Font Awesome 5 Brands";
+        }
+
+        body {
+            background: #f4f5f7;
+        }
+
+        .content-wrapper {
+            background: #f4f5f7;
+            min-height: 100vh;
+        }
+
+        .content-header {
+            padding: 24px 25px 10px;
+        }
+
+        .page-heading {
+            font-size: 27px;
+            font-weight: 700;
+            color: var(--pawdli-dark);
+            margin-bottom: 5px;
+        }
+
+        .page-subtitle {
+            font-size: 13px;
+            color: #777;
+        }
+
+        .package-card {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 7px 25px rgba(0, 0, 0, 0.08);
+            margin-bottom: 25px;
+        }
+
+        .package-card-header {
+            background: var(--pawdli-brown);
+            color: white;
+            padding: 19px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .package-card-header h3 {
+            margin: 0;
+            font-size: 19px;
+            font-weight: 600;
+        }
+
+        .package-card-body {
+            background: var(--pawdli-yellow);
+            padding: 28px;
+        }
+
+        .section-heading {
+            color: var(--pawdli-brown);
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(122, 86, 72, 0.25);
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #382920;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .required {
+            color: #b91c1c;
+        }
+
+        .form-control {
+            height: 47px;
+            border: 1px solid #e0d8d0;
+            border-radius: 9px;
+            padding: 10px 13px;
+            font-size: 13px;
+            background: #fff;
+        }
+
+        textarea.form-control {
+            height: auto;
+        }
+
+        .form-control:focus {
+            border-color: var(--pawdli-brown);
+            box-shadow: 0 0 0 3px rgba(122, 86, 72, 0.13);
+        }
+
+        .helper-text {
+            color: #604c3e;
+            font-size: 11px;
+            margin-top: 6px;
+        }
+
+        .preview-image {
+            width: 140px;
+            height: 140px;
+            border-radius: 12px;
+            object-fit: cover;
+            border: 3px solid #fff;
+            margin-top: 12px;
+            display: none;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: 12px;
+            border-top: 1px solid rgba(122, 86, 72, 0.2);
+            padding-top: 23px;
+            margin-top: 25px;
+        }
+
+        .btn-pawdli {
+            background: var(--pawdli-brown);
+            color: white;
+            border: none;
+            border-radius: 9px;
+            padding: 12px 24px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .btn-pawdli:hover {
+            background: #654638;
+            color: white;
+        }
+
+        .btn-pawdli:disabled {
+            background: #aaa;
+            cursor: not-allowed;
+        }
+
+        .btn-reset {
+            background: white;
+            color: var(--pawdli-brown);
+            border: 1px solid var(--pawdli-brown);
+            border-radius: 9px;
+            padding: 11px 22px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .btn-reset:hover {
+            background: #f9eee6;
+        }
+
+        .alert {
+            border-radius: 9px;
+            font-size: 13px;
+            overflow-wrap: anywhere;
+            white-space: pre-line;
+        }
+
+        @media (max-width: 767px) {
+            .content-header {
+                padding: 20px 15px 10px;
+            }
+
+            .package-card-body {
+                padding: 20px 16px;
+            }
+
+            .package-card-header {
+                padding: 17px;
+            }
+
+            .page-heading {
+                font-size: 23px;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .form-actions button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body class="hold-transition sidebar-mini layout-fixed">
+
+<div class="wrapper">
+
+    <!-- Navbar -->
+    <nav class="main-header navbar navbar-expand navbar-white navbar-light">
+        <ul class="navbar-nav">
+            <li class="nav-item">
+                <a class="nav-link" data-widget="pushmenu" href="#" aria-label="Toggle sidebar">
+                    <i class="fas fa-bars"></i>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Sidebar -->
+    <div id="sidebar-container"></div>
+
+    <!-- Content -->
+    <div class="content-wrapper">
+
+        <section class="content-header">
+            <div class="container-fluid">
+                <h1 class="page-heading">
+                    <i class="fas fa-box-open" style="color:#7A5648;"></i>
+                    Grooming One-Time Packages
+                </h1>
+
+                <div class="page-subtitle">
+                    Create a one-time package under a one-time grooming service.
+                </div>
+            </div>
+        </section>
+
+        <section class="content">
+            <div class="container-fluid">
+
+                <div class="card package-card">
+
+                    <div class="package-card-header">
+                        <h3>
+                            <i class="fas fa-paw mr-2"></i>
+                            Create One-Time Package
+                        </h3>
+
+                        <span class="badge badge-warning">NEW PACKAGE</span>
+                    </div>
+
+                    <div class="package-card-body">
+
+                        <div id="alertBox"
+                             class="alert"
+                             role="alert"
+                             aria-live="polite"
+                             style="display:none;"></div>
+
+                        <form id="packageForm" novalidate>
+
+                            <!-- Service & pet category selection -->
+                            <div class="section-heading">
+                                <i class="fas fa-cut mr-2"></i>
+                                Service &amp; Pet Category
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="main_service">
+                                            Grooming Main Service
+                                            <span class="required">*</span>
+                                        </label>
+
+                                        <select id="main_service"
+                                                name="main_service"
+                                                class="form-control"
+                                                required>
+                                            <option value="">Loading services...</option>
+                                        </select>
+
+                                        <div class="helper-text">
+                                            Only One-Time Services are listed here.
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="pet_category">
+                                            Pet Category
+                                            <span class="required">*</span>
+                                        </label>
+
+                                        <select id="pet_category"
+                                                name="pet_category"
+                                                class="form-control"
+                                                required>
+                                            <option value="">Loading pet categories...</option>
+                                        </select>
+
+                                        <div class="helper-text">
+                                            Select the pet category this package applies to.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Package details -->
+                            <div class="section-heading mt-3">
+                                <i class="fas fa-box-open mr-2"></i>
+                                Package Details
+                            </div>
+
+                            <div class="row">
+
+                                <div class="col-md-8">
+                                    <div class="form-group">
+                                        <label for="name">
+                                            Package Name
+                                            <span class="required">*</span>
+                                        </label>
+
+                                        <input type="text"
+                                               id="name"
+                                               name="name"
+                                               class="form-control"
+                                               maxlength="150"
+                                               placeholder="Enter Package Name">
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label for="price">
+                                            Price (₹)
+                                            <span class="required">*</span>
+                                        </label>
+
+                                        <input type="number"
+                                               id="price"
+                                               name="price"
+                                               class="form-control"
+                                               min="0"
+                                               step="0.01"
+                                               placeholder="e.g. 499.00">
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="form-group">
+                                <label for="description">
+                                    Description
+                                </label>
+
+                                <textarea id="description"
+                                          name="description"
+                                          class="form-control"
+                                          rows="4"
+                                          placeholder="Enter Description"></textarea>
+                            </div>
+
+                            <div class="form-group mb-0">
+                                <label for="image">
+                                    Upload Image
+                                </label>
+
+                                <input type="file"
+                                       id="image"
+                                       name="image"
+                                       class="form-control"
+                                       accept="image/*">
+
+                                <img id="imagePreview"
+                                     class="preview-image"
+                                     alt="Preview">
+                            </div>
+
+                            <!-- Buttons -->
+                            <div class="form-actions">
+
+                                <button type="button"
+                                        class="btn-reset"
+                                        id="resetButton">
+                                    <i class="fas fa-undo mr-1"></i>
+                                    Reset
+                                </button>
+
+                                <button type="submit"
+                                        class="btn-pawdli"
+                                        id="submitButton">
+                                    <i class="fas fa-save mr-1"></i>
+                                    Create Package
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </div>
+
+    <footer class="main-footer">
+        <strong>PAWdLI Back Office</strong>
+        <span class="float-right d-none d-sm-inline">Grooming Management</span>
+    </footer>
+
+</div>
+
+<!-- JQUERY -->
+<script src="../plugins/jquery/jquery.min.js"></script>
+
+<!-- BOOTSTRAP -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- ADMINLTE -->
+<script src="../dist/js/adminlte.min.js"></script>
+
+<script>
+    // ==========================================
+    // API CONFIGURATION
+    // ==========================================
+
+    const API_BASE = "https://app.pawdli.com/user";
+
+    const CREATE_PACKAGE_URL =
+        `${API_BASE}/grooming/one-time-package/create/`;
+
+    const MAIN_SERVICE_LIST_URL =
+        `${API_BASE}/grooming/main-services/`;
+
+    // Categories list endpoint (returns all active categories)
+    const PET_CATEGORY_LIST_URL =
+        `${API_BASE}/AllCategoriesList/`;
+
+    // Only these categories are shown in the Pet Category dropdown.
+    // Matches "Dog", "Dogs", "Cat", "Cats" (case-insensitive).
+    const ALLOWED_PET_CATEGORY_PATTERN = /^(dog|cat)s?$/i;
+
+    // Service types shown in the dropdown
+    const ALLOWED_TYPES = ["ONE_TIME"];
+
+    const token = sessionStorage.getItem("accessToken");
+
+    const form = document.getElementById("packageForm");
+    const serviceDropdown = document.getElementById("main_service");
+    const petCategoryDropdown = document.getElementById("pet_category");
+    const nameInput = document.getElementById("name");
+    const priceInput = document.getElementById("price");
+    const descriptionInput = document.getElementById("description");
+    const imageInput = document.getElementById("image");
+    const imagePreview = document.getElementById("imagePreview");
+    const alertBox = document.getElementById("alertBox");
+    const submitButton = document.getElementById("submitButton");
+
+    // ==========================================
+    // ALERT HELPERS
+    // ==========================================
+
+    function showAlert(message, type = "danger") {
+        alertBox.className = `alert alert-${type}`;
+        alertBox.textContent = message;
+        alertBox.style.display = "block";
+        alertBox.scrollIntoView({
+            behavior: "smooth",
+            block: "nearest"
+        });
+    }
+
+    function hideAlert() {
+        alertBox.style.display = "none";
+        alertBox.textContent = "";
+    }
+
+    function setLoading(loading) {
+        submitButton.disabled = loading;
+
+        submitButton.innerHTML = loading
+            ? '<i class="fas fa-spinner fa-spin mr-1"></i> Creating...'
+            : '<i class="fas fa-save mr-1"></i> Create Package';
+    }
+
+    // Turns an API error response into readable text
+    function buildErrorMessage(result, fallback) {
+        let message = result.message || fallback;
+
+        if (result.errors) {
+            Object.keys(result.errors).forEach(field => {
+                const messages = Array.isArray(result.errors[field])
+                    ? result.errors[field]
+                    : [result.errors[field]];
+
+                message +=
+                    "\n" +
+                    field.replace(/_/g, " ") +
+                    ": " +
+                    messages.join(", ");
+            });
+        }
+
+        if (result.error) {
+            message += "\n" + result.error;
+        }
+
+        return message;
+    }
+
+    // ==========================================
+    // AUTHENTICATION
+    // ==========================================
+
+    if (!token) {
+        showAlert("Your session has expired. Please log in again.");
+        submitButton.disabled = true;
+    }
+
+    // ==========================================
+    // LOAD ONE-TIME MAIN SERVICES
+    // ==========================================
+
+    async function loadMainServices() {
+        if (!token) return;
+
+        serviceDropdown.innerHTML =
+            '<option value="">Loading services...</option>';
+
+        try {
+            const response = await fetch(MAIN_SERVICE_LIST_URL, {
+                method: "GET",
+                headers: {
+                    "Authorization": `Bearer ${token}`
+                }
+            });
+
+            const result = await response.json().catch(() => ({}));
+
+            console.log("Main services response:", result);
+
+            if (response.status === 401) {
+                sessionStorage.removeItem("accessToken");
+                throw new Error("Session expired. Please log in again.");
+            }
+
+            if (!response.ok || !Array.isArray(result.data)) {
+                throw new Error(
+                    result.message ||
+                    "Could not load grooming main services (status " +
+                    response.status +
+                    ")."
+                );
+            }
+
+            const services = result.data.filter(
+                service => ALLOWED_TYPES.includes(service.service_type)
+            );
+
+            if (services.length === 0) {
+                serviceDropdown.innerHTML =
+                    '<option value="">No one-time services available</option>';
+
+                return;
+            }
+
+            serviceDropdown.innerHTML =
+                '<option value="">Select Main Service</option>';
+
+            services.forEach(service => {
+                const option = document.createElement("option");
+
+                option.value = service.id;
+
+                option.textContent =
+                    (service.name || `Service ${service.id}`) +
+                    (service.is_active === false ? " (Inactive)" : "");
+
+                serviceDropdown.appendChild(option);
+            });
+
+        } catch (error) {
+            console.error("Main service loading error:", error);
+
+            serviceDropdown.innerHTML =
+                '<option value="">Unable to load services</option>';
+
+            showAlert(error.message);
+        }
+    }
+
+    // ==========================================
+    // LOAD PET CATEGORIES (Dog and Cat only)
+    // ==========================================
+
+    // Reads the category id even if the API names it differently
+    function categoryIdOf(category) {
+        const id = category.id ?? category.category_id ?? category.pk;
+        return id === undefined || id === null ? "" : String(id);
+    }
+
+    async function loadPetCategories() {
+        if (!token) return;
+
+        petCategoryDropdown.innerHTML =
+            '<option value="">Loading pet categories...</option>';
+
+        try {
+            const response = await fetch(PET_CATEGORY_LIST_URL, {
+                method: "GET",
+                headers: {
+                    "Authorization": `Bearer ${token}`
+                }
+            });
+
+            const result = await response.json().catch(() => ({}));
+
+            console.log("Pet categories response:", result);
+
+            if (response.status === 401) {
+                sessionStorage.removeItem("accessToken");
+                throw new Error("Session expired. Please log in again.");
+            }
+
+            if (!response.ok) {
+                throw new Error(
+                    result.message ||
+                    "Could not load pet categories (status " +
+                    response.status +
+                    ")."
+                );
+            }
+
+            // The API returns no "data" key when there are no active categories
+            const allCategories = Array.isArray(result.data)
+                ? result.data
+                : [];
+
+            // Keep only Dog and Cat
+            const categories = allCategories.filter(category =>
+                categoryIdOf(category) !== "" &&
+                ALLOWED_PET_CATEGORY_PATTERN.test(
+                    String(category.name || category.category_name || "").trim()
+                )
+            );
+
+            if (categories.length === 0) {
+                petCategoryDropdown.innerHTML =
+                    '<option value="">No Dog or Cat category found</option>';
+
+                return;
+            }
+
+            petCategoryDropdown.innerHTML =
+                '<option value="">Select Pet Category</option>';
+
+            categories.forEach(category => {
+                const option = document.createElement("option");
+
+                option.value = categoryIdOf(category);
+
+                option.textContent =
+                    category.name ||
+                    category.category_name ||
+                    `Category ${categoryIdOf(category)}`;
+
+                petCategoryDropdown.appendChild(option);
+            });
+
+        } catch (error) {
+            console.error("Pet category loading error:", error);
+
+            petCategoryDropdown.innerHTML =
+                '<option value="">Unable to load pet categories</option>';
+
+            showAlert(error.message);
+        }
+    }
+
+    // ==========================================
+    // IMAGE PREVIEW
+    // ==========================================
+
+    imageInput.addEventListener("change", function (event) {
+        const file = event.target.files[0];
+
+        if (!file) {
+            imagePreview.style.display = "none";
+            imagePreview.removeAttribute("src");
+            return;
+        }
+
+        if (!file.type.startsWith("image/")) {
+            showAlert("Please select a valid image file.");
+            event.target.value = "";
+            imagePreview.style.display = "none";
+            return;
+        }
+
+        hideAlert();
+
+        imagePreview.src = URL.createObjectURL(file);
+        imagePreview.style.display = "block";
+    });
+
+    // ==========================================
+    // RESET FORM
+    // ==========================================
+
+    function resetForm() {
+        form.reset();
+        serviceDropdown.selectedIndex = 0;
+        petCategoryDropdown.selectedIndex = 0;
+        imagePreview.style.display = "none";
+        imagePreview.removeAttribute("src");
+    }
+
+    document.getElementById("resetButton").addEventListener("click", () => {
+        resetForm();
+        hideAlert();
+    });
+
+    // ==========================================
+    // CREATE ONE-TIME PACKAGE
+    // ==========================================
+
+    form.addEventListener("submit", async function (event) {
+        event.preventDefault();
+        hideAlert();
+
+        if (!token) {
+            showAlert("Your session has expired. Please log in again.");
+            return;
+        }
+
+        const mainService = serviceDropdown.value;
+        const petCategory = petCategoryDropdown.value;
+        const name = nameInput.value.trim();
+        const description = descriptionInput.value.trim();
+        const priceRaw = priceInput.value.trim();
+        const price = Number(priceRaw);
+
+        if (!mainService) {
+            showAlert("Please select a grooming main service.");
+            serviceDropdown.focus();
+            return;
+        }
+
+        if (
+            !petCategory ||
+            !Number.isInteger(Number(petCategory)) ||
+            Number(petCategory) <= 0
+        ) {
+            showAlert("Please select a valid pet category.");
+            petCategoryDropdown.focus();
+            return;
+        }
+
+        if (!name) {
+            showAlert("Please enter Package Name.");
+            nameInput.focus();
+            return;
+        }
+
+        if (priceRaw === "" || !Number.isFinite(price) || price < 0) {
+            showAlert("Please enter a valid price greater than or equal to zero.");
+            priceInput.focus();
+            return;
+        }
+
+        const formData = new FormData();
+
+        formData.append("main_service", mainService);
+        formData.append("pet_category", petCategory);
+        formData.append("name", name);
+        formData.append("description", description);
+        formData.append("price", price);
+
+        if (imageInput.files.length > 0) {
+            formData.append("image", imageInput.files[0]);
+        }
+
+        setLoading(true);
+
+        try {
+            // Do not set Content-Type manually for FormData
+            const response = await fetch(CREATE_PACKAGE_URL, {
+                method: "POST",
+                headers: {
+                    "Authorization": `Bearer ${token}`
+                },
+                body: formData
+            });
+
+            const rawText = await response.text();
+
+            let result = {};
+
+            try {
+                result = JSON.parse(rawText);
+            } catch (parseError) {
+                console.error(rawText);
+
+                showAlert(
+                    "Server returned an unexpected response (status " +
+                    response.status +
+                    "). Please check the API URL."
+                );
+
+                return;
+            }
+
+            console.log("Create package response:", result);
+
+            if (response.status === 401) {
+                sessionStorage.removeItem("accessToken");
+                showAlert("Your session has expired. Please log in again.");
+                return;
+            }
+
+            if (response.status === 403) {
+                showAlert(
+                    result.message ||
+                    "You do not have permission to create packages."
+                );
+                return;
+            }
+
+            if (!response.ok || result.status === false) {
+                showAlert(
+                    buildErrorMessage(
+                        result,
+                        "Failed to create one-time package."
+                    )
+                );
+                return;
+            }
+
+            resetForm();
+
+            showAlert(
+                result.message ||
+                "One-time grooming package created successfully.",
+                "success"
+            );
+
+        } catch (error) {
+            console.error("Create package error:", error);
+
+            showAlert(
+                "Network error. Please check your connection and try again."
+            );
+        } finally {
+            setLoading(false);
+        }
+    });
+
+    // ==========================================
+    // SIDEBAR LOADER
+    // ==========================================
+
+    fetch("asidebar.html")
+        .then(response => response.text())
+        .then(html => {
+            document.getElementById("sidebar-container").innerHTML = html;
+
+            document.querySelectorAll(
+                "#sidebar-container .nav-item.has-treeview > a"
+            ).forEach(link => {
+                link.addEventListener("click", function (e) {
+                    e.preventDefault();
+                    this.parentElement.classList.toggle("menu-open");
+                });
+            });
+        })
+        .catch(error => {
+            console.error("Sidebar loading error:", error);
+        });
+
+    // ==========================================
+    // INITIALIZE
+    // ==========================================
+
+    if (token) {
+        loadMainServices();
+        loadPetCategories();
+    }
+</script>
+
+</body>
+</html>

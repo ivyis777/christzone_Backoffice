@@ -147,7 +147,7 @@
 										<div class="row">
 											<div class="form-group col-md-6">
 												<label for="mobileNumber">Phone Number</label>
-												<input type="number" class="form-control" id="mobileNumber"
+												<input type="tel" class="form-control" id="mobileNumber"
 													placeholder="Enter Phone Number" style="border-radius: 10px;">
 											</div>
 
@@ -443,6 +443,38 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
     }
 
+    // Fills the form fields from a table row button's data-* attributes.
+    // Handles <select> elements (like gender) by matching option values
+    // case-insensitively, since the API's casing may not match the
+    // option "value" attributes exactly.
+    function populateForm(button) {
+        formFields.forEach(input => {
+            const key = input.id === "mobileNumber" ? "mobile" : input.id;
+            const rawValue = button.getAttribute(`data-${key.toLowerCase()}`) || "";
+
+            if (input.tagName === "SELECT") {
+                const match = Array.from(input.options).find(
+                    opt => opt.value.toLowerCase() === rawValue.toLowerCase()
+                );
+                input.value = match ? match.value : "";
+            } else {
+                input.value = rawValue;
+            }
+        });
+    }
+
+    // Locks/unlocks the form. readOnly doesn't work on <select> elements,
+    // so those need "disabled" instead.
+    function setFormLocked(locked) {
+        formFields.forEach(input => {
+            if (input.tagName === "SELECT") {
+                input.disabled = locked;
+            } else {
+                input.readOnly = locked;
+            }
+        });
+    }
+
     searchButton.addEventListener("click", function () {
         searchButton.innerText = "Loading...";
         fetch("https://app.pawdli.com/user/get_all_users_view/", {
@@ -494,7 +526,7 @@ document.addEventListener("DOMContentLoaded", function () {
                             data-city="${user.city || ""}"
                             data-state="${user.state || ""}"
                             data-country="${user.country || ""}"
-                            data-pinCode="${user.pincode || ""}"
+                            data-pincode="${user.pincode || ""}"
                             data-status="${statusText}">
                             View
                         </button>
@@ -510,7 +542,7 @@ document.addEventListener("DOMContentLoaded", function () {
                             data-city="${user.city || ""}"
                             data-state="${user.state || ""}"
                             data-country="${user.country || ""}"
-                            data-pinCode="${user.pincode || ""}">
+                            data-pincode="${user.pincode || ""}">
                             Edit
                         </button>
                     </td>
@@ -521,11 +553,8 @@ document.addEventListener("DOMContentLoaded", function () {
             // Attach View button logic
             document.querySelectorAll(".view-btn").forEach(button => {
                 button.addEventListener("click", function () {
-                    formFields.forEach(input => {
-                        const key = input.id === "mobileNumber" ? "mobile" : input.id;
-                        input.value = this.getAttribute(`data-${key}`);
-                        input.readOnly = true;
-                    });
+                    populateForm(this);
+                    setFormLocked(true);
                     updateButton.disabled = true;
                 });
             });
@@ -533,11 +562,8 @@ document.addEventListener("DOMContentLoaded", function () {
             // Attach Edit button logic
             document.querySelectorAll(".edit-btn").forEach(button => {
                 button.addEventListener("click", function () {
-                    formFields.forEach(input => {
-                        const key = input.id === "mobileNumber" ? "mobile" : input.id;
-                        input.value = this.getAttribute(`data-${key}`);
-                        input.readOnly = false;
-                    });
+                    populateForm(this);
+                    setFormLocked(false);
                     updateButton.dataset.userId = this.getAttribute("data-id");
                     updateButton.disabled = false;
                 });
@@ -583,7 +609,7 @@ document.addEventListener("DOMContentLoaded", function () {
         .then(data => {
             alert("User updated successfully.");
             updateButton.disabled = true;
-            formFields.forEach(input => input.readOnly = true);
+            setFormLocked(true);
             searchButton.click(); // Reload updated data
         })
         .catch(error => {

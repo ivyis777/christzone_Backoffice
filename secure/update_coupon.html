@@ -154,6 +154,14 @@
             background:#0056b3;
         }
 
+        .btn-view{
+            background:#17a2b8;
+        }
+
+        .btn-view:hover{
+            background:#117a8b;
+        }
+
         .modal-header{
             background:#835b4d;
             color:white;
@@ -178,6 +186,63 @@
 
         .btn-save:hover{
             background:#1e7e34;
+        }
+
+        .table-thumb{
+            width:50px;
+            height:50px;
+            object-fit:cover;
+            border-radius:8px;
+            border:1px solid #e0e0e0;
+        }
+
+        .image-preview-box{
+            margin-top:10px;
+        }
+
+        .image-preview-box img{
+            max-width:180px;
+            max-height:120px;
+            border-radius:10px;
+            border:1px solid #e0e0e0;
+            object-fit:cover;
+            display:none;
+        }
+
+        /* VIEW MODAL */
+
+        .view-row{
+            display:flex;
+            border-bottom:1px solid #f0f0f0;
+            padding:12px 0;
+        }
+
+        .view-row:last-child{
+            border-bottom:none;
+        }
+
+        .view-label{
+            width:220px;
+            font-weight:600;
+            color:#24324a;
+        }
+
+        .view-value{
+            color:#495057;
+            word-break:break-word;
+        }
+
+        .view-image-box img{
+            max-width:220px;
+            max-height:160px;
+            border-radius:10px;
+            border:1px solid #e0e0e0;
+            object-fit:cover;
+        }
+
+        .view-image-box .no-image{
+            color:#9aa1ab;
+            font-style:italic;
         }
 
     </style>
@@ -259,6 +324,8 @@
 
                                         <th>ID</th>
 
+                                        <th>Image</th>
+
                                         <th>Coupon Code</th>
 
                                         <th>Discount Type</th>
@@ -268,6 +335,8 @@
                                         <th>Status</th>
 
                                         <th>Applicable For</th>
+
+                                        <th>City</th>
 
                                         <th>Actions</th>
 
@@ -286,6 +355,154 @@
                     </div>
 
                 </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- VIEW MODAL -->
+
+<div class="modal fade"
+    id="viewModal">
+
+    <div class="modal-dialog modal-lg">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title">
+                    Coupon Details
+                </h5>
+
+                <button type="button"
+                    class="close text-white"
+                    data-dismiss="modal">
+
+                    &times;
+
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <div class="view-image-box mb-3">
+
+                    <img id="view_coupon_image"
+                        src=""
+                        alt="Coupon Image"
+                        style="display:none;">
+
+                    <span id="view_coupon_image_empty"
+                        class="no-image">
+
+                        No Image Uploaded
+
+                    </span>
+
+                </div>
+
+                <div class="view-row">
+                    <div class="view-label">Coupon ID</div>
+                    <div class="view-value" id="view_coupon_id"></div>
+                </div>
+
+                <div class="view-row">
+                    <div class="view-label">Coupon Code</div>
+                    <div class="view-value" id="view_code"></div>
+                </div>
+
+                <div class="view-row">
+                    <div class="view-label">Description</div>
+                    <div class="view-value" id="view_description"></div>
+                </div>
+
+                <div class="view-row">
+                    <div class="view-label">Discount Type</div>
+                    <div class="view-value" id="view_discount_type"></div>
+                </div>
+
+                <div class="view-row">
+                    <div class="view-label">Discount Value</div>
+                    <div class="view-value" id="view_discount_value"></div>
+                </div>
+
+                <div class="view-row">
+                    <div class="view-label">Max Usage</div>
+                    <div class="view-value" id="view_max_usage"></div>
+                </div>
+
+                <div class="view-row">
+                    <div class="view-label">Max Usage Per User</div>
+                    <div class="view-value" id="view_max_usage_per_user"></div>
+                </div>
+
+                <div class="view-row">
+                    <div class="view-label">Valid From</div>
+                    <div class="view-value" id="view_valid_from"></div>
+                </div>
+
+                <div class="view-row">
+                    <div class="view-label">Valid Until</div>
+                    <div class="view-value" id="view_valid_until"></div>
+                </div>
+
+                <div class="view-row">
+                    <div class="view-label">Min Purchase Amount</div>
+                    <div class="view-value" id="view_min_purchase_amount"></div>
+                </div>
+
+                <div class="view-row">
+                    <div class="view-label">Max Discount Amount</div>
+                    <div class="view-value" id="view_max_discount_amount"></div>
+                </div>
+
+                <div class="view-row">
+                    <div class="view-label">Applicable For</div>
+                    <div class="view-value" id="view_applicable_for"></div>
+                </div>
+
+                <div class="view-row">
+                    <div class="view-label">Applicable City</div>
+                    <div class="view-value" id="view_applicable_city"></div>
+                </div>
+
+                <div class="view-row">
+                    <div class="view-label">Status</div>
+                    <div class="view-value" id="view_status"></div>
+                </div>
+
+                <div class="view-row">
+                    <div class="view-label">First Order Only</div>
+                    <div class="view-value" id="view_first_order_only"></div>
+                </div>
+
+                <div class="view-row">
+                    <div class="view-label">Is Active</div>
+                    <div class="view-value" id="view_is_active"></div>
+                </div>
+
+                <div class="view-row">
+                    <div class="view-label">Current Usage</div>
+                    <div class="view-value" id="view_current_usage"></div>
+                </div>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button type="button"
+                    class="btn btn-secondary"
+                    data-dismiss="modal">
+
+                    Close
+
+                </button>
 
             </div>
 
@@ -581,6 +798,56 @@
 
                 <div class="row">
 
+                    <!-- APPLICABLE CITY -->
+
+                    <div class="col-md-6">
+
+                        <div class="form-group">
+
+                            <label>
+                                Applicable City
+                            </label>
+
+                            <input type="text"
+                                id="applicable_city"
+                                class="form-control"
+                                placeholder="Enter Applicable City (leave blank for All)">
+
+                        </div>
+
+                    </div>
+
+                    <!-- COUPON IMAGE -->
+
+                    <div class="col-md-6">
+
+                        <div class="form-group">
+
+                            <label>
+                                Coupon Image
+                            </label>
+
+                            <input type="file"
+                                id="coupon_image"
+                                class="form-control"
+                                accept="image/*">
+
+                            <div class="image-preview-box">
+
+                                <img id="coupon_image_preview"
+                                    src=""
+                                    alt="Coupon Image Preview">
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="row">
+
                     <!-- STATUS -->
 
                     <div class="col-md-4">
@@ -740,19 +1007,17 @@
 
             // COUNT
 
-            // COUNT
+            document.getElementById(
+                "couponCount"
+            ).innerText =
+            coupons.length;
 
-document.getElementById(
-    "couponCount"
-).innerText =
-coupons.length;
+            // SORT BY ID DESCENDING
+            coupons.sort((a, b) => a.coupon_id - b.coupon_id);
 
-// SORT BY ID DESCENDING
-coupons.sort((a, b) => a.coupon_id - b.coupon_id);
-
-renderCouponTable(
-    coupons
-);
+            renderCouponTable(
+                coupons
+            );
 
         }
 
@@ -789,7 +1054,7 @@ renderCouponTable(
 
                 <tr>
 
-                    <td colspan="7"
+                    <td colspan="9"
                         class="text-center">
 
                         No Coupons Found
@@ -838,12 +1103,23 @@ renderCouponTable(
 
             }
 
+            const imageHTML =
+            coupon.coupon_image ?
+
+                `<img src="${coupon.coupon_image}" class="table-thumb" alt="coupon">` :
+
+                `<span class="text-muted">-</span>`;
+
             table.innerHTML += `
 
                 <tr>
 
                     <td>
                         ${coupon.coupon_id}
+                    </td>
+
+                    <td>
+                        ${imageHTML}
                     </td>
 
                     <td>
@@ -867,6 +1143,23 @@ renderCouponTable(
                     </td>
 
                     <td>
+                        ${coupon.applicable_city || "-"}
+                    </td>
+
+                    <td>
+
+                        <button
+                            class="action-btn btn-view"
+
+                            onclick='openViewModal(
+                                ${JSON.stringify(coupon)}
+                            )'>
+
+                            <i class="fas fa-eye"></i>
+
+                            View
+
+                        </button>
 
                         <button
                             class="action-btn btn-update"
@@ -888,6 +1181,132 @@ renderCouponTable(
             `;
 
         });
+
+    }
+
+    // =========================
+    // OPEN VIEW MODAL
+    // =========================
+
+    function openViewModal(coupon){
+
+        console.log(coupon);
+
+        const img =
+        document.getElementById(
+            "view_coupon_image"
+        );
+
+        const noImg =
+        document.getElementById(
+            "view_coupon_image_empty"
+        );
+
+        if(coupon.coupon_image){
+
+            img.src = coupon.coupon_image;
+            img.style.display = "block";
+            noImg.style.display = "none";
+
+        }
+        else{
+
+            img.src = "";
+            img.style.display = "none";
+            noImg.style.display = "inline";
+
+        }
+
+        document.getElementById(
+            "view_coupon_id"
+        ).innerText =
+        coupon.coupon_id || "-";
+
+        document.getElementById(
+            "view_code"
+        ).innerText =
+        coupon.code || "-";
+
+        document.getElementById(
+            "view_description"
+        ).innerText =
+        coupon.description || "-";
+
+        document.getElementById(
+            "view_discount_type"
+        ).innerText =
+        coupon.discount_type || "-";
+
+        document.getElementById(
+            "view_discount_value"
+        ).innerText =
+        coupon.discount_value || "-";
+
+        document.getElementById(
+            "view_max_usage"
+        ).innerText =
+        coupon.max_usage ?? "-";
+
+        document.getElementById(
+            "view_max_usage_per_user"
+        ).innerText =
+        coupon.max_usage_per_user ?? "-";
+
+        document.getElementById(
+            "view_valid_from"
+        ).innerText =
+        coupon.valid_from ?
+
+        new Date(coupon.valid_from).toLocaleString() : "-";
+
+        document.getElementById(
+            "view_valid_until"
+        ).innerText =
+        coupon.valid_until ?
+
+        new Date(coupon.valid_until).toLocaleString() : "-";
+
+        document.getElementById(
+            "view_min_purchase_amount"
+        ).innerText =
+        coupon.min_purchase_amount ?? "-";
+
+        document.getElementById(
+            "view_max_discount_amount"
+        ).innerText =
+        coupon.max_discount_amount ?? "-";
+
+        document.getElementById(
+            "view_applicable_for"
+        ).innerText =
+        coupon.applicable_for || "-";
+
+        document.getElementById(
+            "view_applicable_city"
+        ).innerText =
+        coupon.applicable_city || "All";
+
+        document.getElementById(
+            "view_status"
+        ).innerText =
+        coupon.status || "-";
+
+        document.getElementById(
+            "view_first_order_only"
+        ).innerText =
+        coupon.first_order_only ? "Yes" : "No";
+
+        document.getElementById(
+            "view_is_active"
+        ).innerText =
+        coupon.is_active ? "Yes" : "No";
+
+        document.getElementById(
+            "view_current_usage"
+        ).innerText =
+        coupon.current_usage ?? "0";
+
+        $('#viewModal').modal('show');
 
     }
 
@@ -964,6 +1383,35 @@ renderCouponTable(
         coupon.applicable_for || "all";
 
         document.getElementById(
+            "applicable_city"
+        ).value =
+        coupon.applicable_city || "";
+
+        // RESET FILE INPUT & SHOW EXISTING IMAGE
+
+        document.getElementById(
+            "coupon_image"
+        ).value = "";
+
+        const preview =
+        document.getElementById(
+            "coupon_image_preview"
+        );
+
+        if(coupon.coupon_image){
+
+            preview.src = coupon.coupon_image;
+            preview.style.display = "block";
+
+        }
+        else{
+
+            preview.src = "";
+            preview.style.display = "none";
+
+        }
+
+        document.getElementById(
             "status"
         ).value =
         coupon.status || "active";
@@ -981,6 +1429,44 @@ renderCouponTable(
         $('#updateModal').modal('show');
 
     }
+
+    // =========================
+    // IMAGE PREVIEW (NEW FILE SELECTED IN UPDATE MODAL)
+    // =========================
+
+    document.getElementById(
+        "coupon_image"
+    ).addEventListener(
+
+        "change",
+
+        function(e){
+
+            const file = e.target.files[0];
+
+            const preview =
+            document.getElementById(
+                "coupon_image_preview"
+            );
+
+            if(file){
+
+                const reader = new FileReader();
+
+                reader.onload = function(ev){
+
+                    preview.src = ev.target.result;
+                    preview.style.display = "block";
+
+                };
+
+                reader.readAsDataURL(file);
+
+            }
+
+        }
+
+    );
 
     // =========================
     // FORMAT DATETIME
@@ -1037,85 +1523,117 @@ renderCouponTable(
                 "coupon_id"
             ).value;
 
-            // BODY
+            // BODY (FormData - required for file upload)
 
-            const body = {
+            const formData = new FormData();
 
-                code:
-                document.getElementById(
-                    "code"
-                ).value,
+            formData.append(
+                "code",
+                document.getElementById("code").value
+            );
 
-                description:
-                document.getElementById(
-                    "description"
-                ).value,
+            formData.append(
+                "description",
+                document.getElementById("description").value
+            );
 
-                discount_type:
-                document.getElementById(
-                    "discount_type"
-                ).value,
+            formData.append(
+                "discount_type",
+                document.getElementById("discount_type").value
+            );
 
-                discount_value:
-                document.getElementById(
-                    "discount_value"
-                ).value,
+            formData.append(
+                "discount_value",
+                document.getElementById("discount_value").value
+            );
 
-                max_usage:
-                document.getElementById(
-                    "max_usage"
-                ).value,
+            formData.append(
+                "max_usage",
+                document.getElementById("max_usage").value
+            );
 
-                max_usage_per_user:
-                document.getElementById(
-                    "max_usage_per_user"
-                ).value,
+            formData.append(
+                "max_usage_per_user",
+                document.getElementById("max_usage_per_user").value
+            );
 
-                valid_from:
-                document.getElementById(
-                    "valid_from"
-                ).value,
+            formData.append(
+                "valid_from",
+                document.getElementById("valid_from").value
+            );
 
-                valid_until:
-                document.getElementById(
-                    "valid_until"
-                ).value,
+            formData.append(
+                "valid_until",
+                document.getElementById("valid_until").value
+            );
 
-                min_purchase_amount:
-                document.getElementById(
-                    "min_purchase_amount"
-                ).value,
+            formData.append(
+                "min_purchase_amount",
+                document.getElementById("min_purchase_amount").value
+            );
 
-                max_discount_amount:
-                document.getElementById(
-                    "max_discount_amount"
-                ).value || null,
+            const maxDiscount =
+            document.getElementById("max_discount_amount").value;
 
-                applicable_for:
-                document.getElementById(
-                    "applicable_for"
-                ).value,
+            if(maxDiscount){
 
-                status:
-                document.getElementById(
-                    "status"
-                ).value,
+                formData.append(
+                    "max_discount_amount",
+                    maxDiscount
+                );
 
-                first_order_only:
-                document.getElementById(
-                    "first_order_only"
-                ).checked,
+            }
 
-                is_active:
-                document.getElementById(
-                    "is_active"
-                ).checked
+            formData.append(
+                "applicable_for",
+                document.getElementById("applicable_for").value
+            );
 
-            };
+            const applicableCity =
+            document.getElementById("applicable_city").value;
 
-            console.log(body);
+            formData.append(
+                "applicable_city",
+                applicableCity
+            );
+
+            formData.append(
+                "status",
+                document.getElementById("status").value
+            );
+
+            formData.append(
+                "first_order_only",
+                document.getElementById("first_order_only").checked
+            );
+
+            formData.append(
+                "is_active",
+                document.getElementById("is_active").checked
+            );
+
+            // COUPON IMAGE FILE
+            // Only append if a NEW file was chosen.
+            // If left empty, the existing image on the server is preserved.
+
+            const imageFile =
+            document.getElementById("coupon_image").files[0];
+
+            if(imageFile){
+
+                formData.append(
+                    "coupon_image",
+                    imageFile
+                );
+
+            }
+
+            console.log([...formData.entries()]);
 
             // API
+            // NOTE: Do NOT set Content-Type manually here.
+            // The browser sets it automatically with the correct
+            // multipart boundary when sending FormData.
 
             const response =
             await fetch(
@@ -1127,15 +1645,12 @@ renderCouponTable(
 
                     headers:{
 
-                        "Content-Type":
-                        "application/json",
-
                         "Authorization":
                         `Bearer ${accessToken}`
 
                     },
 
-                    body:JSON.stringify(body)
+                    body:formData
 
                 }
 

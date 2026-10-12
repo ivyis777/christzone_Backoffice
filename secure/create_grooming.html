@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Create Grooming Service
+    </title>
+
+    <!-- FAVICON -->
+    <link rel="icon" href="data:,">
+
+    <!-- GOOGLE FONT -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet"
+        href="../plugins/fontawesome-free/css/all.min.css">
+
+    <!-- BOOTSTRAP -->
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+
+    <!-- ADMINLTE -->
+    <link rel="stylesheet"
+        href="../dist/css/adminlte.min.css">
+
+    <style>
+
+        *{
+            font-family:'Poppins',sans-serif;
+        }
+
+        body{
+            background:#f4f5f7;
+        }
+
+        .content-wrapper{
+            background:#f4f5f7;
+            padding:25px;
+        }
+
+        .page-title{
+            font-size:40px;
+            font-weight:700;
+            color:#24324a;
+            margin-bottom:25px;
+        }
+
+        .card-custom{
+            border:none;
+            border-radius:15px;
+            overflow:hidden;
+            box-shadow:0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .card-header-custom{
+            background:#835b4d;
+            color:white;
+            padding:18px 25px;
+            font-size:24px;
+            font-weight:600;
+        }
+
+        .card-body-custom{
+            background:#eba317;
+            padding:30px;
+        }
+
+        .service-box{
+            background:white;
+            padding:20px;
+            border-radius:12px;
+            margin-bottom:20px;
+        }
+
+        .form-control{
+            border-radius:10px;
+            height:48px;
+        }
+
+        textarea.form-control{
+            height:auto;
+        }
+
+        .btn-submit{
+            background:#28a745;
+            color:white;
+            border:none;
+            padding:12px 25px;
+            border-radius:10px;
+        }
+
+        .btn-submit:disabled{
+            background:#aaa;
+            cursor:not-allowed;
+        }
+
+        .btn-reset{
+            background:#dc3545;
+            color:white;
+            border:none;
+            padding:12px 25px;
+            border-radius:10px;
+        }
+
+        .preview-image{
+            width:140px;
+            height:140px;
+            border-radius:12px;
+            object-fit:cover;
+            border:3px solid #eee;
+            margin-top:10px;
+            display:none;
+        }
+
+        .status-box{
+            display:flex;
+            align-items:center;
+            gap:10px;
+            margin-top:10px;
+        }
+
+    </style>
+
+</head>
+
+<body class="hold-transition sidebar-mini layout-fixed">
+
+<div class="wrapper">
+
+    <!-- NAVBAR -->
+
+    <nav class="main-header navbar navbar-expand navbar-white navbar-light">
+
+        <ul class="navbar-nav">
+
+            <li class="nav-item">
+
+                <a class="nav-link"
+                    data-widget="pushmenu"
+                    href="#">
+
+                    <i class="fas fa-bars"></i>
+
+                </a>
+
+            </li>
+
+        </ul>
+
+    </nav>
+
+    <!-- SIDEBAR -->
+
+    <div id="sidebar-container"></div>
+
+    <!-- CONTENT -->
+
+    <div class="content-wrapper">
+
+        <div class="container-fluid">
+
+            <h1 class="page-title">
+                Create Grooming Service
+            </h1>
+
+            <div class="card card-custom">
+
+                <div class="card-header-custom">
+                    Add Grooming Main Service
+                </div>
+
+                <div class="card-body-custom">
+
+                    <div class="service-box">
+
+                        <div class="row">
+
+                            <!-- SERVICE NAME -->
+
+                            <div class="col-md-6">
+
+                                <div class="form-group">
+
+                                    <label>
+                                        Service Name
+                                    </label>
+
+                                    <input type="text"
+                                        id="name"
+                                        class="form-control"
+                                        maxlength="150"
+                                        placeholder="Enter Service Name">
+
+                                </div>
+
+                            </div>
+
+                            <!-- SERVICE TYPE -->
+
+                            <div class="col-md-6">
+
+                                <div class="form-group">
+
+                                    <label>
+                                        Service Type
+                                    </label>
+
+                                    <select id="service_type"
+                                        class="form-control">
+
+                                        <option value="">
+                                            Select Service Type
+                                        </option>
+
+                                        <option value="PLAN">
+                                            Recurring Plan
+                                        </option>
+
+                                        <option value="COMBO">
+                                            Combo
+                                        </option>
+
+                                        <option value="ONE_TIME">
+                                            One-Time Service
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- DESCRIPTION -->
+
+                        <div class="form-group">
+
+                            <label>
+                                Description
+                            </label>
+
+                            <textarea id="description"
+                                class="form-control"
+                                rows="4"
+                                placeholder="Enter Description"></textarea>
+
+                        </div>
+
+                        <!-- IMAGE -->
+
+                        <div class="form-group">
+
+                            <label>
+                                Upload Image
+                            </label>
+
+                            <input type="file"
+                                id="image"
+                                class="form-control"
+                                accept="image/*">
+
+                            <img id="previewImage"
+                                class="preview-image">
+
+                        </div>
+
+                        <!-- IS ACTIVE -->
+
+                        <div class="form-group mb-0">
+
+                            <label>
+                                Is Active
+                            </label>
+
+                            <div class="status-box">
+
+                                <input type="checkbox"
+                                    id="is_active"
+                                    checked>
+
+                                <span>
+                                    Active Grooming Service
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- BUTTONS -->
+
+                    <div>
+
+                        <button type="button"
+                            id="submitBtn"
+                            class="btn-submit"
+                            onclick="createGroomingService()">
+
+                            <i class="fas fa-save"></i>
+                            Create Service
+
+                        </button>
+
+                        <button type="button"
+                            class="btn-reset ml-2"
+                            onclick="resetForm()">
+
+                            <i class="fas fa-undo"></i>
+                            Reset
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- JQUERY -->
+<script src="../plugins/jquery/jquery.min.js"></script>
+
+<!-- BOOTSTRAP -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- ADMINLTE -->
+<script src="../dist/js/adminlte.min.js"></script>
+
+<script>
+
+    // =========================
+    // API CONFIG
+    // =========================
+
+    const API_BASE =
+    "https://app.pawdli.com/user";
+
+    const accessToken =
+    sessionStorage.getItem(
+        "accessToken"
+    );
+
+    // =========================
+    // IMAGE PREVIEW
+    // =========================
+
+    document.getElementById(
+        "image"
+    ).addEventListener(
+        "change",
+        function(event){
+
+            const file =
+            event.target.files[0];
+
+            const preview =
+            document.getElementById(
+                "previewImage"
+            );
+
+            if(!file){
+
+                preview.style.display = "none";
+
+                preview.removeAttribute("src");
+
+                return;
+
+            }
+
+            if(!file.type.startsWith("image/")){
+
+                alert(
+                    "Please select a valid image file"
+                );
+
+                event.target.value = "";
+
+                preview.style.display = "none";
+
+                return;
+
+            }
+
+            preview.src =
+            URL.createObjectURL(file);
+
+            preview.style.display = "block";
+
+        }
+    );
+
+    // =========================
+    // RESET FORM
+    // =========================
+
+    function resetForm(){
+
+        document.getElementById(
+            "name"
+        ).value = "";
+
+        document.getElementById(
+            "service_type"
+        ).value = "";
+
+        document.getElementById(
+            "description"
+        ).value = "";
+
+        document.getElementById(
+            "image"
+        ).value = "";
+
+        document.getElementById(
+            "is_active"
+        ).checked = true;
+
+        const preview =
+        document.getElementById(
+            "previewImage"
+        );
+
+        preview.style.display = "none";
+
+        preview.removeAttribute("src");
+
+    }
+
+    // =========================
+    // CREATE GROOMING SERVICE
+    // =========================
+
+    async function createGroomingService(){
+
+        const submitBtn =
+        document.getElementById(
+            "submitBtn"
+        );
+
+        try{
+
+            if(!accessToken){
+
+                alert(
+                    "Your session has expired. Please log in again."
+                );
+
+                return;
+
+            }
+
+            const name =
+            document.getElementById(
+                "name"
+            ).value.trim();
+
+            const serviceType =
+            document.getElementById(
+                "service_type"
+            ).value;
+
+            const description =
+            document.getElementById(
+                "description"
+            ).value.trim();
+
+            const isActive =
+            document.getElementById(
+                "is_active"
+            ).checked;
+
+            const imageInput =
+            document.getElementById(
+                "image"
+            );
+
+            if(!name){
+
+                alert(
+                    "Please enter Service Name"
+                );
+
+                return;
+
+            }
+
+            if(!serviceType){
+
+                alert(
+                    "Please select Service Type"
+                );
+
+                return;
+
+            }
+
+            const formData =
+            new FormData();
+
+            formData.append(
+                "name",
+                name
+            );
+
+            formData.append(
+                "service_type",
+                serviceType
+            );
+
+            formData.append(
+                "description",
+                description
+            );
+
+            formData.append(
+                "is_active",
+                isActive
+            );
+
+            if(imageInput.files.length > 0){
+
+                formData.append(
+                    "image",
+                    imageInput.files[0]
+                );
+
+            }
+
+            submitBtn.disabled = true;
+
+            submitBtn.innerHTML =
+            '<i class="fas fa-spinner fa-spin"></i> Saving...';
+
+            // Do not set Content-Type manually for FormData
+
+            const response =
+            await fetch(
+
+                `${API_BASE}/grooming/main-service/create/`,
+
+                {
+                    method:"POST",
+
+                    headers:{
+
+                        "Authorization":
+                        `Bearer ${accessToken}`
+
+                    },
+
+                    body:formData
+
+                }
+
+            );
+
+            const rawText =
+            await response.text();
+
+            let result = {};
+
+            try{
+
+                result =
+                JSON.parse(rawText);
+
+            }
+            catch(parseError){
+
+                console.error(rawText);
+
+                alert(
+                    "Server returned an unexpected response (status " +
+                    response.status +
+                    "). Please check the API URL."
+                );
+
+                return;
+
+            }
+
+            console.log(result);
+
+            if(response.ok){
+
+                alert(
+
+                    result.message ||
+
+                    "Grooming service created successfully"
+
+                );
+
+                resetForm();
+
+            }
+            else{
+
+                let message =
+
+                result.message ||
+
+                "Failed to create grooming service";
+
+                if(result.errors){
+
+                    message +=
+                    "\n" +
+                    JSON.stringify(
+                        result.errors,
+                        null,
+                        2
+                    );
+
+                }
+
+                alert(message);
+
+            }
+
+        }
+
+        catch(error){
+
+            console.error(error);
+
+            alert(
+                "Something went wrong"
+            );
+
+        }
+
+        finally{
+
+            submitBtn.disabled = false;
+
+            submitBtn.innerHTML =
+            '<i class="fas fa-save"></i> Create Service';
+
+        }
+
+    }
+
+</script>
+
+<!-- SIDEBAR -->
+
+<script>
+
+    fetch('asidebar.html')
+
+    .then(response => response.text())
+
+    .then(html => {
+
+        document.getElementById(
+            'sidebar-container'
+        ).innerHTML = html;
+
+        document.querySelectorAll(
+            '.nav-item.has-treeview > a'
+        ).forEach(item => {
+
+            item.addEventListener(
+                'click',
+                function(e){
+
+                    e.preventDefault();
+
+                    const parent =
+                    this.parentElement;
+
+                    parent.classList.toggle(
+                        'menu-open'
+                    );
+
+                }
+            );
+
+        });
+
+    });
+
+</script>
+
+</body>
+
+</html>
