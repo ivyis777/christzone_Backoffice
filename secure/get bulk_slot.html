@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAWdLI | Manage Service Slots</title>
+
+    <link rel="icon" href="data:,">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../plugins/fontawesome-free/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../dist/css/adminlte.min.css">
+
+    <style>
+        :root {
+            --brown: #7A5648;
+            --brown-dark: #5F2603;
+            --yellow: #F2A623;
+            --border: #e7ded8;
+            --muted: #777;
+        }
+
+        body { font-family: 'Poppins', sans-serif; background: #f4f5f7; }
+        .content-wrapper { background: #f4f5f7; min-height: 100vh; }
+        .content-header { padding: 24px 25px 10px; }
+
+        .page-heading { font-size: 27px; font-weight: 700; color: #35251f; margin-bottom: 5px; }
+        .page-subtitle { font-size: 13px; color: var(--muted); }
+
+        .list-card {
+            border: none;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 7px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .list-card-header {
+            background: #fff;
+            padding: 18px 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .list-card-header h3 { margin: 0; font-size: 18px; font-weight: 600; color: var(--brown-dark); }
+
+        .btn { font-family: inherit; font-weight: 500; }
+        .btn-yellow { background: var(--yellow); color: var(--brown-dark); border: none; font-weight: 600; }
+        .btn-yellow:hover { background: #dc931a; color: var(--brown-dark); }
+        .btn-soft { background: #eee7e2; color: var(--brown-dark); border: none; font-weight: 600; }
+        .btn-soft:hover { background: #e3d9d2; color: var(--brown-dark); }
+
+        /* Filters */
+        .filters { background: #fff; padding: 16px 22px 4px; border-bottom: 1px solid var(--border); }
+        .filters label { font-size: 11px; font-weight: 600; color: #382920; margin-bottom: 5px; }
+        .filters .form-control { height: 38px; font-size: 12px; border-radius: 8px; }
+
+        /* Table: brown header like the reference image */
+        .table-wrap { overflow-x: auto; background: #fff; }
+
+        .slot-table { width: 100%; min-width: 760px; margin: 0; }
+
+        .slot-table thead th {
+            background: var(--brown);
+            color: #fff;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 16px 18px;
+            border: 0;
+            white-space: nowrap;
+        }
+
+        .slot-table tbody td {
+            padding: 16px 18px;
+            font-size: 14px;
+            vertical-align: middle;
+            border-top: 0;
+            border-bottom: 1px solid #ececec;
+            color: #222;
+        }
+
+        .slot-table tbody tr:hover td { background: #fffdfb; }
+
+        .status-pill {
+            display: inline-block;
+            padding: 5px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            color: #fff;
+        }
+        .status-pill.available { background: #28a745; }
+        .status-pill.unavailable { background: #dc3545; }
+
+        .row-actions { display: flex; gap: 6px; flex-wrap: nowrap; }
+        .row-actions .btn { font-size: 12px; padding: 6px 12px; white-space: nowrap; }
+
+        .empty-state { text-align: center; padding: 45px 20px !important; color: var(--muted); font-size: 14px; }
+        .empty-state i { display: block; font-size: 30px; margin-bottom: 12px; color: #c8b5a9; }
+
+        .list-footer { background: #fff; padding: 14px 22px; font-size: 12px; color: var(--muted); }
+
+        .alert { border-radius: 9px; font-size: 13px; overflow-wrap: anywhere; white-space: pre-line; }
+        #listAlert { margin: 16px 22px 0; }
+
+        /* Modals */
+        .modal-content { border: none; border-radius: 14px; overflow: hidden; }
+        .modal-header {
+            background: linear-gradient(110deg, var(--brown-dark), var(--brown));
+            color: #fff; border-bottom: 0; padding: 18px 22px;
+        }
+        .modal-header .modal-title { font-size: 16px; font-weight: 600; }
+        .modal-header .close { color: #fff; opacity: .9; text-shadow: none; }
+        .modal-body { padding: 23px; }
+        .modal-body .form-group label { font-size: 13px; font-weight: 600; color: #382920; margin-bottom: 7px; }
+        .modal-body .form-control { height: 44px; border-radius: 9px; font-size: 13px; }
+        .required { color: #b91c1c; }
+        .helper-text { color: var(--muted); font-size: 11px; margin-top: 6px; line-height: 1.6; }
+
+        .detail-item { padding-bottom: 12px; margin-bottom: 16px; border-bottom: 1px solid #f0eae6; overflow-wrap: anywhere; }
+        .detail-label { font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+        .detail-value { font-size: 14px; font-weight: 600; color: var(--brown-dark); }
+
+        @media (max-width: 767px) {
+            .content-header { padding: 20px 15px 10px; }
+            .page-heading { font-size: 23px; }
+        }
+    </style>
+</head>
+
+<body class="hold-transition sidebar-mini layout-fixed">
+
+<div class="wrapper">
+
+    <nav class="main-header navbar navbar-expand navbar-white navbar-light">
+        <ul class="navbar-nav">
+            <li class="nav-item">
+                <a class="nav-link" data-widget="pushmenu" href="#" aria-label="Toggle sidebar">
+                    <i class="fas fa-bars"></i>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <div id="sidebar-container"></div>
+
+    <div class="content-wrapper">
+
+        <section class="content-header">
+            <div class="container-fluid">
+                <h1 class="page-heading">
+                    <i class="fas fa-calendar-check" style="color:#7A5648;"></i> Manage Service Slots
+                </h1>
+                <div class="page-subtitle">View, create and update grooming service availability.</div>
+            </div>
+        </section>
+
+        <section class="content">
+            <div class="container-fluid">
+
+                <div class="card list-card">
+
+                    <div class="list-card-header">
+                        <h3><i class="fas fa-list mr-2"></i> Service Slot List</h3>
+                        <div>
+                            <button type="button" class="btn btn-soft" id="refreshBtn">
+                                <i class="fas fa-sync-alt mr-1"></i> Refresh
+                            </button>
+                            <button type="button" class="btn btn-yellow" id="openAddBtn">
+                                <i class="fas fa-plus mr-1"></i> Add Slots
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="filters">
+                        <div class="row">
+                            <div class="col-sm-6 col-lg mb-3">
+                                <label for="filterServiceType">Service Category ID</label>
+                                <input class="form-control" id="filterServiceType" type="number" min="1" placeholder="All">
+                            </div>
+                            <div class="col-sm-6 col-lg mb-3">
+                                <label for="filterMainService">Main Service ID</label>
+                                <input class="form-control" id="filterMainService" type="number" min="1" placeholder="All">
+                            </div>
+                            <div class="col-sm-6 col-lg mb-3">
+                                <label for="filterStartDate">Start Date</label>
+                                <input class="form-control" id="filterStartDate" type="date">
+                            </div>
+                            <div class="col-sm-6 col-lg mb-3">
+                                <label for="filterEndDate">End Date</label>
+                                <input class="form-control" id="filterEndDate" type="date">
+                            </div>
+                            <div class="col-sm-6 col-lg mb-3">
+                                <label for="filterStatus">Status</label>
+                                <select class="form-control" id="filterStatus">
+                                    <option value="">All</option>
+                                    <option value="true">Available</option>
+                                    <option value="false">Unavailable</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <button type="button" class="btn btn-yellow btn-sm" id="applyFiltersBtn">
+                                <i class="fas fa-filter mr-1"></i> Apply Filters
+                            </button>
+                            <button type="button" class="btn btn-soft btn-sm" id="clearFiltersBtn">
+                                <i class="fas fa-undo mr-1"></i> Clear
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="listAlert" class="alert" role="alert" aria-live="polite" style="display:none;"></div>
+
+                    <!-- LIST -->
+                    <div class="table-wrap">
+                        <table class="slot-table">
+                            <thead>
+                                <tr>
+                                    <th>Slot ID</th>
+                                    <th>Date</th>
+                                    <th>Start Time</th>
+                                    <th>End Time</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="slotsTableBody">
+                                <tr>
+                                    <td colspan="6" class="empty-state">
+                                        <i class="fas fa-spinner fa-spin"></i> Loading service slots...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="list-footer" id="tableCount">Loading slots...</div>
+                </div>
+
+            </div>
+        </section>
+    </div>
+
+    <footer class="main-footer">
+        <strong>PAWdLI Back Office</strong>
+        <span class="float-right d-none d-sm-inline">Grooming Management</span>
+    </footer>
+</div>
+
+<!-- ADD (BULK CREATE) MODAL -->
+<div class="modal fade" id="addModal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="fas fa-calendar-plus mr-2"></i> Bulk Create Service Slots</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <form id="bulkCreateForm" novalidate>
+                <div class="modal-body">
+                    <div id="addAlert" class="alert" role="alert" style="display:none;"></div>
+                    <div class="helper-text mb-3">
+                        Generates half-hour slots from 08:00 to 20:00 for every date in the range.
+                        Duplicates and slots within three hours of now are skipped.
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 form-group">
+                            <label for="addServiceType">Service Category ID <span class="required">*</span></label>
+                            <input class="form-control" id="addServiceType" type="number" min="1" step="1" required>
+                        </div>
+                        <div class="col-md-6 form-group">
+                            <label for="addMainService">Main Service ID <span class="required">*</span></label>
+                            <input class="form-control" id="addMainService" type="number" min="1" step="1" required>
+                        </div>
+                        <div class="col-md-6 form-group">
+                            <label for="addStartDate">Start Date <span class="required">*</span></label>
+                            <input class="form-control" id="addStartDate" type="date" required>
+                        </div>
+                        <div class="col-md-6 form-group">
+                            <label for="addEndDate">End Date <span class="required">*</span></label>
+                            <input class="form-control" id="addEndDate" type="date" required>
+                        </div>
+                        <div class="col-12 form-group mb-0">
+                            <label for="addCapacity">Capacity Per Slot <span class="required">*</span></label>
+                            <input class="form-control" id="addCapacity" type="number" min="1" step="1" required>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-soft" data-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-yellow" id="createSlotsBtn">
+                        <i class="fas fa-calendar-plus mr-1"></i> Generate Slots
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- VIEW MODAL -->
+<div class="modal fade" id="viewModal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="fas fa-eye mr-2"></i> Service Slot Details</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-6 detail-item"><div class="detail-label">Slot ID</div><div class="detail-value" id="viewId">—</div></div>
+                    <div class="col-sm-6 detail-item"><div class="detail-label">Status</div><div class="detail-value" id="viewStatus">—</div></div>
+                    <div class="col-sm-6 detail-item"><div class="detail-label">Service Category</div><div class="detail-value" id="viewServiceType">—</div></div>
+                    <div class="col-sm-6 detail-item"><div class="detail-label">Main Service</div><div class="detail-value" id="viewMainService">—</div></div>
+                    <div class="col-sm-6 detail-item"><div class="detail-label">Date</div><div class="detail-value" id="viewDate">—</div></div>
+                    <div class="col-sm-6 detail-item"><div class="detail-label">Time</div><div class="detail-value" id="viewTime">—</div></div>
+                    <div class="col-sm-6 detail-item"><div class="detail-label">Capacity</div><div class="detail-value" id="viewCapacity">—</div></div>
+                    <div class="col-sm-6 detail-item"><div class="detail-label">Created At</div><div class="detail-value" id="viewCreated">—</div></div>
+                    <div class="col-sm-6 detail-item mb-0"><div class="detail-label">Updated At</div><div class="detail-value" id="viewUpdated">—</div></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-soft" data-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary" id="editFromViewBtn">
+                    <i class="fas fa-edit mr-1"></i> Update Slot
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- UPDATE MODAL -->
+<div class="modal fade" id="updateModal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="fas fa-edit mr-2"></i> Update Service Slot</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <form id="updateSlotForm" novalidate>
+                <div class="modal-body">
+                    <div id="updateAlert" class="alert" role="alert" style="display:none;"></div>
+                    <div class="row">
+                        <div class="col-md-6 form-group">
+                            <label for="editServiceType">Service Category ID <span class="required">*</span></label>
+                            <input class="form-control" id="editServiceType" type="number" min="1" step="1" required>
+                        </div>
+                        <div class="col-md-6 form-group">
+                            <label for="editMainService">Main Service ID <span class="required">*</span></label>
+                            <input class="form-control" id="editMainService" type="number" min="1" step="1" required>
+                        </div>
+                        <div class="col-md-6 form-group">
+                            <label for="editDate">Date <span class="required">*</span></label>
+                            <input class="form-control" id="editDate" type="date" required>
+                        </div>
+                        <div class="col-md-6 form-group">
+                            <label for="editTime">Start Time <span class="required">*</span></label>
+                            <input class="form-control" id="editTime" type="time" min="08:00" max="20:00" step="1800" required>
+                            <div class="helper-text">30-minute interval between 08:00 and 20:00.</div>
+                        </div>
+                        <div class="col-md-6 form-group mb-0">
+                            <label for="editCapacity">Capacity <span class="required">*</span></label>
+                            <input class="form-control" id="editCapacity" type="number" min="1" step="1" required>
+                        </div>
+                        <div class="col-md-6 form-group mb-0">
+                            <label>Status</label>
+                            <div class="custom-control custom-switch mt-2">
+                                <input type="checkbox" class="custom-control-input" id="editIsActive">
+                                <label class="custom-control-label" for="editIsActive" style="font-weight:500;">Available</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="helper-text mt-3">
+                        The API rejects times within the next 3 hours and duplicate slots for the same
+                        main service, date and time.
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-soft" data-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="saveUpdateBtn">
+                        <i class="fas fa-save mr-1"></i> Save Changes
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script src="../plugins/jquery/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../dist/js/adminlte.min.js"></script>
+
+<script>
+    // ==========================================
+    // CONFIG
+    // ==========================================
+
+    // Local development URL. Change to "https://app.pawdli.com/user" for production.
+    const API_BASE = "https://app.pawdli.com/user";
+
+    const LIST_API = `${API_BASE}/service-slots/admin/`;
+    const BULK_CREATE_API = `${API_BASE}/service-slots/bulk-create/`;
+    const UPDATE_API = id => `${API_BASE}/service-slots/${encodeURIComponent(id)}/update/`;
+
+    // Used only when the API does not send an end_time (start 09:00 -> end 09:59)
+    const SLOT_END_OFFSET_MINUTES = 59;
+
+    let allSlots = [];
+    let selectedSlot = null;
+
+    function getToken() {
+        try { return sessionStorage.getItem("accessToken"); } catch (e) { return null; }
+    }
+    function clearToken() {
+        try { sessionStorage.removeItem("accessToken"); } catch (e) {}
+    }
+
+    // ==========================================
+    // HELPERS
+    // ==========================================
+
+    function authHeaders() {
+        const token = getToken();
+        return token ? { "Authorization": `Bearer ${token}` } : {};
+    }
+
+    async function parseResponse(response) {
+        const text = await response.text();
+        try { return text ? JSON.parse(text) : {}; }
+        catch (e) { return { message: text || "Unexpected server response." }; }
+    }
+
+    function getErrorMessage(data, status) {
+        if (status === 401) return "Your session has expired. Please log in again.";
+        if (status === 403) return (data && data.message) || "You do not have permission to do this.";
+
+        let message = (data && data.message) || "";
+
+        if (data && data.errors) {
+            if (typeof data.errors === "object") {
+                Object.keys(data.errors).forEach(field => {
+                    const msgs = Array.isArray(data.errors[field]) ? data.errors[field] : [data.errors[field]];
+                    message += "\n" + field.replace(/_/g, " ") + ": " + msgs.join(", ");
+                });
+            } else {
+                message += "\n" + data.errors;
+            }
+        }
+        if (data && data.detail) message += "\n" + data.detail;
+
+        return message.trim() || "Request failed. Please try again.";
+    }
+
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, c => ({
+            "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        })[c]);
+    }
+
+    // 2026-09-19 -> 19-09-2026
+    function formatDate(value) {
+        if (!value) return "—";
+        const parts = String(value).split("-");
+        if (parts.length !== 3) return String(value);
+        return `${parts[2]}-${parts[1]}-${parts[0]}`;
+    }
+
+    function formatDateTime(value) {
+        if (!value) return "—";
+        const d = new Date(value);
+        return Number.isNaN(d.getTime()) ? String(value) : d.toLocaleString("en-IN");
+    }
+
+    // "09:00:00" -> "09:00 AM"
+    function formatTime(value) {
+        if (!value) return "—";
+        const parts = String(value).split(":");
+        if (parts.length < 2) return String(value);
+        const h = Number(parts[0]);
+        const m = Number(parts[1]);
+        if (!Number.isFinite(h) || !Number.isFinite(m)) return String(value);
+        return `${String(h % 12 || 12).padStart(2, "0")}:${String(m).padStart(2, "0")} ${h >= 12 ? "PM" : "AM"}`;
+    }
+
+    // Uses slot.end_time if present, otherwise start + offset
+    function getEndTime(slot) {
+        if (slot.end_time) return formatTime(slot.end_time);
+        if (!slot.start_time) return "—";
+
+        const [h, m] = String(slot.start_time).split(":").map(Number);
+        if (!Number.isFinite(h) || !Number.isFinite(m)) return "—";
+
+        const total = (h * 60 + m + SLOT_END_OFFSET_MINUTES) % (24 * 60);
+        return formatTime(`${Math.floor(total / 60)}:${total % 60}`);
+    }
+
+    function localDateString(date = new Date()) {
+        const y = date.getFullYear();
+        const m = String(date.getMonth() + 1).padStart(2, "0");
+        const d = String(date.getDate()).padStart(2, "0");
+        return `${y}-${m}-${d}`;
+    }
+
+    function showAlert(id, message, type = "danger") {
+        const el = document.getElementById(id);
+        el.className = `alert alert-${type}`;
+        el.textContent = message;
+        el.style.display = "block";
+    }
+
+    function clearAlert(id) {
+        const el = document.getElementById(id);
+        el.style.display = "none";
+        el.textContent = "";
+    }
+
+    function findSlot(id) {
+        return allSlots.find(s => String(s.id) === String(id));
+    }
+
+    // ==========================================
+    // LOAD + RENDER LIST
+    // ==========================================
+
+    function buildListURL() {
+        const url = new URL(LIST_API);
+
+        const serviceType = document.getElementById("filterServiceType").value.trim();
+        const mainService = document.getElementById("filterMainService").value.trim();
+        const startDate = document.getElementById("filterStartDate").value;
+        const endDate = document.getElementById("filterEndDate").value;
+        const status = document.getElementById("filterStatus").value;
+
+        if (serviceType) url.searchParams.set("service_type_id", serviceType);
+        if (mainService) url.searchParams.set("main_service_id", mainService);
+        if (startDate) url.searchParams.set("start_date", startDate);
+        if (endDate) url.searchParams.set("end_date", endDate);
+        if (status !== "") url.searchParams.set("is_active", status);
+
+        return url.toString();
+    }
+
+    async function loadSlots() {
+        const tbody = document.getElementById("slotsTableBody");
+        const refreshBtn = document.getElementById("refreshBtn");
+
+        clearAlert("listAlert");
+
+        if (!getToken()) {
+            showAlert("listAlert", "Your session has expired. Please log in again.");
+            tbody.innerHTML = `<tr><td colspan="6" class="empty-state"><i class="fas fa-lock"></i> Please log in to view service slots.</td></tr>`;
+            document.getElementById("tableCount").textContent = "Authentication required";
+            return;
+        }
+
+        const s = document.getElementById("filterStartDate").value;
+        const e = document.getElementById("filterEndDate").value;
+        if (s && e && e < s) {
+            showAlert("listAlert", "End date must be on or after start date.");
+            return;
+        }
+
+        refreshBtn.disabled = true;
+        tbody.innerHTML = `<tr><td colspan="6" class="empty-state"><i class="fas fa-spinner fa-spin"></i> Loading service slots...</td></tr>`;
+
+        try {
+            const response = await fetch(buildListURL(), { method: "GET", headers: authHeaders() });
+            const result = await parseResponse(response);
+
+            if (response.status === 401) clearToken();
+
+            if (!response.ok || result.status === false) {
+                throw new Error(getErrorMessage(result, response.status));
+            }
+
+            let list = null;
+            if (Array.isArray(result)) list = result;
+            else if (Array.isArray(result.data)) list = result.data;
+            else if (Array.isArray(result.results)) list = result.results;
+
+            if (!list) throw new Error("The response does not contain a list of slots.");
+
+            allSlots = list;
+            renderSlots(allSlots);
+
+        } catch (error) {
+            console.error("Load slots error:", error);
+
+            tbody.innerHTML = `<tr><td colspan="6" class="empty-state"><i class="fas fa-exclamation-circle"></i> Unable to load service slots.</td></tr>`;
+            document.getElementById("tableCount").textContent = "Failed to load slots";
+
+            showAlert(
+                "listAlert",
+                error instanceof TypeError
+                    ? "Network error. Check your connection and that the API server is running."
+                    : error.message
+            );
+        } finally {
+            refreshBtn.disabled = false;
+        }
+    }
+
+    function renderSlots(slots) {
+        const tbody = document.getElementById("slotsTableBody");
+
+        if (!slots.length) {
+            tbody.innerHTML = `<tr><td colspan="6" class="empty-state"><i class="fas fa-calendar-times"></i> No service slots found.</td></tr>`;
+            document.getElementById("tableCount").textContent = "Showing 0 slots";
+            return;
+        }
+
+        tbody.innerHTML = slots.map(slot => {
+            const available = slot.is_active === true;
+            const id = escapeHTML(slot.id);
+
+            return `
+                <tr>
+                    <td>${id}</td>
+                    <td>${escapeHTML(formatDate(slot.date))}</td>
+                    <td>${escapeHTML(formatTime(slot.start_time))}</td>
+                    <td>${escapeHTML(getEndTime(slot))}</td>
+                    <td>
+                        <span class="status-pill ${available ? "available" : "unavailable"}">
+                            ${available ? "Available" : "Unavailable"}
+                        </span>
+                    </td>
+                    <td>
+                        <div class="row-actions">
+                            <button type="button" class="btn btn-info" data-action="view" data-id="${id}">
+                                <i class="fas fa-eye mr-1"></i> View
+                            </button>
+                            <button type="button" class="btn btn-primary" data-action="edit" data-id="${id}">
+                                <i class="fas fa-edit mr-1"></i> Update
+                            </button>
+                        </div>
+                    </td>
+                </tr>`;
+        }).join("");
+
+        document.getElementById("tableCount").textContent = `Showing ${slots.length} slot(s)`;
+    }
+
+    // View / Update buttons (event delegation)
+    document.getElementById("slotsTableBody").addEventListener("click", event => {
+        const button = event.target.closest("button[data-action]");
+        if (!button) return;
+
+        if (button.dataset.action === "view") viewSlot(button.dataset.id);
+        if (button.dataset.action === "edit") editSlot(button.dataset.id);
+    });
+
+    // ==========================================
+    // VIEW
+    // ==========================================
+
+    function viewSlot(id) {
+        const slot = findSlot(id);
+        if (!slot) { showAlert("listAlert", "Slot details could not be found."); return; }
+
+        selectedSlot = slot;
+
+        document.getElementById("viewId").textContent = slot.id ?? "—";
+        document.getElementById("viewStatus").textContent = slot.is_active ? "Available" : "Unavailable";
+        document.getElementById("viewServiceType").textContent =
+            `${slot.service_type_name || "—"} (ID: ${slot.service_type ?? "—"})`;
+        document.getElementById("viewMainService").textContent =
+            `${slot.main_service_name || "—"} (ID: ${slot.main_service ?? "—"})`;
+        document.getElementById("viewDate").textContent = formatDate(slot.date);
+        document.getElementById("viewTime").textContent =
+            `${formatTime(slot.start_time)} - ${getEndTime(slot)}`;
+        document.getElementById("viewCapacity").textContent = slot.capacity ?? "—";
+        document.getElementById("viewCreated").textContent = formatDateTime(slot.created_at);
+        document.getElementById("viewUpdated").textContent = formatDateTime(slot.updated_at);
+
+        $("#viewModal").modal("show");
+    }
+
+    document.getElementById("editFromViewBtn").addEventListener("click", () => {
+        if (!selectedSlot) return;
+        const id = selectedSlot.id;
+        $("#viewModal").one("hidden.bs.modal", () => editSlot(id));
+        $("#viewModal").modal("hide");
+    });
+
+    // ==========================================
+    // UPDATE
+    // ==========================================
+
+    function editSlot(id) {
+        const slot = findSlot(id);
+        if (!slot) { showAlert("listAlert", "Slot details could not be found."); return; }
+
+        selectedSlot = slot;
+
+        document.getElementById("editServiceType").value = slot.service_type ?? "";
+        document.getElementById("editMainService").value = slot.main_service ?? "";
+        document.getElementById("editDate").value = slot.date ?? "";
+        document.getElementById("editTime").value =
+            slot.start_time ? String(slot.start_time).substring(0, 5) : "";
+        document.getElementById("editCapacity").value = slot.capacity ?? "";
+        document.getElementById("editIsActive").checked = slot.is_active === true;
+
+        clearAlert("updateAlert");
+        $("#updateModal").modal("show");
+    }
+
+    document.getElementById("updateSlotForm").addEventListener("submit", async event => {
+        event.preventDefault();
+        clearAlert("updateAlert");
+
+        if (!getToken()) { showAlert("updateAlert", "Your session has expired. Please log in again."); return; }
+        if (!selectedSlot) { showAlert("updateAlert", "Select a slot to update."); return; }
+
+        const stVal = document.getElementById("editServiceType").value;
+        const msVal = document.getElementById("editMainService").value;
+        const capVal = document.getElementById("editCapacity").value;
+        const date = document.getElementById("editDate").value;
+        const time = document.getElementById("editTime").value;
+        const isActive = document.getElementById("editIsActive").checked;
+
+        const serviceType = Number(stVal);
+        const mainService = Number(msVal);
+        const capacity = Number(capVal);
+
+        if (stVal === "" || !Number.isInteger(serviceType) || serviceType < 1) {
+            showAlert("updateAlert", "Enter a valid Service Category ID."); return;
+        }
+        if (msVal === "" || !Number.isInteger(mainService) || mainService < 1) {
+            showAlert("updateAlert", "Enter a valid Main Service ID."); return;
+        }
+        if (!date || !time) {
+            showAlert("updateAlert", "Please select a date and start time."); return;
+        }
+        if (capVal === "" || !Number.isInteger(capacity) || capacity < 1) {
+            showAlert("updateAlert", "Capacity must be at least 1."); return;
+        }
+
+        const [hour, minute] = time.split(":").map(Number);
+        if (hour < 8 || hour > 20 || (hour === 20 && minute !== 0) || ![0, 30].includes(minute)) {
+            showAlert("updateAlert", "Choose a time between 08:00 and 20:00 in 30-minute intervals.");
+            return;
+        }
+
+        const payload = {
+            service_type: serviceType,
+            main_service: mainService,
+            date: date,
+            start_time: `${time}:00`,
+            capacity: capacity,
+            is_active: isActive
+        };
+
+        const saveBtn = document.getElementById("saveUpdateBtn");
+        saveBtn.disabled = true;
+        saveBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-1"></i> Saving...';
+
+        try {
+            const response = await fetch(UPDATE_API(selectedSlot.id), {
+                method: "PUT",
+                headers: { ...authHeaders(), "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+            });
+
+            const result = await parseResponse(response);
+
+            if (response.status === 401) clearToken();
+
+            if (!response.ok || result.status === false) {
+                throw new Error(getErrorMessage(result, response.status));
+            }
+
+            $("#updateModal").modal("hide");
+            await loadSlots();
+            showAlert("listAlert", result.message || "Service slot updated successfully.", "success");
+
+        } catch (error) {
+            console.error("Update slot error:", error);
+            showAlert(
+                "updateAlert",
+                error instanceof TypeError
+                    ? "Network error. Please check your connection and try again."
+                    : (error.message || "Unable to update the slot.")
+            );
+        } finally {
+            saveBtn.disabled = false;
+            saveBtn.innerHTML = '<i class="fas fa-save mr-1"></i> Save Changes';
+        }
+    });
+
+    // ==========================================
+    // BULK CREATE
+    // ==========================================
+
+    document.getElementById("openAddBtn").addEventListener("click", () => {
+        clearAlert("addAlert");
+        const today = localDateString();
+        document.getElementById("addStartDate").min = today;
+        document.getElementById("addEndDate").min = today;
+        $("#addModal").modal("show");
+    });
+
+    document.getElementById("addStartDate").addEventListener("change", function () {
+        document.getElementById("addEndDate").min = this.value || localDateString();
+    });
+
+    function validateBulkForm() {
+        const stVal = document.getElementById("addServiceType").value;
+        const msVal = document.getElementById("addMainService").value;
+        const capVal = document.getElementById("addCapacity").value;
+        const startDate = document.getElementById("addStartDate").value;
+        const endDate = document.getElementById("addEndDate").value;
+
+        const st = Number(stVal), ms = Number(msVal), cap = Number(capVal);
+
+        if (stVal === "" || !Number.isInteger(st) || st < 1) { showAlert("addAlert", "Enter a valid Service Category ID."); return false; }
+        if (msVal === "" || !Number.isInteger(ms) || ms < 1) { showAlert("addAlert", "Enter a valid Main Service ID."); return false; }
+        if (!startDate || !endDate) { showAlert("addAlert", "Select both start and end dates."); return false; }
+        if (startDate < localDateString()) { showAlert("addAlert", "Start date cannot be in the past."); return false; }
+        if (endDate < startDate) { showAlert("addAlert", "End date must be on or after start date."); return false; }
+
+        const a = startDate.split("-").map(Number);
+        const b = endDate.split("-").map(Number);
+        const days = Math.floor((Date.UTC(b[0], b[1] - 1, b[2]) - Date.UTC(a[0], a[1] - 1, a[2])) / 86400000) + 1;
+
+        if (days > 366) { showAlert("addAlert", "Date range cannot exceed 366 calendar days."); return false; }
+        if (capVal === "" || !Number.isInteger(cap) || cap < 1) { showAlert("addAlert", "Capacity must be at least 1."); return false; }
+
+        return true;
+    }
+
+    document.getElementById("bulkCreateForm").addEventListener("submit", async event => {
+        event.preventDefault();
+        clearAlert("addAlert");
+
+        if (!getToken()) { showAlert("addAlert", "Your session has expired. Please log in again."); return; }
+        if (!validateBulkForm()) return;
+
+        const payload = {
+            service_type_id: Number(document.getElementById("addServiceType").value),
+            main_service_id: Number(document.getElementById("addMainService").value),
+            start_date: document.getElementById("addStartDate").value,
+            end_date: document.getElementById("addEndDate").value,
+            capacity: Number(document.getElementById("addCapacity").value)
+        };
+
+        const button = document.getElementById("createSlotsBtn");
+        button.disabled = true;
+        button.innerHTML = '<i class="fas fa-spinner fa-spin mr-1"></i> Generating...';
+
+        try {
+            const response = await fetch(BULK_CREATE_API, {
+                method: "POST",
+                headers: { ...authHeaders(), "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+            });
+
+            const result = await parseResponse(response);
+
+            if (response.status === 401) clearToken();
+
+            if (!response.ok || result.status === false) {
+                throw new Error(getErrorMessage(result, response.status));
+            }
+
+            const d = result.data || {};
+
+            $("#addModal").modal("hide");
+            document.getElementById("bulkCreateForm").reset();
+            clearFilterInputs();
+            await loadSlots();
+
+            showAlert(
+                "listAlert",
+                `${result.message || "Bulk slot generation completed."}\n` +
+                `Created: ${d.slots_created ?? 0} | Duplicates skipped: ${d.duplicate_slots_skipped ?? 0} | ` +
+                `Past/within 3 hours skipped: ${d.past_or_within_3_hours_skipped ?? 0}`,
+                "success"
+            );
+
+        } catch (error) {
+            console.error("Bulk create error:", error);
+            showAlert(
+                "addAlert",
+                error instanceof TypeError
+                    ? "Network error. Please check your connection and try again."
+                    : (error.message || "Unable to create service slots.")
+            );
+        } finally {
+            button.disabled = false;
+            button.innerHTML = '<i class="fas fa-calendar-plus mr-1"></i> Generate Slots';
+        }
+    });
+
+    // ==========================================
+    // FILTERS
+    // ==========================================
+
+    function clearFilterInputs() {
+        ["filterServiceType", "filterMainService", "filterStartDate", "filterEndDate", "filterStatus"]
+            .forEach(id => { document.getElementById(id).value = ""; });
+    }
+
+    document.getElementById("applyFiltersBtn").addEventListener("click", loadSlots);
+    document.getElementById("refreshBtn").addEventListener("click", loadSlots);
+    document.getElementById("clearFiltersBtn").addEventListener("click", () => {
+        clearFilterInputs();
+        clearAlert("listAlert");
+        loadSlots();
+    });
+
+    // ==========================================
+    // SIDEBAR
+    // ==========================================
+
+    fetch("asidebar.html")
+        .then(r => { if (!r.ok) throw new Error("Unable to load sidebar."); return r.text(); })
+        .then(html => {
+            document.getElementById("sidebar-container").innerHTML = html;
+
+            document.querySelectorAll("#sidebar-container .nav-item.has-treeview > a").forEach(link => {
+                link.addEventListener("click", function (e) {
+                    e.preventDefault();
+                    this.parentElement.classList.toggle("menu-open");
+                });
+            });
+        })
+        .catch(error => console.error("Sidebar loading error:", error));
+
+    // ==========================================
+    // INIT
+    // ==========================================
+
+    loadSlots();
+</script>
+
+</body>
+</html>

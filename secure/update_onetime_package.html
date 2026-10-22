@@ -34,37 +34,17 @@
             --yellow-line: #f0d8b0;
         }
 
-        * {
-            font-family: 'Poppins', sans-serif;
-        }
+        * { font-family: 'Poppins', sans-serif; }
 
-        i, .fas, .far, .fab {
-            font-family: "Font Awesome 5 Free", "Font Awesome 5 Brands";
-        }
+        i, .fas, .far, .fab { font-family: "Font Awesome 5 Free", "Font Awesome 5 Brands"; }
 
-        body {
-            background: #f4f5f7;
-        }
+        body { background: #f4f5f7; }
 
-        .content-wrapper {
-            background: #f4f5f7;
-            padding: 25px;
-            min-height: 100vh;
-        }
+        .content-wrapper { background: #f4f5f7; padding: 25px; min-height: 100vh; }
 
         /* ---------- Page title ---------- */
-        .page-title {
-            font-size: 40px;
-            font-weight: 700;
-            color: var(--brown-text);
-            margin-bottom: 6px;
-        }
-
-        .page-subtitle {
-            font-size: 14px;
-            color: var(--brown);
-            margin-bottom: 25px;
-        }
+        .page-title { font-size: 40px; font-weight: 700; color: var(--brown-text); margin-bottom: 6px; }
+        .page-subtitle { font-size: 14px; color: var(--brown); margin-bottom: 25px; }
 
         /* ---------- Main card ---------- */
         .card-custom {
@@ -88,12 +68,7 @@
             gap: 12px;
         }
 
-        .header-tools {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
+        .header-tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
         .search-input {
             height: 40px;
@@ -106,18 +81,11 @@
             outline: none;
         }
 
-        .search-input:focus {
-            border-color: var(--yellow);
-        }
+        .search-input:focus { border-color: var(--yellow); }
 
-        .card-body-custom {
-            background: var(--yellow);
-            padding: 25px;
-        }
+        .card-body-custom { background: var(--yellow); padding: 25px; }
 
-        #listAlert {
-            margin-bottom: 18px;
-        }
+        #listAlert { margin-bottom: 18px; }
 
         /* ---------- Buttons ---------- */
         .btn-view {
@@ -130,10 +98,7 @@
             font-weight: 500;
         }
 
-        .btn-view:hover {
-            background: var(--yellow-line);
-            color: var(--brown-dark);
-        }
+        .btn-view:hover { background: var(--yellow-line); color: var(--brown-dark); }
 
         .btn-update {
             background: var(--brown);
@@ -145,10 +110,7 @@
             font-weight: 500;
         }
 
-        .btn-update:hover {
-            background: var(--brown-dark);
-            color: #fff;
-        }
+        .btn-update:hover { background: var(--brown-dark); color: #fff; }
 
         .btn-save {
             background: var(--yellow);
@@ -159,15 +121,8 @@
             font-weight: 600;
         }
 
-        .btn-save:hover {
-            background: var(--yellow-dark);
-            color: var(--brown-dark);
-        }
-
-        .btn-save:disabled {
-            opacity: .6;
-            cursor: not-allowed;
-        }
+        .btn-save:hover { background: var(--yellow-dark); color: var(--brown-dark); }
+        .btn-save:disabled { opacity: .6; cursor: not-allowed; }
 
         .btn-cancel {
             background: var(--yellow-soft);
@@ -178,25 +133,12 @@
             font-weight: 600;
         }
 
-        .btn-cancel:hover {
-            background: var(--yellow-line);
-            color: var(--brown-dark);
-        }
+        .btn-cancel:hover { background: var(--yellow-line); color: var(--brown-dark); }
 
         /* ---------- Table ---------- */
-        .table-wrap {
-            background: #fff;
-            border-radius: 12px;
-            overflow: hidden;
-            overflow-x: auto;
-        }
+        .table-wrap { background: #fff; border-radius: 12px; overflow: hidden; overflow-x: auto; }
 
-        .table-custom {
-            width: 100%;
-            min-width: 950px;
-            margin: 0;
-            border-collapse: collapse;
-        }
+        .table-custom { width: 100%; min-width: 950px; margin: 0; border-collapse: collapse; }
 
         .table-custom thead th {
             background: var(--brown);
@@ -216,9 +158,7 @@
             border-top: 1px solid #ececec;
         }
 
-        .table-custom tbody tr:hover {
-            background: var(--yellow-soft);
-        }
+        .table-custom tbody tr:hover { background: var(--yellow-soft); }
 
         .package-image {
             width: 54px;
@@ -236,10 +176,7 @@
             color: var(--brown);
         }
 
-        .package-name {
-            color: var(--brown);
-            font-weight: 600;
-        }
+        .package-name { color: var(--brown); font-weight: 600; }
 
         .badge-type {
             display: inline-block;
@@ -252,38 +189,16 @@
             border: 1px solid var(--yellow-line);
         }
 
-        .description-cell {
-            max-width: 240px;
-            color: #7a6a63;
-            line-height: 1.6;
-        }
+        .description-cell { max-width: 240px; color: #7a6a63; line-height: 1.6; }
 
-        .price-text {
-            font-weight: 600;
-            color: var(--brown);
-            white-space: nowrap;
-        }
+        .price-text { font-weight: 600; color: var(--brown); white-space: nowrap; }
 
-        .actions-cell {
-            white-space: nowrap;
-        }
+        .actions-cell { white-space: nowrap; }
+        .actions-cell .btn { margin-right: 6px; }
 
-        .actions-cell .btn {
-            margin-right: 6px;
-        }
+        .state-row td { text-align: center; padding: 40px 15px !important; color: #7a6a63; }
 
-        .state-row td {
-            text-align: center;
-            padding: 40px 15px !important;
-            color: #7a6a63;
-        }
-
-        .state-row i {
-            display: block;
-            font-size: 30px;
-            margin-bottom: 10px;
-            color: var(--yellow);
-        }
+        .state-row i { display: block; font-size: 30px; margin-bottom: 10px; color: var(--yellow); }
 
         .list-footer {
             background: var(--yellow-soft);
@@ -318,37 +233,17 @@
         }
 
         /* ---------- Modals ---------- */
-        .modal-content {
-            border: none;
-            border-radius: 15px;
-            overflow: hidden;
-        }
+        .modal-content { border: none; border-radius: 15px; overflow: hidden; }
 
-        .modal-header {
-            background: var(--brown);
-            color: #fff;
-            border-bottom: 0;
-        }
+        .modal-header { background: var(--brown); color: #fff; border-bottom: 0; }
 
-        .modal-header .close {
-            color: #fff;
-            opacity: .9;
-            text-shadow: none;
-        }
+        .modal-header .close { color: #fff; opacity: .9; text-shadow: none; }
 
-        .modal-body {
-            padding: 24px 28px;
-        }
+        .modal-body { padding: 24px 28px; }
 
-        .modal-footer {
-            border-top: 1px solid var(--yellow-line);
-            padding: 14px 28px;
-        }
+        .modal-footer { border-top: 1px solid var(--yellow-line); padding: 14px 28px; }
 
-        .detail-item.mb-0 {
-            border-bottom: none;
-            padding-bottom: 0;
-        }
+        .detail-item.mb-0 { border-bottom: none; padding-bottom: 0; }
 
         .detail-image {
             display: none;
@@ -367,11 +262,7 @@
             overflow-wrap: anywhere;
         }
 
-        .detail-label {
-            font-size: 12px;
-            color: #7a6a63;
-            margin-bottom: 4px;
-        }
+        .detail-label { font-size: 12px; color: #7a6a63; margin-bottom: 4px; }
 
         .detail-value {
             font-size: 14px;
@@ -380,14 +271,67 @@
             white-space: pre-wrap;
         }
 
-        .modal-body .form-group label {
-            font-weight: 600;
-            color: var(--brown-text);
+        /* ---------- Included services (view) ---------- */
+        .included-view-list { list-style: none; margin: 0; padding: 0; }
+
+        .included-view-item {
+            background: var(--yellow-soft);
+            border: 1px solid var(--yellow-line);
+            border-radius: 10px;
+            padding: 10px 14px;
+            margin-bottom: 8px;
         }
 
-        .required {
-            color: var(--brown);
+        .included-view-item:last-child { margin-bottom: 0; }
+
+        .included-view-name { font-size: 14px; font-weight: 600; color: var(--brown); }
+
+        .included-view-desc {
+            font-size: 13px;
+            font-weight: 400;
+            color: #7a6a63;
+            margin-top: 2px;
+            white-space: pre-wrap;
         }
+
+        /* ---------- Included services (edit) ---------- */
+        .included-row {
+            background: var(--yellow-soft);
+            border: 1px solid var(--yellow-line);
+            border-radius: 11px;
+            padding: 14px 14px 2px;
+            margin-bottom: 12px;
+        }
+
+        .included-row .form-group { margin-bottom: 12px; }
+
+        .btn-remove-service {
+            height: 48px;
+            width: 100%;
+            background: #fff;
+            color: var(--brown-dark);
+            border: 1px solid var(--yellow-line);
+            border-radius: 10px;
+            font-size: 13px;
+        }
+
+        .btn-remove-service:hover { background: var(--yellow-line); }
+
+        .btn-add-service {
+            background: #fff;
+            color: var(--brown);
+            border: 1px dashed var(--brown);
+            border-radius: 10px;
+            padding: 10px 18px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .btn-add-service:hover { background: var(--yellow-soft); }
+
+        .modal-body .form-group label { font-weight: 600; color: var(--brown-text); }
+
+        .required { color: var(--brown); }
 
         .modal-body .form-control {
             border: 1px solid var(--yellow-line);
@@ -395,20 +339,14 @@
             height: 48px;
         }
 
-        .modal-body textarea.form-control {
-            height: auto;
-        }
+        .modal-body textarea.form-control { height: auto; }
 
         .modal-body .form-control:focus {
             border-color: var(--yellow);
             box-shadow: 0 0 0 3px rgba(235, 163, 23, 0.25);
         }
 
-        .helper-text {
-            color: #7a6a63;
-            font-size: 12px;
-            margin-top: 6px;
-        }
+        .helper-text { color: #7a6a63; font-size: 12px; margin-top: 6px; }
 
         .current-image {
             display: none;
@@ -421,28 +359,11 @@
         }
 
         @media (max-width: 767px) {
-            .content-wrapper {
-                padding: 15px;
-            }
-
-            .page-title {
-                font-size: 28px;
-            }
-
-            .card-header-custom {
-                font-size: 20px;
-                padding: 16px;
-            }
-
-            .header-tools,
-            .search-input {
-                width: 100%;
-                min-width: 0;
-            }
-
-            .card-body-custom {
-                padding: 15px;
-            }
+            .content-wrapper { padding: 15px; }
+            .page-title { font-size: 28px; }
+            .card-header-custom { font-size: 20px; padding: 16px; }
+            .header-tools, .search-input { width: 100%; min-width: 0; }
+            .card-body-custom { padding: 15px; }
         }
     </style>
 </head>
@@ -479,20 +400,14 @@
                     <span>Grooming Package List</span>
 
                     <div class="header-tools">
-                        <input type="search"
-                               id="searchInput"
-                               class="search-input"
+                        <input type="search" id="searchInput" class="search-input"
                                placeholder="Search package, pet category...">
                     </div>
                 </div>
 
                 <div class="card-body-custom">
 
-                    <div id="listAlert"
-                         class="alert"
-                         role="alert"
-                         aria-live="polite"
-                         style="display:none;"></div>
+                    <div id="listAlert" class="alert" role="alert" aria-live="polite" style="display:none;"></div>
 
                     <div class="table-wrap">
                         <table class="table-custom">
@@ -583,6 +498,11 @@
                         <div class="detail-value" id="viewDescription">-</div>
                     </div>
 
+                    <div class="col-12 detail-item">
+                        <div class="detail-label">Included Services</div>
+                        <div id="viewIncluded">-</div>
+                    </div>
+
                     <div class="col-sm-6 detail-item mb-0">
                         <div class="detail-label">Created At</div>
                         <div class="detail-value" id="viewCreated">-</div>
@@ -621,11 +541,7 @@
             <form id="updateForm" novalidate>
                 <div class="modal-body">
 
-                    <div id="updateAlert"
-                         class="alert"
-                         role="alert"
-                         aria-live="polite"
-                         style="display:none;"></div>
+                    <div id="updateAlert" class="alert" role="alert" aria-live="polite" style="display:none;"></div>
 
                     <div class="row">
                         <div class="col-md-6">
@@ -635,9 +551,7 @@
                                 </label>
                                 <input type="number" class="form-control" id="editMainService"
                                        min="1" step="1" required>
-                                <div class="helper-text">
-                                    Enter the ID of an existing GroomingMainService.
-                                </div>
+                                <div class="helper-text">Enter the ID of an existing GroomingMainService.</div>
                             </div>
                         </div>
 
@@ -649,19 +563,14 @@
                                 <select class="form-control" id="editPetCategory" required>
                                     <option value="">Select Pet Category</option>
                                 </select>
-                                <div class="helper-text">
-                                    Select the pet category this package applies to.
-                                </div>
+                                <div class="helper-text">Select the pet category this package applies to.</div>
                             </div>
                         </div>
                     </div>
 
                     <div class="form-group">
-                        <label for="editName">
-                            Package Name <span class="required">*</span>
-                        </label>
-                        <input type="text" class="form-control" id="editName"
-                               maxlength="255" required>
+                        <label for="editName">Package Name <span class="required">*</span></label>
+                        <input type="text" class="form-control" id="editName" maxlength="255" required>
                     </div>
 
                     <div class="form-group">
@@ -671,11 +580,23 @@
                     </div>
 
                     <div class="form-group">
-                        <label for="editPrice">
-                            Price (₹) <span class="required">*</span>
-                        </label>
+                        <label for="editPrice">Price (₹) <span class="required">*</span></label>
                         <input type="number" class="form-control" id="editPrice"
                                min="0" step="0.01" required>
+                    </div>
+
+                    <!-- Included services -->
+                    <div class="form-group">
+                        <label>Included Services</label>
+                        <div id="editIncludedList"></div>
+
+                        <button type="button" class="btn-add-service" id="addIncludedButton">
+                            <i class="fas fa-plus"></i> Add Included Service
+                        </button>
+
+                        <div class="helper-text">
+                            Empty rows are ignored. Removing a row removes that service from the package.
+                        </div>
                     </div>
 
                     <div class="form-group mb-0">
@@ -721,11 +642,9 @@
     const UPDATE_API = (id) =>
         `${API_BASE}/grooming/one-time-package/update/${encodeURIComponent(id)}/`;
 
-    // Categories list endpoint (returns all active categories)
     const PET_CATEGORY_LIST_URL = `${API_BASE}/AllCategoriesList/`;
 
-    // Only these categories are offered in the edit dropdown.
-    // Matches "Dog", "Dogs", "Cat", "Cats" (case-insensitive).
+    // Only Dog / Cat categories are offered in the edit dropdown.
     const ALLOWED_PET_CATEGORY_PATTERN = /^(dog|cat)s?$/i;
 
     let allPackages = [];
@@ -772,7 +691,6 @@
         }
     }
 
-    // Turns an API error response into readable text
     function buildErrorMessage(result, status, fallback) {
         if (status === 401 || status === 403) {
             return "Your session has expired or you don't have permission. Please log in again.";
@@ -794,13 +712,8 @@
             }
         }
 
-        if (result && result.detail) {
-            message += "\n" + result.detail;
-        }
-
-        if (result && result.error) {
-            message += "\n" + result.error;
-        }
+        if (result && result.detail) message += "\n" + result.detail;
+        if (result && result.error) message += "\n" + result.error;
 
         return message;
     }
@@ -822,10 +735,7 @@
             return "₹0.00";
         }
 
-        return amount.toLocaleString("en-IN", {
-            style: "currency",
-            currency: "INR"
-        });
+        return amount.toLocaleString("en-IN", { style: "currency", currency: "INR" });
     }
 
     function formatDate(value) {
@@ -867,7 +777,6 @@
         return typeof url === "string" && /^https?:\/\//i.test(url);
     }
 
-    // Show / hide an <img> safely (handles broken URLs)
     function setImage(img, url) {
         img.onerror = () => { img.style.display = "none"; };
 
@@ -881,11 +790,145 @@
     }
 
     // ==========================================
+    // INCLUDED SERVICES HELPERS
+    // ==========================================
+
+    // Returns a clean array of { name, description } from whatever the API sends
+    // (array of objects, array of strings, or a JSON string).
+    function getIncludedServices(pkg) {
+        let raw = pkg.included_services;
+
+        if (typeof raw === "string") {
+            try { raw = JSON.parse(raw); } catch (e) { raw = []; }
+        }
+
+        if (!Array.isArray(raw)) return [];
+
+        return raw
+            .map(item => {
+                if (typeof item === "string") {
+                    return { name: item, description: "" };
+                }
+
+                return {
+                    name: String((item && (item.name ?? item.title)) ?? "").trim(),
+                    description: String((item && item.description) ?? "").trim()
+                };
+            })
+            .filter(item => item.name || item.description);
+    }
+
+    function renderIncludedView(pkg) {
+        const container = document.getElementById("viewIncluded");
+        const items = getIncludedServices(pkg);
+
+        if (!items.length) {
+            container.innerHTML = '<div class="detail-value">-</div>';
+            return;
+        }
+
+        container.innerHTML =
+            '<ul class="included-view-list">' +
+            items.map(item => `
+                <li class="included-view-item">
+                    <div class="included-view-name">
+                        <i class="fas fa-check-circle"></i> ${escapeHTML(item.name || "-")}
+                    </div>
+                    ${item.description
+                        ? `<div class="included-view-desc">${escapeHTML(item.description)}</div>`
+                        : ""}
+                </li>`).join("") +
+            "</ul>";
+    }
+
+    const editIncludedList = document.getElementById("editIncludedList");
+
+    function addIncludedRow(name = "", description = "") {
+        const row = document.createElement("div");
+        row.className = "included-row";
+
+        row.innerHTML = `
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label>Service Name</label>
+                        <input type="text" class="form-control included-name"
+                               maxlength="150" placeholder="e.g. Shampoo Wash">
+                    </div>
+                </div>
+                <div class="col-md-7">
+                    <div class="form-group">
+                        <label>Service Description</label>
+                        <input type="text" class="form-control included-description"
+                               placeholder="e.g. Bath with pet-safe shampoo">
+                    </div>
+                </div>
+                <div class="col-md-1">
+                    <div class="form-group">
+                        <label class="d-none d-md-block">&nbsp;</label>
+                        <button type="button" class="btn-remove-service"
+                                aria-label="Remove included service" title="Remove">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>`;
+
+        row.querySelector(".included-name").value = name;
+        row.querySelector(".included-description").value = description;
+
+        row.querySelector(".btn-remove-service").addEventListener("click", () => {
+            row.remove();
+        });
+
+        editIncludedList.appendChild(row);
+    }
+
+    function fillIncludedEditor(pkg) {
+        editIncludedList.innerHTML = "";
+
+        const items = getIncludedServices(pkg);
+
+        if (items.length) {
+            items.forEach(item => addIncludedRow(item.name, item.description));
+        } else {
+            addIncludedRow();
+        }
+    }
+
+    // Returns [{name, description}] or null on validation error
+    function collectIncludedServices() {
+        const result = [];
+
+        for (const row of editIncludedList.querySelectorAll(".included-row")) {
+            const nameField = row.querySelector(".included-name");
+            const name = nameField.value.trim();
+            const description = row.querySelector(".included-description").value.trim();
+
+            if (!name && !description) continue;
+
+            if (!name) {
+                showAlert("updateAlert", "Please enter a name for each included service.");
+                nameField.focus();
+                return null;
+            }
+
+            result.push({ name, description });
+        }
+
+        return result;
+    }
+
+    document.getElementById("addIncludedButton").addEventListener("click", () => {
+        addIncludedRow();
+        const inputs = editIncludedList.querySelectorAll(".included-name");
+        inputs[inputs.length - 1].focus();
+    });
+
+    // ==========================================
     // PET CATEGORY HELPERS
     // ==========================================
 
-    // Reads a category's id even if the API names it differently.
-    // Returns a number, or null when no id is found.
     function catIdOf(category) {
         const raw = category.id ?? category.category_id ?? category.pk;
         const number = Number(raw);
@@ -904,7 +947,6 @@
         ).trim();
     }
 
-    // The package's pet category id, or null when it has none
     function petIdOf(pkg) {
         const value = pkg.pet_category;
 
@@ -921,31 +963,22 @@
     }
 
     function petCategoryName(pkg) {
-        // Preferred: the API sends the name directly
         if (pkg.pet_category_name) {
             return pkg.pet_category_name;
         }
 
-        // A nested object with a name
         if (pkg.pet_category && typeof pkg.pet_category === "object") {
             const nested = pkg.pet_category.name || pkg.pet_category.category_name;
-
-            if (nested) {
-                return nested;
-            }
+            if (nested) return nested;
         }
 
         const id = petIdOf(pkg);
 
-        if (id === null) {
-            return "-";
-        }
+        if (id === null) return "-";
 
         const category = petCategories.find(c => catIdOf(c) === id);
 
-        return category
-            ? categoryLabel(category)
-            : "Unknown category (#" + id + ")";
+        return category ? categoryLabel(category) : "Unknown category (#" + id + ")";
     }
 
     async function loadPetCategories() {
@@ -957,7 +990,6 @@
 
             const result = await parseResponse(response);
 
-            // The API returns no "data" key when there are no active categories
             if (response.ok) {
                 petCategories = Array.isArray(result.data) ? result.data : [];
             }
@@ -987,8 +1019,7 @@
                     </td>
                 </tr>`;
 
-            document.getElementById("listCount").textContent =
-                "Package list could not be loaded.";
+            document.getElementById("listCount").textContent = "Package list could not be loaded.";
             return;
         }
 
@@ -1001,7 +1032,6 @@
             </tr>`;
 
         try {
-            // Categories are needed to show names
             await loadPetCategories();
 
             const response = await fetch(LIST_API, {
@@ -1027,7 +1057,6 @@
                 );
             }
 
-            // Accept: { data: [...] }, { results: [...] }, or a plain array
             let list = null;
 
             if (Array.isArray(result)) list = result;
@@ -1040,10 +1069,7 @@
 
             allPackages = list;
 
-            console.log("First category object:", petCategories[0]);
-            console.log("First package object:", allPackages[allPackages.length - 1]);
-
-            applySearch();   // re-applies any text already typed in the search box
+            applySearch();
 
         } catch (error) {
             console.error("Package list error:", error);
@@ -1056,8 +1082,7 @@
                     </td>
                 </tr>`;
 
-            document.getElementById("listCount").textContent =
-                "Package list could not be loaded.";
+            document.getElementById("listCount").textContent = "Package list could not be loaded.";
 
             showAlert("listAlert", error.message);
         }
@@ -1079,7 +1104,8 @@
                     </td>
                 </tr>`;
 
-            document.getElementById("listCount").textContent = "Showing 0 of " + allPackages.length + " packages";
+            document.getElementById("listCount").textContent =
+                "Showing 0 of " + allPackages.length + " packages";
             return;
         }
 
@@ -1103,21 +1129,14 @@
             return `
                 <tr>
                     <td>${safeId}</td>
-
                     <td>${imageMarkup}</td>
-
                     <td><span class="package-name">${escapeHTML(pkg.name || "-")}</span></td>
-
                     <td><span class="badge-type">${escapeHTML(getServiceId(pkg) || "-")}</span></td>
-
                     <td><span class="badge-type">${escapeHTML(petCategoryName(pkg))}</span></td>
-
                     <td class="description-cell" title="${escapeHTML(description)}">
                         ${escapeHTML(shortDescription)}
                     </td>
-
                     <td class="price-text">${escapeHTML(formatPrice(pkg.price))}</td>
-
                     <td class="actions-cell">
                         <button type="button" class="btn btn-view"
                                 data-action="view" data-id="${safeId}">
@@ -1168,6 +1187,7 @@
         document.getElementById("viewCreated").textContent = formatDate(pkg.created_at);
         document.getElementById("viewUpdated").textContent = formatDate(pkg.updated_at);
 
+        renderIncludedView(pkg);
         setImage(document.getElementById("viewImage"), pkg.image);
 
         $("#viewModal").modal("show");
@@ -1186,8 +1206,6 @@
         }
     }
 
-    // Fill the pet category dropdown: Dog + Cat only, plus the
-    // package's current category so it never disappears.
     function fillPetCategoryDropdown(currentPetId) {
         const select = document.getElementById("editPetCategory");
 
@@ -1229,6 +1247,8 @@
         document.getElementById("editDescription").value = pkg.description || "";
         document.getElementById("editPrice").value = pkg.price ?? "";
         document.getElementById("editImage").value = "";
+
+        fillIncludedEditor(pkg);
 
         clearAlert("updateAlert");
 
@@ -1310,6 +1330,9 @@
             return;
         }
 
+        const includedServices = collectIncludedServices();
+        if (includedServices === null) return; // message already shown
+
         const saveBtn = document.getElementById("saveBtn");
         saveBtn.disabled = true;
         saveBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
@@ -1323,6 +1346,15 @@
             formData.append("name", name);
             formData.append("description", description);
             formData.append("price", String(price));
+
+            // Sent as a JSON string: [{"name": "...", "description": "..."}, ...]
+            // Only sent when the API returned this field for the package, or the
+            // user added services, so an API that omits it never gets wiped.
+            const apiReturnsIncluded = "included_services" in selectedPackage;
+
+            if (apiReturnsIncluded || includedServices.length > 0) {
+                formData.append("included_services", JSON.stringify(includedServices));
+            }
 
             if (imageFile) {
                 formData.append("image", imageFile);
@@ -1389,7 +1421,8 @@
                 pkg.description,
                 getServiceId(pkg),
                 petCategoryName(pkg),
-                pkg.price
+                pkg.price,
+                getIncludedServices(pkg).map(s => s.name).join(" ")
             ].some(value => String(value ?? "").toLowerCase().includes(query))
         );
 
@@ -1412,18 +1445,15 @@
         .then(html => {
             document.getElementById("sidebar-container").innerHTML = html;
 
-            document.querySelectorAll(
-                "#sidebar-container .nav-item.has-treeview > a"
-            ).forEach(link => {
-                link.addEventListener("click", function (e) {
-                    e.preventDefault();
-                    this.parentElement.classList.toggle("menu-open");
+            document.querySelectorAll("#sidebar-container .nav-item.has-treeview > a")
+                .forEach(link => {
+                    link.addEventListener("click", function (e) {
+                        e.preventDefault();
+                        this.parentElement.classList.toggle("menu-open");
+                    });
                 });
-            });
         })
-        .catch(error => {
-            console.error("Sidebar loading error:", error);
-        });
+        .catch(error => console.error("Sidebar loading error:", error));
 
     // ==========================================
     // INITIALIZE

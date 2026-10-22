@@ -9,7 +9,7 @@
         content="width=device-width, initial-scale=1.0">
 
     <title>
-        Create Symptom
+        Bulk Create Service Slots
     </title>
 
     <!-- FAVICON -->
@@ -50,6 +50,12 @@
             font-size:42px;
             font-weight:700;
             color:#24324a;
+            margin-bottom:5px;
+        }
+
+        .page-subtitle{
+            color:#777;
+            font-size:14px;
             margin-bottom:25px;
         }
 
@@ -89,6 +95,34 @@
             box-shadow:0 0 0 3px rgba(131,91,77,0.2);
         }
 
+        .required{
+            color:#dc3545;
+        }
+
+        .hint{
+            display:block;
+            margin-top:5px;
+            font-size:12px;
+            color:#5f2603;
+        }
+
+        .section-title{
+            font-size:18px;
+            font-weight:700;
+            color:#24324a;
+            margin:5px 0 18px;
+        }
+
+        .info-note{
+            background:rgba(255,255,255,0.85);
+            color:#79561b;
+            border-radius:10px;
+            padding:13px 16px;
+            font-size:13px;
+            line-height:1.7;
+            margin-bottom:25px;
+        }
+
         .btn-create{
             background:#835b4d;
             color:white;
@@ -102,6 +136,129 @@
         .btn-create:hover{
             background:#684338;
             color:white;
+        }
+
+        .btn-create:disabled{
+            background:#aaa;
+            cursor:not-allowed;
+        }
+
+        .btn-reset{
+            background:#dc3545;
+            color:white;
+            border:none;
+            padding:12px 30px;
+            border-radius:10px;
+            font-weight:600;
+            font-size:16px;
+        }
+
+        .btn-reset:hover{
+            background:#b92d3b;
+            color:white;
+        }
+
+        /* PREVIEW */
+
+        .preview-box{
+            background:white;
+            border-radius:12px;
+            padding:20px;
+        }
+
+        .summary-item{
+            display:flex;
+            justify-content:space-between;
+            gap:12px;
+            padding:11px 0;
+            border-bottom:1px solid #f0eae6;
+            font-size:13px;
+        }
+
+        .summary-label{
+            color:#777;
+        }
+
+        .summary-value{
+            color:#5F2603;
+            font-weight:700;
+            text-align:right;
+        }
+
+        .summary-highlight{
+            background:#fff8e9;
+            border-radius:10px;
+            padding:15px;
+            margin-top:15px;
+        }
+
+        .summary-highlight .summary-value{
+            font-size:28px;
+            text-align:left;
+            margin-top:4px;
+        }
+
+        .timing-note{
+            background:#f7f5f3;
+            border-radius:10px;
+            padding:13px;
+            margin-top:15px;
+            font-size:12px;
+            line-height:1.8;
+            color:#65564f;
+        }
+
+        /* RESULT */
+
+        #resultCard{
+            display:none;
+            margin-top:20px;
+        }
+
+        .result-item{
+            background:white;
+            border-radius:10px;
+            padding:14px;
+            margin-bottom:15px;
+        }
+
+        .result-item span{
+            display:block;
+            font-size:12px;
+            color:#777;
+            margin-bottom:5px;
+        }
+
+        .result-item strong{
+            font-size:24px;
+            color:#5F2603;
+        }
+
+        .result-item.created strong{
+            color:#16834a;
+        }
+
+        .result-item.skipped strong{
+            color:#a16b12;
+        }
+
+        #formAlert{
+            display:none;
+            white-space:pre-wrap;
+            overflow-wrap:anywhere;
+            font-size:14px;
+        }
+
+        @media (max-width:600px){
+
+            .page-title{
+                font-size:28px;
+            }
+
+            .card-body-custom{
+                padding:18px;
+            }
+
         }
 
     </style>
@@ -171,54 +328,325 @@
         <div class="container-fluid">
 
             <h1 class="page-title">
-                Create Symptom
+                Bulk Create Service Slots
             </h1>
 
-            <!-- CARD -->
+            <p class="page-subtitle">
+                Generate grooming service slots for a selected date range.
+            </p>
 
-            <div class="card card-custom">
+            <div class="row">
+
+                <!-- ================= FORM ================= -->
+
+                <div class="col-lg-8">
+
+                    <div class="card card-custom">
+
+                        <div class="card-header-custom">
+                            Service Slot Configuration
+                        </div>
+
+                        <div class="card-body-custom">
+
+                            <div id="formAlert"
+                                class="alert"
+                                role="alert"></div>
+
+                            <div class="info-note">
+
+                                <i class="fas fa-info-circle"></i>
+
+                                Slots are generated every 30 minutes between
+                                <strong>8:00 AM and 8:00 PM</strong> for every
+                                date in the selected range. Existing slots are
+                                skipped. Slots in the past or within the next
+                                three hours are also skipped.
+
+                            </div>
+
+                            <form id="bulkSlotForm" novalidate>
+
+                                <h3 class="section-title">
+                                    <i class="fas fa-paw"></i>
+                                    Service Information
+                                </h3>
+
+                                <div class="row">
+
+                                    <div class="col-md-6">
+
+                                        <div class="form-group">
+
+                                            <label for="serviceTypeId">
+                                                Service Category ID
+                                                <span class="required">*</span>
+                                            </label>
+
+                                            <input type="number"
+                                                id="serviceTypeId"
+                                                class="form-control"
+                                                min="1"
+                                                step="1"
+                                                placeholder="e.g. 1">
+
+                                            <span class="hint">
+                                                Enter an active ServiceType ID.
+                                            </span>
+
+                                        </div>
+
+                                    </div>
+
+                                    <div class="col-md-6">
+
+                                        <div class="form-group">
+
+                                            <label for="mainServiceId">
+                                                Main Service ID
+                                                <span class="required">*</span>
+                                            </label>
+
+                                            <input type="number"
+                                                id="mainServiceId"
+                                                class="form-control"
+                                                min="1"
+                                                step="1"
+                                                placeholder="e.g. 3">
+
+                                            <span class="hint">
+                                                Must belong to the selected
+                                                category and be active.
+                                            </span>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                                <h3 class="section-title mt-3">
+                                    <i class="fas fa-calendar-week"></i>
+                                    Date Range
+                                </h3>
+
+                                <div class="row">
+
+                                    <div class="col-md-6">
+
+                                        <div class="form-group">
+
+                                            <label for="startDate">
+                                                Start Date
+                                                <span class="required">*</span>
+                                            </label>
+
+                                            <input type="date"
+                                                id="startDate"
+                                                class="form-control">
+
+                                        </div>
+
+                                    </div>
+
+                                    <div class="col-md-6">
+
+                                        <div class="form-group">
+
+                                            <label for="endDate">
+                                                End Date
+                                                <span class="required">*</span>
+                                            </label>
+
+                                            <input type="date"
+                                                id="endDate"
+                                                class="form-control">
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="form-group">
+
+                                    <label for="capacity">
+                                        Capacity Per Slot
+                                        <span class="required">*</span>
+                                    </label>
+
+                                    <input type="number"
+                                        id="capacity"
+                                        class="form-control"
+                                        min="1"
+                                        step="1"
+                                        placeholder="e.g. 4">
+
+                                    <span class="hint">
+                                        Number of bookings allowed per slot.
+                                    </span>
+
+                                </div>
+
+                                <!-- BUTTONS -->
+
+                                <div class="text-center mt-4">
+
+                                    <button type="submit"
+                                        id="generateBtn"
+                                        class="btn btn-create">
+
+                                        <i class="fas fa-calendar-plus"></i>
+                                        Generate Slots
+
+                                    </button>
+
+                                    <button type="button"
+                                        id="resetBtn"
+                                        class="btn btn-reset ml-2">
+
+                                        <i class="fas fa-undo"></i>
+                                        Reset
+
+                                    </button>
+
+                                </div>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- ================= PREVIEW ================= -->
+
+                <div class="col-lg-4 mt-4 mt-lg-0">
+
+                    <div class="card card-custom">
+
+                        <div class="card-header-custom">
+                            Slot Preview
+                        </div>
+
+                        <div class="card-body-custom">
+
+                            <div class="preview-box">
+
+                                <p class="hint mb-3"
+                                    style="color:#777;">
+                                    The estimate updates automatically when
+                                    you change the date range or capacity.
+                                </p>
+
+                                <div class="summary-item">
+                                    <span class="summary-label">Start Date</span>
+                                    <span class="summary-value" id="previewStart">—</span>
+                                </div>
+
+                                <div class="summary-item">
+                                    <span class="summary-label">End Date</span>
+                                    <span class="summary-value" id="previewEnd">—</span>
+                                </div>
+
+                                <div class="summary-item">
+                                    <span class="summary-label">Calendar Days</span>
+                                    <span class="summary-value" id="previewDays">0</span>
+                                </div>
+
+                                <div class="summary-item">
+                                    <span class="summary-label">Slots Per Day</span>
+                                    <span class="summary-value">25</span>
+                                </div>
+
+                                <div class="summary-item" style="border-bottom:0;">
+                                    <span class="summary-label">Capacity Per Slot</span>
+                                    <span class="summary-value" id="previewCapacity">0</span>
+                                </div>
+
+                                <div class="summary-highlight">
+                                    <div class="summary-label">
+                                        Maximum Potential Slots
+                                    </div>
+                                    <div class="summary-value" id="previewSlots">0</div>
+                                </div>
+
+                                <div class="timing-note">
+
+                                    <strong>
+                                        <i class="far fa-clock"></i>
+                                        Slot timing
+                                    </strong><br>
+                                    First slot: 08:00 AM<br>
+                                    Last slot: 08:00 PM<br>
+                                    Interval: 30 minutes<br><br>
+
+                                    <strong>
+                                        <i class="fas fa-shield-alt"></i>
+                                        Duplicate handling
+                                    </strong><br>
+                                    Existing slots for the same main service,
+                                    date and start time will not be created
+                                    again.
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- ================= RESULT ================= -->
+
+            <div class="card card-custom" id="resultCard">
 
                 <div class="card-header-custom">
-                    Add New Symptom
+                    <i class="fas fa-check-circle"></i>
+                    Generation Results
                 </div>
 
                 <div class="card-body-custom">
 
-                    <!-- FORM -->
+                    <div id="resultMessage"
+                        class="alert alert-success"></div>
 
-                    <form id="createSymptomForm">
+                    <div class="row">
 
-                        <!-- SYMPTOM NAME -->
-
-                        <div class="form-group">
-
-                            <label>
-                                Symptom Name
-                            </label>
-
-                            <input type="text"
-                                id="symptom_name"
-                                class="form-control"
-                                placeholder="Enter Symptom Name"
-                                required>
-
+                        <div class="col-md-6">
+                            <div class="result-item created">
+                                <span>Slots Created</span>
+                                <strong id="resultCreated">0</strong>
+                            </div>
                         </div>
 
-                        <!-- BUTTON -->
-
-                        <div class="text-center mt-4">
-
-                            <button type="submit"
-                                class="btn btn-create">
-
-                                <i class="fas fa-plus-circle"></i>
-                                Create Symptom
-
-                            </button>
-
+                        <div class="col-md-6">
+                            <div class="result-item skipped">
+                                <span>Duplicate Slots Skipped</span>
+                                <strong id="resultDuplicates">0</strong>
+                            </div>
                         </div>
 
-                    </form>
+                        <div class="col-md-6">
+                            <div class="result-item skipped">
+                                <span>Past / Within 3 Hours Skipped</span>
+                                <strong id="resultTooSoon">0</strong>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="result-item">
+                                <span>Capacity Per Slot</span>
+                                <strong id="resultCapacity">0</strong>
+                            </div>
+                        </div>
+
+                    </div>
 
                 </div>
 
@@ -250,8 +678,12 @@
     // API CONFIG
     // =========================
 
+    // Production. For local testing use: "http://127.0.0.1:8000/user"
     const API_BASE =
     "https://app.pawdli.com/user";
+
+    const BULK_CREATE_API =
+    `${API_BASE}/service-slots/bulk-create/`;
 
     const accessToken =
     sessionStorage.getItem(
@@ -259,12 +691,344 @@
     );
 
     // =========================
-    // CREATE SYMPTOM
+    // ELEMENTS
     // =========================
 
-    document.getElementById(
-        "createSymptomForm"
-    ).addEventListener(
+    const form =
+    document.getElementById("bulkSlotForm");
+
+    const serviceTypeInput =
+    document.getElementById("serviceTypeId");
+
+    const mainServiceInput =
+    document.getElementById("mainServiceId");
+
+    const startDateInput =
+    document.getElementById("startDate");
+
+    const endDateInput =
+    document.getElementById("endDate");
+
+    const capacityInput =
+    document.getElementById("capacity");
+
+    const generateBtn =
+    document.getElementById("generateBtn");
+
+    // =========================
+    // DATE HELPERS
+    // =========================
+
+    function localDateString(date){
+
+        const year = date.getFullYear();
+
+        const month =
+        String(date.getMonth() + 1).padStart(2,"0");
+
+        const day =
+        String(date.getDate()).padStart(2,"0");
+
+        return `${year}-${month}-${day}`;
+
+    }
+
+    function formatDisplayDate(value){
+
+        if(!value) return "—";
+
+        const parts =
+        value.split("-").map(Number);
+
+        if(parts.length !== 3 || parts.some(Number.isNaN)){
+            return value;
+        }
+
+        return new Date(
+            parts[0],
+            parts[1] - 1,
+            parts[2]
+        ).toLocaleDateString("en-IN",{
+            day:"2-digit",
+            month:"short",
+            year:"numeric"
+        });
+
+    }
+
+    function daysBetween(start,end){
+
+        const s = start.split("-").map(Number);
+        const e = end.split("-").map(Number);
+
+        const startUTC =
+        Date.UTC(s[0], s[1] - 1, s[2]);
+
+        const endUTC =
+        Date.UTC(e[0], e[1] - 1, e[2]);
+
+        return Math.floor(
+            (endUTC - startUTC) / 86400000
+        ) + 1;
+
+    }
+
+    const today =
+    localDateString(new Date());
+
+    startDateInput.min = today;
+    endDateInput.min = today;
+
+    // =========================
+    // ALERTS
+    // =========================
+
+    function showAlert(message,type="danger"){
+
+        const box =
+        document.getElementById("formAlert");
+
+        box.textContent = message;
+
+        box.className =
+        `alert alert-${type}`;
+
+        box.style.display = "block";
+
+        box.scrollIntoView({
+            behavior:"smooth",
+            block:"nearest"
+        });
+
+    }
+
+    function clearAlert(){
+
+        const box =
+        document.getElementById("formAlert");
+
+        box.textContent = "";
+
+        box.style.display = "none";
+
+    }
+
+    // =========================
+    // RESPONSE HELPERS
+    // =========================
+
+    async function parseResponse(response){
+
+        const text =
+        await response.text();
+
+        try{
+
+            return text
+            ? JSON.parse(text)
+            : {};
+
+        }
+        catch{
+
+            return {
+                message:
+                text ||
+                "Unexpected server response."
+            };
+
+        }
+
+    }
+
+    function getErrorMessage(data){
+
+        if(data && typeof data.message === "string"){
+
+            let message = data.message;
+
+            if(data.errors){
+
+                message +=
+                " " +
+                JSON.stringify(data.errors);
+
+            }
+
+            return message;
+
+        }
+
+        if(data && data.errors){
+            return JSON.stringify(data.errors);
+        }
+
+        if(data && data.detail){
+            return data.detail;
+        }
+
+        return "Request failed. Please try again.";
+
+    }
+
+    // =========================
+    // LIVE PREVIEW
+    // =========================
+
+    function updatePreview(){
+
+        const start = startDateInput.value;
+        const end = endDateInput.value;
+
+        const capacity =
+        Number(capacityInput.value) || 0;
+
+        document.getElementById("previewStart")
+        .textContent = formatDisplayDate(start);
+
+        document.getElementById("previewEnd")
+        .textContent = formatDisplayDate(end);
+
+        document.getElementById("previewCapacity")
+        .textContent =
+        capacity.toLocaleString("en-IN");
+
+        let days = 0;
+
+        if(start && end){
+
+            days =
+            Math.max(daysBetween(start,end),0);
+
+        }
+
+        document.getElementById("previewDays")
+        .textContent =
+        days.toLocaleString("en-IN");
+
+        // 25 half-hour slots per day (08:00 to 20:00 inclusive)
+        document.getElementById("previewSlots")
+        .textContent =
+        (days * 25).toLocaleString("en-IN");
+
+        endDateInput.min = start || today;
+
+    }
+
+    [
+        startDateInput,
+        endDateInput,
+        capacityInput
+    ].forEach(element => {
+
+        element.addEventListener("input", updatePreview);
+        element.addEventListener("change", updatePreview);
+
+    });
+
+    // =========================
+    // VALIDATION
+    // =========================
+
+    function validateForm(){
+
+        const serviceTypeId =
+        Number(serviceTypeInput.value);
+
+        const mainServiceId =
+        Number(mainServiceInput.value);
+
+        const capacity =
+        Number(capacityInput.value);
+
+        const start = startDateInput.value;
+        const end = endDateInput.value;
+
+        if(!Number.isInteger(serviceTypeId) || serviceTypeId <= 0){
+
+            showAlert("Enter a valid positive Service Category ID.");
+            serviceTypeInput.focus();
+            return false;
+
+        }
+
+        if(!Number.isInteger(mainServiceId) || mainServiceId <= 0){
+
+            showAlert("Enter a valid positive Main Service ID.");
+            mainServiceInput.focus();
+            return false;
+
+        }
+
+        if(!start || !end){
+
+            showAlert("Please select both the start date and end date.");
+            return false;
+
+        }
+
+        if(start < today){
+
+            showAlert("Start date cannot be in the past.");
+            startDateInput.focus();
+            return false;
+
+        }
+
+        if(end < start){
+
+            showAlert("End date must be on or after the start date.");
+            endDateInput.focus();
+            return false;
+
+        }
+
+        if(daysBetween(start,end) > 366){
+
+            showAlert("The date range cannot exceed 366 calendar days.");
+            endDateInput.focus();
+            return false;
+
+        }
+
+        if(!Number.isInteger(capacity) || capacity <= 0){
+
+            showAlert("Capacity must be a positive whole number.");
+            capacityInput.focus();
+            return false;
+
+        }
+
+        return true;
+
+    }
+
+    // =========================
+    // RESET FORM
+    // =========================
+
+    document.getElementById("resetBtn")
+    .addEventListener("click", function(){
+
+        form.reset();
+
+        startDateInput.min = today;
+        endDateInput.min = today;
+
+        clearAlert();
+
+        document.getElementById("resultCard")
+        .style.display = "none";
+
+        updatePreview();
+
+    });
+
+    // =========================
+    // GENERATE SLOTS
+    // =========================
+
+    form.addEventListener(
 
         "submit",
 
@@ -272,115 +1036,150 @@
 
             e.preventDefault();
 
-            try{
+            clearAlert();
 
-                // GET INPUT VALUE
+            if(!accessToken){
 
-                const symptomName =
-                document.getElementById(
-                    "symptom_name"
-                ).value.trim();
-
-                // VALIDATION
-
-                if(!symptomName){
-
-                    alert(
-                        "Please enter symptom name"
-                    );
-
-                    return;
-
-                }
-
-                // REQUEST BODY
-
-                const body = {
-
-                    name: symptomName
-
-                };
-
-                // API CALL
-
-                const response =
-                await fetch(
-
-                    `${API_BASE}/symptom/create/`,
-
-                    {
-                        method:"POST",
-
-                        headers:{
-
-                            "Content-Type":
-                            "application/json",
-
-                            "Authorization":
-                            `Bearer ${accessToken}`
-
-                        },
-
-                        body:JSON.stringify(body)
-
-                    }
-
+                showAlert(
+                    "Your session has expired. Please log in again."
                 );
 
-                const result =
-                await response.json();
-
-                console.log(result);
-
-                // SUCCESS
-
-                if(response.ok){
-
-                    alert(
-
-                        result.message ||
-
-                        "Symptom created successfully"
-
-                    );
-
-                    // RESET FORM
-
-                    document.getElementById(
-                        "createSymptomForm"
-                    ).reset();
-
-                }
-
-                // FAILED
-
-                else{
-
-                    alert(
-
-                        result.message ||
-
-                        "Failed to create symptom"
-
-                    );
-
-                }
+                return;
 
             }
 
+            if(!validateForm()){
+                return;
+            }
+
+            const payload = {
+
+                service_type_id:
+                Number(serviceTypeInput.value),
+
+                main_service_id:
+                Number(mainServiceInput.value),
+
+                start_date:
+                startDateInput.value,
+
+                end_date:
+                endDateInput.value,
+
+                capacity:
+                Number(capacityInput.value)
+
+            };
+
+            generateBtn.disabled = true;
+
+            generateBtn.innerHTML =
+            '<i class="fas fa-spinner fa-spin"></i> Generating Slots...';
+
+            try{
+
+                const response =
+                await fetch(BULK_CREATE_API,{
+
+                    method:"POST",
+
+                    headers:{
+
+                        "Content-Type":
+                        "application/json",
+
+                        "Authorization":
+                        `Bearer ${accessToken}`
+
+                    },
+
+                    body:JSON.stringify(payload)
+
+                });
+
+                const result =
+                await parseResponse(response);
+
+                if(!response.ok || result.status === false){
+
+                    throw new Error(
+                        getErrorMessage(result)
+                    );
+
+                }
+
+                const data = result.data || {};
+
+                document.getElementById("resultMessage")
+                .textContent =
+                result.message ||
+                "Bulk slot generation completed.";
+
+                document.getElementById("resultCreated")
+                .textContent =
+                Number(data.slots_created ?? 0)
+                .toLocaleString("en-IN");
+
+                document.getElementById("resultDuplicates")
+                .textContent =
+                Number(data.duplicate_slots_skipped ?? 0)
+                .toLocaleString("en-IN");
+
+                document.getElementById("resultTooSoon")
+                .textContent =
+                Number(data.past_or_within_3_hours_skipped ?? 0)
+                .toLocaleString("en-IN");
+
+                document.getElementById("resultCapacity")
+                .textContent =
+                Number(data.capacity_per_slot ?? payload.capacity)
+                .toLocaleString("en-IN");
+
+                const resultCard =
+                document.getElementById("resultCard");
+
+                resultCard.style.display = "block";
+
+                showAlert(
+                    result.message ||
+                    "Service slots generated successfully.",
+                    "success"
+                );
+
+                resultCard.scrollIntoView({
+                    behavior:"smooth",
+                    block:"start"
+                });
+
+            }
             catch(error){
 
-                console.error(error);
-
-                alert(
-                    "Something went wrong"
+                console.error(
+                    "Bulk slot creation error:",
+                    error
                 );
+
+                showAlert(
+                    error.message ||
+                    "Unable to generate service slots."
+                );
+
+            }
+            finally{
+
+                generateBtn.disabled = false;
+
+                generateBtn.innerHTML =
+                '<i class="fas fa-calendar-plus"></i> Generate Slots';
 
             }
 
         }
 
     );
+
+    // Initial preview
+    updatePreview();
 
 </script>
 
