@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Grooming Staff Profile | PAWdLI</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- AdminLTE Dependencies -->
+    <link rel="stylesheet" href="../plugins/fontawesome-free/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../dist/css/adminlte.min.css">
+
+    <style>
+        :root {
+            --brown: #7A5648;
+            --dark-brown: #5F2603;
+            --yellow: #FCA511;
+            --page-bg: #f5f5f7;
+            --border: #e7ded8;
+            --text: #352b27;
+            --muted: #77716e;
+            --green: #187847;
+            --red: #b42323;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Poppins", sans-serif;
+            font-size: 13px;
+            color: var(--text);
+            background: var(--page-bg);
+        }
+
+        /* AdminLTE Layout */
+        .wrapper {
+            min-height: 100vh;
+        }
+
+        #sidebar-container {
+            position: relative;
+            z-index: 1038;
+        }
+
+        .content-wrapper {
+            min-height: 100vh;
+            background: var(--page-bg);
+            padding: 25px;
+        }
+
+        .content-wrapper > .main-content {
+            margin: 0;
+            padding: 0;
+            min-height: auto;
+        }
+
+        /* Page Header */
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 23px;
+        }
+
+        .page-header h1 {
+            margin: 0;
+            color: var(--dark-brown);
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .page-header h1 i {
+            color: var(--brown);
+            margin-right: 7px;
+        }
+
+        .page-header p {
+            margin: 6px 0 0;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        /* Buttons */
+        .btn {
+            border: none;
+            border-radius: 8px;
+            padding: 11px 16px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-family: inherit;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background .2s, transform .2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+        }
+
+        .btn:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-primary {
+            background: var(--yellow);
+            color: var(--dark-brown);
+        }
+
+        .btn-primary:hover {
+            background: #e8a01b;
+            color: var(--dark-brown);
+        }
+
+        .btn-secondary {
+            background: #eee8e4;
+            color: var(--dark-brown);
+        }
+
+        .btn-secondary:hover {
+            background: #e5d9d0;
+            color: var(--dark-brown);
+        }
+
+        /* Cards */
+        .card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(50, 30, 20, .045);
+            margin-bottom: 22px;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 20px 24px;
+            color: #fff;
+            background: linear-gradient(110deg, var(--dark-brown), var(--brown));
+        }
+
+        .header-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            width: 46px;
+            height: 46px;
+            border-radius: 11px;
+            background: var(--yellow);
+            color: var(--dark-brown);
+            font-size: 19px;
+        }
+
+        .card-header h2 {
+            margin: 0;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .card-header p {
+            margin: 5px 0 0;
+            color: #f4e9e2;
+            font-size: 11px;
+        }
+
+        .card-body {
+            padding: 25px;
+        }
+
+        /* Information Banner */
+        .info-banner {
+            display: flex;
+            align-items: flex-start;
+            gap: 11px;
+            padding: 13px 15px;
+            margin-bottom: 25px;
+            background: #fff8e9;
+            border: 1px solid #f4dfb0;
+            border-radius: 9px;
+            color: #79561b;
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        .info-banner i {
+            margin-top: 4px;
+        }
+
+        /* Form */
+        .section {
+            margin-bottom: 28px;
+        }
+
+        .section-title {
+            margin: 0 0 19px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+            color: var(--brown);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .section-title i {
+            margin-right: 8px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 19px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            min-width: 0;
+            margin-bottom: 0;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            color: #43342e;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .required {
+            color: var(--red);
+        }
+
+        .control {
+            width: 100%;
+            min-width: 0;
+            padding: 12px 13px;
+            border: 1px solid #dfd4cd;
+            border-radius: 8px;
+            outline: none;
+            background: #fff;
+            color: var(--text);
+            font-family: inherit;
+            font-size: 12px;
+            transition: border-color .2s, box-shadow .2s;
+        }
+
+        .control:focus {
+            border-color: var(--yellow);
+            box-shadow: 0 0 0 3px rgba(242, 166, 35, .14);
+        }
+
+        textarea.control {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .help {
+            color: var(--muted);
+            font-size: 10px;
+            line-height: 1.7;
+        }
+
+        /* Availability */
+        .availability-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: #fdfbf9;
+        }
+
+        .availability-box input {
+            width: 17px;
+            height: 17px;
+            accent-color: var(--yellow);
+            cursor: pointer;
+        }
+
+        .availability-text {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .availability-text strong {
+            font-size: 11px;
+        }
+
+        .availability-text span {
+            font-size: 10px;
+            color: var(--muted);
+        }
+
+        /* Footer */
+        .form-footer {
+            display: flex;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: 11px;
+            padding-top: 21px;
+            border-top: 1px solid var(--border);
+        }
+
+        /* Alerts */
+        .alert {
+            display: none;
+            padding: 13px 15px;
+            border-radius: 8px;
+            margin-bottom: 19px;
+            font-size: 11px;
+            line-height: 1.8;
+            overflow-wrap: anywhere;
+        }
+
+        .alert.success,
+        .alert.error,
+        .alert.info {
+            display: block;
+        }
+
+        .alert.success {
+            color: #176c3c;
+            background: #e8f7ed;
+            border: 1px solid #bce5c9;
+        }
+
+        .alert.error {
+            color: #a12626;
+            background: #fff0f0;
+            border: 1px solid #efcaca;
+        }
+
+        .alert.info {
+            color: #79561b;
+            background: #fff8e9;
+            border: 1px solid #f4dfb0;
+        }
+
+        /* Success Summary */
+        .result-card {
+            display: none;
+        }
+
+        .result-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .result-item {
+            min-width: 0;
+            padding: 15px;
+            background: #fdf9f5;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+        }
+
+        .result-item span {
+            display: block;
+            color: var(--muted);
+            font-size: 10px;
+            margin-bottom: 7px;
+        }
+
+        .result-item strong {
+            color: var(--dark-brown);
+            font-size: 13px;
+            overflow-wrap: anywhere;
+        }
+
+        /* Responsive */
+        @media (max-width: 767.98px) {
+            .content-wrapper {
+                padding: 15px;
+            }
+
+            .page-header h1 {
+                font-size: 20px;
+            }
+
+            .card-body {
+                padding: 17px;
+            }
+
+            .form-grid,
+            .result-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full {
+                grid-column: auto;
+            }
+
+            .form-footer .btn {
+                flex: 1;
+            }
+        }
+    </style>
+</head>
+
+<body class="hold-transition sidebar-mini layout-fixed">
+
+<div class="wrapper">
+
+    <!-- Existing PAWdLI sidebar -->
+    <div id="sidebar-container"></div>
+
+    <!-- Main Content -->
+    <div class="content-wrapper">
+        <main class="main-content">
+
+            <header class="page-header">
+                <div>
+                    <h1>
+                        <i class="fas fa-user-plus"></i>
+                        Create Grooming Staff Profile
+                    </h1>
+                    <p>Register an individual grooming staff member and configure their availability.</p>
+                </div>
+            </header>
+
+            <div id="formAlert" class="alert" role="alert" aria-live="polite"></div>
+
+            <!-- Staff Form Card -->
+            <section class="card">
+                <div class="card-header">
+                    <div class="header-icon">
+                        <i class="fas fa-paw"></i>
+                    </div>
+                    <div>
+                        <h2>Staff Profile Configuration</h2>
+                        <p>Enter the staff account details and professional information.</p>
+                    </div>
+                </div>
+
+                <div class="card-body">
+
+                    <div class="info-banner">
+                        <i class="fas fa-info-circle"></i>
+                        <div>
+                            The selected user must be an individual staff account:
+                            <strong>is_staff=True</strong>,
+                            <strong>is_superuser=False</strong>, and
+                            <strong>is_service_center=False</strong>.
+                            An account that already has a staff profile cannot be registered again.
+                        </div>
+                    </div>
+
+                    <form id="staffForm" autocomplete="on">
+
+                        <!-- Account Information -->
+                        <section class="section">
+                            <h3 class="section-title">
+                                <i class="fas fa-user"></i>
+                                Account Information
+                            </h3>
+
+                            <div class="form-grid">
+
+                                <div class="form-group">
+                                    <label for="user_id">
+                                        User ID <span class="required">*</span>
+                                    </label>
+
+                                    <input
+                                        class="control"
+                                        type="number"
+                                        id="user_id"
+                                        name="user_id"
+                                        min="1"
+                                        step="1"
+                                        required
+                                        placeholder="e.g. 62">
+
+                                    <span class="help">
+                                        Enter the ID of an existing individual staff account.
+                                    </span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="staff_code">
+                                        Staff Code <span class="required">*</span>
+                                    </label>
+
+                                    <input
+                                        class="control"
+                                        type="text"
+                                        id="staff_code"
+                                        name="staff_code"
+                                        maxlength="100"
+                                        required
+                                        placeholder="e.g. GST001">
+
+                                    <span class="help">
+                                        Enter a unique staff code.
+                                    </span>
+                                </div>
+
+                            </div>
+                        </section>
+
+                        <!-- Professional Information -->
+                        <section class="section">
+                            <h3 class="section-title">
+                                <i class="fas fa-briefcase"></i>
+                                Professional Information
+                            </h3>
+
+                            <div class="form-grid">
+
+                                <div class="form-group">
+                                    <label for="specialization">
+                                        Specialization <span class="required">*</span>
+                                    </label>
+
+                                    <input
+                                        class="control"
+                                        type="text"
+                                        id="specialization"
+                                        name="specialization"
+                                        required
+                                        placeholder="e.g. Bath and Trim">
+
+                                    <span class="help">
+                                        Enter the grooming skills or specialization.
+                                    </span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="experience_years">
+                                        Experience (Years) <span class="required">*</span>
+                                    </label>
+
+                                    <input
+                                        class="control"
+                                        type="number"
+                                        id="experience_years"
+                                        name="experience_years"
+                                        min="0"
+                                        step="1"
+                                        required
+                                        placeholder="e.g. 3">
+
+                                    <span class="help">
+                                        Enter completed years of experience.
+                                    </span>
+                                </div>
+
+                                <div class="form-group full">
+                                    <label for="address">
+                                        Address <span class="required">*</span>
+                                    </label>
+
+                                    <textarea
+                                        class="control"
+                                        id="address"
+                                        name="address"
+                                        required
+                                        placeholder="Enter the staff member's address"></textarea>
+                                </div>
+
+                            </div>
+                        </section>
+
+                        <!-- Availability -->
+                        <section class="section">
+                            <h3 class="section-title">
+                                <i class="far fa-calendar-check"></i>
+                                Staff Availability
+                            </h3>
+
+                            <div class="availability-box">
+                                <input
+                                    type="checkbox"
+                                    id="is_available"
+                                    name="is_available"
+                                    checked>
+
+                                <div class="availability-text">
+                                    <strong id="availabilityLabel">Staff is available</strong>
+                                    <span>
+                                        Enable this option if the staff member is currently
+                                        available for grooming assignments.
+                                    </span>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Actions -->
+                        <div class="form-footer">
+                            <button type="reset" class="btn btn-secondary" id="resetBtn">
+                                <i class="fas fa-undo"></i>
+                                Reset
+                            </button>
+
+                            <button type="submit" class="btn btn-primary" id="submitBtn">
+                                <i class="fas fa-save"></i>
+                                Create Staff Profile
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+            </section>
+
+            <!-- Success Summary -->
+            <section class="card result-card" id="resultCard">
+                <div class="card-header">
+                    <div class="header-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div>
+                        <h2>Staff Profile Created Successfully</h2>
+                        <p>The server confirmed that the profile was created.</p>
+                    </div>
+                </div>
+
+                <div class="card-body">
+                    <div id="resultAlert" class="alert success"></div>
+
+                    <div class="result-grid">
+                        <div class="result-item">
+                            <span>Profile ID</span>
+                            <strong id="resultId">—</strong>
+                        </div>
+
+                        <div class="result-item">
+                            <span>User ID</span>
+                            <strong id="resultUserId">—</strong>
+                        </div>
+
+                        <div class="result-item">
+                            <span>Staff Code</span>
+                            <strong id="resultStaffCode">—</strong>
+                        </div>
+
+                        <div class="result-item">
+                            <span>Specialization</span>
+                            <strong id="resultSpecialization">—</strong>
+                        </div>
+
+                        <div class="result-item">
+                            <span>Experience</span>
+                            <strong id="resultExperience">—</strong>
+                        </div>
+
+                        <div class="result-item">
+                            <span>Availability</span>
+                            <strong id="resultAvailability">—</strong>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+    <!-- /.content-wrapper -->
+
+</div>
+<!-- /.wrapper -->
+
+<!-- Required JavaScript -->
+<script src="../plugins/jquery/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../dist/js/adminlte.min.js"></script>
+
+<script>
+(function () {
+    "use strict";
+
+    /*
+     * API CONFIGURATION
+     *
+     * Change this base URL if your Django API runs on another server.
+     * The endpoint below follows the route in your provided code.
+     */
+    const API_BASE = "https://app.pawdli.com/user";
+
+    const CREATE_STAFF_API =
+    `${API_BASE}/admin/grooming/staff-profiles/create/`;
+
+    const form = document.getElementById("staffForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const availabilityCheckbox = document.getElementById("is_available");
+    const availabilityLabel = document.getElementById("availabilityLabel");
+    const formAlert = document.getElementById("formAlert");
+    const resultCard = document.getElementById("resultCard");
+
+    /*
+     * ALERT HELPERS
+     */
+    function showAlert(message, type = "error") {
+        formAlert.textContent = message;
+        formAlert.className = `alert ${type}`;
+
+        formAlert.scrollIntoView({
+            behavior: "smooth",
+            block: "nearest"
+        });
+    }
+
+    function clearAlert() {
+        formAlert.textContent = "";
+        formAlert.className = "alert";
+    }
+
+    /*
+     * Format Django REST Framework validation errors.
+     */
+    function formatErrors(errors) {
+        if (!errors) {
+            return "";
+        }
+
+        if (typeof errors === "string") {
+            return errors;
+        }
+
+        if (Array.isArray(errors)) {
+            return errors.map(function (item) {
+                return typeof item === "string"
+                    ? item
+                    : JSON.stringify(item);
+            }).join(" ");
+        }
+
+        if (typeof errors === "object") {
+            return Object.entries(errors).map(function ([field, messages]) {
+                let value;
+
+                if (Array.isArray(messages)) {
+                    value = messages.join(", ");
+                } else if (typeof messages === "object" && messages !== null) {
+                    value = JSON.stringify(messages);
+                } else {
+                    value = String(messages);
+                }
+
+                return `${field}: ${value}`;
+            }).join(" | ");
+        }
+
+        return String(errors);
+    }
+
+    /*
+     * Safely read JSON or plain-text responses.
+     */
+    async function readResponse(response) {
+        const responseText = await response.text();
+
+        if (!responseText) {
+            return {};
+        }
+
+        try {
+            return JSON.parse(responseText);
+        } catch (error) {
+            return {
+                message: responseText
+            };
+        }
+    }
+
+    /*
+     * UPDATE AVAILABILITY LABEL
+     */
+    availabilityCheckbox.addEventListener("change", function () {
+        availabilityLabel.textContent = this.checked
+            ? "Staff is available"
+            : "Staff is unavailable";
+    });
+
+    /*
+     * CREATE STAFF PROFILE
+     */
+    form.addEventListener("submit", async function (event) {
+        event.preventDefault();
+        clearAlert();
+
+        if (!form.reportValidity()) {
+            return;
+        }
+
+        const token = sessionStorage.getItem("accessToken");
+
+        if (!token) {
+            showAlert(
+                "Access token not found. Please log in again.",
+                "error"
+            );
+            return;
+        }
+
+        const userId = Number(
+            document.getElementById("user_id").value
+        );
+
+        const experienceYears = Number(
+            document.getElementById("experience_years").value
+        );
+
+        if (!Number.isInteger(userId) || userId < 1) {
+            showAlert("User ID must be a positive whole number.");
+            return;
+        }
+
+        if (!Number.isInteger(experienceYears) || experienceYears < 0) {
+            showAlert("Experience years must be a non-negative whole number.");
+            return;
+        }
+
+        const payload = {
+            user_id: userId,
+            staff_code: document.getElementById("staff_code").value.trim(),
+            specialization: document.getElementById("specialization").value.trim(),
+            experience_years: experienceYears,
+            address: document.getElementById("address").value.trim(),
+            is_available: availabilityCheckbox.checked
+        };
+
+        if (
+            !payload.staff_code ||
+            !payload.specialization ||
+            !payload.address
+        ) {
+            showAlert("Please fill in all required fields.");
+            return;
+        }
+
+        const originalButtonHTML = submitBtn.innerHTML;
+
+        submitBtn.disabled = true;
+        submitBtn.innerHTML =
+            '<i class="fas fa-spinner fa-spin"></i> Creating...';
+
+        try {
+            const response = await fetch(CREATE_STAFF_API, {
+                method: "POST",
+                headers: {
+                    "Authorization": `Bearer ${token}`,
+                    "Content-Type": "application/json",
+                    "Accept": "application/json"
+                },
+                body: JSON.stringify(payload)
+            });
+
+            const result = await readResponse(response);
+
+            if (!response.ok || result.status === false) {
+                const details = formatErrors(result.errors);
+
+                const message = [
+                    result.message || `Request failed (${response.status})`,
+                    details
+                ].filter(Boolean).join(" | ");
+
+                throw new Error(message);
+            }
+
+            /*
+             * Support APIs that return either:
+             * { data: {...} } or the created object directly.
+             */
+            const data = result.data || result;
+
+            document.getElementById("resultId").textContent =
+                data.id ?? data.staff_profile_id ?? "—";
+
+            document.getElementById("resultUserId").textContent =
+                data.user_id ?? payload.user_id;
+
+            document.getElementById("resultStaffCode").textContent =
+                data.staff_code ?? payload.staff_code;
+
+            document.getElementById("resultSpecialization").textContent =
+                data.specialization ?? payload.specialization;
+
+            document.getElementById("resultExperience").textContent =
+                `${data.experience_years ?? payload.experience_years} years`;
+
+            document.getElementById("resultAvailability").textContent =
+                (data.is_available ?? payload.is_available)
+                    ? "Available"
+                    : "Unavailable";
+
+            document.getElementById("resultAlert").textContent =
+                result.message ||
+                "Grooming staff profile created successfully.";
+
+            resultCard.style.display = "block";
+
+            showAlert(
+                result.message ||
+                "Grooming staff profile created successfully.",
+                "success"
+            );
+
+            resultCard.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+
+            /*
+             * Clear the form only after a successful response.
+             */
+            form.reset();
+            availabilityCheckbox.checked = true;
+            availabilityLabel.textContent = "Staff is available";
+
+        } catch (error) {
+            console.error("Create staff profile error:", error);
+
+            showAlert(
+                error.message ||
+                "Unable to create the grooming staff profile.",
+                "error"
+            );
+
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = originalButtonHTML;
+        }
+    });
+
+    /*
+     * RESET FORM
+     */
+    resetBtn.addEventListener("click", function () {
+        window.setTimeout(function () {
+            clearAlert();
+
+            availabilityCheckbox.checked = true;
+            availabilityLabel.textContent = "Staff is available";
+        }, 0);
+    });
+
+    /*
+     * LOAD EXISTING SIDEBAR
+     *
+     * Keep asidebar.html in the same directory as this HTML page.
+     */
+    async function loadSidebar() {
+        const container = document.getElementById("sidebar-container");
+
+        try {
+            const sidebarURL = new URL(
+                "asidebar.html",
+                window.location.href
+            );
+
+            const response = await fetch(sidebarURL.toString());
+
+            if (!response.ok) {
+                throw new Error(
+                    `Unable to load asidebar.html (HTTP ${response.status}).`
+                );
+            }
+
+            const html = await response.text();
+            container.innerHTML = html;
+
+            /*
+             * Initialize AdminLTE tree menus after the sidebar is inserted.
+             */
+            if (
+                window.jQuery &&
+                window.jQuery.fn &&
+                window.jQuery.fn.Treeview
+            ) {
+                window.jQuery(container)
+                    .find('[data-widget="treeview"]')
+                    .each(function () {
+                        window.jQuery(this).Treeview("init");
+                    });
+            }
+
+            /*
+             * Fallback for sidebar menus without AdminLTE treeview attributes.
+             */
+            if (
+                !(
+                    window.jQuery &&
+                    window.jQuery.fn &&
+                    window.jQuery.fn.Treeview
+                )
+            ) {
+                container.querySelectorAll(
+                    ".nav-item.has-treeview > .nav-link"
+                ).forEach(function (link) {
+                    link.addEventListener("click", function (event) {
+                        const parent = link.closest(".nav-item.has-treeview");
+                        const submenu = parent
+                            ? parent.querySelector(".nav-treeview")
+                            : null;
+
+                        if (!submenu) {
+                            return;
+                        }
+
+                        event.preventDefault();
+
+                        const isOpen = parent.classList.toggle("menu-open");
+                        submenu.style.display = isOpen ? "block" : "none";
+                    });
+                });
+            }
+
+            console.log("PAWdLI sidebar loaded successfully.");
+
+        } catch (error) {
+            console.error("Sidebar loading error:", error);
+
+            container.innerHTML = `
+                <div style="
+                    margin: 15px;
+                    padding: 15px;
+                    background: #fff0f0;
+                    color: #a12626;
+                    border: 1px solid #efcaca;
+                    border-radius: 8px;
+                    font-family: Poppins, sans-serif;
+                    font-size: 12px;
+                ">
+                    Unable to load the sidebar.
+                    Check the path to <strong>asidebar.html</strong>
+                    and open this page through your web server.
+                </div>
+            `;
+        }
+    }
+
+    loadSidebar();
+
+})();
+</script>
+
+</body>
+</html>

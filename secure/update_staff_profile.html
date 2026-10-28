@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grooming Staff Profiles | PAWdLI</title>
+
+    <!-- Dependencies -->
+    <link rel="stylesheet" href="../plugins/fontawesome-free/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../dist/css/adminlte.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --brown: #7A5648;
+            --dark: #5F2603;
+            --yellow: #FCA511;
+            --bg: #f5f5f7;
+            --border: #e8ded7;
+            --text: #352b27;
+            --muted: #77716e;
+            --green: #176c3c;
+            --red: #a12626;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Poppins, sans-serif;
+            font-size: 13px;
+            color: var(--text);
+            background: var(--bg);
+        }
+
+        .wrapper { min-height: 100vh; }
+
+        .content-wrapper {
+            min-height: 100vh;
+            background: var(--bg);
+            padding: 25px;
+        }
+
+        .content-wrapper .main-content {
+            margin: 0;
+            padding: 0;
+            min-height: auto;
+        }
+
+        .page-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 22px;
+        }
+
+        .page-header h1 {
+            margin: 0;
+            color: var(--dark);
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .page-header h1 i {
+            color: var(--brown);
+            margin-right: 7px;
+        }
+
+        .page-header p {
+            margin: 6px 0 0;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .btn {
+            border: 0;
+            border-radius: 8px;
+            padding: 10px 14px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 11px;
+            font-weight: 600;
+            transition: .2s;
+        }
+
+        .btn:hover { transform: translateY(-1px); }
+        .btn:disabled { opacity: .6; cursor: not-allowed; transform: none; }
+
+        .btn-primary { background: var(--yellow); color: var(--dark); }
+        .btn-primary:hover { background: #e8a01b; color: var(--dark); }
+        .btn-dark { background: var(--dark); color: #fff; }
+        .btn-dark:hover { background: var(--brown); color: #fff; }
+        .btn-light { background: #eee8e4; color: var(--dark); }
+        .btn-view { background: #eee8ff; color: #5e3ca6; }
+        .btn-edit { background: #fff0d4; color: #855000; }
+
+        .card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 22px;
+            box-shadow: 0 4px 18px rgba(50, 30, 20, .04);
+        }
+
+        .card-header {
+            padding: 18px 22px;
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            background: linear-gradient(110deg, var(--dark), var(--brown));
+            color: white;
+        }
+
+        .header-icon {
+            width: 43px;
+            height: 43px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--yellow);
+            color: var(--dark);
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .card-header h2 { margin: 0; font-size: 15px; font-weight: 600; }
+        .card-header p { margin: 4px 0 0; color: #f4e8e0; font-size: 11px; }
+        .card-body { padding: 22px; }
+
+        .toolbar {
+            display: flex;
+            align-items: end;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            flex: 1;
+            min-width: 160px;
+        }
+
+        .field label, .edit-field label {
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .control {
+            width: 100%;
+            min-width: 0;
+            padding: 11px 12px;
+            border: 1px solid #dfd4cd;
+            border-radius: 8px;
+            outline: none;
+            background: white;
+            color: var(--text);
+            font-family: inherit;
+            font-size: 12px;
+        }
+
+        .control:focus {
+            border-color: var(--yellow);
+            box-shadow: 0 0 0 3px #f2a62320;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+
+        .stat {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 17px;
+        }
+
+        .stat span {
+            display: block;
+            color: var(--muted);
+            font-size: 11px;
+            margin-bottom: 8px;
+        }
+
+        .stat strong { color: var(--dark); font-size: 23px; }
+
+        .table-wrap { width: 100%; overflow-x: auto; }
+
+        table {
+            width: 100%;
+            min-width: 800px;
+            border-collapse: collapse;
+        }
+
+        thead { background: #faf6f3; }
+
+        th {
+            padding: 14px 12px;
+            border-bottom: 1px solid var(--border);
+            text-align: left;
+            white-space: nowrap;
+            color: var(--brown);
+            font-size: 11px;
+        }
+
+        td {
+            padding: 13px 12px;
+            border-bottom: 1px solid #f0ebe7;
+            font-size: 11px;
+            vertical-align: middle;
+        }
+
+        tbody tr:hover { background: #fffaf4; }
+
+        .actions { display: flex; flex-wrap: wrap; gap: 7px; }
+        .actions .btn { padding: 8px 10px; font-size: 10px; }
+
+        .status {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .status.available { background: #e4f6eb; color: var(--green); }
+        .status.unavailable { background: #ffebeb; color: #a62929; }
+
+        .empty {
+            text-align: center;
+            padding: 34px 12px;
+            color: var(--muted);
+        }
+
+        .empty i {
+            display: block;
+            margin-bottom: 12px;
+            font-size: 28px;
+            color: #c6b6ab;
+        }
+
+        .alert {
+            display: none;
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 17px;
+            font-size: 11px;
+            line-height: 1.8;
+            overflow-wrap: anywhere;
+        }
+
+        .alert.error { display: block; background: #fff0f0; color: var(--red); border: 1px solid #efcaca; }
+        .alert.success { display: block; background: #e8f7ed; color: var(--green); border: 1px solid #bce5c9; }
+        .alert.info { display: block; background: #fff8e9; color: #79561b; border: 1px solid #f4dfb0; }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            inset: 0;
+            padding: 20px;
+            overflow-y: auto;
+            background: rgba(24, 16, 12, .58);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.show { display: flex; }
+
+        .modal-content {
+            width: 100%;
+            max-width: 800px;
+            margin: auto;
+            overflow: hidden;
+            border-radius: 13px;
+            background: white;
+            box-shadow: 0 15px 50px #0002;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 17px 22px;
+            background: linear-gradient(110deg, var(--dark), var(--brown));
+            color: white;
+        }
+
+        .modal-header h2 { margin: 0; font-size: 15px; }
+
+        .close-btn {
+            border: 0;
+            background: transparent;
+            color: white;
+            font-size: 23px;
+            cursor: pointer;
+        }
+
+        .modal-body { padding: 22px; }
+
+        .detail-grid, .edit-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .detail-item {
+            min-width: 0;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow-wrap: anywhere;
+        }
+
+        .detail-item span {
+            display: block;
+            color: var(--muted);
+            font-size: 10px;
+            margin-bottom: 6px;
+        }
+
+        .detail-item strong {
+            font-size: 12px;
+            font-weight: 500;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .edit-field {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            min-width: 0;
+        }
+
+        .edit-field.full { grid-column: 1 / -1; }
+        .edit-field textarea { min-height: 80px; resize: vertical; }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 16px 22px;
+            border-top: 1px solid var(--border);
+        }
+
+        @media (max-width: 767.98px) {
+            .content-wrapper { padding: 15px; }
+            .page-header h1 { font-size: 20px; }
+            .card-body { padding: 15px; }
+            .stats { grid-template-columns: 1fr; }
+            .detail-grid, .edit-grid { grid-template-columns: 1fr; }
+            .edit-field.full { grid-column: auto; }
+            .modal { padding: 10px; }
+        }
+    </style>
+</head>
+
+<body class="hold-transition sidebar-mini layout-fixed">
+<div class="wrapper">
+
+    <!-- Sidebar -->
+    <div id="sidebar-container"></div>
+
+    <!-- Main Content -->
+    <div class="content-wrapper">
+        <main class="main-content">
+
+            <header class="page-header">
+                <div>
+                    <h1><i class="fas fa-users"></i> Grooming Staff Profiles</h1>
+                    <p>Fetch staff profiles, search by ID, view details and update staff information.</p>
+                </div>
+                <button type="button" class="btn btn-primary" id="refreshBtn">
+                    <i class="fas fa-sync-alt"></i> Refresh Staff
+                </button>
+            </header>
+
+            <div id="pageAlert" class="alert" role="alert" aria-live="polite"></div>
+
+            <!-- Fetch by ID -->
+            <section class="card">
+                <div class="card-header">
+                    <div class="header-icon"><i class="fas fa-search"></i></div>
+                    <div>
+                        <h2>Find Staff Profile</h2>
+                        <p>Fetch one staff member using their profile ID.</p>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="toolbar">
+                        <div class="field">
+                            <label for="staffIdInput">Staff Profile ID</label>
+                            <input class="control" type="number" min="1" step="1"
+                                   id="staffIdInput" placeholder="Enter profile ID, e.g. 1">
+                        </div>
+                        <button type="button" class="btn btn-dark" id="fetchByIdBtn">
+                            <i class="fas fa-search"></i> Fetch by ID
+                        </button>
+                        <button type="button" class="btn btn-light" id="fetchAllBtn">
+                            <i class="fas fa-list"></i> Fetch All Staff
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Statistics -->
+            <div class="stats">
+                <div class="stat">
+                    <span><i class="fas fa-users"></i> Staff Profiles Returned</span>
+                    <strong id="totalStaff">0</strong>
+                </div>
+                <div class="stat">
+                    <span><i class="fas fa-check-circle"></i> Available Staff</span>
+                    <strong id="availableStaff">0</strong>
+                </div>
+                <div class="stat">
+                    <span><i class="fas fa-times-circle"></i> Unavailable Staff</span>
+                    <strong id="unavailableStaff">0</strong>
+                </div>
+            </div>
+
+            <!-- Staff Table -->
+            <section class="card">
+                <div class="card-header">
+                    <div class="header-icon"><i class="fas fa-table"></i></div>
+                    <div>
+                        <h2>Staff Directory</h2>
+                        <p>View complete profile information or open the update form.</p>
+                    </div>
+                </div>
+
+                <div class="card-body">
+                    <div class="toolbar">
+                        <div class="field">
+                            <label for="searchInput">Search Staff</label>
+                            <input class="control" type="search" id="searchInput"
+                                   placeholder="Search by code, specialization or ID">
+                        </div>
+
+                        <div class="field" style="max-width:200px">
+                            <label for="availabilityFilter">Availability</label>
+                            <select class="control" id="availabilityFilter">
+                                <option value="">All staff</option>
+                                <option value="true">Available</option>
+                                <option value="false">Unavailable</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Profile ID</th>
+                                    <th>User ID</th>
+                                    <th>Staff Code</th>
+                                    <th>Specialization</th>
+                                    <th>Experience</th>
+                                    <th>Address</th>
+                                    <th>Availability</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="staffTableBody">
+                                <tr>
+                                    <td colspan="8">
+                                        <div class="empty">
+                                            <i class="fas fa-users"></i>
+                                            Loading staff profiles...
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+</div>
+
+<!-- View Modal -->
+<div class="modal" id="viewModal" role="dialog" aria-modal="true" aria-labelledby="viewModalTitle">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2 id="viewModalTitle"><i class="fas fa-eye"></i> Staff Profile Details</h2>
+            <button type="button" class="close-btn" data-close="viewModal" aria-label="Close">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div id="viewAlert" class="alert"></div>
+            <div class="detail-grid" id="staffDetails"></div>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-light" data-close="viewModal">Close</button>
+            <button type="button" class="btn btn-primary" id="viewEditBtn">
+                <i class="fas fa-pen"></i> Update Staff
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Update Modal -->
+<div class="modal" id="editModal" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2 id="editModalTitle"><i class="fas fa-edit"></i> Update Staff Profile</h2>
+            <button type="button" class="close-btn" data-close="editModal" aria-label="Close">&times;</button>
+        </div>
+
+        <form id="editForm">
+            <div class="modal-body">
+                <div class="alert info" id="updateInfo">
+                    Update saving requires the correct Django update endpoint.
+                    Configure UPDATE_URL_BUILDER in the JavaScript before saving.
+                </div>
+                <div id="editAlert" class="alert"></div>
+                <input type="hidden" id="edit_id">
+
+                <div class="edit-grid">
+                    <div class="edit-field">
+                        <label for="edit_user_id">User ID</label>
+                        <input class="control" type="number" min="1" id="edit_user_id" required>
+                    </div>
+
+                    <div class="edit-field">
+                        <label for="edit_staff_code">Staff Code</label>
+                        <input class="control" id="edit_staff_code" maxlength="100" required>
+                    </div>
+
+                    <div class="edit-field">
+                        <label for="edit_specialization">Specialization</label>
+                        <input class="control" id="edit_specialization" required>
+                    </div>
+
+                    <div class="edit-field">
+                        <label for="edit_experience_years">Experience (Years)</label>
+                        <input class="control" type="number" min="0" step="1"
+                               id="edit_experience_years" required>
+                    </div>
+
+                    <div class="edit-field full">
+                        <label for="edit_address">Address</label>
+                        <textarea class="control" id="edit_address" required></textarea>
+                    </div>
+
+                    <div class="edit-field">
+                        <label for="edit_is_available">Availability</label>
+                        <select class="control" id="edit_is_available">
+                            <option value="true">Available</option>
+                            <option value="false">Unavailable</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-light" data-close="editModal">Cancel</button>
+                <button type="submit" class="btn btn-primary" id="saveUpdateBtn">
+                    <i class="fas fa-save"></i> Save Changes
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- JavaScript Dependencies -->
+<script src="../plugins/jquery/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../dist/js/adminlte.min.js"></script>
+
+<script>
+(function () {
+    "use strict";
+
+    /* =========================================
+       API CONFIGURATION
+    ========================================= */
+
+    /*
+     * This URL is based on the endpoint configuration in your supplied code.
+     * If your Django route differs, change this constant to the real URL.
+     */
+    const API_BASE = "https://app.pawdli.com/user";
+
+    const STAFF_PROFILE_API =
+    `${API_BASE}/admin/grooming/profiles/`;
+
+    /*
+     * The uploaded code did not include an update endpoint.
+     * Keep null until you confirm the real update URL.
+     *
+     * Example ONLY, if your Django route is:
+     * path("admin/grooming/profiles/<int:pk>/update/", ...)
+     *
+     * you could configure:
+     * const UPDATE_URL_BUILDER = id =>
+     *     `${API_BASE}/api/admin/grooming/profiles/${id}/update/`;
+     *
+     * Do not use that example unless it matches your backend.
+     */
+    const UPDATE_URL_BUILDER = function (id) {
+        return null;
+    };
+
+    const UPDATE_METHOD = "PATCH";
+
+    let staffProfiles = [];
+    let currentStaff = null;
+
+    /* =========================================
+       HELPERS
+    ========================================= */
+
+    function getToken() {
+        return sessionStorage.getItem("accessToken");
+    }
+
+    function showPageAlert(message, type = "error") {
+        const element = document.getElementById("pageAlert");
+        element.textContent = message;
+        element.className = `alert ${type}`;
+    }
+
+    function clearPageAlert() {
+        const element = document.getElementById("pageAlert");
+        element.textContent = "";
+        element.className = "alert";
+    }
+
+    function showModalAlert(id, message, type = "error") {
+        const element = document.getElementById(id);
+        element.textContent = message;
+        element.className = `alert ${type}`;
+    }
+
+    function clearModalAlert(id) {
+        const element = document.getElementById(id);
+        element.textContent = "";
+        element.className = "alert";
+    }
+
+    function escapeHtml(value) {
+        return String(value ?? "").replace(/[&<>"']/g, function (char) {
+            return {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+            }[char];
+        });
+    }
+
+    function displayValue(value) {
+        return value === null || value === undefined || value === ""
+            ? "—"
+            : String(value);
+    }
+
+    function isAvailable(value) {
+        return value === true || value === 1 || value === "true";
+    }
+
+    function extractProfiles(result) {
+        const data = result.data ?? result.results ?? result;
+
+        if (Array.isArray(data)) {
+            return data;
+        }
+
+        if (data && Array.isArray(data.results)) {
+            return data.results;
+        }
+
+        if (data && typeof data === "object" && data.id !== undefined) {
+            return [data];
+        }
+
+        return [];
+    }
+
+    function formatErrors(errors) {
+        if (!errors) return "";
+        if (typeof errors === "string") return errors;
+
+        if (Array.isArray(errors)) {
+            return errors.map(function (item) {
+                return typeof item === "string" ? item : JSON.stringify(item);
+            }).join(" ");
+        }
+
+        if (typeof errors === "object") {
+            return Object.entries(errors).map(function ([field, messages]) {
+                const value = Array.isArray(messages)
+                    ? messages.join(", ")
+                    : typeof messages === "object" && messages !== null
+                        ? JSON.stringify(messages)
+                        : String(messages);
+
+                return `${field}: ${value}`;
+            }).join(" | ");
+        }
+
+        return String(errors);
+    }
+
+    async function apiRequest(url, options = {}) {
+        const token = getToken();
+
+        if (!token) {
+            throw new Error("Access token not found. Please log in again.");
+        }
+
+        const headers = {
+            "Authorization": `Bearer ${token}`,
+            "Accept": "application/json",
+            ...(options.body ? { "Content-Type": "application/json" } : {}),
+            ...(options.headers || {})
+        };
+
+        const response = await fetch(url, {
+            ...options,
+            headers
+        });
+
+        const responseText = await response.text();
+        let result = {};
+
+        try {
+            result = responseText ? JSON.parse(responseText) : {};
+        } catch (error) {
+            result = {
+                message: responseText || "Invalid server response."
+            };
+        }
+
+        if (!response.ok || result.status === false) {
+            const detail = formatErrors(result.errors);
+
+            throw new Error([
+                result.message || `Request failed (${response.status})`,
+                detail
+            ].filter(Boolean).join(" — "));
+        }
+
+        return result;
+    }
+
+    function buildStaffGetUrl(id = null) {
+        const url = new URL(STAFF_PROFILE_API);
+        url.searchParams.set("type", "STAFF");
+
+        if (id !== null && id !== undefined && id !== "") {
+            url.searchParams.set("id", id);
+        }
+
+        return url.toString();
+    }
+
+    /* =========================================
+       FETCH ALL STAFF
+    ========================================= */
+
+    async function fetchAllStaff() {
+        clearPageAlert();
+
+        const button = document.getElementById("fetchAllBtn");
+        const refreshButton = document.getElementById("refreshBtn");
+
+        button.disabled = true;
+        refreshButton.disabled = true;
+        button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Loading...';
+
+        try {
+            const result = await apiRequest(buildStaffGetUrl());
+
+            staffProfiles = extractProfiles(result);
+            renderStaff();
+            updateStats();
+
+            showPageAlert(
+                `Successfully fetched ${staffProfiles.length} staff profile(s).`,
+                "success"
+            );
+        } catch (error) {
+            console.error("Fetch all staff error:", error);
+            showPageAlert(error.message);
+        } finally {
+            button.disabled = false;
+            refreshButton.disabled = false;
+            button.innerHTML = '<i class="fas fa-list"></i> Fetch All Staff';
+        }
+    }
+
+    /* =========================================
+       FETCH STAFF BY PROFILE ID
+    ========================================= */
+
+    async function fetchStaffById(id) {
+        clearPageAlert();
+
+        if (!id || !Number.isInteger(Number(id)) || Number(id) < 1) {
+            showPageAlert("Enter a valid positive staff profile ID.");
+            return;
+        }
+
+        const button = document.getElementById("fetchByIdBtn");
+        button.disabled = true;
+        button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Fetching...';
+
+        try {
+            const result = await apiRequest(buildStaffGetUrl(id));
+            const records = extractProfiles(result);
+
+            if (!records.length) {
+                throw new Error("No staff profile was returned for this ID.");
+            }
+
+            const staff = records.find(function (item) {
+                return String(item.id) === String(id);
+            }) || records[0];
+
+            currentStaff = staff;
+            staffProfiles = [staff];
+
+            renderStaff();
+            updateStats();
+            openViewModal(staff);
+
+            showPageAlert(`Fetched staff profile ID ${id} successfully.`, "success");
+        } catch (error) {
+            console.error("Fetch staff by ID error:", error);
+            showPageAlert(error.message);
+        } finally {
+            button.disabled = false;
+            button.innerHTML = '<i class="fas fa-search"></i> Fetch by ID';
+        }
+    }
+
+    /* =========================================
+       STATISTICS
+    ========================================= */
+
+    function updateStats() {
+        document.getElementById("totalStaff").textContent = staffProfiles.length;
+
+        document.getElementById("availableStaff").textContent =
+            staffProfiles.filter(function (staff) {
+                return isAvailable(staff.is_available);
+            }).length;
+
+        document.getElementById("unavailableStaff").textContent =
+            staffProfiles.filter(function (staff) {
+                return !isAvailable(staff.is_available);
+            }).length;
+    }
+
+    /* =========================================
+       RENDER STAFF TABLE
+    ========================================= */
+
+    function renderStaff() {
+        const tbody = document.getElementById("staffTableBody");
+        const search = document.getElementById("searchInput").value.trim().toLowerCase();
+        const filter = document.getElementById("availabilityFilter").value;
+
+        const filtered = staffProfiles.filter(function (staff) {
+            const searchable = [
+                staff.id,
+                staff.user_id,
+                staff.user,
+                staff.staff_code,
+                staff.specialization,
+                staff.experience_years,
+                staff.address
+            ].join(" ").toLowerCase();
+
+            const available = isAvailable(staff.is_available);
+
+            return searchable.includes(search) &&
+                (filter === "" || String(available) === filter);
+        });
+
+        if (!filtered.length) {
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="8">
+                        <div class="empty">
+                            <i class="fas fa-users"></i>
+                            No staff profiles found.
+                        </div>
+                    </td>
+                </tr>`;
+            return;
+        }
+
+        tbody.innerHTML = filtered.map(function (staff) {
+            const available = isAvailable(staff.is_available);
+
+            return `
+                <tr>
+                    <td>${escapeHtml(displayValue(staff.id))}</td>
+                    <td>${escapeHtml(displayValue(staff.user_id ?? staff.user))}</td>
+                    <td><strong>${escapeHtml(displayValue(staff.staff_code))}</strong></td>
+                    <td>${escapeHtml(displayValue(staff.specialization))}</td>
+                    <td>${escapeHtml(displayValue(staff.experience_years))} years</td>
+                    <td>${escapeHtml(displayValue(staff.address))}</td>
+                    <td>
+                        <span class="status ${available ? "available" : "unavailable"}">
+                            ${available ? "Available" : "Unavailable"}
+                        </span>
+                    </td>
+                    <td>
+                        <div class="actions">
+                            <button type="button" class="btn btn-view"
+                                    data-action="view" data-id="${escapeHtml(staff.id)}">
+                                <i class="fas fa-eye"></i> View
+                            </button>
+                            <button type="button" class="btn btn-edit"
+                                    data-action="edit" data-id="${escapeHtml(staff.id)}">
+                                <i class="fas fa-pen"></i> Update
+                            </button>
+                        </div>
+                    </td>
+                </tr>`;
+        }).join("");
+    }
+
+    /* =========================================
+       VIEW PROFILE
+    ========================================= */
+
+    async function viewStaff(id) {
+        const existing = staffProfiles.find(function (staff) {
+            return String(staff.id) === String(id);
+        });
+
+        try {
+            const result = await apiRequest(buildStaffGetUrl(id));
+            const records = extractProfiles(result);
+
+            if (!records.length) {
+                throw new Error("Staff profile details were not returned.");
+            }
+
+            const staff = records.find(function (item) {
+                return String(item.id) === String(id);
+            }) || records[0];
+
+            openViewModal(staff);
+        } catch (error) {
+            if (existing) {
+                openViewModal(existing);
+                showModalAlert(
+                    "viewAlert",
+                    `Could not refresh the profile. Showing available list data. ${error.message}`,
+                    "info"
+                );
+            } else {
+                showPageAlert(error.message);
+            }
+        }
+    }
+
+    function openViewModal(staff) {
+        currentStaff = staff;
+
+        const fields = [
+            ["Profile ID", staff.id],
+            ["User ID", staff.user_id ?? staff.user],
+            ["Staff Code", staff.staff_code],
+            ["Specialization", staff.specialization],
+            ["Experience (Years)", staff.experience_years],
+            ["Address", staff.address],
+            ["Availability", isAvailable(staff.is_available) ? "Available" : "Unavailable"],
+            ["Created At", staff.created_at],
+            ["Updated At", staff.updated_at]
+        ];
+
+        document.getElementById("staffDetails").innerHTML = fields.map(function ([label, value]) {
+            return `
+                <div class="detail-item">
+                    <span>${escapeHtml(label)}</span>
+                    <strong>${escapeHtml(displayValue(value))}</strong>
+                </div>`;
+        }).join("");
+
+        clearModalAlert("viewAlert");
+        document.getElementById("viewModal").classList.add("show");
+    }
+
+    /* =========================================
+       OPEN UPDATE FORM
+    ========================================= */
+
+    function setValue(id, value) {
+        document.getElementById(id).value = value ?? "";
+    }
+
+    async function editStaff(id) {
+        const existing = staffProfiles.find(function (staff) {
+            return String(staff.id) === String(id);
+        });
+
+        try {
+            const result = await apiRequest(buildStaffGetUrl(id));
+            const records = extractProfiles(result);
+
+            if (!records.length) {
+                throw new Error("Staff profile details were not returned.");
+            }
+
+            const staff = records.find(function (item) {
+                return String(item.id) === String(id);
+            }) || records[0];
+
+            openEditModal(staff);
+        } catch (error) {
+            if (existing) {
+                openEditModal(existing);
+                showModalAlert(
+                    "editAlert",
+                    `Could not refresh the profile. Editing available list data: ${error.message}`,
+                    "info"
+                );
+            } else {
+                showPageAlert(error.message);
+            }
+        }
+    }
+
+    function openEditModal(staff) {
+        currentStaff = staff;
+
+        setValue("edit_id", staff.id);
+        setValue("edit_user_id", staff.user_id ?? staff.user);
+        setValue("edit_staff_code", staff.staff_code);
+        setValue("edit_specialization", staff.specialization);
+        setValue("edit_experience_years", staff.experience_years);
+        setValue("edit_address", staff.address);
+
+        document.getElementById("edit_is_available").value =
+            String(isAvailable(staff.is_available));
+
+        clearModalAlert("editAlert");
+        document.getElementById("editModal").classList.add("show");
+    }
+
+    /* =========================================
+       UPDATE PROFILE
+    ========================================= */
+
+    document.getElementById("editForm").addEventListener("submit", async function (event) {
+        event.preventDefault();
+        clearModalAlert("editAlert");
+
+        const id = document.getElementById("edit_id").value;
+
+        if (!id) {
+            showModalAlert("editAlert", "Staff profile ID is missing.");
+            return;
+        }
+
+        const updateUrl = UPDATE_URL_BUILDER(id);
+
+        if (!updateUrl) {
+            showModalAlert(
+                "editAlert",
+                "Update endpoint is not configured. The supplied code includes GET endpoints only. Add your actual Django update URL and HTTP method in UPDATE_URL_BUILDER before saving changes."
+            );
+            return;
+        }
+
+        const experience = Number(
+            document.getElementById("edit_experience_years").value
+        );
+
+        if (!Number.isInteger(experience) || experience < 0) {
+            showModalAlert(
+                "editAlert",
+                "Experience must be a non-negative whole number."
+            );
+            return;
+        }
+
+        const payload = {
+            user_id: Number(document.getElementById("edit_user_id").value),
+            staff_code: document.getElementById("edit_staff_code").value.trim(),
+            specialization: document.getElementById("edit_specialization").value.trim(),
+            experience_years: experience,
+            address: document.getElementById("edit_address").value.trim(),
+            is_available: document.getElementById("edit_is_available").value === "true"
+        };
+
+        if (!Number.isInteger(payload.user_id) || payload.user_id < 1) {
+            showModalAlert("editAlert", "User ID must be a positive whole number.");
+            return;
+        }
+
+        if (!payload.staff_code || !payload.specialization || !payload.address) {
+            showModalAlert("editAlert", "Please fill in all required fields.");
+            return;
+        }
+
+        const button = document.getElementById("saveUpdateBtn");
+        const originalButtonHTML = button.innerHTML;
+
+        button.disabled = true;
+        button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
+
+        try {
+            const result = await apiRequest(updateUrl, {
+                method: UPDATE_METHOD,
+                body: JSON.stringify(payload)
+            });
+
+            document.getElementById("editModal").classList.remove("show");
+
+            showPageAlert(
+                result.message || "Staff profile updated successfully.",
+                "success"
+            );
+
+            await fetchAllStaff();
+        } catch (error) {
+            console.error("Update staff profile error:", error);
+            showModalAlert("editAlert", error.message || "Failed to update staff profile.");
+        } finally {
+            button.disabled = false;
+            button.innerHTML = originalButtonHTML;
+        }
+    });
+
+    /* =========================================
+       BUTTON EVENTS
+    ========================================= */
+
+    document.getElementById("fetchAllBtn").addEventListener("click", fetchAllStaff);
+    document.getElementById("refreshBtn").addEventListener("click", fetchAllStaff);
+
+    document.getElementById("fetchByIdBtn").addEventListener("click", function () {
+        fetchStaffById(document.getElementById("staffIdInput").value.trim());
+    });
+
+    document.getElementById("staffIdInput").addEventListener("keydown", function (event) {
+        if (event.key === "Enter") {
+            event.preventDefault();
+            fetchStaffById(this.value.trim());
+        }
+    });
+
+    document.getElementById("searchInput").addEventListener("input", renderStaff);
+    document.getElementById("availabilityFilter").addEventListener("change", renderStaff);
+
+    document.getElementById("staffTableBody").addEventListener("click", function (event) {
+        const button = event.target.closest("button[data-action]");
+
+        if (!button) return;
+
+        if (button.dataset.action === "view") {
+            viewStaff(button.dataset.id);
+        }
+
+        if (button.dataset.action === "edit") {
+            editStaff(button.dataset.id);
+        }
+    });
+
+    document.getElementById("viewEditBtn").addEventListener("click", function () {
+        if (!currentStaff) return;
+
+        const staff = currentStaff;
+        document.getElementById("viewModal").classList.remove("show");
+        openEditModal(staff);
+    });
+
+    document.querySelectorAll("[data-close]").forEach(function (button) {
+        button.addEventListener("click", function () {
+            document.getElementById(button.dataset.close).classList.remove("show");
+        });
+    });
+
+    document.querySelectorAll(".modal").forEach(function (modal) {
+        modal.addEventListener("click", function (event) {
+            if (event.target === modal) {
+                modal.classList.remove("show");
+            }
+        });
+    });
+
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+            document.querySelectorAll(".modal.show").forEach(function (modal) {
+                modal.classList.remove("show");
+            });
+        }
+    });
+
+    /* =========================================
+       SIDEBAR LOADER
+    ========================================= */
+
+    async function loadSidebar() {
+        const container = document.getElementById("sidebar-container");
+
+        try {
+            const sidebarURL = new URL("asidebar.html", window.location.href);
+            const response = await fetch(sidebarURL.toString());
+
+            if (!response.ok) {
+                throw new Error(`Unable to load asidebar.html (HTTP ${response.status}).`);
+            }
+
+            const html = await response.text();
+            container.innerHTML = html;
+
+            /*
+             * Initialize AdminLTE treeview after inserting sidebar HTML.
+             */
+            if (window.jQuery && window.jQuery.fn && window.jQuery.fn.Treeview) {
+                container.querySelectorAll('[data-widget="treeview"]').forEach(function (element) {
+                    window.jQuery(element).Treeview("init");
+                });
+            } else {
+                /*
+                 * Fallback for custom tree menus.
+                 */
+                container.querySelectorAll(
+                    ".nav-item.has-treeview > .nav-link"
+                ).forEach(function (link) {
+                    link.addEventListener("click", function (event) {
+                        const parent = link.closest(".nav-item.has-treeview");
+                        const submenu = parent
+                            ? parent.querySelector(".nav-treeview")
+                            : null;
+
+                        if (!submenu) return;
+
+                        event.preventDefault();
+
+                        const isOpen = parent.classList.toggle("menu-open");
+                        submenu.style.display = isOpen ? "block" : "none";
+                    });
+                });
+            }
+
+            console.log("PAWdLI sidebar loaded successfully.");
+        } catch (error) {
+            console.error("Sidebar loading error:", error);
+
+            container.innerHTML = `
+                <div style="
+                    margin:15px;
+                    padding:15px;
+                    background:#fff0f0;
+                    color:#a12626;
+                    border:1px solid #efcaca;
+                    border-radius:8px;
+                    font-family:Poppins,sans-serif;
+                    font-size:12px;
+                ">
+                    Unable to load the sidebar. Check the path to
+                    <strong>asidebar.html</strong> and open this page through your web server.
+                </div>`;
+        }
+    }
+
+    /* Start page */
+    loadSidebar();
+    fetchAllStaff();
+
+})();
+</script>
+
+</body>
+</html>
