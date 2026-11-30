@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christzone | Create Product Variant</title>
+
+<link rel="stylesheet" href="../plugins/fontawesome-free/css/all.min.css">
+<link rel="stylesheet" href="../dist/css/adminlte.min.css">
+
+<style>
+:root {
+    --purple: #402348;
+    --purple-hover: #58345f;
+    --purple-light: #f3edf5;
+    --purple-border: #dfc9e8;
+    --page-bg: #f4f5f9;
+}
+
+html, body {
+    min-height: 100%;
+}
+
+body, .content-wrapper, .content {
+    background: var(--page-bg) !important;
+    font-family: 'Source Sans Pro', sans-serif;
+}
+
+.page-title {
+    color: var(--purple);
+    font-weight: 600;
+}
+
+.card {
+    background: #fff !important;
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0,0,0,.08);
+    overflow: hidden;
+}
+
+.card-header {
+    background: var(--purple) !important;
+    color: #fff !important;
+    padding: 15px 20px;
+}
+
+.card-body {
+    background: #fff !important;
+    padding: 25px;
+}
+
+.form-control {
+    background: #fff !important;
+    border: 1px solid var(--purple-border);
+    border-radius: 8px;
+    color: var(--purple);
+}
+
+.form-control:focus {
+    border-color: var(--purple);
+    box-shadow: 0 0 0 .15rem rgba(64,35,72,.12);
+}
+
+label {
+    color: var(--purple);
+    font-weight: 600;
+}
+
+.section-title {
+    color: var(--purple);
+    font-weight: 700;
+    font-size: 17px;
+    border-bottom: 1px solid var(--purple-border);
+    padding-bottom: 10px;
+    margin: 15px 0 20px;
+}
+
+.btn-purple {
+    background: var(--purple) !important;
+    border: 1px solid var(--purple) !important;
+    color: #fff !important;
+}
+
+.btn-purple:hover {
+    background: var(--purple-hover) !important;
+    color: #fff !important;
+}
+
+.required {
+    color: red;
+}
+
+.help-text {
+    color: #777;
+    font-size: 12px;
+}
+
+#formStatus {
+    display: none;
+}
+
+.product-info {
+    background: var(--purple-light);
+    border: 1px solid var(--purple-border);
+    border-radius: 8px;
+    padding: 12px 15px;
+    color: var(--purple);
+    margin-top: 10px;
+}
+
+.product-image {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+    background: #fff;
+    border: 1px solid var(--purple-border);
+    border-radius: 7px;
+    padding: 4px;
+}
+
+.image-preview-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.image-preview-item {
+    position: relative;
+    width: 105px;
+    height: 105px;
+    border: 1px solid var(--purple-border);
+    border-radius: 8px;
+    padding: 5px;
+    background: #fff;
+}
+
+.image-preview-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.image-preview-item .remove-preview {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    width: 24px;
+    height: 24px;
+    border: none;
+    border-radius: 50%;
+    background: #dc3545;
+    color: #fff;
+    cursor: pointer;
+}
+
+.card-footer {
+    background: #fff !important;
+    border-top: 1px solid var(--purple-border);
+    padding: 15px 25px;
+}
+
+@media(max-width:768px) {
+    .content-wrapper {
+        margin-left: 0 !important;
+    }
+
+    .card-body {
+        padding: 15px;
+    }
+}
+</style>
+</head>
+
+<body class="hold-transition sidebar-mini layout-fixed">
+
+<div class="wrapper">
+
+    <!-- SIDEBAR (loaded by ../js/sidebar.js) -->
+    <div id="sidebar-container"></div>
+
+    <div class="content-wrapper">
+
+        <div class="content-header">
+            <div class="container-fluid">
+                <h1 class="page-title">Create Product Variant</h1>
+            </div>
+        </div>
+
+        <section class="content">
+            <div class="container-fluid">
+
+                <div id="formStatus" class="alert mx-1"></div>
+
+                <div class="card">
+
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <i class="fas fa-layer-group mr-2"></i>
+                            Create Store Product Variant
+                        </h3>
+                    </div>
+
+                    <form id="variantForm">
+
+                        <div class="card-body">
+
+                            <!-- SELECT PRODUCT -->
+
+                            <h5 class="section-title">
+                                <i class="fas fa-box mr-2"></i>
+                                Select Product
+                            </h5>
+
+                            <div class="form-group">
+                                <label for="productDropdown">
+                                    Product <span class="required">*</span>
+                                </label>
+
+                                <select
+                                    id="productDropdown"
+                                    class="form-control"
+                                    required
+                                >
+                                    <option value="">Loading products...</option>
+                                </select>
+
+                                <small class="help-text">
+                                    Select the product to which this variant belongs.
+                                </small>
+                            </div>
+
+                            <div
+                                id="selectedProductInfo"
+                                class="product-info"
+                                style="display:none;"
+                            >
+                                <div class="d-flex align-items-center">
+
+                                    <img
+                                        id="selectedProductImage"
+                                        src=""
+                                        class="product-image mr-3"
+                                        alt="Product image"
+                                        style="display:none;"
+                                    >
+
+                                    <div>
+                                        <strong id="selectedProductName"></strong>
+                                        <div>
+                                            <small id="selectedProductSKU"></small>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+
+                            <!-- VARIANT INFORMATION -->
+
+                            <h5 class="section-title">
+                                <i class="fas fa-info-circle mr-2"></i>
+                                Variant Information
+                            </h5>
+
+                            <div class="row">
+
+                                <div class="form-group col-md-6">
+                                    <label for="variant_name">
+                                        Variant Name <span class="required">*</span>
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="variant_name"
+                                        class="form-control"
+                                        placeholder="Example: Navy Blue"
+                                        maxlength="150"
+                                        required
+                                    >
+                                </div>
+
+                                <div class="form-group col-md-6">
+                                    <label for="variant_sku">
+                                        Variant SKU
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="variant_sku"
+                                        class="form-control"
+                                        placeholder="Example: WLT-BLU-E02"
+                                    >
+                                </div>
+
+                            </div>
+
+
+                            <!-- PRICE INFORMATION -->
+
+                            <h5 class="section-title">
+                                <i class="fas fa-rupee-sign mr-2"></i>
+                                Price Information
+                            </h5>
+
+                            <div class="row">
+
+                                <div class="form-group col-md-6">
+                                    <label for="regular_price">
+                                        Regular Price <span class="required">*</span>
+                                    </label>
+
+                                    <input
+                                        type="number"
+                                        id="regular_price"
+                                        class="form-control"
+                                        placeholder="Enter regular price"
+                                        min="0"
+                                        step="0.01"
+                                        required
+                                    >
+                                </div>
+
+                                <div class="form-group col-md-6">
+                                    <label for="discounted_price">
+                                        Discounted Price
+                                    </label>
+
+                                    <input
+                                        type="number"
+                                        id="discounted_price"
+                                        class="form-control"
+                                        placeholder="Enter discounted price"
+                                        min="0"
+                                        step="0.01"
+                                    >
+
+                                    <small class="help-text">
+                                        Leave empty if there is no discount.
+                                    </small>
+                                </div>
+
+                            </div>
+
+
+                            <!-- WEIGHT AND DIMENSIONS -->
+
+                            <h5 class="section-title">
+                                <i class="fas fa-weight-hanging mr-2"></i>
+                                Weight and Dimensions
+                            </h5>
+
+                            <div class="row">
+
+                                <div class="form-group col-md-6">
+                                    <label for="product_weight_kg">
+                                        Product Weight (KG)
+                                    </label>
+
+                                    <input
+                                        type="number"
+                                        id="product_weight_kg"
+                                        class="form-control"
+                                        placeholder="Example: 0.50"
+                                        min="0"
+                                        step="0.01"
+                                    >
+                                </div>
+
+                                <div class="form-group col-md-6">
+                                    <label for="product_dimensions_cm">
+                                        Product Dimensions (CM)
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="product_dimensions_cm"
+                                        class="form-control"
+                                        placeholder="Example: 20 x 15 x 5"
+                                    >
+                                </div>
+
+                            </div>
+
+
+                            <!-- PRODUCT IMAGE FIELD -->
+
+                            <h5 class="section-title">
+                                <i class="fas fa-images mr-2"></i>
+                                Variant Images
+                            </h5>
+
+                            <div class="form-group">
+
+                                <label for="product_image_files">
+                                    Product Images
+                                </label>
+
+                                <input
+                                    type="file"
+                                    id="product_image_files"
+                                    name="product_image_files"
+                                    class="form-control"
+                                    accept="image/*"
+                                    multiple
+                                >
+
+                                <small class="help-text">
+                                    Select multiple images from your computer.
+                                </small>
+
+                                <div
+                                    id="imagePreview"
+                                    class="image-preview-list"
+                                ></div>
+
+                            </div>
+
+
+                            <!-- STATUS -->
+
+                            <h5 class="section-title">
+                                <i class="fas fa-toggle-on mr-2"></i>
+                                Variant Status
+                            </h5>
+
+                            <div class="form-group">
+                                <div class="custom-control custom-checkbox">
+
+                                    <input
+                                        type="checkbox"
+                                        class="custom-control-input"
+                                        id="is_active"
+                                        checked
+                                    >
+
+                                    <label
+                                        class="custom-control-label"
+                                        for="is_active"
+                                    >
+                                        Active Variant
+                                    </label>
+
+                                </div>
+                            </div>
+
+                        </div>
+
+
+                        <!-- BUTTONS -->
+
+                        <div class="card-footer text-right">
+
+                            <button
+                                type="reset"
+                                class="btn btn-secondary mr-2"
+                                id="resetBtn"
+                            >
+                                <i class="fas fa-redo"></i>
+                                Reset
+                            </button>
+
+                            <button
+                                type="submit"
+                                class="btn btn-purple"
+                                id="createVariantBtn"
+                            >
+                                <i class="fas fa-save"></i>
+                                Create Variant
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+        </section>
+
+    </div>
+
+    <div id="footer" class="main-footer"></div>
+
+</div>
+
+
+<!-- JAVASCRIPT (order matters) -->
+<script src="../plugins/jquery/jquery.min.js"></script>
+<script src="../plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="../dist/js/adminlte.js"></script>
+
+<!-- SIDEBAR: loader + dropdown handling (replaces the old inline loader) -->
+<script src="../js/sidebar.js"></script>
+
+<script>
+"use strict";
+
+
+// =====================================================
+// API CONFIGURATION
+// =====================================================
+
+const API_BASE = "https://api.christzone.in/api/store/";
+const PRODUCTS_API = API_BASE + "products/";
+const LOGIN_PAGE = "../index.html";
+
+const token = sessionStorage.getItem("accessToken");
+
+let productsList = [];
+
+
+// =====================================================
+// AUTHENTICATION
+// =====================================================
+
+if (!token) {
+    alert("Your session has expired. Please login again.");
+    window.location.href = LOGIN_PAGE;
+}
+
+
+// =====================================================
+// COMMON API REQUEST
+// =====================================================
+
+async function apiRequest(url, options = {}) {
+
+    if (!token) {
+        throw new Error("Authentication token is missing.");
+    }
+
+    const headers = {
+        Authorization: `Bearer ${token}`,
+        ...(options.headers || {})
+    };
+
+    // Browser automatically creates multipart boundary for FormData.
+    if (options.body instanceof FormData) {
+        delete headers["Content-Type"];
+        delete headers["content-type"];
+    }
+
+    const response = await fetch(url, {
+        ...options,
+        headers
+    });
+
+    if (response.status === 401) {
+        sessionStorage.removeItem("accessToken");
+        alert("Your session has expired. Please login again.");
+        window.location.href = LOGIN_PAGE;
+        throw new Error("Unauthorized. Please login again.");
+    }
+
+    const responseText = await response.text();
+
+    let data = null;
+
+    if (responseText) {
+        try {
+            data = JSON.parse(responseText);
+        } catch (error) {
+            if (!response.ok) {
+                throw new Error(responseText);
+            }
+            throw new Error("Invalid server response.");
+        }
+    }
+
+    if (!response.ok) {
+
+        let message =
+            data?.detail ||
+            data?.message ||
+            data?.error;
+
+        if (!message && data && typeof data === "object") {
+            message = Object.entries(data)
+                .map(([key, value]) => {
+                    return `${key}: ${
+                        Array.isArray(value)
+                            ? value.join(", ")
+                            : typeof value === "object"
+                                ? JSON.stringify(value)
+                                : value
+                    }`;
+                })
+                .join(" | ");
+        }
+
+        throw new Error(
+            message || `API request failed: ${response.status}`
+        );
+    }
+
+    return data;
+}
+
+
+// =====================================================
+// FOOTER
+// (the sidebar is loaded by ../js/sidebar.js)
+// =====================================================
+
+fetch("./footer.html")
+    .then(response => {
+        if (!response.ok) {
+            throw new Error("Footer could not be loaded.");
+        }
+        return response.text();
+    })
+    .then(html => {
+        document.getElementById("footer").innerHTML = html;
+    })
+    .catch(error => console.error("Footer error:", error));
+
+
+// =====================================================
+// STATUS MESSAGE
+// =====================================================
+
+function showStatus(message, type = "danger") {
+
+    const status = document.getElementById("formStatus");
+
+    status.className = `alert alert-${type} mx-1`;
+    status.textContent = message;
+    status.style.display = "block";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+
+function clearStatus() {
+
+    const status = document.getElementById("formStatus");
+
+    status.style.display = "none";
+    status.textContent = "";
+}
+
+
+// =====================================================
+// IMAGE URL HELPER
+// =====================================================
+
+function getImageURL(image) {
+
+    if (!image || typeof image !== "string") {
+        return "";
+    }
+
+    try {
+        return new URL(image, API_BASE).href;
+    } catch (error) {
+        return "";
+    }
+}
+
+
+// =====================================================
+// GET PRODUCTS
+// GET products/
+// =====================================================
+
+async function loadProducts() {
+
+    const dropdown = document.getElementById("productDropdown");
+
+    dropdown.innerHTML = `
+        <option value="">Loading products...</option>
+    `;
+
+    try {
+
+        const data = await apiRequest(PRODUCTS_API, {
+            method: "GET"
+        });
+
+        productsList = Array.isArray(data)
+            ? data
+            : data?.results || data?.products || data?.data || [];
+
+        if (!Array.isArray(productsList)) {
+            throw new Error("Invalid products API response.");
+        }
+
+        dropdown.innerHTML = `
+            <option value="">Select Product</option>
+        `;
+
+        productsList.forEach(product => {
+
+            const option = document.createElement("option");
+
+            // Product ID is stored internally.
+            // Only product name is displayed.
+            option.value = product.storeproduct_id;
+            option.textContent = product.product_name || "Unnamed Product";
+
+            dropdown.appendChild(option);
+        });
+
+        if (productsList.length === 0) {
+            dropdown.innerHTML = `
+                <option value="">No products available</option>
+            `;
+        }
+
+    } catch (error) {
+
+        console.error("Load products error:", error);
+
+        dropdown.innerHTML = `
+            <option value="">Unable to load products</option>
+        `;
+
+        showStatus(
+            "Unable to load products: " + error.message,
+            "danger"
+        );
+    }
+}
+
+
+// =====================================================
+// SELECT PRODUCT
+// =====================================================
+
+document.getElementById("productDropdown")
+    .addEventListener("change", function() {
+
+        const selectedId = this.value;
+        const info = document.getElementById("selectedProductInfo");
+        const image = document.getElementById("selectedProductImage");
+
+        if (!selectedId) {
+            info.style.display = "none";
+            return;
+        }
+
+        const product = productsList.find(
+            item => String(item.storeproduct_id) === String(selectedId)
+        );
+
+        if (!product) {
+            info.style.display = "none";
+            return;
+        }
+
+        document.getElementById("selectedProductName").textContent =
+            product.product_name || "";
+
+        document.getElementById("selectedProductSKU").textContent =
+            "SKU: " + (product.stock_keeping_unit || "-");
+
+        const imageURL = getImageURL(product.product_image);
+
+        if (imageURL) {
+            image.src = imageURL;
+            image.style.display = "block";
+        } else {
+            image.style.display = "none";
+            image.removeAttribute("src");
+        }
+
+        info.style.display = "block";
+    });
+
+
+// =====================================================
+// PRODUCT IMAGE FILE PREVIEW
+// =====================================================
+
+const imageInput = document.getElementById("product_image_files");
+const imagePreview = document.getElementById("imagePreview");
+
+let selectedImageFiles = [];
+
+const MAX_IMAGE_SIZE = 5 * 1024 * 1024;
+
+const ALLOWED_IMAGE_TYPES = [
+    "image/jpeg",
+    "image/png",
+    "image/webp"
+];
+
+
+function renderImagePreviews() {
+
+    imagePreview.innerHTML = "";
+
+    selectedImageFiles.forEach((file, index) => {
+
+        const wrapper = document.createElement("div");
+        wrapper.className = "image-preview-item";
+
+        const image = document.createElement("img");
+        const objectURL = URL.createObjectURL(file);
+
+        image.src = objectURL;
+        image.alt = file.name;
+
+        image.onload = function() {
+            URL.revokeObjectURL(objectURL);
+        };
+
+        const removeButton = document.createElement("button");
+
+        removeButton.type = "button";
+        removeButton.className = "remove-preview";
+        removeButton.innerHTML = '<i class="fas fa-times"></i>';
+        removeButton.title = "Remove image";
+
+        removeButton.addEventListener("click", function() {
+
+            selectedImageFiles.splice(index, 1);
+
+            updateImageInputFiles();
+            renderImagePreviews();
+        });
+
+        wrapper.appendChild(image);
+        wrapper.appendChild(removeButton);
+
+        imagePreview.appendChild(wrapper);
+    });
+}
+
+
+function updateImageInputFiles() {
+
+    const dataTransfer = new DataTransfer();
+
+    selectedImageFiles.forEach(file => {
+        dataTransfer.items.add(file);
+    });
+
+    imageInput.files = dataTransfer.files;
+}
+
+
+imageInput.addEventListener("change", function() {
+
+    clearStatus();
+
+    const newFiles = Array.from(this.files);
+
+    for (const file of newFiles) {
+
+        if (!ALLOWED_IMAGE_TYPES.includes(file.type)) {
+            showStatus(
+                `${file.name}: Only JPG, PNG and WEBP images are allowed.`,
+                "danger"
+            );
+            continue;
+        }
+
+        if (file.size > MAX_IMAGE_SIZE) {
+            showStatus(
+                `${file.name}: Image must be smaller than 5 MB.`,
+                "danger"
+            );
+            continue;
+        }
+
+        const alreadyExists = selectedImageFiles.some(existing =>
+            existing.name === file.name &&
+            existing.size === file.size &&
+            existing.lastModified === file.lastModified
+        );
+
+        if (!alreadyExists) {
+            selectedImageFiles.push(file);
+        }
+    }
+
+    updateImageInputFiles();
+    renderImagePreviews();
+});
+
+
+// =====================================================
+// VALIDATE VARIANT DATA
+// =====================================================
+
+function validateVariantData(data) {
+
+    if (!data.product_id) {
+        throw new Error("Please select a product.");
+    }
+
+    if (!data.variant_name) {
+        throw new Error("Variant name is required.");
+    }
+
+    if (
+        !Number.isFinite(data.regular_price) ||
+        data.regular_price < 0
+    ) {
+        throw new Error("Please enter a valid regular price.");
+    }
+
+    if (data.discounted_price !== null) {
+
+        if (
+            !Number.isFinite(data.discounted_price) ||
+            data.discounted_price < 0
+        ) {
+            throw new Error("Please enter a valid discounted price.");
+        }
+
+        if (data.discounted_price > data.regular_price) {
+            throw new Error(
+                "Discounted price cannot exceed regular price."
+            );
+        }
+    }
+
+    if (
+        data.product_weight_kg !== null &&
+        (
+            !Number.isFinite(data.product_weight_kg) ||
+            data.product_weight_kg < 0
+        )
+    ) {
+        throw new Error("Please enter a valid product weight.");
+    }
+}
+
+
+// =====================================================
+// CREATE VARIANT
+// POST products/<product_id>/variants/
+// =====================================================
+
+document.getElementById("variantForm")
+    .addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+        clearStatus();
+
+        const button = document.getElementById("createVariantBtn");
+
+        try {
+
+            const productId =
+                document.getElementById("productDropdown").value;
+
+            const variantName =
+                document.getElementById("variant_name").value.trim();
+
+            const variantSKU =
+                document.getElementById("variant_sku").value.trim();
+
+            const regularPriceValue =
+                document.getElementById("regular_price").value;
+
+            const discountedPriceValue =
+                document.getElementById("discounted_price").value;
+
+            const weightValue =
+                document.getElementById("product_weight_kg").value;
+
+            const dimensions =
+                document.getElementById("product_dimensions_cm").value.trim();
+
+            const isActive =
+                document.getElementById("is_active").checked;
+
+            const payload = {
+                product_id: productId,
+                variant_name: variantName,
+                regular_price: Number(regularPriceValue),
+
+                discounted_price:
+                    discountedPriceValue === ""
+                        ? null
+                        : Number(discountedPriceValue),
+
+                product_weight_kg:
+                    weightValue === ""
+                        ? null
+                        : Number(weightValue)
+            };
+
+            validateVariantData(payload);
+
+            if (selectedImageFiles.length === 0) {
+                throw new Error("Please select at least one variant image.");
+            }
+
+            // Build multipart/form-data.
+            const formData = new FormData();
+
+            // Product ID is included for the current serializer.
+            formData.append("storeproduct", productId);
+
+            formData.append("variant_name", variantName);
+
+            if (variantSKU) {
+                formData.append("variant_sku", variantSKU);
+            }
+
+            formData.append(
+                "regular_price",
+                String(Number(regularPriceValue))
+            );
+
+            if (discountedPriceValue !== "") {
+                formData.append(
+                    "discounted_price",
+                    String(Number(discountedPriceValue))
+                );
+            }
+
+            if (weightValue !== "") {
+                formData.append(
+                    "product_weight_kg",
+                    String(Number(weightValue))
+                );
+            }
+
+            if (dimensions) {
+                formData.append("product_dimensions_cm", dimensions);
+            }
+
+            formData.append("is_active", String(isActive));
+
+            // Send actual image files, not image URLs.
+            selectedImageFiles.forEach(file => {
+                formData.append(
+                    "product_image_files",
+                    file,
+                    file.name
+                );
+            });
+
+            button.disabled = true;
+
+            button.innerHTML = `
+                <i class="fas fa-spinner fa-spin"></i>
+                Creating Variant...
+            `;
+
+            const endpoint =
+                `${PRODUCTS_API}${encodeURIComponent(productId)}/variants/`;
+
+            const response = await apiRequest(endpoint, {
+                method: "POST",
+                body: formData
+            });
+
+            console.log("Created variant:", response);
+
+            showStatus(
+                "Product variant created successfully!",
+                "success"
+            );
+
+            // Clear variant fields but keep selected product.
+            document.getElementById("variant_name").value = "";
+            document.getElementById("variant_sku").value = "";
+            document.getElementById("regular_price").value = "";
+            document.getElementById("discounted_price").value = "";
+            document.getElementById("product_weight_kg").value = "";
+            document.getElementById("product_dimensions_cm").value = "";
+
+            document.getElementById("is_active").checked = true;
+
+            selectedImageFiles = [];
+            imageInput.value = "";
+            imagePreview.innerHTML = "";
+
+            document.getElementById("variant_name").focus();
+
+        } catch (error) {
+
+            console.error("Create variant error:", error);
+
+            showStatus(
+                "Failed to create variant: " + error.message,
+                "danger"
+            );
+
+        } finally {
+
+            button.disabled = false;
+
+            button.innerHTML = `
+                <i class="fas fa-save"></i>
+                Create Variant
+            `;
+        }
+    });
+
+
+// =====================================================
+// RESET FORM
+// =====================================================
+
+document.getElementById("variantForm")
+    .addEventListener("reset", function() {
+
+        setTimeout(() => {
+
+            clearStatus();
+
+            document.getElementById("selectedProductInfo").style.display = "none";
+
+            selectedImageFiles = [];
+            imageInput.value = "";
+            imagePreview.innerHTML = "";
+
+        }, 0);
+    });
+
+
+// =====================================================
+// INITIAL PAGE LOAD
+// =====================================================
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    if (!token) return;
+
+    loadProducts();
+});
+
+</script>
+
+</body>
+</html>

@@ -1,13 +1,109 @@
-<aside class="main-sidebar sidebar-dark-primary elevation-4" style="background-color: #7A5648;">
+<style>
+  .main-sidebar { background-color: #322c49; overflow: hidden; }
+
+  /* ===== Logo ===== */
+  .main-sidebar .brand-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 57px;
+    padding: 0 .5rem;
+    overflow: hidden;
+  }
+  .main-sidebar .brand-link img {
+    max-width: 200px;
+    max-height: 42px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+  }
+
+  /* ===== Scrolling, no horizontal bar ===== */
+  .main-sidebar .sidebar {
+    height: calc(100vh - 57px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-bottom: 80px;
+    scrollbar-width: thin;
+    scrollbar-color: #6b628f transparent;
+  }
+  .main-sidebar .sidebar::-webkit-scrollbar { width: 6px; height: 0; }
+  .main-sidebar .sidebar::-webkit-scrollbar-thumb { background: #6b628f; border-radius: 3px; }
+
+  /* ===== Menu rows: icon | text | arrow ===== */
+  .nav-sidebar .nav-link {
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding-right: 2rem;
+  }
+  .nav-sidebar .nav-link > .nav-icon {
+    flex: 0 0 1.6rem;
+    margin: 0 .3rem 0 0;
+    text-align: center;
+  }
+  .nav-sidebar .nav-link > p {
+    flex: 1 1 auto;
+    margin: 0;
+    white-space: normal;
+    line-height: 1.25;
+  }
+  .nav-sidebar .nav-link > p > .right {
+    position: absolute;
+    right: .9rem;
+    top: 50%;
+    transform: translateY(-50%);
+    transition: transform .2s;
+  }
+  .nav-sidebar .menu-open > .nav-link > p > .right {
+    transform: translateY(-50%) rotate(-90deg);
+  }
+
+  /* ===== Dropdown open/close (works without AdminLTE treeview) ===== */
+  .nav-sidebar .nav-treeview { display: none; }
+  .nav-sidebar .menu-open > .nav-treeview { display: block; }
+
+  /* ===== Purple theme for hover / open / active (replaces AdminLTE blue and white) ===== */
+  .main-sidebar.sidebar-dark-primary .nav-sidebar .nav-link { color: #d9d4e8; }
+
+  .main-sidebar.sidebar-dark-primary .nav-sidebar .nav-link:hover,
+  .main-sidebar.sidebar-dark-primary .nav-sidebar .nav-link:focus {
+    background-color: rgba(255, 255, 255, .08) !important;
+    color: #ffffff !important;
+  }
+
+  /* Parent menu that is open or contains the current page */
+  .main-sidebar.sidebar-dark-primary .nav-sidebar > .nav-item.menu-open > .nav-link,
+  .main-sidebar.sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link.active {
+    background-color: #514467 !important;
+    color: #ffffff !important;
+    box-shadow: none !important;
+  }
+
+  /* Sub menu items */
+  .main-sidebar.sidebar-dark-primary .nav-treeview > .nav-item > .nav-link {
+    background-color: transparent;
+    color: #c8c1dc;
+    padding-left: 1.2rem;
+  }
+
+  /* Current page inside a sub menu */
+  .main-sidebar.sidebar-dark-primary .nav-treeview > .nav-item > .nav-link.active {
+    background-color: rgba(255, 255, 255, .16) !important;
+    color: #ffffff !important;
+    font-weight: 600;
+  }
+</style>
+
+<aside class="main-sidebar sidebar-dark-primary elevation-4">
   <!-- Brand Logo -->
   <a href="index.html" class="brand-link">
-    <img src="../dist/img/pawlli_logo.jpeg" alt=" Logo" class="brand-image img-circle elevation-3" style="opacity: .8">
-    <span class="brand-text font-weight-light">PAWLLI-PET</span>
+    <img src="../dist/img/christ.jpeg" alt="Christzone Logo">
   </a>
 
   <!-- Sidebar -->
   <div class="sidebar">
-    <!-- Sidebar user panel (optional) -->
+    <!-- User panel -->
     <div class="user-panel mt-3 pb-3 mb-3 d-flex">
       <div class="image">
         <img src="../dist/img/avatar.png" class="img-circle elevation-2" alt="User Image">
@@ -19,749 +115,173 @@
 
     <!-- Sidebar Menu -->
     <nav class="mt-2">
-      <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
-        
-        <li class="nav-item has-treeview ">
-          <a href="#" class="nav-link ">
-            <i class="nav-icon fas fa-clinic-medical"></i>
-            <p>
-              User Management
-              <i class="right fas fa-angle-left"></i>
-            </p>
+      <ul class="nav nav-pills nav-sidebar flex-column" role="menu">
+
+        <!-- User Management -->
+        <li class="nav-item has-treeview">
+          <a href="#" class="nav-link">
+            <i class="nav-icon fas fa-users"></i>
+            <p>User Management <i class="right fas fa-angle-left"></i></p>
           </a>
           <ul class="nav nav-treeview">
             <li class="nav-item">
-              <a href="manage_user.html" class="nav-link">
-                <i class="nav-icon fas fa-edit"></i>
-                <p>Manage User </p>
+              <a href="./manage_user.html" class="nav-link">
+                <i class="nav-icon fas fa-edit"></i><p>Manage User</p>
               </a>
             </li>
           </ul>
         </li>
 
-        <li class="nav-item has-treeview ">
-          <a href="#" class="nav-link ">
-            <i class="nav-icon fas fa-clinic-medical"></i>
-            <p>
-              Manage Category
-              <i class="right fas fa-angle-left"></i>
-            </p>
+        <!-- Manage Category -->
+        <li class="nav-item has-treeview">
+          <a href="#" class="nav-link">
+            <i class="nav-icon fas fa-th-large"></i>
+            <p>Manage Category <i class="right fas fa-angle-left"></i></p>
           </a>
           <ul class="nav nav-treeview">
             <li class="nav-item">
               <a href="./create_category.html" class="nav-link">
-                <i class="nav-icon fas fa-th"></i>
-                <p>Create Category </p>
+                <i class="nav-icon fas fa-th"></i><p>Create Category</p>
               </a>
             </li>
             <li class="nav-item">
               <a href="./manage_category.html" class="nav-link">
-                <i class="nav-icon fas fa-edit"></i>
-                <p>Manage Category</p>
+                <i class="nav-icon fas fa-edit"></i><p>Manage Category</p>
               </a>
             </li>
           </ul>
         </li>
 
-        <li class="nav-item has-treeview ">
-          <a href="#" class="nav-link ">
-            <i class="nav-icon fas fa-clinic-medical"></i>
-            <p>
-              Manage Subcategory
-              <i class="right fas fa-angle-left"></i>
-            </p>
+        <!-- Manage Subcategory -->
+        <li class="nav-item has-treeview">
+          <a href="#" class="nav-link">
+            <i class="nav-icon fas fa-sitemap"></i>
+            <p>Manage Subcategory <i class="right fas fa-angle-left"></i></p>
           </a>
           <ul class="nav nav-treeview">
             <li class="nav-item">
               <a href="./create_subcategory.html" class="nav-link">
-                <i class="nav-icon fas fa-th"></i>
-                <p>Create Subcategory </p>
+                <i class="nav-icon fas fa-th"></i><p>Create Subcategory</p>
               </a>
             </li>
             <li class="nav-item">
               <a href="./manage_subcategory.html" class="nav-link">
-                <i class="nav-icon fas fa-edit"></i>
-                <p>Manage Subcategory</p>
+                <i class="nav-icon fas fa-edit"></i><p>Manage Subcategory</p>
               </a>
             </li>
           </ul>
         </li>
 
-        <li class="nav-item has-treeview ">
-          <a href="#" class="nav-link ">
-            <i class="nav-icon fas fa-clinic-medical"></i>
-            <p>
-              RadioStation
-              <i class="right fas fa-angle-left"></i>
-            </p>
+        <!-- Product Management -->
+        <li class="nav-item has-treeview">
+          <a href="#" class="nav-link">
+            <i class="nav-icon fas fa-shopping-bag"></i>
+            <p>Product Management <i class="right fas fa-angle-left"></i></p>
           </a>
           <ul class="nav nav-treeview">
             <li class="nav-item">
-              <a href="./create_radiostation.html" class="nav-link">
-                <i class="nav-icon fas fa-th"></i>
-                <p>Create RadioStation</p>
+              <a href="./create_product.html" class="nav-link">
+                <i class="nav-icon fas fa-th"></i><p>Create Product</p>
               </a>
             </li>
             <li class="nav-item">
-              <a href="./manage_radiostation.html" class="nav-link">
-                <i class="nav-icon fas fa-edit"></i>
-                <p>Manage RadioStation</p>
+              <a href="./manage_product.html" class="nav-link">
+                <i class="nav-icon fas fa-edit"></i><p>Manage Product</p>
               </a>
             </li>
           </ul>
         </li>
 
-        <li class="nav-item has-treeview ">
-          <a href="#" class="nav-link ">
-            <i class="nav-icon fas fa-clinic-medical"></i>
-            <p>
-              Manage Pet
-              <i class="right fas fa-angle-left"></i>
-            </p>
+        <!-- Manage Variant -->
+        <li class="nav-item has-treeview">
+          <a href="#" class="nav-link">
+            <i class="nav-icon fas fa-palette"></i>
+            <p>Manage Variant <i class="right fas fa-angle-left"></i></p>
           </a>
           <ul class="nav nav-treeview">
             <li class="nav-item">
-              <a href="./create_pet.html" class="nav-link">
-                <i class="nav-icon fas fa-th"></i>
-                <p>Create Pet </p>
+              <a href="./create_variant.html" class="nav-link">
+                <i class="nav-icon fas fa-th"></i><p>Create Variant</p>
               </a>
             </li>
             <li class="nav-item">
-              <a href="./manage_pet.html" class="nav-link">
-                <i class="nav-icon fas fa-edit"></i>
-                <p>Manage Pet</p>
+              <a href="./manage_variant.html" class="nav-link">
+                <i class="nav-icon fas fa-edit"></i><p>Manage Variant</p>
               </a>
             </li>
           </ul>
         </li>
 
-        <li class="nav-item has-treeview ">
-          <a href="#" class="nav-link ">
-            <i class="nav-icon fas fa-clinic-medical"></i>
-            <p>
-              Notification
-              <i class="right fas fa-angle-left"></i>
-            </p>
-          </a>
-          <ul class="nav nav-treeview">
-            <li class="nav-item">
-              <a href="./manage_notification.html" class="nav-link">
-                <i class="nav-icon fas fa-edit"></i>
-                <p>Manage Notification</p>
-              </a>
-            </li>
-          </ul>
-        </li>
-
-        <li class="nav-item has-treeview ">
-          <a href="#" class="nav-link ">
-            <i class="nav-icon fas fa-clinic-medical"></i>
-            <p>
-              Manage Slots
-              <i class="right fas fa-angle-left"></i>
-            </p>
-          </a>
-          <ul class="nav nav-treeview">
-            <li class="nav-item">
-              <a href="./create_slot.html" class="nav-link">
-                <i class="nav-icon fas fa-th"></i>
-                <p>Create Slot </p>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a href="./manage_slot.html" class="nav-link">
-                <i class="nav-icon fas fa-edit"></i>
-                <p>Manage Slot</p>
-              </a>
-            </li>
-          </ul>
-        </li>
-
-        <li class="nav-item has-treeview ">
-          <a href="#" class="nav-link ">
-            <i class="nav-icon fas fa-clinic-medical"></i>
-            <p>
-              Promotions
-              <i class="right fas fa-angle-left"></i>
-            </p>
+        <!-- Christzone Promotions -->
+        <li class="nav-item has-treeview">
+          <a href="#" class="nav-link">
+            <i class="nav-icon fas fa-percent"></i>
+            <p>Christzone Promotions <i class="right fas fa-angle-left"></i></p>
           </a>
           <ul class="nav nav-treeview">
             <li class="nav-item">
               <a href="./create_promotions.html" class="nav-link">
-                <i class="nav-icon fas fa-th"></i>
-                <p>Create Promotions</p>
+                <i class="nav-icon fas fa-th"></i><p>Create Promotions</p>
               </a>
             </li>
             <li class="nav-item">
               <a href="./managepromotions.html" class="nav-link">
-                <i class="nav-icon fas fa-edit"></i>
-                <p>Manage Promotions</p>
+                <i class="nav-icon fas fa-edit"></i><p>Manage Promotions</p>
               </a>
             </li>
           </ul>
         </li>
 
-        <!-- Store Promotion 1 -->
-        <li class="nav-item has-treeview ">
-          <a href="#" class="nav-link ">
-            <i class="nav-icon fas fa-bullhorn"></i>
-            <p>
-              Store Promotion 1
-              <i class="right fas fa-angle-left"></i>
-            </p>
+        <!-- Coupon Management -->
+        <li class="nav-item has-treeview">
+          <a href="#" class="nav-link">
+            <i class="nav-icon fas fa-ticket-alt"></i>
+            <p>Coupon Management <i class="right fas fa-angle-left"></i></p>
           </a>
           <ul class="nav nav-treeview">
             <li class="nav-item">
-              <a href="./createstorepromotion1.html" class="nav-link">
-                <i class="far fa-circle nav-icon"></i>
-                <p>Create</p>
+              <a href="./Create_coupon.html" class="nav-link">
+                <i class="far fa-plus-square nav-icon"></i><p>Create Coupons</p>
               </a>
             </li>
             <li class="nav-item">
-              <a href="./managestorepromotion1.html" class="nav-link">
-                <i class="far fa-circle nav-icon"></i>
-                <p>Manage</p>
+              <a href="./update_coupon.html" class="nav-link">
+                <i class="far fa-edit nav-icon"></i><p>Update Coupon</p>
               </a>
             </li>
           </ul>
         </li>
 
-        <!-- Store Promotion 2 -->
-        <li class="nav-item has-treeview ">
-          <a href="#" class="nav-link ">
-            <i class="nav-icon fas fa-bullhorn"></i>
-            <p>
-              Store Promotion 2
-              <i class="right fas fa-angle-left"></i>
-            </p>
+        <!-- Inventory Management -->
+        <li class="nav-item has-treeview">
+          <a href="#" class="nav-link">
+            <i class="nav-icon fas fa-boxes"></i>
+            <p>Inventory Management <i class="right fas fa-angle-left"></i></p>
           </a>
           <ul class="nav nav-treeview">
             <li class="nav-item">
-              <a href="./createstorepromotion2.html" class="nav-link">
-                <i class="far fa-circle nav-icon"></i>
-                <p>Create</p>
+              <a href="./add_inventory_product.html" class="nav-link">
+                <i class="far fa-edit nav-icon"></i><p>Add Inventory Product</p>
               </a>
             </li>
             <li class="nav-item">
-              <a href="./managestorepromotion2.html" class="nav-link">
-                <i class="far fa-circle nav-icon"></i>
-                <p>Manage</p>
+              <a href="./update_inventory.html" class="nav-link">
+                <i class="fas fa-edit nav-icon"></i><p>Update Inventory</p>
               </a>
             </li>
           </ul>
         </li>
 
-        <!-- Store Category -->
-        <li class="nav-item has-treeview ">
-          <a href="#" class="nav-link ">
-            <i class="nav-icon fas fa-tags"></i>
-            <p>
-              Store Category
-              <i class="right fas fa-angle-left"></i>
-            </p>
+        
+        <!-- System Like Settings -->
+        <li class="nav-item">
+          <a href="./likestest.html" class="nav-link">
+            <i class="nav-icon fas fa-heart"></i>
+            <p>System Like Settings</p>
           </a>
-          <ul class="nav nav-treeview">
-            <li class="nav-item">
-              <a href="./storecategory.html" class="nav-link">
-                <i class="far fa-circle nav-icon"></i>
-                <p>Create</p>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a href="./managestorecategory.html" class="nav-link">
-                <i class="far fa-circle nav-icon"></i>
-                <p>Manage</p>
-              </a>
-            </li>
-          </ul>
         </li>
 
-        <!-- Store Subcategory -->
-        <li class="nav-item has-treeview ">
-          <a href="#" class="nav-link ">
-            <i class="nav-icon fas fa-layer-group"></i>
-            <p>
-              Store Subcategory
-              <i class="right fas fa-angle-left"></i>
-            </p>
-          </a>
-          <ul class="nav nav-treeview">
-            <li class="nav-item">
-              <a href="./storesubcategory.html" class="nav-link">
-                <i class="far fa-circle nav-icon"></i>
-                <p>Create</p>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a href="./managestoresubcategory.html" class="nav-link">
-                <i class="far fa-circle nav-icon"></i>
-                <p>Manage</p>
-              </a>
-            </li>
-          </ul>
-        </li>
-
-        <!-- Store Product -->
-        <li class="nav-item has-treeview ">
-          <a href="#" class="nav-link ">
-            <i class="nav-icon fas fa-box"></i>
-            <p>
-              Store Product
-              <i class="right fas fa-angle-left"></i>
-            </p>
-          </a>
-          <ul class="nav nav-treeview">
-            <li class="nav-item">
-              <a href="./storeproduct.html" class="nav-link">
-                <i class="far fa-circle nav-icon"></i>
-                <p>Create</p>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a href="./managestoreproduct.html" class="nav-link">
-                <i class="far fa-circle nav-icon"></i>
-                <p>Manage</p>
-              </a>
-            </li>
-          </ul>
-        </li>
-
-        <!-- <li class="nav-item">
-          <a href="./goodbyebuddy.html" class="nav-link">
-              <i class="nav-icon fas fa-paw"></i>
-              <p>Goodbye Buddy</p>
-          </a>
-      </li> -->
-
-        <!-- GRN Manage -->
-        <li class="nav-item has-treeview ">
-          <a href="#" class="nav-link ">
-            <i class="nav-icon fas fa-box"></i>
-            <p>
-              GRN
-              <i class="right fas fa-angle-left"></i>
-            </p>
-          </a>
-          <ul class="nav nav-treeview">
-            <li class="nav-item">
-              <a href="./grn.html" class="nav-link">
-                <i class="far fa-circle nav-icon"></i>
-                <p>Create</p>
-              </a>
-            </li>
-
-        <li class="nav-item">
-              <a href="./list_grn.html" class="nav-link">
-                <i class="far fa-circle nav-icon"></i>
-                <p> List </p>
-              </a>
-            </li>
-          </ul>
-        </li>
-
-      <!-- <li class="nav-item has-treeview ">
-          <a href="./grn.html" class="nav-link">
-              <i class="nav-icon fas fa-paw"></i>
-              <p> GRN </p>
-          </a>
-      </li> -->
-
-      <li class="nav-item">
-          <a href="./po_management.html" class="nav-link">
-              <i class="nav-icon fas fa-box"></i>
-              <p> PO Management </p>
-          </a>
-      </li>
-
-      <li class="nav-item">
-          <a href="./suppliers.html" class="nav-link">
-              <i class="nav-icon fas fa-box"></i>
-              <p> Supplier </p>
-          </a>
-      </li>
-      
-
-      <!-- Bulk Notification -->
-
-<li class="nav-item has-treeview">
-  <a href="#" class="nav-link">
-    <i class="nav-icon fas fa-box"></i>
-    <p>
-      Bulk Notification
-      <i class="right fas fa-angle-left"></i>
-    </p>
-  </a>
-
-  <ul class="nav nav-treeview">
-    <li class="nav-item">
-      <a href="./create_notification.html" class="nav-link">
-        <i class="far fa-circle nav-icon"></i>
-        <p>Create</p>
-      </a>
-    </li>
-
-    <li class="nav-item">
-      <a href="./notification_campaigns.html" class="nav-link active">
-        <i class="far fa-circle nav-icon"></i>
-        <p>View</p>
-      </a>
-    </li>
-
-  </ul>
-</li>
-
-<li class="nav-item has-treeview">
-
-  <a href="#" class="nav-link">
-    <i class="nav-icon fas fa-box"></i>
-    <p>
-      Doctor Profile
-      <i class="right fas fa-angle-left"></i>
-    </p>
-  </a>
-
-  <ul class="nav nav-treeview">
-
-    <li class="nav-item">
-      <a href="./create_doctor_profile.html" class="nav-link">
-        <i class="far fa-circle nav-icon"></i>
-        <p>Create</p>
-      </a>
-    </li>
-
-    <li class="nav-item">
-      <a href="./update_doctor_profile.html" class="nav-link">
-        <i class="far fa-circle nav-icon"></i>
-        <p>View</p>
-      </a>
-    </li>
-
-  </ul>
-
-</li>
-
-<!-- Add Symptoms -->
-<li class="nav-item has-treeview">
-
-  <a href="#" class="nav-link">
-    <i class="nav-icon fas fa-box"></i>
-    <p>
-      Add Symptoms
-      <i class="right fas fa-angle-left"></i>
-    </p>
-  </a>
-
-  <ul class="nav nav-treeview">
-
-    <li class="nav-item">
-      <a href="./create_symptoms.html" class="nav-link">
-        <i class="far fa-circle nav-icon"></i>
-        <p>Create</p>
-      </a>
-    </li>
-
-    <li class="nav-item">
-      <a href="./update_symptoms.html" class="nav-link">
-        <i class="far fa-circle nav-icon"></i>
-        <p>Update</p>
-      </a>
-    </li>
-
-  </ul>
-</li>
-
-<!-- Add Therapy Pets -->
-<li class="nav-item has-treeview">
-  <a href="#" class="nav-link">
-    <i class="nav-icon fas fa-box"></i>
-    <p>
-      Add Therapy Pets
-      <i class="right fas fa-angle-left"></i>
-    </p>
-  </a>
-
-  <ul class="nav nav-treeview">
-
-    <li class="nav-item">
-      <a href="./add_therapy_pet.html" class="nav-link">
-        <i class="far fa-circle nav-icon"></i>
-        <p>Create</p>
-      </a>
-    </li>
-
-    <li class="nav-item">
-      <a href="./pet_therapy_sessions.html" class="nav-link">
-        <i class="far fa-circle nav-icon"></i>
-        <p>Get</p>
-      </a>
-    </li>
-
-    <li class="nav-item">
-      <a href="./create_manual_slot.html" class="nav-link">
-        <i class="far fa-circle nav-icon"></i>
-        <p>Create Manual Slot</p>
-      </a>
-    </li>
-
-    <li class="nav-item">
-      <a href="./update_manual_slot.html" class="nav-link">
-        <i class="far fa-circle nav-icon"></i>
-        <p>Update Manual Slot</p>
-      </a>
-    </li>
-
-  </ul>
-</li>
-
-
-<!-- Prescription Medicine Management -->
-<li class="nav-item has-treeview">
-
-  <a href="#" class="nav-link">
-    <i class="nav-icon fas fa-pills"></i>
-    <p>
-      Prescription Medicine Management
-      <i class="right fas fa-angle-left"></i>
-    </p>
-  </a>
-
-  <ul class="nav nav-treeview">
-
-    <!-- Create Medicine -->
-    <li class="nav-item">
-      <a href="./create_medicine.html" class="nav-link">
-        <i class="far fa-circle nav-icon"></i>
-        <p>Create Medicine</p>
-      </a>
-    </li>
-
-    <!-- Update Medicine -->
-    <li class="nav-item">
-      <a href="./Update_medicine_management.html" class="nav-link">
-        <i class="far fa-circle nav-icon"></i>
-        <p>Update Medicine</p>
-      </a>
-    </li>
-
-  </ul>
-</li>
-
-<!-- Consultation Pricing Management -->
-<li class="nav-item has-treeview">
-
-  <a href="#" class="nav-link">
-    <i class="nav-icon fas fa-file-invoice-dollar"></i>
-    <p>
-      Consultation Pricing Management
-      <i class="right fas fa-angle-left"></i>
-    </p>
-  </a>
-
-  <ul class="nav nav-treeview">
-
-    <!-- Create Consultation Pricing -->
-    <li class="nav-item">
-      <a href="./consultation_pricing.html" class="nav-link">
-        <i class="far fa-circle nav-icon"></i>
-        <p>Create Consultation Pricing</p>
-      </a>
-    </li>
-
-    <!-- Update Consultation Pricing -->
-    <li class="nav-item">
-      <a href="./update_consultation_pricing.html" class="nav-link">
-        <i class="far fa-circle nav-icon"></i>
-        <p>Update Consultation Pricing</p>
-      </a>
-    </li>
-
-  </ul>
-</li>
-
-
-<!-- Coupon Management -->
-<li class="nav-item has-treeview">
-
-  <a href="#" class="nav-link">
-    <i class="nav-icon fas fa-tags"></i>
-    <p>
-      Coupon Management
-      <i class="right fas fa-angle-left"></i>
-    </p>
-  </a>
-
-  <ul class="nav nav-treeview">
-
-    <!-- Create Coupons -->
-    <li class="nav-item">
-      <a href="./Create_coupons_All.html" class="nav-link">
-        <i class="far fa-plus-square nav-icon"></i>
-        <p>Create Coupons</p>
-      </a>
-    </li>
-
-    <!-- Update Coupon -->
-    <li class="nav-item">
-      <a href="./update_coupon.html" class="nav-link">
-        <i class="far fa-edit nav-icon"></i>
-        <p>Update Coupon</p>
-      </a>
-    </li>
-
-  </ul>
-</li>
-
-<!-- Inventory Management -->
-<li class="nav-item has-treeview">
-
-  <a href="#" class="nav-link">
-    <i class="nav-icon fas fa-boxes"></i>
-    <p>
-      Inventory Management
-      <i class="right fas fa-angle-left"></i>
-    </p>
-  </a>
-
-  <ul class="nav nav-treeview">
-
-    <!-- Add Inventory Product -->
-    <li class="nav-item">
-      <a href="./add_inventory_product.html" class="nav-link">
-        <i class="far fa-edit nav-icon"></i>
-        <p>Add Inventory Product</p>
-      </a>
-    </li>
-
-    <!-- Update Inventory -->
-    <li class="nav-item">
-      <a href="./update_inventory.html" class="nav-link">
-        <i class="fas fa-edit nav-icon"></i>
-        <p>Update Inventory</p>
-      </a>
-    </li>
-
-  </ul>
-</li>
-
-
-
-<!-- Grooming Management -->
-<li class="nav-item has-treeview">
-
-    <a href="#" class="nav-link">
-        <i class="nav-icon fas fa-cut"></i>
-        <p>
-            Grooming Management
-            <i class="right fas fa-angle-left"></i>
-        </p>
-    </a>
-
-    <ul class="nav nav-treeview">
-
-        <!-- Create Grooming -->
-        <li class="nav-item">
-            <a href="./create_grooming.html" class="nav-link">
-                <i class="fas fa-edit nav-icon"></i>
-                <p>Create Grooming</p>
-            </a>
-        </li>
-
-        <!-- Update Grooming -->
-        <li class="nav-item">
-            <a href="./update_grooming.html" class="nav-link">
-                <i class="fas fa-edit nav-icon"></i>
-                <p>Update Grooming</p>
-            </a>
-        </li>
-
-        <!-- Create Grooming Pricing Plan -->
-        <li class="nav-item">
-            <a href="./create_grooming_pricing_plan.html" class="nav-link">
-                <i class="fas fa-plus-circle nav-icon"></i>
-                <p>Create Grooming Pricing Plan</p>
-            </a>
-        </li>
-
-        <!-- Update Grooming Pricing Plan -->
-        <li class="nav-item">
-            <a href="./update_grooming_pricing_plan.html" class="nav-link">
-                <i class="fas fa-edit nav-icon"></i>
-                <p>Update Grooming Pricing Plan</p>
-            </a>
-        </li>
-
-        <!-- Create Grooming One-Time Plan -->
-        <li class="nav-item">
-            <a href="./create_onetime_package.html" class="nav-link">
-                <i class="fas fa-plus-circle nav-icon"></i>
-                <p>Create Grooming One-Time Plan</p>
-            </a>
-        </li>
-
-        <!-- Update Grooming One-Time Plan -->
-        <li class="nav-item">
-            <a href="./update_onetime_package.html" class="nav-link">
-                <i class="fas fa-edit nav-icon"></i>
-                <p>Update Grooming One-Time Plan</p>
-            </a>
-        </li>
-
-        <!-- Create Service Center -->
-        <li class="nav-item">
-            <a href="./create_service_center.html" class="nav-link">
-                <i class="fas fa-plus-circle nav-icon"></i>
-                <p>Create Service Center</p>
-            </a>
-        </li>
-
-        <!-- Get Service Centers -->
-        <li class="nav-item">
-            <a href="./get_service_center.html" class="nav-link">
-                <i class="fas fa-list nav-icon"></i>
-                <p>Get Service Centers</p>
-            </a>
-        </li>
-
-        <!-- Create Grooming Staff Profile -->
-        <li class="nav-item">
-            <a href="./create_grooming_staff_Profile.html" class="nav-link">
-                <i class="fas fa-user-plus nav-icon"></i>
-                <p>Create Grooming Staff</p>
-            </a>
-        </li>
-
-        <!-- Get / Update Grooming Staff Profile -->
-        <li class="nav-item">
-            <a href="./update_staff_profile.html" class="nav-link">
-                <i class="fas fa-users nav-icon"></i>
-                <p>Get Grooming Staff</p>
-            </a>
-        </li>
-
-    </ul>
-
-</li>
-<!-- End Grooming Management -->
-
-
-  
-
-<li class="nav-item">
-    <a href="./goodbyebuddy.html" class="nav-link">
-          <i class="nav-icon fas fa-paw"></i>
-          <p>Goodbye Buddy</p>
-        </a>
-      </li>
-
-
-
-      <li class="nav-item">
-        <a href="./likestest.html" class="nav-link">
-          <i class="nav-icon fas fa-heart"></i>
-          <p>System Like Settings</p>
-        </a>
-      </li>
-
+      </ul>
     </nav>
     <!-- /.sidebar-menu -->
   </div>

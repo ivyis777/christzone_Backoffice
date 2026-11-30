@@ -1,228 +1,1399 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
-    <title>Create Coupon</title>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Christzone Back Office | Create Coupon</title>
 
-    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../plugins/fontawesome-free/css/all.min.css">
+    <link rel="stylesheet" href="../dist/css/adminlte.min.css">
+
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: linear-gradient(to right, #feffff, #ffffff);
+        :root {
+            --primary-purple: #322c49;
+            --secondary-purple: #402348;
+            --purple-hover: #514467;
+            --light-purple: #f3f0f7;
+            --border-purple: #ded7e8;
+            --text-dark: #292536;
+        }
+
+        html, body, .wrapper {
+            background: #f4f3f7 !important;
+            color: var(--text-dark);
+        }
+
+        .content-wrapper {
+            background: #f4f3f7 !important;
+        }
+
+        .content-header h1 {
+            color: var(--primary-purple);
+            font-weight: 600;
+        }
+
+        .breadcrumb {
+            background: transparent !important;
+        }
+
+        .breadcrumb-item a {
+            color: var(--secondary-purple);
+        }
+
+        .coupon-card {
+            border: 1px solid var(--border-purple);
+            border-radius: 9px;
+            overflow: hidden;
+            background: #fff !important;
+            box-shadow: 0 2px 8px rgba(50, 44, 73, .08);
+        }
+
+        .coupon-card .card-header {
+            background: var(--primary-purple) !important;
+            color: #fff !important;
+            border: 0;
+            padding: 15px 20px;
+        }
+
+        .coupon-card .card-title {
+            color: #fff !important;
+            font-weight: 600;
             margin: 0;
         }
 
-        .container {
-            margin-top: 40px;
+        .coupon-card .card-body {
+            background: #fff !important;
+            padding: 25px;
         }
 
-        .card {
-            border-radius: 12px;
+        .section-heading {
+            color: var(--primary-purple);
+            font-size: 15px;
+            font-weight: 700;
+            padding-bottom: 10px;
+            margin: 8px 0 20px;
+            border-bottom: 1px solid var(--border-purple);
         }
 
-        .card-header {
-            font-weight: bold;
-            letter-spacing: 1px;
+        .form-group {
+            margin-bottom: 20px;
         }
 
-        .form-control,
-        .form-select {
+        .form-group label {
+            color: var(--primary-purple);
+            font-weight: 600;
+            margin-bottom: 7px;
+        }
+
+        .form-control {
+            background: #fff !important;
+            color: var(--text-dark) !important;
+            border: 1px solid #d5cede !important;
+            border-radius: 7px !important;
+            min-height: 42px;
+            box-shadow: none !important;
+        }
+
+        textarea.form-control {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .form-control:focus {
+            border-color: var(--secondary-purple) !important;
+            box-shadow: 0 0 0 .15rem rgba(64, 35, 72, .15) !important;
+        }
+
+        .form-control::placeholder {
+            color: #96909f;
+        }
+
+        .required {
+            color: #dc3545;
+        }
+
+        .help-text {
+            color: #777181;
+            font-size: 12px;
+            display: block;
+            margin-top: 5px;
+        }
+
+        .coupon-card .card-footer {
+            background: var(--light-purple) !important;
+            border-top: 1px solid var(--border-purple);
+            padding: 15px 25px;
+        }
+
+        .btn-purple {
+            background: var(--secondary-purple) !important;
+            color: #fff !important;
+            border: 1px solid var(--secondary-purple) !important;
+            border-radius: 6px;
+            padding: 9px 22px;
+        }
+
+        .btn-purple:hover {
+            background: var(--purple-hover) !important;
+            color: #fff !important;
+        }
+
+        .btn-reset {
+            background: #6c757d !important;
+            color: #fff !important;
+            border: 1px solid #6c757d !important;
+            border-radius: 6px;
+            padding: 9px 22px;
+        }
+
+        .btn-reset:hover {
+            background: #545b62 !important;
+            color: #fff !important;
+        }
+
+        #messageBox {
+            display: none;
+            border-radius: 7px;
+        }
+
+        .image-preview-wrapper {
+            display: none;
+            margin-top: 12px;
+            padding: 10px;
+            border: 1px solid var(--border-purple);
             border-radius: 8px;
+            width: fit-content;
+            background: var(--light-purple);
         }
 
-        .btn-primary {
-            background-color: #667eea;
-            border: none;
-            border-radius: 8px;
+        #couponImagePreview {
+            display: block;
+            max-width: 220px;
+            max-height: 180px;
+            object-fit: contain;
+            border-radius: 5px;
         }
 
-        .btn-primary:hover {
-            background-color: #5563c1;
+        .option-box {
+            border: 1px solid var(--border-purple);
+            border-radius: 7px;
+            padding: 14px;
+            background: #faf9fc;
         }
 
-        .btn-secondary {
-            border-radius: 8px;
+        .option-box label {
+            margin: 0;
+            cursor: pointer;
         }
 
-        .coupon-box {
-            background: #f3f3f3;
-            padding: 15px;
-            border-radius: 8px;
-            margin-bottom: 15px;
+        .option-box input {
+            width: 17px;
+            height: 17px;
+            accent-color: var(--secondary-purple);
+            vertical-align: middle;
+            margin-right: 8px;
         }
 
-        .coupon-box h3 {
-            color: #764ba2;
-            letter-spacing: 2px;
+        @media(max-width: 767px) {
+            .coupon-card .card-body {
+                padding: 16px;
+            }
+
+            .coupon-card .card-footer {
+                padding: 15px;
+            }
+
+            .coupon-card .card-footer button {
+                width: 100%;
+                margin: 5px 0;
+            }
         }
     </style>
 </head>
 
-<body>
+<body class="hold-transition sidebar-mini layout-fixed">
 
-    <div class="container">
+<div class="wrapper">
 
-        <!-- Page Header -->
-        <div class="d-flex justify-content-between align-items-center mb-3 text-white">
-            <h3>Create Coupon</h3>
-            <nav>
-                <a href="#" class="text-white text-decoration-none">Home</a> / Create Coupon
-            </nav>
-        </div>
+    <!-- Navbar -->
+    <nav class="main-header navbar navbar-expand navbar-white navbar-light">
+        <ul class="navbar-nav">
+            <li class="nav-item">
+                <a class="nav-link" data-widget="pushmenu" href="#">
+                    <i class="fas fa-bars"></i>
+                </a>
+            </li>
+            <li class="nav-item d-none d-sm-inline-block">
+                <a href="#" class="nav-link">Home</a>
+            </li>
+        </ul>
 
-        <!-- Alert Message -->
-        <div id="alertBox"></div>
+        <ul class="navbar-nav ml-auto">
+            <li class="nav-item">
+                <a href="#" class="nav-link" id="logoutLink">LOGOUT</a>
+            </li>
+        </ul>
+    </nav>
 
-        <!-- Card -->
-        <div class="card shadow-lg">
-            <div class="card-header bg-primary text-white">
-                Create Coupon
+    <!-- Sidebar (loaded by ../js/sidebar.js) -->
+    <div id="sidebar-container"></div>
+
+    <!-- Content -->
+    <div class="content-wrapper">
+
+        <section class="content-header">
+            <div class="container-fluid">
+                <div class="row mb-2">
+                    <div class="col-sm-6">
+                        <h1>Create Coupon</h1>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <ol class="breadcrumb float-sm-right">
+                            <li class="breadcrumb-item">
+                                <a href="#">Home</a>
+                            </li>
+                            <li class="breadcrumb-item active">
+                                Create Coupon
+                            </li>
+                        </ol>
+                    </div>
+                </div>
             </div>
+        </section>
 
-            <div class="card-body">
+        <section class="content">
+            <div class="container-fluid">
 
-                <form id="couponForm">
+                <div id="messageBox" class="alert"></div>
 
-                    <!-- Coupon Code -->
-                    <div class="mb-3">
-                        <label class="form-label">Coupon Code *</label>
-                        <input type="text" class="form-control"
-                            placeholder="Enter Coupon Code"
-                            required minlength="8" maxlength="12">
+                <div class="card coupon-card">
+
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <i class="fas fa-ticket-alt mr-2"></i>
+                            Create New Coupon
+                        </h3>
                     </div>
 
-                    <!-- Description -->
-                    <div class="mb-3">
-                        <label class="form-label">Details</label>
-                        <textarea class="form-control"
-                            rows="3"
-                            placeholder="Enter Coupon Details"></textarea>
-                    </div>
+                    <form id="couponForm" enctype="multipart/form-data">
 
-                    <!-- Discount Type + Amount -->
-                    <div class="row mb-3">
-                        <div class="col-md-4">
-                            <label class="form-label">Discount Type *</label>
-                            <select class="form-select">
-                                <option value="percentage">Percentage (%)</option>
-                                <option value="rupees">Rupees (₹)</option>
-                            </select>
+                        <div class="card-body">
+
+                            <!-- Coupon Information -->
+                            <h5 class="section-heading">
+                                <i class="fas fa-info-circle mr-1"></i>
+                                Coupon Information
+                            </h5>
+
+                            <div class="row">
+
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="code">
+                                            Coupon Code <span class="required">*</span>
+                                        </label>
+
+                                        <input
+                                            type="text"
+                                            class="form-control"
+                                            id="code"
+                                            name="code"
+                                            placeholder="Example: CHRISTMAS30"
+                                            maxlength="50"
+                                            required
+                                        >
+
+                                        <small class="help-text">
+                                            Coupon code will automatically be converted to uppercase.
+                                        </small>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="discount_type">
+                                            Discount Type <span class="required">*</span>
+                                        </label>
+
+                                        <select
+                                            class="form-control"
+                                            id="discount_type"
+                                            name="discount_type"
+                                            required
+                                        >
+                                            <option value="">Select Discount Type</option>
+                                            <option value="percentage">Percentage</option>
+                                            <option value="fixed">Fixed Amount</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="discount_value">
+                                            Discount Value <span class="required">*</span>
+                                        </label>
+
+                                        <input
+                                            type="number"
+                                            class="form-control"
+                                            id="discount_value"
+                                            name="discount_value"
+                                            placeholder="Enter discount value"
+                                            min="0"
+                                            step="0.01"
+                                            required
+                                        >
+
+                                        <small class="help-text" id="discountHelp">
+                                            Select a discount type first.
+                                        </small>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="min_purchase_amount">
+                                            Minimum Purchase Amount
+                                        </label>
+
+                                        <input
+                                            type="number"
+                                            class="form-control"
+                                            id="min_purchase_amount"
+                                            name="min_purchase_amount"
+                                            placeholder="Enter minimum purchase amount"
+                                            min="0"
+                                            step="0.01"
+                                            value="0"
+                                        >
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="max_discount_amount">
+                                            Maximum Discount Amount
+                                        </label>
+
+                                        <input
+                                            type="number"
+                                            class="form-control"
+                                            id="max_discount_amount"
+                                            name="max_discount_amount"
+                                            placeholder="Optional maximum discount"
+                                            min="0"
+                                            step="0.01"
+                                        >
+
+                                        <small class="help-text">
+                                            Leave empty if no maximum discount applies.
+                                        </small>
+                                    </div>
+                                </div>
+
+                                <!-- Description -->
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <label for="description">
+                                            Coupon Description
+                                        </label>
+
+                                        <textarea
+                                            class="form-control"
+                                            id="description"
+                                            name="description"
+                                            rows="4"
+                                            placeholder="Enter coupon description"
+                                        ></textarea>
+                                    </div>
+                                </div>
+
+                                <!-- Coupon Image -->
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="coupon_image">
+                                            Coupon Image
+                                        </label>
+
+                                        <input
+                                            type="file"
+                                            class="form-control"
+                                            id="coupon_image"
+                                            name="coupon_image"
+                                            accept="image/jpeg,image/png,image/webp"
+                                        >
+
+                                        <small class="help-text">
+                                            Upload JPG, JPEG, PNG or WEBP image. Maximum 5 MB.
+                                        </small>
+
+                                        <div
+                                            class="image-preview-wrapper"
+                                            id="imagePreviewWrapper"
+                                        >
+                                            <img
+                                                id="couponImagePreview"
+                                                src=""
+                                                alt="Coupon image preview"
+                                            >
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- First Order Only -->
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>First Order Eligibility</label>
+
+                                        <div class="option-box">
+                                            <label for="first_order_only">
+                                                <input
+                                                    type="checkbox"
+                                                    id="first_order_only"
+                                                    name="first_order_only"
+                                                >
+                                                First Order Only
+                                            </label>
+
+                                            <small class="help-text">
+                                                Enable if the coupon is available only for a customer's first order.
+                                            </small>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Active Status -->
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Coupon Status</label>
+
+                                        <div class="option-box">
+                                            <label for="is_active">
+                                                <input
+                                                    type="checkbox"
+                                                    id="is_active"
+                                                    name="is_active"
+                                                    checked
+                                                >
+                                                Active Coupon
+                                            </label>
+
+                                            <small class="help-text">
+                                                Enable to make this coupon active. Disable to create it as inactive.
+                                            </small>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <!-- Coupon Validity -->
+                            <h5 class="section-heading mt-4">
+                                <i class="far fa-calendar-alt mr-1"></i>
+                                Coupon Validity
+                            </h5>
+
+                            <div class="row">
+
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="valid_from">
+                                            Valid From <span class="required">*</span>
+                                        </label>
+
+                                        <input
+                                            type="datetime-local"
+                                            class="form-control"
+                                            id="valid_from"
+                                            name="valid_from"
+                                            step="60"
+                                            required
+                                        >
+
+                                        <small class="help-text">
+                                            Select the coupon starting date and time.
+                                        </small>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="valid_until">
+                                            Valid Until <span class="required">*</span>
+                                        </label>
+
+                                        <input
+                                            type="datetime-local"
+                                            class="form-control"
+                                            id="valid_until"
+                                            name="valid_until"
+                                            step="60"
+                                            required
+                                        >
+
+                                        <small class="help-text">
+                                            Expiry must be later than the starting date and time.
+                                        </small>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <!-- Usage Limits -->
+                            <h5 class="section-heading mt-4">
+                                <i class="fas fa-chart-bar mr-1"></i>
+                                Usage Limits
+                            </h5>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="max_usage">
+                                            Maximum Usage
+                                        </label>
+
+                                        <input
+                                            type="number"
+                                            class="form-control"
+                                            id="max_usage"
+                                            name="max_usage"
+                                            min="0"
+                                            step="1"
+                                            value="0"
+                                            placeholder="0"
+                                        >
+
+                                        <small class="help-text">
+                                            Enter 0 if your backend treats it as unlimited usage.
+                                        </small>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- City Applicability -->
+                            <h5 class="section-heading mt-4">
+                                <i class="fas fa-map-marker-alt mr-1"></i>
+                                City Applicability
+                            </h5>
+
+                            <div class="row">
+
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="city_applicability">
+                                            City Applicability
+                                        </label>
+
+                                        <select
+                                            class="form-control"
+                                            id="city_applicability"
+                                            name="city_applicability"
+                                        >
+                                            <option value="all">All Cities</option>
+                                            <option value="specific">Specific City</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6" id="applicableCityGroup">
+                                    <div class="form-group">
+                                        <label for="applicable_city">
+                                            Applicable City
+                                        </label>
+
+                                        <input
+                                            type="text"
+                                            class="form-control"
+                                            id="applicable_city"
+                                            name="applicable_city"
+                                            placeholder="Enter city name"
+                                        >
+
+                                        <small class="help-text">
+                                            Required when Specific City is selected.
+                                        </small>
+                                    </div>
+                                </div>
+
+                            </div>
+
                         </div>
 
-                        <div class="col-md-8">
-                            <label class="form-label">Discount Value *</label>
-                            <input type="number"
-                                class="form-control"
-                                required
-                                placeholder="Enter Discount Amount">
+                        <!-- Footer -->
+                        <div class="card-footer text-right">
+
+                            <button
+                                type="reset"
+                                class="btn btn-reset mr-2"
+                            >
+                                <i class="fas fa-redo mr-1"></i>
+                                Reset
+                            </button>
+
+                            <button
+                                type="submit"
+                                class="btn btn-purple"
+                                id="submitBtn"
+                            >
+                                <i class="fas fa-save mr-1"></i>
+                                Create Coupon
+                            </button>
+
                         </div>
-                    </div>
 
-                    <!-- Start & Expiry Date -->
-                    <div class="row mb-3">
-                        <div class="col-md-6">
-                            <label class="form-label">Start Date *</label>
-                            <input type="date" id="startDate" class="form-control" required>
-                        </div>
+                    </form>
 
-                        <div class="col-md-6">
-                            <label class="form-label">Expiry Date *</label>
-                            <input type="date" id="expiryDate" class="form-control" required>
-                        </div>
-                    </div>
-
-                    <!-- Status -->
-                    <div class="mb-3">
-                        <label class="form-label">Status (Auto Controlled)</label>
-                        <select id="status" class="form-select" disabled>
-                            <option value="active">Active</option>
-                            <option value="inactive">Inactive</option>
-                        </select>
-                    </div>
-
-                    <!-- Buttons -->
-                    <div class="text-end">
-                        <button type="submit" class="btn btn-primary">
-                            Create Coupon
-                        </button>
-
-                        <a href="view_coupons.html" class="btn btn-secondary">
-                            View All Coupons
-                        </a>
-                    </div>
-
-                </form>
+                </div>
 
             </div>
-        </div>
+        </section>
 
     </div>
 
-    <!-- JavaScript -->
-    <script>
+    <!-- Footer -->
+    <div id="footer" class="main-footer"></div>
 
-        function checkCouponStatus() {
+    <aside class="control-sidebar control-sidebar-dark"></aside>
 
-            const startInput = document.getElementById("startDate").value;
-            const expiryInput = document.getElementById("expiryDate").value;
+</div>
 
-            if (!startInput || !expiryInput) return;
+<!-- Scripts (order matters) -->
+<script src="../plugins/jquery/jquery.min.js"></script>
+<script src="../plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="../dist/js/adminlte.min.js"></script>
 
-            const startDate = new Date(startInput);
-            const expiryDate = new Date(expiryInput);
-            const today = new Date();
+<!-- Sidebar: loader + dropdown handling (replaces the old inline loader) -->
+<script src="../js/sidebar.js"></script>
 
-            today.setHours(0, 0, 0, 0);
-            startDate.setHours(0, 0, 0, 0);
-            expiryDate.setHours(0, 0, 0, 0);
+<script>
+document.addEventListener("DOMContentLoaded", function () {
 
-            const statusField = document.getElementById("status");
+    // =====================================================
+    // API CONFIGURATION
+    // =====================================================
 
-            if (today >= startDate && today <= expiryDate) {
-                statusField.value = "active";
-            } else {
-                statusField.value = "inactive";
-            }
+    const API_BASE = "https://api.christzone.in/api/store/";
+
+    const CREATE_COUPON_API =
+        `${API_BASE}admin/coupons/create/`;
+
+    const LOGIN_PAGE = "../index.html";
+
+    // =====================================================
+    // ELEMENTS
+    // =====================================================
+
+    const couponForm = document.getElementById("couponForm");
+
+    const codeInput = document.getElementById("code");
+    const discountTypeInput = document.getElementById("discount_type");
+    const discountValueInput = document.getElementById("discount_value");
+
+    const validFromInput = document.getElementById("valid_from");
+    const validUntilInput = document.getElementById("valid_until");
+
+    const cityApplicabilityInput =
+        document.getElementById("city_applicability");
+
+    const applicableCityInput =
+        document.getElementById("applicable_city");
+
+    const applicableCityGroup =
+        document.getElementById("applicableCityGroup");
+
+    const submitBtn = document.getElementById("submitBtn");
+    const messageBox = document.getElementById("messageBox");
+
+    const minPurchaseInput =
+        document.getElementById("min_purchase_amount");
+
+    const maxDiscountInput =
+        document.getElementById("max_discount_amount");
+
+    const maxUsageInput =
+        document.getElementById("max_usage");
+
+    const couponImageInput =
+        document.getElementById("coupon_image");
+
+    const firstOrderOnlyInput =
+        document.getElementById("first_order_only");
+
+    const isActiveInput =
+        document.getElementById("is_active");
+
+    const descriptionInput =
+        document.getElementById("description");
+
+    const imagePreviewWrapper =
+        document.getElementById("imagePreviewWrapper");
+
+    const couponImagePreview =
+        document.getElementById("couponImagePreview");
+
+    let imagePreviewURL = null;
+
+    // =====================================================
+    // AUTHENTICATION
+    // =====================================================
+
+    function getToken() {
+        return sessionStorage.getItem("accessToken");
+    }
+
+    function logout() {
+        sessionStorage.removeItem("accessToken");
+        window.location.href = LOGIN_PAGE;
+    }
+
+    // =====================================================
+    // MESSAGE
+    // =====================================================
+
+    function showMessage(message, success = false) {
+
+        messageBox.textContent = message;
+
+        messageBox.className = success
+            ? "alert alert-success"
+            : "alert alert-danger";
+
+        messageBox.style.display = "block";
+
+        messageBox.scrollIntoView({
+            behavior: "smooth",
+            block: "nearest"
+        });
+    }
+
+    function clearMessage() {
+        messageBox.style.display = "none";
+        messageBox.textContent = "";
+    }
+
+    // =====================================================
+    // IMAGE PREVIEW
+    // =====================================================
+
+    couponImageInput.addEventListener("change", function () {
+
+        const file = this.files[0];
+
+        if (imagePreviewURL) {
+            URL.revokeObjectURL(imagePreviewURL);
+            imagePreviewURL = null;
         }
 
-        document.getElementById("startDate").addEventListener("change", checkCouponStatus);
-        document.getElementById("expiryDate").addEventListener("change", checkCouponStatus);
+        imagePreviewWrapper.style.display = "none";
+        couponImagePreview.src = "";
 
-        /* Submit Logic + Notification */
+        if (!file) {
+            return;
+        }
 
-        document.getElementById("couponForm").addEventListener("submit", function (e) {
-            e.preventDefault();
+        const allowedTypes = [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+        ];
 
-            checkCouponStatus();
+        if (!allowedTypes.includes(file.type)) {
 
-            const status = document.getElementById("status").value;
-            const alertBox = document.getElementById("alertBox");
+            this.value = "";
 
-            if (status === "active") {
-                alertBox.innerHTML = `
-                <div class="alert alert-success alert-dismissible fade show" role="alert">
-                    ✅ Coupon created successfully and is <strong>Active</strong>.
-                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-                </div>
-                `;
-            } else {
-                alertBox.innerHTML = `
-                <div class="alert alert-warning alert-dismissible fade show" role="alert">
-                    ⚠ Coupon created but currently <strong>Inactive</strong>.
-                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-                </div>
-                `;
+            showMessage(
+                "Please upload a JPG, JPEG, PNG or WEBP image."
+            );
+
+            return;
+        }
+
+        if (file.size > 5 * 1024 * 1024) {
+
+            this.value = "";
+
+            showMessage(
+                "Image size must not exceed 5 MB."
+            );
+
+            return;
+        }
+
+        clearMessage();
+
+        imagePreviewURL = URL.createObjectURL(file);
+
+        couponImagePreview.src = imagePreviewURL;
+
+        imagePreviewWrapper.style.display = "block";
+    });
+
+    // =====================================================
+    // DATE CONVERSION
+    // =====================================================
+
+    function localDateTimeToISO(value) {
+
+        if (!value) {
+            return null;
+        }
+
+        const date = new Date(value);
+
+        if (Number.isNaN(date.getTime())) {
+            return null;
+        }
+
+        return date.toISOString();
+    }
+
+    // =====================================================
+    // DATE VALIDATION
+    // =====================================================
+
+    function updateDateRestrictions() {
+
+        if (validFromInput.value) {
+            validUntilInput.min = validFromInput.value;
+        } else {
+            validUntilInput.removeAttribute("min");
+        }
+    }
+
+    function validateDates(showError = true) {
+
+        const validFrom = validFromInput.value;
+        const validUntil = validUntilInput.value;
+
+        if (!validFrom) {
+            if (showError) {
+                showMessage("Please select the coupon starting date.");
+                validFromInput.focus();
             }
+            return false;
+        }
+
+        if (!validUntil) {
+            if (showError) {
+                showMessage("Please select the coupon expiry date.");
+                validUntilInput.focus();
+            }
+            return false;
+        }
+
+        const startDate = new Date(validFrom);
+        const endDate = new Date(validUntil);
+
+        if (
+            Number.isNaN(startDate.getTime()) ||
+            Number.isNaN(endDate.getTime())
+        ) {
+            if (showError) {
+                showMessage("Please enter valid coupon dates.");
+            }
+            return false;
+        }
+
+        if (endDate <= startDate) {
+            if (showError) {
+                showMessage(
+                    "Expiry date must be after the start date."
+                );
+                validUntilInput.focus();
+            }
+            return false;
+        }
+
+        return true;
+    }
+
+    validFromInput.addEventListener("change", function () {
+
+        clearMessage();
+
+        updateDateRestrictions();
+
+        if (
+            validUntilInput.value &&
+            !validateDates(false)
+        ) {
+            validUntilInput.value = "";
+
+            showMessage(
+                "Please select an expiry date later than the starting date."
+            );
+        }
+    });
+
+    validUntilInput.addEventListener("change", function () {
+
+        if (!validFromInput.value || !validUntilInput.value) {
+            return;
+        }
+
+        if (validateDates(false)) {
+            clearMessage();
+        } else {
+            validateDates(true);
+        }
+    });
+
+    updateDateRestrictions();
+
+    // =====================================================
+    // DISCOUNT TYPE
+    // =====================================================
+
+    discountTypeInput.addEventListener("change", function () {
+
+        const type = this.value;
+
+        if (type === "percentage") {
+
+            discountValueInput.max = "100";
+
+            document.getElementById("discountHelp").textContent =
+                "Enter percentage between 0 and 100.";
+
+        } else if (type === "fixed") {
+
+            discountValueInput.removeAttribute("max");
+
+            document.getElementById("discountHelp").textContent =
+                "Enter the fixed discount amount.";
+
+        } else {
+
+            discountValueInput.removeAttribute("max");
+
+            document.getElementById("discountHelp").textContent =
+                "Select a discount type first.";
+        }
+    });
+
+    // =====================================================
+    // CITY APPLICABILITY
+    // =====================================================
+
+    function updateCityField() {
+
+        const specific =
+            cityApplicabilityInput.value === "specific";
+
+        applicableCityGroup.style.display =
+            specific ? "block" : "none";
+
+        applicableCityInput.required = specific;
+
+        if (!specific) {
+            applicableCityInput.value = "";
+        }
+    }
+
+    cityApplicabilityInput.addEventListener(
+        "change",
+        updateCityField
+    );
+
+    updateCityField();
+
+    // =====================================================
+    // FORM VALIDATION
+    // =====================================================
+
+    function validateForm() {
+
+        const code = codeInput.value.trim();
+        const discountType = discountTypeInput.value;
+        const discountValue = Number(discountValueInput.value);
+
+        const minPurchase = Number(minPurchaseInput.value || 0);
+        const maxDiscountValue = maxDiscountInput.value;
+        const maxUsage = Number(maxUsageInput.value || 0);
+
+        const cityApplicability = cityApplicabilityInput.value;
+        const applicableCity = applicableCityInput.value.trim();
+
+        if (!code) {
+            throw new Error("Please enter a coupon code.");
+        }
+
+        if (!discountType) {
+            throw new Error("Please select a discount type.");
+        }
+
+        if (!["percentage", "fixed"].includes(discountType)) {
+            throw new Error("Invalid discount type.");
+        }
+
+        if (
+            discountValueInput.value === "" ||
+            !Number.isFinite(discountValue) ||
+            discountValue < 0
+        ) {
+            throw new Error("Please enter a valid discount value.");
+        }
+
+        if (
+            discountType === "percentage" &&
+            discountValue > 100
+        ) {
+            throw new Error("Percentage discount cannot exceed 100.");
+        }
+
+        if (!validateDates(false)) {
+            throw new Error(
+                "Please select a valid start date and an expiry date later than the start date."
+            );
+        }
+
+        if (!Number.isFinite(minPurchase) || minPurchase < 0) {
+            throw new Error(
+                "Minimum purchase amount cannot be negative."
+            );
+        }
+
+        if (
+            maxDiscountValue !== "" &&
+            (
+                !Number.isFinite(Number(maxDiscountValue)) ||
+                Number(maxDiscountValue) < 0
+            )
+        ) {
+            throw new Error(
+                "Maximum discount cannot be negative."
+            );
+        }
+
+        if (!Number.isInteger(maxUsage) || maxUsage < 0) {
+            throw new Error(
+                "Maximum usage must be a non-negative whole number."
+            );
+        }
+
+        if (
+            cityApplicability === "specific" &&
+            !applicableCity
+        ) {
+            throw new Error(
+                "Please specify the applicable city."
+            );
+        }
+
+        return true;
+    }
+
+    // =====================================================
+    // API RESPONSE HANDLING
+    // =====================================================
+
+    async function handleResponse(response) {
+
+        const responseText = await response.text();
+
+        let data = {};
+
+        try {
+            data = responseText ? JSON.parse(responseText) : {};
+        } catch (error) {
+            data = {
+                message: responseText
+            };
+        }
+
+        if (!response.ok) {
+
+            let errorMessage =
+                data.detail ||
+                data.message ||
+                data.error;
+
+            if (!errorMessage && typeof data === "object") {
+
+                errorMessage = Object.entries(data)
+                    .map(([key, value]) => {
+
+                        const messages = Array.isArray(value)
+                            ? value.join(", ")
+                            : String(value);
+
+                        return `${key}: ${messages}`;
+                    })
+                    .join(" | ");
+            }
+
+            throw new Error(
+                errorMessage ||
+                `Request failed with status ${response.status}`
+            );
+        }
+
+        return data;
+    }
+
+    // =====================================================
+    // CREATE COUPON
+    // POST admin/coupons/create/
+    // MULTIPART FORM DATA
+    // =====================================================
+
+    couponForm.addEventListener("submit", async function (event) {
+
+        event.preventDefault();
+
+        clearMessage();
+
+        const token = getToken();
+
+        if (!token) {
+            showMessage(
+                "Your session has expired. Please login again."
+            );
+            return;
+        }
+
+        try {
+            validateForm();
+        } catch (error) {
+            showMessage(error.message);
+            return;
+        }
+
+        const formData = new FormData();
+
+        // Coupon information
+        formData.append(
+            "code",
+            codeInput.value.trim().toUpperCase()
+        );
+
+        formData.append(
+            "discount_type",
+            discountTypeInput.value
+        );
+
+        formData.append(
+            "discount_value",
+            discountValueInput.value
+        );
+
+        formData.append(
+            "min_purchase_amount",
+            minPurchaseInput.value || "0"
+        );
+
+        if (maxDiscountInput.value !== "") {
+            formData.append(
+                "max_discount_amount",
+                maxDiscountInput.value
+            );
+        }
+
+        // Description
+        formData.append(
+            "description",
+            descriptionInput.value.trim()
+        );
+
+        // First order only
+        formData.append(
+            "first_order_only",
+            firstOrderOnlyInput.checked ? "true" : "false"
+        );
+
+        // Active status
+        formData.append(
+            "is_active",
+            isActiveInput.checked ? "true" : "false"
+        );
+
+        // Actual coupon image file
+        if (couponImageInput.files.length > 0) {
+            formData.append(
+                "coupon_image",
+                couponImageInput.files[0]
+            );
+        }
+
+        // Coupon validity
+        formData.append(
+            "valid_from",
+            localDateTimeToISO(validFromInput.value)
+        );
+
+        formData.append(
+            "valid_until",
+            localDateTimeToISO(validUntilInput.value)
+        );
+
+        // Usage
+        formData.append(
+            "max_usage",
+            maxUsageInput.value || "0"
+        );
+
+        // City applicability
+        formData.append(
+            "city_applicability",
+            cityApplicabilityInput.value
+        );
+
+        if (cityApplicabilityInput.value === "specific") {
+            formData.append(
+                "applicable_city",
+                applicableCityInput.value.trim()
+            );
+        }
+
+        submitBtn.disabled = true;
+
+        submitBtn.innerHTML =
+            '<i class="fas fa-spinner fa-spin mr-1"></i> Creating...';
+
+        try {
+
+            const response = await fetch(
+                CREATE_COUPON_API,
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Authorization": `Bearer ${token}`
+                    },
+
+                    // Browser automatically sets multipart Content-Type.
+                    body: formData
+                }
+            );
+
+            if (response.status === 401) {
+                logout();
+                return;
+            }
+
+            const data = await handleResponse(response);
+
+            console.log(
+                "Coupon created successfully:",
+                data
+            );
+
+            showMessage(
+                data.message || "Coupon created successfully.",
+                true
+            );
+
+            couponForm.reset();
+
+            imagePreviewWrapper.style.display = "none";
+            couponImagePreview.src = "";
+
+            if (imagePreviewURL) {
+                URL.revokeObjectURL(imagePreviewURL);
+                imagePreviewURL = null;
+            }
+
+            discountValueInput.removeAttribute("max");
+
+            document.getElementById("discountHelp").textContent =
+                "Select a discount type first.";
+
+            updateCityField();
+            updateDateRestrictions();
+
+        } catch (error) {
+
+            console.error(
+                "Coupon creation error:",
+                error
+            );
+
+            showMessage(
+                "Failed to create coupon: " + error.message
+            );
+
+        } finally {
+
+            submitBtn.disabled = false;
+
+            submitBtn.innerHTML =
+                '<i class="fas fa-save mr-1"></i> Create Coupon';
+        }
+
+    });
+
+    // =====================================================
+    // RESET FORM
+    // =====================================================
+
+    couponForm.addEventListener("reset", function () {
+
+        setTimeout(function () {
+
+            clearMessage();
+
+            imagePreviewWrapper.style.display = "none";
+            couponImagePreview.src = "";
+
+            if (imagePreviewURL) {
+                URL.revokeObjectURL(imagePreviewURL);
+                imagePreviewURL = null;
+            }
+
+            discountValueInput.removeAttribute("max");
+
+            document.getElementById("discountHelp").textContent =
+                "Select a discount type first.";
+
+            updateCityField();
+            updateDateRestrictions();
+
+        }, 0);
+    });
+
+    // =====================================================
+    // LOGOUT
+    // =====================================================
+
+    document.getElementById("logoutLink")
+        .addEventListener("click", function (event) {
+            event.preventDefault();
+            logout();
         });
 
-    </script>
+    // =====================================================
+    // SIDEBAR
+    // Loaded and handled by ../js/sidebar.js (do not load it here)
+    // =====================================================
 
-    <!-- Bootstrap JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    // =====================================================
+    // FOOTER
+    // =====================================================
+
+    fetch("./footer.html")
+        .then(response => response.text())
+        .then(html => {
+            document.getElementById("footer").innerHTML = html;
+        })
+        .catch(error => {
+            console.error("Footer loading error:", error);
+        });
+
+    // =====================================================
+    // INITIAL AUTH CHECK
+    // =====================================================
+
+    if (!getToken()) {
+        logout();
+    }
+
+});
+</script>
 
 </body>
-
 </html>

@@ -1,313 +1,200 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Store Product Inventory | Christzone</title>
 
-    <title>Update Store Product Inventory | PAWdLI Back Office</title>
-
-   <link rel="stylesheet" href="../plugins/fontawesome-free/css/all.min.css">
-  <!-- Ionicons -->
-  <link rel="stylesheet" href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css">
-  <!-- Tempusdominus Bbootstrap 4 -->
-  <link rel="stylesheet" href="../plugins/tempusdominus-bootstrap-4/css/tempusdominus-bootstrap-4.min.css">
-  <!-- iCheck -->
-  <link rel="stylesheet" href="../plugins/icheck-bootstrap/icheck-bootstrap.min.css">
-  <!-- JQVMap -->
-  <link rel="stylesheet" href="../plugins/jqvmap/jqvmap.min.css">
-  <!-- Theme style -->
-  <link rel="stylesheet" href="../dist/css/adminlte.min.css">
-  <!-- overlayScrollbars -->
-  <link rel="stylesheet" href="../plugins/overlayScrollbars/css/OverlayScrollbars.min.css">
-  <!-- Daterange picker -->
-  <link rel="stylesheet" href="../plugins/daterangepicker/daterangepicker.css">
-  <!-- summernote -->
-  <link rel="stylesheet" href="../plugins/summernote/summernote-bs4.css">
-  <!-- Google Font: Source Sans Pro -->
-  <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700" rel="stylesheet">
-  
-
+    <link rel="stylesheet" href="../plugins/fontawesome-free/css/all.min.css">
+    <link rel="stylesheet" href="../dist/css/adminlte.min.css">
 
     <style>
-
-        * {
-            font-family: 'Poppins', sans-serif;
+        :root {
+            --primary: #322c49;
+            --secondary: #402348;
+            --hover: #514467;
+            --light: #f8f6fb;
+            --border: #e2dbea;
+            --text: #292536;
         }
 
-        body {
-            background: #f4f5f7;
+        body, .content-wrapper {
+            background: #f4f3f7;
+            color: var(--text);
         }
 
-        .content-wrapper {
-            background: #f4f5f7;
-            min-height: 100vh;
-        }
-
-        .content-header {
-            padding: 25px 25px 10px;
-        }
+        .content-header { padding: 25px 25px 12px; }
 
         .page-title {
-            font-size: 32px;
+            font-size: 28px;
             font-weight: 700;
-            color: #24324a;
+            color: var(--primary);
             margin: 0;
         }
 
         .page-subtitle {
             color: #777;
-            font-size: 14px;
             margin-top: 5px;
         }
 
-        .filter-card {
-            border: none;
-            border-radius: 14px;
-            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
-            padding: 22px 25px;
-            margin-bottom: 20px;
+        .filter-card, .inventory-card {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(50,44,73,.07);
             background: #fff;
+            overflow: hidden;
+            margin-bottom: 20px;
         }
 
-        .filter-card label {
-            font-size: 14px;
+        .filter-card { padding: 20px; }
+
+        label {
+            color: var(--primary);
             font-weight: 600;
-            color: #222;
-            margin-bottom: 7px;
         }
 
         .form-control {
-            height: 46px;
-            border: 1px solid #ddd;
-            border-radius: 9px;
-            background: #fff;
-            font-size: 14px;
+            height: 42px;
+            border: 1px solid #d8d1e1;
+            border-radius: 7px;
         }
 
         .form-control:focus {
-            border-color: #7A5648;
-            box-shadow: 0 0 0 0.15rem rgba(122, 86, 72, 0.20);
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 .15rem rgba(64,35,72,.13);
         }
 
         .form-control[readonly] {
-            background: #f3f3f3;
-            cursor: not-allowed;
+            background: #f4f2f7;
         }
 
-        .inventory-card {
-            border: none;
-            border-radius: 14px;
-            overflow: hidden;
-            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        .inventory-header, .modal-header {
+            background: var(--primary);
+            color: #fff;
+            padding: 15px 20px;
         }
 
         .inventory-header {
-            background: #7A5648;
-            color: #fff;
-            padding: 18px 25px;
-            font-size: 20px;
-            font-weight: 600;
             display: flex;
-            align-items: center;
             justify-content: space-between;
+            align-items: center;
+            font-size: 18px;
+            font-weight: 600;
         }
 
-        .inventory-header i {
-            margin-right: 10px;
-        }
+        .inventory-table { margin-bottom: 0; }
 
-        .inventory-body {
-            background: #fff;
-            padding: 0;
-        }
-
-        table.inventory-table {
-            margin-bottom: 0;
-        }
-
-        table.inventory-table thead th {
-            background: #F2A623;
-            color: #3a2c22;
-            border: none;
-            font-size: 13px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.4px;
-            padding: 14px 16px;
+        .inventory-table thead th {
+            background: var(--secondary);
+            color: #fff;
+            border-color: #665574;
             white-space: nowrap;
+            font-size: 13px;
+            padding: 13px;
         }
 
-        table.inventory-table tbody td {
-            padding: 14px 16px;
-            font-size: 14px;
+        .inventory-table tbody td {
+            padding: 12px;
             vertical-align: middle;
-            border-color: #eee;
+            border-color: var(--border);
         }
 
-        table.inventory-table tbody tr:hover {
-            background: #fdf6ea;
+        .inventory-table tbody tr:hover {
+            background: var(--light);
+        }
+
+        .btn-purple {
+            background: var(--secondary);
+            color: #fff;
+            border: 1px solid var(--secondary);
+            border-radius: 7px;
+        }
+
+        .btn-purple:hover {
+            background: var(--hover);
+            color: #fff;
+        }
+
+        .btn-outline-purple {
+            background: #fff;
+            color: var(--secondary);
+            border: 1px solid var(--secondary);
+            border-radius: 7px;
+        }
+
+        .btn-outline-purple:hover {
+            background: var(--secondary);
+            color: #fff;
+        }
+
+        .badge-stock-ok,
+        .badge-stock-low,
+        .badge-stock-out {
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 12px;
         }
 
         .badge-stock-ok {
-            background: #2ecc71;
+            background: #28a745;
             color: #fff;
-            padding: 5px 10px;
-            border-radius: 20px;
-            font-size: 12px;
-            font-weight: 600;
         }
 
         .badge-stock-low {
-            background: #e74c3c;
-            color: #fff;
-            padding: 5px 10px;
-            border-radius: 20px;
-            font-size: 12px;
-            font-weight: 600;
+            background: #d9c9ed;
+            color: #322c49;
         }
 
-        .btn-view {
-            background: #fff;
-            color: #7A5648;
-            border: 2px solid #7A5648;
-            border-radius: 8px;
-            padding: 6px 14px;
-            font-size: 13px;
-            font-weight: 600;
-        }
-
-        .btn-view:hover {
-            background: #7A5648;
+        .badge-stock-out {
+            background: #dc3545;
             color: #fff;
         }
 
-        .btn-edit {
-            background: #7A5648;
-            color: #fff;
-            border: none;
-            border-radius: 8px;
-            padding: 6px 14px;
-            font-size: 13px;
-            font-weight: 600;
-            margin-left: 6px;
-        }
-
-        .btn-edit:hover {
-            background: #63463b;
-            color: #fff;
-        }
-
-        .loading {
-            display: none;
+        .loading, .empty-state {
             text-align: center;
-            padding: 40px;
+            padding: 35px 15px;
+            color: #777;
         }
 
         .loading i {
-            color: #7A5648;
-            font-size: 30px;
-        }
-
-        .empty-state {
-            display: none;
-            text-align: center;
-            padding: 50px 20px;
-            color: #999;
+            font-size: 28px;
+            color: var(--secondary);
         }
 
         .empty-state i {
-            font-size: 40px;
-            color: #ddd;
+            font-size: 38px;
+            color: #c9c2d2;
             margin-bottom: 10px;
         }
 
-        .alert-area {
-            margin-bottom: 20px;
-        }
-
-        /* ===== Modals (styled like the Update Coupon modal) ===== */
-
         .modal-content {
-            border: none;
-            border-radius: 14px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
             overflow: hidden;
         }
 
-        .modal-header {
-            background: #7A5648;
-            color: #fff;
-            padding: 20px 25px;
-        }
-
         .modal-header .modal-title {
-            font-size: 20px;
             font-weight: 700;
         }
 
         .modal-header .close {
             color: #fff;
-            opacity: 0.85;
+            opacity: .9;
             text-shadow: none;
         }
 
-        .modal-body {
-            padding: 25px;
-        }
-
-        .modal-body label {
-            font-size: 14px;
-            font-weight: 700;
-            color: #222;
-            margin-bottom: 7px;
-        }
+        .modal-body { padding: 24px; }
 
         .modal-footer {
-            border-top: 1px solid #eee;
-            padding: 16px 25px;
-        }
-
-        .btn-modal-save {
-            background: #7A5648;
-            color: #fff;
-            border: none;
-            border-radius: 9px;
-            padding: 10px 24px;
-            font-size: 14px;
-            font-weight: 600;
-        }
-
-        .btn-modal-save:hover {
-            background: #63463b;
-            color: #fff;
-        }
-
-        .btn-modal-cancel {
-            background: #fff;
-            color: #7A5648;
-            border: 2px solid #7A5648;
-            border-radius: 9px;
-            padding: 8px 22px;
-            font-size: 14px;
-            font-weight: 600;
-        }
-
-        .btn-modal-cancel:hover {
-            background: #7A5648;
-            color: #fff;
+            border-top: 1px solid var(--border);
         }
 
         .detail-row {
             display: flex;
             justify-content: space-between;
-            padding: 10px 0;
-            border-bottom: 1px solid #f0f0f0;
-            font-size: 14px;
-        }
-
-        .detail-row:last-child {
-            border-bottom: none;
+            gap: 15px;
+            padding: 12px 0;
+            border-bottom: 1px solid #eeeaf2;
         }
 
         .detail-label {
@@ -316,367 +203,257 @@
         }
 
         .detail-value {
-            color: #24324a;
+            color: var(--primary);
             font-weight: 600;
             text-align: right;
+            overflow-wrap: anywhere;
         }
 
-        @media (max-width: 768px) {
+        .alert-area { margin-bottom: 15px; }
 
+        /* Variant display */
+        .variant-name-display {
+            min-height: 42px;
+            display: flex;
+            align-items: center;
+            padding: 9px 12px;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            background: #f8f6fb;
+            color: var(--secondary);
+            font-weight: 700;
+        }
+
+        .variant-result {
+            font-size: 13px;
+            color: var(--secondary);
+            margin-top: 5px;
+            min-height: 18px;
+        }
+
+        .variant-help {
+            font-size: 12px;
+            color: #777;
+            margin-top: 5px;
+        }
+
+        @media(max-width: 768px) {
             .content-header {
-                padding: 20px 15px 10px;
+                padding: 18px 15px 10px;
             }
 
-            .page-title {
-                font-size: 25px;
+            .page-title { font-size: 23px; }
+
+            .filter-card { padding: 15px; }
+
+            .inventory-table { min-width: 900px; }
+
+            .detail-row {
+                flex-direction: column;
+                gap: 4px;
             }
 
-            .filter-card {
-                padding: 16px;
-            }
-
-            table.inventory-table {
-                font-size: 12px;
-            }
-
+            .detail-value { text-align: left; }
         }
-
     </style>
-
 </head>
-
 
 <body class="hold-transition sidebar-mini layout-fixed">
 
 <div class="wrapper">
 
-
-    <!-- =========================
-         NAVBAR
-    ========================== -->
-
+    <!-- NAVBAR -->
     <nav class="main-header navbar navbar-expand navbar-white navbar-light">
-
         <ul class="navbar-nav">
-
             <li class="nav-item">
-
-                <a class="nav-link"
-                   data-widget="pushmenu"
-                   href="#"
-                   role="button">
-
+                <a class="nav-link" data-widget="pushmenu" href="#">
                     <i class="fas fa-bars"></i>
-
                 </a>
-
             </li>
 
             <li class="nav-item d-none d-sm-inline-block">
-
-                <a href="index.html"
-                   class="nav-link">
-
-                    Home
-
-                </a>
-
+                <a href="index.html" class="nav-link">Home</a>
             </li>
-
         </ul>
-
 
         <ul class="navbar-nav ml-auto">
-
             <li class="nav-item">
-
-                <a href="#"
-                   class="nav-link"
-                   onclick="logoutUser()">
-
-                    <i class="fas fa-sign-out-alt"></i>
-                    Logout
-
+                <a href="#" class="nav-link" id="logoutLink">
+                    <i class="fas fa-sign-out-alt"></i> Logout
                 </a>
-
             </li>
-
         </ul>
-
     </nav>
 
-
-    <!-- =========================
-         SIDEBAR
-    ========================== -->
-
+    <!-- SIDEBAR (loaded by ../js/sidebar.js) -->
     <div id="sidebar-container"></div>
 
-
-    <!-- =========================
-         CONTENT
-    ========================== -->
-
+    <!-- CONTENT -->
     <div class="content-wrapper">
 
-
-        <!-- HEADER -->
-
         <section class="content-header">
-
-            <h1 class="page-title">
-
-                Update Store Product Inventory
-
-            </h1>
-
+            <h1 class="page-title">Update Store Product Inventory</h1>
+            <div class="page-subtitle">
+                View and update product stock information
+            </div>
         </section>
 
-
-        <!-- CONTENT -->
-
         <section class="content">
-
             <div class="container-fluid">
 
+                <div id="alertArea" class="alert-area"></div>
 
-                <!-- ALERT -->
-
-                <div id="alertArea"
-                     class="alert-area">
-                </div>
-
-
-                <!-- FILTER -->
-
+                <!-- PRODUCT FILTER -->
                 <div class="filter-card">
-
                     <div class="row align-items-end">
 
                         <div class="col-md-6">
+                            <div class="form-group mb-md-0">
+                                <label for="store_product_filter">
+                                    Store Product *
+                                </label>
 
-                            <label for="store_product_filter">
+                                <select id="store_product_filter"
+                                        class="form-control">
+                                    <option value="">Loading products...</option>
+                                </select>
+                            </div>
+                        </div>
 
-                                Store Product
-                                <span class="text-danger">*</span>
+                        <div class="col-md-3 mt-3 mt-md-0">
+                            <button type="button"
+                                    class="btn btn-purple btn-block"
+                                    id="loadInventoryBtn">
+                                <i class="fas fa-search mr-1"></i>
+                                Load Inventory
+                            </button>
+                        </div>
 
-                            </label>
-
-
-                            <select
-                                id="store_product_filter"
-                                class="form-control">
-
-                                <option value="">
-
-                                    Select Store Product
-
-                                </option>
-
-                            </select>
-
+                        <div class="col-md-3 mt-2 mt-md-0">
+                            <button type="button"
+                                    class="btn btn-outline-purple btn-block"
+                                    id="refreshBtn">
+                                <i class="fas fa-sync-alt mr-1"></i>
+                                Refresh
+                            </button>
                         </div>
 
                     </div>
-
                 </div>
 
-
-                <!-- CARD -->
-
-                <div class="card inventory-card">
-
+                <!-- INVENTORY TABLE -->
+                <div class="inventory-card">
 
                     <div class="inventory-header">
-
                         <span>
-
-                            <i class="fas fa-boxes"></i>
-
+                            <i class="fas fa-boxes mr-2"></i>
                             Inventory Entries
-
                         </span>
-
 
                         <span id="entryCount"
-                              style="font-size: 13px; font-weight: 500;">
-
+                              style="font-size:13px;font-weight:400;">
                         </span>
-
                     </div>
-
 
                     <div class="inventory-body">
 
-
-                        <!-- LOADING -->
-
                         <div id="loading"
-                             class="loading">
-
+                             class="loading"
+                             style="display:none;">
                             <i class="fas fa-spinner fa-spin"></i>
-
-                            <p class="mt-2">
-                                Loading inventory...
-                            </p>
-
+                            <p class="mt-2 mb-0">Loading inventory...</p>
                         </div>
 
-
-                        <!-- EMPTY STATE -->
-
-                        <div id="emptyState"
-                             class="empty-state">
-
-                            <i class="fas fa-inbox"></i>
-
-                            <p>
-
-                                Select a store product above to view its inventory.
-
+                        <div id="emptyState" class="empty-state">
+                            <i class="fas fa-inbox d-block"></i>
+                            <p class="mb-0">
+                                Select a store product to view inventory.
                             </p>
-
                         </div>
-
-
-                        <!-- TABLE -->
 
                         <div class="table-responsive"
                              id="tableWrapper"
                              style="display:none;">
 
-                            <table class="table inventory-table">
-
+                            <table class="table table-bordered inventory-table">
                                 <thead>
-
                                     <tr>
-
-                                        <th>ID</th>
+                                        <th>Inventory ID</th>
                                         <th>Variant</th>
                                         <th>In Stock</th>
                                         <th>Reserved</th>
                                         <th>Threshold</th>
                                         <th>Status</th>
                                         <th>Warehouse</th>
-                                        <th class="text-right">Actions</th>
-
+                                        <th>Actions</th>
                                     </tr>
-
                                 </thead>
 
-                                <tbody id="inventoryTableBody">
-
-                                </tbody>
-
+                                <tbody id="inventoryTableBody"></tbody>
                             </table>
-
                         </div>
 
-
                     </div>
-
                 </div>
 
             </div>
-
         </section>
-
     </div>
-
 </div>
 
-
-<!-- =========================
-     VIEW MODAL
-========================== -->
-
-<div class="modal fade"
-     id="viewModal"
-     tabindex="-1"
-     role="dialog">
-
-    <div class="modal-dialog modal-dialog-centered"
-         role="document">
-
+<!-- VIEW MODAL -->
+<div class="modal fade" id="viewModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-dialog-centered" role="document">
         <div class="modal-content">
 
             <div class="modal-header">
-
                 <h5 class="modal-title">
-
-                    <i class="fas fa-box-open"></i>
-
+                    <i class="fas fa-eye mr-2"></i>
                     Inventory Details
-
                 </h5>
 
                 <button type="button"
                         class="close"
                         data-dismiss="modal">
-
                     <span>&times;</span>
-
                 </button>
-
             </div>
 
-            <div class="modal-body"
-                 id="viewModalBody">
-
-            </div>
+            <div class="modal-body" id="viewModalBody"></div>
 
             <div class="modal-footer">
-
                 <button type="button"
-                        class="btn btn-modal-cancel"
+                        class="btn btn-purple"
                         data-dismiss="modal">
-
                     Close
-
                 </button>
-
             </div>
 
         </div>
-
     </div>
-
 </div>
 
-
-<!-- =========================
-     UPDATE MODAL
-========================== -->
-
+<!-- UPDATE MODAL -->
 <div class="modal fade"
      id="updateModal"
      tabindex="-1"
      role="dialog"
      data-backdrop="static">
 
-    <div class="modal-dialog modal-lg modal-dialog-centered"
-         role="document">
-
+    <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
         <div class="modal-content">
 
             <div class="modal-header">
-
                 <h5 class="modal-title">
-
-                    <i class="fas fa-edit"></i>
-
+                    <i class="fas fa-edit mr-2"></i>
                     Update Inventory
-
                 </h5>
 
                 <button type="button"
                         class="close"
                         data-dismiss="modal">
-
                     <span>&times;</span>
-
                 </button>
-
             </div>
 
             <div class="modal-body">
@@ -688,1534 +465,1258 @@
                     <input type="hidden" id="edit_inventory_id">
                     <input type="hidden" id="edit_store_product">
 
-
                     <div class="row">
 
+                        <!-- STORE PRODUCT -->
                         <div class="col-md-6">
-
                             <div class="form-group">
-
                                 <label>Store Product</label>
 
                                 <input type="text"
                                        id="edit_store_product_name"
                                        class="form-control"
                                        readonly>
-
                             </div>
-
                         </div>
 
-
+                        <!-- PRODUCT VARIANT -->
                         <div class="col-md-6">
-
                             <div class="form-group">
 
-                                <label>
+                                <label>Product Variant</label>
 
-                                    Product Variant
-                                    <span class="text-danger">*</span>
+                                <!-- VARIANT NAME ABOVE INPUT -->
+                                <div id="variantNameDisplay"
+                                     class="variant-name-display">
+                                    No variant selected.
+                                </div>
 
+                                <!-- VARIANT ID INPUT -->
+                                <label for="edit_store_product_variant"
+                                       class="mt-2">
+                                    Variant ID
                                 </label>
 
-                                <select id="edit_store_product_variant"
-                                        class="form-control"
-                                        required>
+                                <input type="number"
+                                       min="1"
+                                       step="1"
+                                       id="edit_store_product_variant"
+                                       class="form-control"
+                                       placeholder="Enter variant ID">
 
-                                    <option value="">Loading variants...</option>
+                                <!-- VARIANT ID BELOW INPUT -->
+                                <div id="variantIdDisplay"
+                                     class="variant-result">
+                                    Variant ID: -
+                                </div>
 
-                                </select>
+                                <div class="variant-help">
+                                    Enter the variant ID. Leave empty if there is no variant.
+                                </div>
 
                             </div>
-
                         </div>
 
                     </div>
 
-
+                    <!-- QUANTITIES -->
                     <div class="row">
 
                         <div class="col-md-4">
-
                             <div class="form-group">
-
-                                <label>
-
-                                    Quantity In Stock
-                                    <span class="text-danger">*</span>
-
-                                </label>
+                                <label>Quantity In Stock *</label>
 
                                 <input type="number"
                                        min="0"
+                                       step="1"
                                        id="edit_quantity_in_stock"
                                        class="form-control"
                                        required>
-
                             </div>
-
                         </div>
 
-
                         <div class="col-md-4">
-
                             <div class="form-group">
-
                                 <label>Quantity Reserved</label>
 
                                 <input type="number"
                                        min="0"
+                                       step="1"
                                        id="edit_quantity_reserved"
-                                       class="form-control">
-
+                                       class="form-control"
+                                       value="0">
                             </div>
-
                         </div>
 
-
                         <div class="col-md-4">
-
                             <div class="form-group">
-
-                                <label>
-
-                                    Low Stock Threshold
-                                    <span class="text-danger">*</span>
-
-                                </label>
+                                <label>Low Stock Threshold *</label>
 
                                 <input type="number"
                                        min="0"
+                                       step="1"
                                        id="edit_low_stock_threshold"
                                        class="form-control"
                                        required>
-
                             </div>
-
                         </div>
 
                     </div>
 
+                    <!-- WAREHOUSE -->
+                    <div class="form-group">
+                        <label>Warehouse Location</label>
 
-                    <div class="row">
-
-                        <div class="col-md-12">
-
-                            <div class="form-group">
-
-                                <label>
-
-                                    Warehouse Location
-                                    <span class="text-danger">*</span>
-
-                                </label>
-
-                                <input type="text"
-                                       id="edit_warehouse_location"
-                                       class="form-control"
-                                       required>
-
-                            </div>
-
-                        </div>
-
+                        <input type="text"
+                               id="edit_warehouse_location"
+                               class="form-control"
+                               placeholder="Enter warehouse location">
                     </div>
 
+                    <!-- CREATED DATE -->
+                    <div class="form-group">
+                        <label>Created At</label>
 
-                    <div class="row">
-
-                        <div class="col-md-6">
-
-                            <div class="form-group">
-
-                                <label>Created At</label>
-
-                                <input type="text"
-                                       id="edit_created_at"
-                                       class="form-control"
-                                       readonly>
-
-                            </div>
-
-                        </div>
-
+                        <input type="text"
+                               id="edit_created_at"
+                               class="form-control"
+                               readonly>
                     </div>
 
                 </form>
-
             </div>
 
             <div class="modal-footer">
 
                 <button type="button"
-                        class="btn btn-modal-cancel"
+                        class="btn btn-outline-purple"
                         data-dismiss="modal">
-
                     Cancel
-
                 </button>
 
-
                 <button type="button"
-                        class="btn btn-modal-save"
-                        id="updateInventoryButton"
-                        style="margin-left:8px;"
-                        onclick="submitInventoryUpdate()">
-
-                    <i class="fas fa-save"></i>
-
+                        class="btn btn-purple"
+                        id="updateInventoryButton">
+                    <i class="fas fa-save mr-1"></i>
                     Update Inventory
-
                 </button>
 
             </div>
 
         </div>
-
     </div>
-
 </div>
 
-
-<!-- =========================
-     JAVASCRIPT
-========================== -->
-
+<!-- JAVASCRIPT LIBRARIES (order matters) -->
 <script src="../plugins/jquery/jquery.min.js"></script>
-
 <script src="../plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="../dist/js/adminlte.min.js"></script>
 
-<script src="../dist/js/adminlte.js"></script>
-
+<!-- SIDEBAR: loader + dropdown handling (replaces the old inline loader) -->
+<script src="../js/sidebar.js"></script>
 
 <script>
+document.addEventListener("DOMContentLoaded", function () {
 
+    // ==========================================
+    // API CONFIGURATION
+    // ==========================================
 
-/* ==========================================
-   API CONFIGURATION
-========================================== */
+    const API_BASE = "https://api.christzone.in/api/store/";
 
-const API_BASE =
-    "https://app.pawdli.com/user/";
+    const PRODUCTS_API = `${API_BASE}products/`;
 
+    const INVENTORY_API = `${API_BASE}inventory/`;
 
-const PRODUCTS_API =
-    `${API_BASE}all_storeproducts/`;
-
-
-const VARIANTS_API =
-    storeProductId =>
-        `${API_BASE}storeproductvariants/${storeProductId}/`;
-
-
-
-const INVENTORY_LIST_API =
-    storeProductId =>
-        `${API_BASE}storeproductinventory/${storeProductId}/`;
-
-
-
-
-const UPDATE_INVENTORY_API =
-    inventoryId =>
-        `${API_BASE}update_storeproductinventory/${inventoryId}/`;
-
-
-/* ==========================================
-   GLOBAL VARIABLES
-========================================== */
-
-let accessToken =
-    sessionStorage.getItem("accessToken");
-
-let products = [];
-
-let currentInventoryRows = [];
-
-let currentStoreProductId = null;
-
-let pendingVariantId = null;
-
-
-/* ==========================================
-   GET PARAMS FROM URL
-========================================== */
-
-function getURLParam(key){
-
-    const params =
-        new URLSearchParams(
-            window.location.search
-        );
-
-    return params.get(key);
-
-}
-
-
-/* ==========================================
-   SHOW ALERT
-========================================== */
-
-function showAlert(message, type = "success"){
-
-    const alertArea =
-        document.getElementById(
-            "alertArea"
-        );
-
-    alertArea.innerHTML = `
-
-        <div class="alert alert-${type} alert-dismissible fade show">
-
-            ${message}
-
-            <button
-                type="button"
-                class="close"
-                data-dismiss="alert">
-
-                <span>&times;</span>
-
-            </button>
-
-        </div>
-
-    `;
-
-}
-
-
-function showModalAlert(message, type = "danger"){
-
-    const alertArea =
-        document.getElementById(
-            "updateModalAlert"
-        );
-
-    alertArea.innerHTML = `
-
-        <div class="alert alert-${type} alert-dismissible fade show">
-
-            ${message}
-
-            <button
-                type="button"
-                class="close"
-                data-dismiss="alert">
-
-                <span>&times;</span>
-
-            </button>
-
-        </div>
-
-    `;
-
-}
-
-
-/* ==========================================
-   AUTHORIZATION HEADER
-========================================== */
-
-function getAuthHeaders(){
-
-    return {
-
-        "Authorization":
-            `Bearer ${accessToken}`
-
-    };
-
-}
-
-
-/* ==========================================
-   VIEW STATE HELPERS
-========================================== */
-
-function showLoading(){
-
-    document.getElementById("loading").style.display = "block";
-    document.getElementById("emptyState").style.display = "none";
-    document.getElementById("tableWrapper").style.display = "none";
-
-}
-
-
-function showEmpty(message){
-
-    document.getElementById("loading").style.display = "none";
-    document.getElementById("tableWrapper").style.display = "none";
-
-    const emptyState =
-        document.getElementById("emptyState");
-
-    emptyState.style.display = "block";
-
-    emptyState.querySelector("p").textContent =
-        message ||
-        "Select a store product above to view its inventory.";
-
-    document.getElementById("entryCount").textContent = "";
-
-}
-
-
-function showTable(){
-
-    document.getElementById("loading").style.display = "none";
-    document.getElementById("emptyState").style.display = "none";
-    document.getElementById("tableWrapper").style.display = "block";
-
-}
-
-
-/* ==========================================
-   LOAD STORE PRODUCTS (for the filter)
-========================================== */
-
-async function loadProducts(){
-
-    try{
-
-        const response =
-            await fetch(
-                PRODUCTS_API,
-                {
-                    method: "GET",
-                    headers:
-                        getAuthHeaders()
-                }
-            );
-
-
-        if(!response.ok){
-
-            throw new Error(
-                "Unable to load store products"
-            );
-
-        }
-
-
-        const result =
-            await response.json();
-
-
-        products =
-            result.results ||
-            result.data ||
-            [];
-
-
-        const select =
-            document.getElementById(
-                "store_product_filter"
-            );
-
-
-        select.innerHTML = `
-
-            <option value="">
-
-                Select Store Product
-
-            </option>
-
-        `;
-
-
-        products.forEach(product => {
-
-            const productId =
-                product.storeproduct_id ??
-                product.store_product_id ??
-                product.id;
-
-
-            const productName =
-                product.product_name ??
-                product.name ??
-                product.title ??
-                `Product ${productId}`;
-
-
-            const option =
-                document.createElement(
-                    "option"
-                );
-
-
-            option.value = productId;
-
-            option.textContent = productName;
-
-
-            select.appendChild(
-                option
-            );
-
-        });
-
-
-        /*
-         Deep-link support:
-
-         inventory_list.html?store_product_id=12
-        */
-
-        const preselectId =
-            getURLParam(
-                "store_product_id"
-            );
-
-
-        if(preselectId){
-
-            select.value = preselectId;
-
-            select.dispatchEvent(
-                new Event("change")
-            );
-
-        }
-
-    }
-    catch(error){
-
-        console.error(
-            "Product loading error:",
-            error
-        );
-
-
-        showAlert(
-            "Unable to load store products.",
-            "danger"
-        );
-
+    function PRODUCT_DETAIL_API(productId) {
+        return `${API_BASE}products/${encodeURIComponent(productId)}/`;
     }
 
-}
-
-
-/* ==========================================
-   PRODUCT FILTER CHANGE
-========================================== */
-
-document.getElementById(
-    "store_product_filter"
-).addEventListener(
-    "change",
-    function(){
-
-        const storeProductId =
-            this.value;
-
-
-        currentStoreProductId =
-            storeProductId || null;
-
-
-        if(!storeProductId){
-
-            currentInventoryRows = [];
-
-            showEmpty(
-                "Select a store product above to view its inventory."
-            );
-
-            return;
-
-        }
-
-
-        loadInventoryForProduct(
-            storeProductId
-        );
-
+    function INVENTORY_DETAIL_API(inventoryId) {
+        return `${API_BASE}inventory/${encodeURIComponent(inventoryId)}/`;
     }
-);
-
-
-/* ==========================================
-   LOAD INVENTORY FOR SELECTED PRODUCT
-========================================== */
-
-async function loadInventoryForProduct(storeProductId){
-
-    showLoading();
-
-
-    try{
-
-        const response =
-            await fetch(
-                INVENTORY_LIST_API(
-                    storeProductId
-                ),
-                {
-                    method: "GET",
-                    headers:
-                        getAuthHeaders()
-                }
-            );
-
-
-        if(!response.ok){
-
-            throw new Error(
-                "Unable to load inventory entries"
-            );
-
-        }
-
-
-        const result =
-            await response.json();
-
-
-        console.log(
-            "Inventory list API:",
-            result
-        );
-
-
-        const rows =
-            result.data ||
-            result.results ||
-            (Array.isArray(result) ? result : []);
-
-
-        currentInventoryRows = rows;
-
-
-        renderInventoryTable(
-            rows
-        );
-
-    }
-    catch(error){
-
-        console.error(
-            "Inventory list load error:",
-            error
-        );
-
-
-        showEmpty(
-            "Unable to load inventory entries."
-        );
-
-
-        showAlert(
-            "Unable to load inventory entries.",
-            "danger"
-        );
-
-    }
-
-}
-
-
-/* ==========================================
-   RENDER TABLE
-========================================== */
-
-function renderInventoryTable(rows){
-
-    const tbody =
-        document.getElementById(
-            "inventoryTableBody"
-        );
-
-
-    tbody.innerHTML = "";
-
-
-    document.getElementById(
-        "entryCount"
-    ).textContent =
-        `${rows.length} entr${rows.length === 1 ? "y" : "ies"}`;
-
-
-    if(!rows || !rows.length){
-
-        showEmpty(
-            "No inventory entries found for this product."
-        );
-
-        return;
-
-    }
-
-
-    rows.forEach(row => {
-
-        const isLow =
-            Number(row.quantity_in_stock) <=
-            Number(row.low_stock_threshold);
-
-
-        const statusBadge =
-            isLow
-            ? `<span class="badge-stock-low"><i class="fas fa-exclamation-triangle"></i> Low Stock</span>`
-            : `<span class="badge-stock-ok"><i class="fas fa-check"></i> In Stock</span>`;
-
-
-        const tr =
-            document.createElement("tr");
-
-
-        tr.innerHTML = `
-
-            <td>${row.inventory_id}</td>
-
-            <td>${row.variant_name ?? "-"}</td>
-
-            <td>${row.quantity_in_stock ?? 0}</td>
-
-            <td>${row.quantity_reserved ?? 0}</td>
-
-            <td>${row.low_stock_threshold ?? 0}</td>
-
-            <td>${statusBadge}</td>
-
-            <td>${row.warehouse_location ?? "-"}</td>
-
-            <td class="text-right">
-
-                <button
-                    type="button"
-                    class="btn-view"
-                    onclick="viewInventory(${row.inventory_id})">
-
-                    <i class="fas fa-eye"></i>
-                    View
-
-                </button>
-
-                <button
-                    type="button"
-                    class="btn-edit"
-                    onclick="editInventory(${row.inventory_id})">
-
-                    <i class="fas fa-edit"></i>
-                    Update
-
-                </button>
-
-            </td>
-
-        `;
-
-
-        tbody.appendChild(tr);
-
-    });
-
-
-    showTable();
-
-}
-
-
-/* ==========================================
-   FORMAT DATE
-========================================== */
-
-function formatDate(value){
-
-    if(!value){
-
-        return "-";
-
-    }
-
-
-    try{
-
-        const date =
-            new Date(value);
-
-
-        if(isNaN(date.getTime())){
-
-            return value;
-
-        }
-
-
-        return date.toLocaleString();
-
-    }
-    catch(error){
-
-        return value;
-
-    }
-
-}
-
-
-/* ==========================================
-   VIEW INVENTORY (MODAL)
-========================================== */
-
-function viewInventory(inventoryId){
-
-    const row =
-        currentInventoryRows.find(item =>
-            String(item.inventory_id) ===
-            String(inventoryId)
-        );
-
-
-    if(!row){
-
-        showAlert(
-            "Inventory entry not found.",
-            "danger"
-        );
-
-        return;
-
-    }
-
-
-    const isLow =
-        Number(row.quantity_in_stock) <=
-        Number(row.low_stock_threshold);
-
-
-    const statusBadge =
-        isLow
-        ? `<span class="badge-stock-low"><i class="fas fa-exclamation-triangle"></i> Low Stock</span>`
-        : `<span class="badge-stock-ok"><i class="fas fa-check"></i> In Stock</span>`;
-
-
-    const body =
-        document.getElementById(
-            "viewModalBody"
-        );
-
-
-    body.innerHTML = `
-
-        <div class="detail-row">
-            <span class="detail-label">Inventory ID</span>
-            <span class="detail-value">${row.inventory_id}</span>
-        </div>
-
-        <div class="detail-row">
-            <span class="detail-label">Variant</span>
-            <span class="detail-value">${row.variant_name ?? "-"}</span>
-        </div>
-
-        <div class="detail-row">
-            <span class="detail-label">Quantity In Stock</span>
-            <span class="detail-value">${row.quantity_in_stock ?? 0}</span>
-        </div>
-
-        <div class="detail-row">
-            <span class="detail-label">Quantity Reserved</span>
-            <span class="detail-value">${row.quantity_reserved ?? 0}</span>
-        </div>
-
-        <div class="detail-row">
-            <span class="detail-label">Low Stock Threshold</span>
-            <span class="detail-value">${row.low_stock_threshold ?? 0}</span>
-        </div>
-
-        <div class="detail-row">
-            <span class="detail-label">Status</span>
-            <span class="detail-value">${statusBadge}</span>
-        </div>
-
-        <div class="detail-row">
-            <span class="detail-label">Warehouse Location</span>
-            <span class="detail-value">${row.warehouse_location ?? "-"}</span>
-        </div>
-
-        <div class="detail-row">
-            <span class="detail-label">Created At</span>
-            <span class="detail-value">${formatDate(row.created_at)}</span>
-        </div>
-
-    `;
-
-
-    $("#viewModal").modal("show");
-
-}
-
-
-/* ==========================================
-   EDIT / UPDATE INVENTORY (MODAL)
-========================================== */
-
-function editInventory(inventoryId){
-
-    const row =
-        currentInventoryRows.find(item =>
-            String(item.inventory_id) ===
-            String(inventoryId)
-        );
-
-
-    if(!row){
-
-        showAlert(
-            "Inventory entry not found.",
-            "danger"
-        );
-
-        return;
-
-    }
-
-
-    document.getElementById(
-        "updateModalAlert"
-    ).innerHTML = "";
-
-
-    document.getElementById(
-        "edit_inventory_id"
-    ).value =
-        row.inventory_id;
-
-
-    document.getElementById(
-        "edit_store_product"
-    ).value =
-        row.store_product;
-
-
-    const selectedProductOption =
-        document.querySelector(
-            `#store_product_filter option[value="${row.store_product}"]`
-        );
-
-
-    document.getElementById(
-        "edit_store_product_name"
-    ).value =
-        selectedProductOption
-        ? selectedProductOption.textContent.trim()
-        : `Product #${row.store_product}`;
-
-
-    document.getElementById(
-        "edit_quantity_in_stock"
-    ).value =
-        row.quantity_in_stock ?? "";
-
-
-    document.getElementById(
-        "edit_quantity_reserved"
-    ).value =
-        row.quantity_reserved ?? 0;
-
-
-    document.getElementById(
-        "edit_low_stock_threshold"
-    ).value =
-        row.low_stock_threshold ?? "";
-
-
-    document.getElementById(
-        "edit_warehouse_location"
-    ).value =
-        row.warehouse_location ?? "";
-
-
-    document.getElementById(
-        "edit_created_at"
-    ).value =
-        formatDate(row.created_at);
-
-
-    pendingVariantId =
-        row.store_product_variant ?? null;
-
-
-    loadVariantsIntoEditModal(
-        row.store_product
-    );
-
-
-    $("#updateModal").modal("show");
-
-}
-
-
-/* ==========================================
-   LOAD VARIANTS INTO UPDATE MODAL
-========================================== */
-
-async function loadVariantsIntoEditModal(storeProductId){
-
-    const select =
-        document.getElementById(
-            "edit_store_product_variant"
-        );
-
-
-    select.disabled = true;
-
-    select.innerHTML = `
-
-        <option value="">Loading variants...</option>
-
-    `;
-
-
-    try{
-
-        const response =
-            await fetch(
-                VARIANTS_API(
-                    storeProductId
-                ),
-                {
-                    method: "GET",
-                    headers:
-                        getAuthHeaders()
-                }
-            );
-
-
-        if(!response.ok){
-
-            throw new Error(
-                "Unable to load product variants"
-            );
-
-        }
-
-
-        const result =
-            await response.json();
-
-
-        const variants =
-            result.results ||
-            result.data ||
-            (Array.isArray(result) ? result : []);
-
-
-        select.innerHTML = `
-
-            <option value="">Select Product Variant</option>
-
-        `;
-
-
-        if(!variants || !variants.length){
-
-            select.innerHTML = `
-
-                <option value="">No variants available</option>
-
-            `;
-
-            select.disabled = true;
-
-            return;
-
-        }
-
-
-        select.disabled = false;
-
-
-        variants.forEach(variant => {
-
-    console.log("VARIANT API OBJECT:", variant);
-
-    const id =
-        variant.variant_id ??
-        variant.store_product_variant_id ??
-        variant.storeproductvariant_id ??
-        variant.id ??
-        variant.store_product_variant;
-
-    const name =
-        variant.variant_name ??
-        variant.name ??
-        `Variant ${id}`;
-
-    const option =
-        document.createElement("option");
 
     // IMPORTANT:
-    // Internal value = variant ID
-    option.value = String(id);
+    // Your Django URL:
+    // path("variants/<int:variant_id>/", views.store_product_variants)
+    //
+    // Therefore this endpoint requires variant_id, not product_id.
 
-    // Visible text = variant name
-    option.textContent = name;
+    function VARIANT_DETAIL_API(variantId) {
+        return `${API_BASE}variants/${encodeURIComponent(variantId)}/`;
+    }
 
-    select.appendChild(option);
-});
+    // ==========================================
+    // GLOBAL VARIABLES
+    // ==========================================
 
+    const accessToken = sessionStorage.getItem("accessToken");
 
-        if(pendingVariantId){
+    let products = [];
+    let currentStoreProductId = null;
+    let currentVariantDetails = null;
+    let variantRequestNumber = 0;
 
-            select.value = pendingVariantId;
+    const productSelect =
+        document.getElementById("store_product_filter");
 
-            pendingVariantId = null;
+    const inventoryTableBody =
+        document.getElementById("inventoryTableBody");
 
+    // ==========================================
+    // COMMON HELPERS
+    // ==========================================
+
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, character => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        })[character]);
+    }
+
+    function logoutUser() {
+        sessionStorage.removeItem("accessToken");
+        sessionStorage.removeItem("refreshToken");
+        sessionStorage.removeItem("userId");
+
+        window.location.href = "../index.html";
+    }
+
+    document.getElementById("logoutLink")
+        .addEventListener("click", function(event) {
+            event.preventDefault();
+            logoutUser();
+        });
+
+    // ==========================================
+    // API REQUEST
+    // ==========================================
+
+    async function apiRequest(url, options = {}) {
+
+        if (!accessToken) {
+            logoutUser();
+            throw new Error("Session expired. Please login again.");
         }
 
+        const headers = {
+            "Authorization": `Bearer ${accessToken}`,
+            ...options.headers
+        };
+
+        const response = await fetch(url, {
+            ...options,
+            headers
+        });
+
+        if (response.status === 401) {
+            logoutUser();
+            throw new Error("Session expired. Please login again.");
+        }
+
+        const responseText = await response.text();
+
+        let result = {};
+
+        try {
+            result = responseText ? JSON.parse(responseText) : {};
+        } catch {
+            result = { message: responseText };
+        }
+
+        if (!response.ok) {
+            throw new Error(formatAPIError(result, response.status));
+        }
+
+        return result;
     }
-    catch(error){
 
-        console.error(
-            "Variant loading error:",
-            error
-        );
+    function formatAPIError(data, statusCode) {
 
+        if (data.detail) return data.detail;
+        if (data.error) return data.error;
+        if (data.message) return data.message;
 
-        select.innerHTML = `
+        if (data && typeof data === "object") {
 
-            <option value="">Unable to load variants</option>
+            const errors = Object.entries(data).map(([field, messages]) => {
 
+                const value = Array.isArray(messages)
+                    ? messages.join(", ")
+                    : String(messages);
+
+                return `${field}: ${value}`;
+            });
+
+            if (errors.length) return errors.join(" | ");
+        }
+
+        return `Request failed (${statusCode}).`;
+    }
+
+    // ==========================================
+    // RESPONSE HELPERS
+    // ==========================================
+
+    function getList(data) {
+
+        if (Array.isArray(data)) return data;
+
+        if (Array.isArray(data.results)) return data.results;
+
+        if (Array.isArray(data.data)) return data.data;
+
+        if (data.data && Array.isArray(data.data.results)) {
+            return data.data.results;
+        }
+
+        return [];
+    }
+
+    function getObject(data) {
+
+        if (data && data.data && !Array.isArray(data.data)) {
+            return data.data;
+        }
+
+        return data;
+    }
+
+    // ==========================================
+    // ALERTS
+    // ==========================================
+
+    function showAlert(message, type = "success") {
+
+        const area = document.getElementById("alertArea");
+
+        area.innerHTML = `
+            <div class="alert alert-${type} alert-dismissible fade show">
+                ${escapeHTML(message)}
+
+                <button type="button"
+                        class="close"
+                        data-dismiss="alert">
+                    <span>&times;</span>
+                </button>
+            </div>
         `;
 
-        select.disabled = true;
-
+        area.scrollIntoView({
+            behavior: "smooth",
+            block: "nearest"
+        });
     }
 
-}
+    function showModalAlert(message, type = "danger") {
 
+        document.getElementById("updateModalAlert").innerHTML = `
+            <div class="alert alert-${type} alert-dismissible fade show">
+                ${escapeHTML(message)}
 
-/* ==========================================
-   SUBMIT INVENTORY UPDATE
-========================================== */
-
-async function submitInventoryUpdate(){
-
-    const inventoryId =
-        document.getElementById(
-            "edit_inventory_id"
-        ).value;
-
-
-    const storeProduct =
-        document.getElementById(
-            "edit_store_product"
-        ).value;
-
-
-    const variantId =
-    document.getElementById(
-        "edit_store_product_variant"
-    ).value;
-
-
-    const quantityStock =
-        document.getElementById(
-            "edit_quantity_in_stock"
-        ).value;
-
-
-    const quantityReserved =
-        document.getElementById(
-            "edit_quantity_reserved"
-        ).value;
-
-
-    const lowStock =
-        document.getElementById(
-            "edit_low_stock_threshold"
-        ).value;
-
-
-    const warehouse =
-        document.getElementById(
-            "edit_warehouse_location"
-        ).value.trim();
-
-
-    /* =========================
-       VALIDATION
-    ========================== */
-
-    if(!variantId){
-    showModalAlert(
-        "Please select a product variant."
-    );
-    return;
-}
-
-    if(
-        quantityStock === "" ||
-        Number(quantityStock) < 0
-    ){
-
-        showModalAlert(
-            "Please enter a valid stock quantity."
-        );
-
-        return;
-
+                <button type="button"
+                        class="close"
+                        data-dismiss="alert">
+                    <span>&times;</span>
+                </button>
+            </div>
+        `;
     }
 
-
-    if(
-        quantityReserved === "" ||
-        Number(quantityReserved) < 0
-    ){
-
-        showModalAlert(
-            "Please enter a valid reserved quantity."
-        );
-
-        return;
-
+    function clearModalAlert() {
+        document.getElementById("updateModalAlert").innerHTML = "";
     }
 
+    // ==========================================
+    // LOADING / EMPTY / TABLE
+    // ==========================================
 
-    if(
-        lowStock === "" ||
-        Number(lowStock) < 0
-    ){
+    function showLoading() {
 
-        showModalAlert(
-            "Please enter a valid low stock threshold."
-        );
-
-        return;
-
+        document.getElementById("loading").style.display = "block";
+        document.getElementById("emptyState").style.display = "none";
+        document.getElementById("tableWrapper").style.display = "none";
     }
 
+    function showEmpty(message) {
 
-    if(!warehouse){
+        document.getElementById("loading").style.display = "none";
+        document.getElementById("tableWrapper").style.display = "none";
 
-        showModalAlert(
-            "Please enter warehouse location."
-        );
+        const empty = document.getElementById("emptyState");
 
-        return;
+        empty.style.display = "block";
+        empty.querySelector("p").textContent = message;
 
+        document.getElementById("entryCount").textContent = "";
     }
 
+    function showTable() {
 
-    /* =========================
-       BUTTON LOADING
-    ========================== */
+        document.getElementById("loading").style.display = "none";
+        document.getElementById("emptyState").style.display = "none";
+        document.getElementById("tableWrapper").style.display = "block";
+    }
 
-    const button =
-        document.getElementById(
-            "updateInventoryButton"
+    // ==========================================
+    // DATE FORMAT
+    // ==========================================
+
+    function formatDate(value) {
+
+        if (!value) return "-";
+
+        const date = new Date(value);
+
+        if (isNaN(date.getTime())) return value;
+
+        return date.toLocaleString("en-IN", {
+            day: "2-digit",
+            month: "short",
+            year: "numeric",
+            hour: "2-digit",
+            minute: "2-digit"
+        });
+    }
+
+    // ==========================================
+    // PRODUCT HELPERS
+    // ==========================================
+
+    function getProductId(product) {
+
+        return product.storeproduct_id ??
+            product.store_product_id ??
+            product.product_id ??
+            product.id;
+    }
+
+    function getProductName(product) {
+
+        return product.product_name ??
+            product.name ??
+            product.title ??
+            `Product ${getProductId(product)}`;
+    }
+
+    // ==========================================
+    // SIDEBAR
+    // Loaded and handled by ../js/sidebar.js (do not load it here)
+    // ==========================================
+
+    // ==========================================
+    // LOAD PRODUCTS
+    // GET products/
+    // ==========================================
+
+    async function loadProducts() {
+
+        productSelect.innerHTML =
+            `<option value="">Loading products...</option>`;
+
+        try {
+
+            const result = await apiRequest(PRODUCTS_API, {
+                method: "GET"
+            });
+
+            products = getList(result);
+
+            productSelect.innerHTML = `
+                <option value="">Select Store Product</option>
+            `;
+
+            products.forEach(product => {
+
+                const productId = getProductId(product);
+
+                if (productId === undefined || productId === null) {
+                    return;
+                }
+
+                const option = document.createElement("option");
+
+                option.value = productId;
+                option.textContent = getProductName(product);
+
+                productSelect.appendChild(option);
+            });
+
+            if (!products.length) {
+                showEmpty("No store products found.");
+            }
+
+            // Optional preselected product from URL.
+            const params = new URLSearchParams(window.location.search);
+
+            const preselectedProduct =
+                params.get("store_product_id");
+
+            if (preselectedProduct) {
+
+                productSelect.value = preselectedProduct;
+
+                if (productSelect.value) {
+
+                    currentStoreProductId = productSelect.value;
+
+                    await loadInventoryForProduct(
+                        currentStoreProductId
+                    );
+                }
+            }
+
+        } catch (error) {
+
+            console.error("Product loading error:", error);
+
+            productSelect.innerHTML = `
+                <option value="">Unable to load products</option>
+            `;
+
+            showAlert(error.message, "danger");
+        }
+    }
+
+    // ==========================================
+    // PRODUCT DETAIL GET
+    // GET products/<product_id>/
+    // ==========================================
+
+    async function getProductDetails(productId) {
+
+        return await apiRequest(PRODUCT_DETAIL_API(productId), {
+            method: "GET"
+        });
+    }
+
+    // ==========================================
+    // PRODUCT DETAIL PATCH
+    // PATCH products/<product_id>/
+    // ==========================================
+
+    async function patchProductDetails(productId, payload) {
+
+        return await apiRequest(PRODUCT_DETAIL_API(productId), {
+            method: "PATCH",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(payload)
+        });
+    }
+
+    // ==========================================
+    // LOAD INVENTORY
+    // GET inventory/?product_id=<product_id>
+    // ==========================================
+
+    async function loadInventoryForProduct(productId) {
+
+        if (!productId) {
+            showEmpty("Select a store product to view its inventory.");
+            return;
+        }
+
+        currentStoreProductId = productId;
+
+        showLoading();
+
+        try {
+
+            const url =
+                `${INVENTORY_API}?product_id=${encodeURIComponent(productId)}`;
+
+            const result = await apiRequest(url, {
+                method: "GET"
+            });
+
+            renderInventoryTable(getList(result));
+
+        } catch (error) {
+
+            console.error("Inventory loading error:", error);
+
+            showEmpty("Unable to load inventory entries.");
+
+            showAlert(error.message, "danger");
+        }
+    }
+
+    // ==========================================
+    // INVENTORY STATUS
+    // ==========================================
+
+    function getStockStatus(row) {
+
+        const stock = Number(row.quantity_in_stock || 0);
+
+        const threshold = Number(row.low_stock_threshold || 0);
+
+        if (stock === 0) {
+            return `<span class="badge-stock-out">Out of Stock</span>`;
+        }
+
+        if (stock <= threshold) {
+            return `<span class="badge-stock-low">Low Stock</span>`;
+        }
+
+        return `<span class="badge-stock-ok">In Stock</span>`;
+    }
+
+    // ==========================================
+    // RENDER INVENTORY TABLE
+    // ==========================================
+
+    function renderInventoryTable(rows) {
+
+        inventoryTableBody.innerHTML = "";
+
+        document.getElementById("entryCount").textContent =
+            `${rows.length} ${rows.length === 1 ? "entry" : "entries"}`;
+
+        if (!rows.length) {
+
+            showEmpty("No inventory entries found for this product.");
+
+            return;
+        }
+
+        rows.forEach(row => {
+
+            const tr = document.createElement("tr");
+
+            tr.innerHTML = `
+                <td>${escapeHTML(row.inventory_id)}</td>
+
+                <td>${escapeHTML(row.variant_name || "-")}</td>
+
+                <td>${escapeHTML(row.quantity_in_stock ?? 0)}</td>
+
+                <td>${escapeHTML(row.quantity_reserved ?? 0)}</td>
+
+                <td>${escapeHTML(row.low_stock_threshold ?? 0)}</td>
+
+                <td>${getStockStatus(row)}</td>
+
+                <td>${escapeHTML(row.warehouse_location || "-")}</td>
+
+                <td class="text-nowrap">
+
+                    <button type="button"
+                            class="btn btn-sm btn-outline-purple view-btn"
+                            data-id="${escapeHTML(row.inventory_id)}">
+                        <i class="fas fa-eye"></i> View
+                    </button>
+
+                    <button type="button"
+                            class="btn btn-sm btn-purple edit-btn"
+                            data-id="${escapeHTML(row.inventory_id)}">
+                        <i class="fas fa-edit"></i> Update
+                    </button>
+
+                </td>
+            `;
+
+            inventoryTableBody.appendChild(tr);
+        });
+
+        showTable();
+    }
+
+    // ==========================================
+    // TABLE BUTTON EVENTS
+    // ==========================================
+
+    inventoryTableBody.addEventListener("click", function(event) {
+
+        const viewButton = event.target.closest(".view-btn");
+
+        const editButton = event.target.closest(".edit-btn");
+
+        if (viewButton) {
+            viewInventory(viewButton.dataset.id);
+        }
+
+        if (editButton) {
+            editInventory(editButton.dataset.id);
+        }
+    });
+
+    // ==========================================
+    // GET SINGLE INVENTORY
+    // GET inventory/<inventory_id>/
+    // ==========================================
+
+    async function getInventoryDetails(inventoryId) {
+
+        const result = await apiRequest(
+            INVENTORY_DETAIL_API(inventoryId),
+            {
+                method: "GET"
+            }
         );
 
+        return getObject(result);
+    }
 
-    const originalButtonHTML =
-        button.innerHTML;
+    // ==========================================
+    // VIEW INVENTORY
+    // ==========================================
 
+    async function viewInventory(inventoryId) {
 
-    button.disabled = true;
+        try {
 
+            const row = await getInventoryDetails(inventoryId);
 
-    button.innerHTML = `
+            const details = [
+                ["Inventory ID", row.inventory_id],
+                ["Store Product ID", row.store_product],
+                ["Variant ID", row.store_product_variant ?? "-"],
+                ["Variant Name", row.variant_name || "-"],
+                ["Quantity In Stock", row.quantity_in_stock],
+                ["Quantity Reserved", row.quantity_reserved],
+                ["Low Stock Threshold", row.low_stock_threshold],
+                ["Warehouse Location", row.warehouse_location || "-"],
+                ["Created At", formatDate(row.created_at)],
+                ["Updated At", formatDate(row.updated_at)],
+                ["Updated By", row.updated_by || "-"]
+            ];
 
-        <i class="fas fa-spinner fa-spin"></i>
+            document.getElementById("viewModalBody").innerHTML =
+                details.map(([label, value]) => `
+                    <div class="detail-row">
+                        <span class="detail-label">
+                            ${escapeHTML(label)}
+                        </span>
 
-        Updating...
+                        <span class="detail-value">
+                            ${escapeHTML(value ?? "-")}
+                        </span>
+                    </div>
+                `).join("");
 
-    `;
+            $("#viewModal").modal("show");
 
+        } catch (error) {
 
-    try{
+            showAlert(
+                "Unable to retrieve inventory details: " + error.message,
+                "danger"
+            );
+        }
+    }
 
-        /*
-         Backend view uses:
+    // ==========================================
+    // GET VARIANT DETAILS
+    // GET variants/<variant_id>/
+    // ==========================================
 
-         parser_classes = [
-             FormParser,
-             MultiPartParser
-         ]
+    async function getVariantDetails(variantId) {
 
-         Therefore FormData (multipart) must
-         be used, not JSON.
-        */
-
-        const formData =
-            new FormData();
-
-
-        formData.append(
-            "store_product",
-            storeProduct
+        const result = await apiRequest(
+            VARIANT_DETAIL_API(variantId),
+            {
+                method: "GET"
+            }
         );
 
-formData.append(
-    "store_product_variant",
-    variantId
-);
-        
+        return getObject(result);
+    }
 
-        formData.append(
-            "quantity_in_stock",
-            quantityStock
-        );
+    // ==========================================
+    // VALIDATE AND DISPLAY VARIANT
+    // ==========================================
 
+    async function validateVariantId() {
 
-        formData.append(
-            "quantity_reserved",
-            quantityReserved
-        );
+        const variantInput =
+            document.getElementById("edit_store_product_variant");
 
+        const nameElement =
+            document.getElementById("variantNameDisplay");
 
-        formData.append(
-            "low_stock_threshold",
-            lowStock
-        );
+        const idElement =
+            document.getElementById("variantIdDisplay");
 
+        const variantId = variantInput.value.trim();
 
-        formData.append(
-            "warehouse_location",
-            warehouse
-        );
+        const requestNumber = ++variantRequestNumber;
 
+        currentVariantDetails = null;
 
-        const response =
-            await fetch(
-                UPDATE_INVENTORY_API(
-                    inventoryId
-                ),
+        // No variant selected.
+        if (!variantId) {
+
+            nameElement.textContent = "No variant selected.";
+
+            idElement.textContent = "Variant ID: -";
+
+            return true;
+        }
+
+        // Validate numeric ID.
+        if (
+            !Number.isInteger(Number(variantId)) ||
+            Number(variantId) <= 0
+        ) {
+
+            nameElement.textContent =
+                "Please enter a valid variant ID.";
+
+            idElement.textContent = "Variant ID: -";
+
+            return false;
+        }
+
+        nameElement.textContent = "Checking variant...";
+
+        idElement.textContent = `Variant ID: ${variantId}`;
+
+        try {
+
+            // IMPORTANT:
+            // Passing variantId here, not productId.
+            const variant = await getVariantDetails(variantId);
+
+            // Ignore an older request if the user has changed the input.
+            if (requestNumber !== variantRequestNumber) {
+                return false;
+            }
+
+            if (!variant || typeof variant !== "object") {
+                throw new Error("Invalid variant response.");
+            }
+
+            currentVariantDetails = variant;
+
+            // Read the variant name from API response.
+            const variantName =
+                variant.variant_name ??
+                variant.name ??
+                variant.title ??
+                `Variant ${variantId}`;
+
+            // Show variant name ABOVE the input.
+            nameElement.textContent = variantName;
+
+            // Show variant ID BELOW the input.
+            idElement.textContent = `Variant ID: ${variantId}`;
+
+            // Check product relationship if the API returns it.
+            const variantProductId =
+                variant.storeproduct ??
+                variant.storeproduct_id ??
+                variant.store_product ??
+                variant.store_product_id ??
+                variant.product_id;
+
+            const selectedProductId =
+                document.getElementById("edit_store_product").value;
+
+            if (
+                variantProductId != null &&
+                String(variantProductId) !== String(selectedProductId)
+            ) {
+
+                currentVariantDetails = null;
+
+                nameElement.textContent =
+                    "This variant belongs to a different product.";
+
+                return false;
+            }
+
+            return true;
+
+        } catch (error) {
+
+            if (requestNumber !== variantRequestNumber) {
+                return false;
+            }
+
+            currentVariantDetails = null;
+
+            nameElement.textContent = "Variant not found.";
+
+            idElement.textContent = `Variant ID: ${variantId}`;
+
+            console.error("Variant lookup error:", error);
+
+            return false;
+        }
+    }
+
+    // Verify the variant when leaving the input.
+    document.getElementById("edit_store_product_variant")
+        .addEventListener("blur", validateVariantId);
+
+    // Update the displayed ID when the user types.
+    document.getElementById("edit_store_product_variant")
+        .addEventListener("input", function() {
+
+            currentVariantDetails = null;
+
+            const variantId = this.value.trim();
+
+            document.getElementById("variantNameDisplay").textContent =
+                variantId
+                    ? "Verify variant ID to show its name."
+                    : "No variant selected.";
+
+            document.getElementById("variantIdDisplay").textContent =
+                variantId
+                    ? `Variant ID: ${variantId}`
+                    : "Variant ID: -";
+        });
+
+    // ==========================================
+    // OPEN UPDATE MODAL
+    // ==========================================
+
+    async function editInventory(inventoryId) {
+
+        clearModalAlert();
+
+        document.getElementById("variantNameDisplay").textContent =
+            "No variant selected.";
+
+        document.getElementById("variantIdDisplay").textContent =
+            "Variant ID: -";
+
+        currentVariantDetails = null;
+
+        try {
+
+            // Get latest inventory record.
+            const row = await getInventoryDetails(inventoryId);
+
+            document.getElementById("edit_inventory_id").value =
+                row.inventory_id;
+
+            document.getElementById("edit_store_product").value =
+                row.store_product;
+
+            // Find product name from loaded products.
+            const product = products.find(item =>
+                String(getProductId(item)) === String(row.store_product)
+            );
+
+            document.getElementById("edit_store_product_name").value =
+                product
+                    ? getProductName(product)
+                    : `Product #${row.store_product}`;
+
+            document.getElementById("edit_quantity_in_stock").value =
+                row.quantity_in_stock ?? 0;
+
+            document.getElementById("edit_quantity_reserved").value =
+                row.quantity_reserved ?? 0;
+
+            document.getElementById("edit_low_stock_threshold").value =
+                row.low_stock_threshold ?? 0;
+
+            document.getElementById("edit_warehouse_location").value =
+                row.warehouse_location ?? "";
+
+            document.getElementById("edit_created_at").value =
+                formatDate(row.created_at);
+
+            // Set existing variant ID.
+            const variantInput =
+                document.getElementById("edit_store_product_variant");
+
+            variantInput.value =
+                row.store_product_variant ?? "";
+
+            // Open modal.
+            $("#updateModal").modal("show");
+
+            // Fetch existing variant details using its ID.
+            if (row.store_product_variant) {
+
+                await validateVariantId();
+
+            } else {
+
+                document.getElementById("variantNameDisplay").textContent =
+                    "No variant selected.";
+
+                document.getElementById("variantIdDisplay").textContent =
+                    "Variant ID: -";
+            }
+
+        } catch (error) {
+
+            console.error("Inventory detail error:", error);
+
+            showAlert(
+                "Unable to open inventory record: " + error.message,
+                "danger"
+            );
+        }
+    }
+
+    // ==========================================
+    // UPDATE INVENTORY
+    // PATCH inventory/<inventory_id>/
+    // ==========================================
+
+    async function submitInventoryUpdate() {
+
+        clearModalAlert();
+
+        const inventoryId =
+            document.getElementById("edit_inventory_id").value;
+
+        const productId =
+            document.getElementById("edit_store_product").value;
+
+        const variantInput =
+            document.getElementById("edit_store_product_variant");
+
+        const variantId = variantInput.value.trim();
+
+        const stockValue =
+            document.getElementById("edit_quantity_in_stock").value;
+
+        const reservedValue =
+            document.getElementById("edit_quantity_reserved").value || "0";
+
+        const thresholdValue =
+            document.getElementById("edit_low_stock_threshold").value;
+
+        const warehouse =
+            document.getElementById("edit_warehouse_location").value.trim();
+
+        const stock = Number(stockValue);
+
+        const reserved = Number(reservedValue);
+
+        const threshold = Number(thresholdValue);
+
+        // Required IDs.
+        if (!inventoryId || !productId) {
+
+            showModalAlert(
+                "Inventory ID or product ID is missing."
+            );
+
+            return;
+        }
+
+        // Stock validation.
+        if (
+            stockValue === "" ||
+            !Number.isInteger(stock) ||
+            stock < 0
+        ) {
+
+            showModalAlert(
+                "Enter a valid non-negative whole number for stock."
+            );
+
+            return;
+        }
+
+        // Reserved validation.
+        if (!Number.isInteger(reserved) || reserved < 0) {
+
+            showModalAlert(
+                "Enter a valid non-negative whole number for reserved quantity."
+            );
+
+            return;
+        }
+
+        // Threshold validation.
+        if (
+            thresholdValue === "" ||
+            !Number.isInteger(threshold) ||
+            threshold < 0
+        ) {
+
+            showModalAlert(
+                "Enter a valid non-negative whole number for low stock threshold."
+            );
+
+            return;
+        }
+
+        // Reserved quantity cannot exceed stock.
+        if (reserved > stock) {
+
+            showModalAlert(
+                "Reserved quantity cannot exceed stock quantity."
+            );
+
+            return;
+        }
+
+        // Validate variant before submitting PATCH.
+        if (variantId) {
+
+            const validVariant = await validateVariantId();
+
+            if (!validVariant) {
+
+                showModalAlert(
+                    "Please enter a valid variant ID belonging to this product."
+                );
+
+                return;
+            }
+        }
+
+        const button =
+            document.getElementById("updateInventoryButton");
+
+        const originalHTML = button.innerHTML;
+
+        button.disabled = true;
+
+        button.innerHTML = `
+            <i class="fas fa-spinner fa-spin mr-1"></i>
+            Updating...
+        `;
+
+        try {
+
+            // PATCH payload.
+            const payload = {
+
+                store_product: Number(productId),
+
+                store_product_variant: variantId
+                    ? Number(variantId)
+                    : null,
+
+                quantity_in_stock: stock,
+
+                quantity_reserved: reserved,
+
+                low_stock_threshold: threshold,
+
+                warehouse_location: warehouse || null
+            };
+
+            await apiRequest(
+                INVENTORY_DETAIL_API(inventoryId),
                 {
-                    method: "PUT",
+                    method: "PATCH",
 
                     headers: {
-                        "Authorization":
-                            `Bearer ${accessToken}`
+                        "Content-Type": "application/json"
                     },
 
-                    body: formData
+                    body: JSON.stringify(payload)
                 }
             );
 
-
-        const result =
-            await response.json();
-
-
-        console.log(
-            "Update response:",
-            result
-        );
-
-
-        if(response.ok){
+            // Close modal after successful update.
+            $("#updateModal").modal("hide");
 
             showAlert(
-                result.message ||
-                "Inventory updated successfully!",
+                "Inventory updated successfully.",
                 "success"
             );
 
+            // Reload inventory table.
+            await loadInventoryForProduct(currentStoreProductId);
 
-            /*
-             Update the row in memory and
-             re-render the table without an
-             extra list API call.
-            */
+        } catch (error) {
 
-            const index =
-                currentInventoryRows.findIndex(item =>
-                    String(item.inventory_id) ===
-                    String(inventoryId)
-                );
+            console.error("Inventory update error:", error);
 
+            showModalAlert(error.message);
 
-            if(index !== -1 && result.data){
+        } finally {
 
-                currentInventoryRows[index] =
-                    result.data;
+            button.disabled = false;
 
-            }
-
-
-            renderInventoryTable(
-                currentInventoryRows
-            );
-
-
-            $("#updateModal").modal("hide");
-
+            button.innerHTML = originalHTML;
         }
-        else if(response.status === 404){
-
-            showModalAlert(
-                result.message ||
-                "Inventory entry not found."
-            );
-
-        }
-        else if(response.status === 403){
-
-            showModalAlert(
-                "You do not have permission to update inventory. Super admin access is required."
-            );
-
-        }
-        else{
-
-            let errorMessage =
-                result.message ||
-                "Unable to update inventory.";
-
-
-            if(result.errors){
-
-                const errors =
-                    Object.entries(
-                        result.errors
-                    )
-                    .map(
-                        ([field, messages]) =>
-                            `${field}: ${
-                                Array.isArray(messages)
-                                ? messages.join(", ")
-                                : messages
-                            }`
-                    )
-                    .join("<br>");
-
-
-                errorMessage +=
-                    `<br>${errors}`;
-
-            }
-
-
-            showModalAlert(
-                errorMessage
-            );
-
-        }
-
-    }
-    catch(error){
-
-        console.error(
-            "Update inventory error:",
-            error
-        );
-
-
-        showModalAlert(
-            "Network error. Please try again."
-        );
-
-    }
-    finally{
-
-        button.disabled = false;
-
-        button.innerHTML =
-            originalButtonHTML;
-
     }
 
-}
+    document.getElementById("updateInventoryButton")
+        .addEventListener("click", submitInventoryUpdate);
 
+    // ==========================================
+    // PRODUCT FILTER EVENTS
+    // ==========================================
 
-/* ==========================================
-   LOGOUT
-========================================== */
+    async function handleProductChange() {
 
-function logoutUser(){
+        const productId = productSelect.value;
 
-    sessionStorage.removeItem("accessToken");
-    sessionStorage.removeItem("refreshToken");
-    sessionStorage.removeItem("userId");
+        currentStoreProductId = productId || null;
 
+        if (!productId) {
 
-    window.location.href =
-        "../index.html";
+            showEmpty(
+                "Select a store product to view its inventory."
+            );
 
-}
+            return;
+        }
 
-
-/* ==========================================
-   SIDEBAR
-========================================== */
-
-
-
-/* ==========================================
-   PAGE INITIALIZATION
-========================================== */
-
-async function initializePage(){
-
-    if(!accessToken){
-
-        alert(
-            "Session expired. Please login again."
-        );
-
-        window.location.href =
-            "../index.html";
-
-        return;
-
+        await loadInventoryForProduct(productId);
     }
 
-
-    showEmpty(
-        "Select a store product above to view its inventory."
+    productSelect.addEventListener(
+        "change",
+        handleProductChange
     );
 
+    document.getElementById("loadInventoryBtn")
+        .addEventListener("click", handleProductChange);
 
-    await loadProducts();
+    // ==========================================
+    // REFRESH BUTTON
+    // ==========================================
 
-}
+    document.getElementById("refreshBtn")
+        .addEventListener("click", function() {
 
+            if (!currentStoreProductId) {
 
-initializePage();
+                showAlert(
+                    "Please select a store product first.",
+                    "warning"
+                );
 
+                return;
+            }
 
-</script>
-<script>
-    fetch('asidebar.html')
-      .then(response => response.text())
-      .then(html => {
-        document.getElementById('sidebar-container').innerHTML = html;
+            loadInventoryForProduct(currentStoreProductId);
+        });
 
-        if ($.fn.overlayScrollbars) {
-          $('.sidebar').overlayScrollbars({
-            className: "os-theme-light",
-            resize: "none",
-            scrollbars: { autoHide: "leave" }
-          });
+    // ==========================================
+    // INITIALIZATION
+    // ==========================================
+
+    async function initializePage() {
+
+        if (!accessToken) {
+            logoutUser();
+            return;
         }
 
-        $.getScript("../dist/js/adminlte.js", function () {
-          console.log("AdminLTE reinitialized");
-        });
+        showEmpty(
+            "Select a store product to view its inventory."
+        );
 
-        document.querySelectorAll('.nav-item.has-treeview > a').forEach(item => {
-          item.addEventListener('click', function (e) {
-            e.preventDefault();
-            const parent = item.parentElement;
-            const isOpen = parent.classList.contains('menu-open');
-            document.querySelectorAll('.nav-item.has-treeview').forEach(el => el.classList.remove('menu-open'));
-            if (!isOpen) parent.classList.add('menu-open');
-          });
-        });
-      })
-      .catch(error => {
-        console.error('Error loading sidebar:', error);
-      });
-  </script>
+        await loadProducts();
+    }
+
+    initializePage();
+
+});
+</script>
 
 </body>
-
 </html>

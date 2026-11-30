@@ -1,361 +1,973 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
-	<meta charset="utf-8">
-	<meta http-equiv="X-UA-Compatible" content="IE=edge">
-	<title>Pawdli Back Office | Manage User </title>
-	<!-- Tell the browser to be responsive to screen width -->
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<!-- Font Awesome --> 
-	<link rel="stylesheet" href="../plugins/fontawesome-free/css/all.min.css">
-	<!-- Ionicons -->
-	<link rel="stylesheet" href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css">
-	<!-- Tempusdominus Bbootstrap 4 -->
-	<link rel="stylesheet" href="../plugins/tempusdominus-bootstrap-4/css/tempusdominus-bootstrap-4.min.css">
-	<!-- iCheck -->
-	<link rel="stylesheet" href="../plugins/icheck-bootstrap/icheck-bootstrap.min.css">
-	<!-- JQVMap -->
-	<link rel="stylesheet" href="../plugins/jqvmap/jqvmap.min.css">
-	<!-- Theme style -->
-	<link rel="stylesheet" href="../dist/css/adminlte.min.css">
-	<!-- overlayScrollbars -->
-	<link rel="stylesheet" href="../plugins/overlayScrollbars/css/OverlayScrollbars.min.css">
-	<!-- Daterange picker -->
-	<link rel="stylesheet" href="../plugins/daterangepicker/daterangepicker.css">
-	<!-- summernote -->
-	<link rel="stylesheet" href="../plugins/summernote/summernote-bs4.css">
-	<!-- Google Font: Source Sans Pro -->
-	<link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Christzone Back Office | Create Category</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="../plugins/fontawesome-free/css/all.min.css">
+
+    <!-- AdminLTE -->
+    <link rel="stylesheet" href="../dist/css/adminlte.min.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700"
+          rel="stylesheet">
+
+    <style>
+        /* =====================================
+           CHRISTZONE PURPLE THEME
+        ===================================== */
+
+        :root {
+            --primary-purple: #3D2548;
+            --secondary-purple: #6B4779;
+            --light-purple: #F2ECF5;
+            --border-purple: #D8C9E0;
+            --white: #FFFFFF;
+            --page-background: #F4F6F9;
+            --text-color: #3D2548;
+        }
+
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            background: var(--page-background) !important;
+        }
+
+        .content-wrapper {
+            background: var(--page-background) !important;
+        }
+
+        /* Page heading */
+
+        .content-header h1 {
+            color: var(--primary-purple) !important;
+            font-weight: 600;
+        }
+
+        /* Category card */
+
+        .category-card {
+            border: none !important;
+            border-radius: 9px !important;
+            overflow: hidden;
+            box-shadow: 0 3px 12px rgba(61, 37, 72, 0.12);
+        }
+
+        /* Purple header */
+
+        .category-card .card-header {
+            background: var(--primary-purple) !important;
+            color: var(--white) !important;
+            border-bottom: none !important;
+            padding: 15px 20px;
+        }
+
+        .category-card .card-title {
+            color: var(--white) !important;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        /* Light purple form area */
+
+        .category-card .card-body {
+            background: var(--light-purple) !important;
+            padding: 25px 20px;
+        }
+
+        .category-card .card-footer {
+            background: var(--light-purple) !important;
+            border-top: none !important;
+            padding: 20px;
+        }
+
+        /* Labels */
+
+        .category-card label {
+            color: var(--primary-purple) !important;
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        .required {
+            color: #D32F2F;
+        }
+
+        /* Input fields */
+
+        .category-card .form-control {
+            background: var(--white) !important;
+            color: #333333 !important;
+            border: 1px solid var(--border-purple) !important;
+            border-radius: 9px !important;
+            min-height: 40px;
+            box-shadow: none !important;
+        }
+
+        .category-card .form-control:focus {
+            border-color: var(--secondary-purple) !important;
+            box-shadow: 0 0 0 0.15rem rgba(107, 71, 121, 0.18) !important;
+        }
+
+        /* File input */
+
+        input[type="file"] {
+            height: auto !important;
+            padding: 7px !important;
+        }
+
+        .help-text {
+            color: #66536F !important;
+            font-size: 13px;
+            margin-top: 6px;
+            display: block;
+        }
+
+        /* Image preview */
+
+        .image-preview-container {
+            margin-top: 12px;
+            display: none;
+        }
+
+        .image-preview {
+            width: 150px;
+            height: 120px;
+            object-fit: contain;
+            background: var(--white);
+            padding: 5px;
+            border: 1px solid var(--border-purple);
+            border-radius: 8px;
+        }
+
+        /* Purple create button */
+
+        .btn-christzone {
+            background: var(--primary-purple) !important;
+            border: 1px solid var(--primary-purple) !important;
+            color: var(--white) !important;
+            border-radius: 6px;
+            font-weight: 600;
+            padding: 9px 16px;
+        }
+
+        .btn-christzone:hover {
+            background: var(--secondary-purple) !important;
+            border-color: var(--secondary-purple) !important;
+            color: var(--white) !important;
+        }
+
+        .btn-christzone:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        /* Reset button */
+
+        .btn-reset {
+            background: #777777 !important;
+            border: 1px solid #777777 !important;
+            color: var(--white) !important;
+            border-radius: 6px;
+            padding: 9px 16px;
+        }
+
+        .btn-reset:hover {
+            background: #555555 !important;
+            color: var(--white) !important;
+        }
+
+        /* API messages */
+
+        #messageBox {
+            display: none;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            white-space: pre-line;
+        }
+
+        /* Christzone footer */
+
+        .main-footer {
+            background: var(--white);
+            color: #777777;
+            border-top: 1px solid #E5E0E9;
+            padding: 15px;
+        }
+
+        .main-footer strong {
+            color: var(--primary-purple);
+        }
+
+        /* Responsive design */
+
+        @media (max-width: 767px) {
+
+            .category-card .card-body {
+                padding: 18px 14px;
+            }
+
+            .category-card .card-footer {
+                padding: 15px;
+            }
+
+            .category-card .card-footer button {
+                margin-bottom: 8px;
+            }
+
+            .content-header h1 {
+                font-size: 23px;
+            }
+
+            .image-preview {
+                width: 130px;
+                height: 110px;
+            }
+        }
+
+    </style>
 </head>
 
+
 <body class="hold-transition sidebar-mini layout-fixed">
-	<div class="wrapper">
 
-		<!-- Navbar -->
-		<nav class="main-header navbar navbar-expand navbar-white navbar-light">
-			<!-- Left navbar links -->
-			<ul class="navbar-nav">
-				<li class="nav-item"><a class="nav-link" data-widget="pushmenu" href="#"><i class="fas fa-bars"></i></a>
-				</li>
-				<li class="nav-item d-none d-sm-inline-block"><a href="#" class="nav-link">Home</a></li>
-
-			</ul>
+<div class="wrapper">
 
 
+    <!-- =====================================
+         NAVBAR
+    ====================================== -->
 
-			<!-- Right navbar links -->
-			<ul class="navbar-nav ml-auto">
+    <nav class="main-header navbar navbar-expand navbar-white navbar-light">
 
-				<li class="nav-item d-none d-sm-inline-block"><a href="../index.html" class="nav-link">LOGOUT</a></li>
+        <ul class="navbar-nav">
 
-				<!-- Notifications Dropdown Menu -->
-				<li class="nav-item dropdown"><a class="nav-link" data-toggle="dropdown" href="#"> <i
-							class="far fa-bell"></i> <span class="badge badge-warning navbar-badge">15</span>
-					</a>
-					<div class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
-						<span class="dropdown-item dropdown-header">15
-							Notifications</span>
-						<div class="dropdown-divider"></div>
-						<a href="#" class="dropdown-item"> <i class="fas fa-file mr-2"></i>
-							Task 1 <span class="float-right text-muted text-sm">2 days</span>
-						</a>
-						<div class="dropdown-divider"></div>
-						<a href="#" class="dropdown-item"> <i class="fas fa-file mr-2"></i>
-							Task 2 <span class="float-right text-muted text-sm">2 days</span>
-						</a>
-						<div class="dropdown-divider"></div>
-						<a href="#" class="dropdown-item"> <i class="fas fa-file mr-2"></i>
-							Task 3 <span class="float-right text-muted text-sm">2 days</span>
-						</a>
-						<div class="dropdown-divider"></div>
-						<a href="#" class="dropdown-item dropdown-footer">See All
-							Notifications</a>
-					</div>
-				</li>
+            <li class="nav-item">
+                <a class="nav-link" data-widget="pushmenu" href="#">
+                    <i class="fas fa-bars"></i>
+                </a>
+            </li>
 
-			</ul>
-		</nav>
-		<!-- /.navbar -->
+            <li class="nav-item d-none d-sm-inline-block">
+                <a href="#" class="nav-link">Home</a>
+            </li>
 
-		<!-- Main Sidebar Container -->
-		<div id="sidebar-container"></div>
+        </ul>
 
 
-		<!-- Content Wrapper. Contains page content -->
-		<div class="content-wrapper">
-			<!-- Content Header (Page header) -->
-			<div class="content-header">
-				<div class="container-fluid">
-					<div class="row mb-2">
-						<div class="col-sm-6">
-							<h1 class="m-0 text-dark">Create Category</h1>
-						</div>
-					</div>
-				</div>
-			</div>
+        <ul class="navbar-nav ml-auto">
 
-			<!-- HTML -->
-			<section class="content">
-				<div class="container-fluid">
-					<div class="row">
-						<!-- Left column -->
-						<div class="col-md-12">
-							<!-- Card for form -->
-							<div class="card card-primary">
-								<div class="card-header">
-									<h3 class="card-title">Create Category</h3>
-								</div>
-								<!-- /.card-header -->
-								<!-- Form start -->
-								<form id="courseForm">
-									<div class="card-body justify-content-center">
-										<div class="row">
-											
-											<!--Name -->
-											<div class="form-group col-md-6">
-												<label for="courseName"> Name *</label>
-												<input type="text" class="form-control" id="courseName" name="name"
-													placeholder="Enter Name" maxlength="100" required style="border-radius: 10px;">
-											</div>
+            <li class="nav-item d-none d-sm-inline-block">
+                <a href="../index.html" class="nav-link">
+                    LOGOUT
+                </a>
+            </li>
 
-											<div class="form-group col-md-6">
-												<label for="image">Image</label>
-												<input type="file" class="form-control" id="image" name="image" accept="image/*" required style="border-radius: 10px;">
-											</div>
-										</div>
+            <li class="nav-item dropdown">
 
-										<div class="row">
-											<!-- Description -->
-											<div class="form-group col-md-6">
-												<label for="description">Description</label>
-												<textarea class="form-control" id="description" name="description"
-													placeholder="Category Description" maxlength="100" style="border-radius: 10px;"></textarea>
-											</div>
+                <a class="nav-link" data-toggle="dropdown" href="#">
+                    <i class="far fa-bell"></i>
+                    <span class="badge badge-warning navbar-badge">15</span>
+                </a>
 
-											<div class="form-group col-md-6">
- 												 <label for="is_active">Status </label>
-  													<select class="form-control" id="is_active" name="is_active" required style="border-radius: 10px;">
-    													<option value="" disabled selected>Select Status</option>
-														<option value="true">Active</option>
-														<option value="false">Inactive</option>
-													</select>
-											</div>
+                <div class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
 
-										</div>
-									</div>
-									<!-- /.card-body -->
+                    <span class="dropdown-item dropdown-header">
+                        15 Notifications
+                    </span>
 
-									<div class="card-footer text-right">
-										<button type="button" id="CreateCategory" class="btn btn-primary">Create Category</button>
-									</div>
-								</form>
-							</div>
-							<!-- /.card -->
-						</div>
-						<!--/.col (left) -->
-					</div>
-					<!-- /.row -->
-				</div>
-			</section>
-			<!-- Control Sidebar -->
-			<aside class="control-sidebar control-sidebar-dark">
-				<!-- Control sidebar content goes here -->
-			</aside>
-			<!-- /.control-sidebar -->
-			 
-		</div>
-		<div id="footer" class="main-footer"></div>
-		<!-- ./wrapper -->
+                </div>
 
-		<script src="../js/config.js"></script>
+            </li>
+
+        </ul>
+
+    </nav>
 
 
-		<!-- jQuery -->
-		<script src="../plugins/jquery/jquery.min.js"></script>
-		<!-- jQuery UI 1.11.4 -->
-		<script src="../plugins/jquery-ui/jquery-ui.min.js"></script>
-		<!-- Resolve conflict in jQuery UI tooltip with Bootstrap tooltip -->
-		<script>
-			$.widget.bridge('uibutton', $.ui.button)
-		</script>
-		<!-- Bootstrap 4 -->
-		<script src="../plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
-		<!-- ChartJS -->
-		<script src="../plugins/chart.js/Chart.min.js"></script>
-		<!-- Sparkline -->
-		<script src="../plugins/sparklines/sparkline.js"></script>
-		<!-- JQVMap -->
-		<script src="../plugins/jqvmap/jquery.vmap.min.js"></script>
-		<script src="../plugins/jqvmap/maps/jquery.vmap.usa.js"></script>
-		<!-- jQuery Knob Chart -->
-		<script src="../plugins/jquery-knob/jquery.knob.min.js"></script>
-		<!-- daterangepicker -->
-		<script src="../plugins/moment/moment.min.js"></script>
-		<script src="../plugins/daterangepicker/daterangepicker.js"></script>
-		<!-- Tempusdominus Bootstrap 4 -->
-		<script src="../plugins/tempusdominus-bootstrap-4/js/tempusdominus-bootstrap-4.min.js"></script>
-		<!-- Summernote -->
-		<script src="../plugins/summernote/summernote-bs4.min.js"></script>
-		<!-- overlayScrollbars -->
-		<script src="../plugins/overlayScrollbars/js/jquery.overlayScrollbars.min.js"></script>
-		<!-- AdminLTE App -->
-		<script src="../dist/js/adminlte.js"></script>
-		<!-- AdminLTE dashboard demo (This is only for demo purposes) -->
-		<script src="../dist/js/pages/dashboard.js"></script>
-		<!-- AdminLTE for demo purposes -->
-		<script src="../dist/js/demo.js"></script>
+    <!-- =====================================
+         SIDEBAR (loaded by ../js/sidebar.js)
+    ====================================== -->
+
+    <div id="sidebar-container"></div>
 
 
-		<!-- Validation purposes -->
-		<script src="../dist/js/validation.js"></script>
-		<script>
-			fetch('./footer.html')
-				.then(response => response.text())
-				.then(data => {
-					document.getElementById('footer').innerHTML = data;
-				});
-		</script>
+    <!-- =====================================
+         CONTENT WRAPPER
+    ====================================== -->
 
-		<script>
-			// Load the sidebar HTML into the sidebar container
-			fetch('asidebar.html')
-				.then(response => response.text())
-				.then(html => {
-					document.getElementById('sidebar-container').innerHTML = html;
-
-					// Reinitialize overlayScrollbars
-					if ($.fn.overlayScrollbars) {
-						$('.sidebar').overlayScrollbars({
-							className: "os-theme-light",
-							resize: "none",
-							scrollbars: { autoHide: "leave" }
-						});
-					}
-
-					// Reinitialize AdminLTE dropdowns
-					$.getScript("../dist/js/adminlte.js", function () {
-						console.log("AdminLTE reinitialized");
-					});
-
-					// Reattach dropdown click event listeners
-					document.querySelectorAll('.nav-item.has-treeview > a').forEach(item => {
-						item.addEventListener('click', function (e) {
-							e.preventDefault();
-							const parent = item.parentElement;
-							const isOpen = parent.classList.contains('menu-open');
-
-							// Close other dropdowns
-							document.querySelectorAll('.nav-item.has-treeview').forEach(el => el.classList.remove('menu-open'));
-
-							// Toggle current dropdown
-							if (!isOpen) parent.classList.add('menu-open');
-						});
-					});
-
-				})
-				.catch(error => {
-					console.error('Error loading sidebar:', error);
-				});
-		</script>
-
-		<!-- JavaScript -->
-		<!--<script src="../js/config.js"></script>-->
-		
-
-		<script type="module">
-			import { apiRequest } from '../js/apiUtility.js';  // Import the utility
-            
-			const BASE_URL = "https://app.pawdli.com/user";
-			const CATEGORY_CREATE_API = `${BASE_URL}/CreateCategory/`;
-			const CATEGORY_LIST_API = `${BASE_URL}/AllCategoriesList/`;
-			const CATEGORY_SINGLE_API = `${BASE_URL}/Categories/11/`;  // Use actual ID in place of {id}
-            const CATEGORY_UPDATE_API = `${BASE_URL}/categories/21/update/`;  // Use actual ID in place of {id}
-			const CATEGORY_DELETE_API = `${BASE_URL}/categories/delete/`;
+    <div class="content-wrapper">
 
 
-		
-			document.addEventListener("DOMContentLoaded", () => {
-				const form = document.getElementById("courseForm");
-				document.getElementById("CreateCategory").addEventListener("click", () => {
-					submitCategoryForm(form, CATEGORY_CREATE_API);
-				});
-			});
-		
-			// ✅ Create Category
-			async function submitCategoryForm(form, apiEndpoint) {
-				const formData = new FormData(form);
-				const payload = {
-					name: formData.get("name"),
-					description: formData.get("description"),
-					image: formData.get("image"),
-				};
-		
-				if (!payload.name) {
-					alert("Please fill in the required Name field.");
-					return;
-				}
-		
-				try {
-					const response = await apiRequest(apiEndpoint, "POST", formData);
-					alert("✅ Category created successfully!");
-					console.log("Category created:", response);
-					form.reset();
-				} catch (error) {
-					console.error("Error creating category:", error);
-					alert(`❌ ${error.message}`);
-				}
-			}       
-		
-			// 📋 Get All Categories
-			async function getAllCategories() {
-				try {
-					const response = await apiRequest(CATEGORY_LIST_API, "GET");
-					console.log("📋 All Categories:", response);
-				} catch (error) {
-					console.error("Error fetching categories:", error);
-				}
-			}
-		
-			// 🔍 Get Single Category by ID
-			async function getCategoryById(id) {
-				try {
-					const response = await apiRequest(CATEGORY_SINGLE_API, "GET");
-					console.log(`🔍 Category ${id}:`, response);
-				} catch (error) {
-					console.error(`Error fetching category ${id}:`, error);
-				}
-			}
-		
-			// ✏️ Update Category
-			async function updateCategory(id, updatedName, updatedDescription) {
-				const payload = {
-					name: updatedName,
-					description: updatedDescription,
-				};
-				try {
-					const response = await apiRequest(`${ CATEGORY_UPDATE_API}${id}/update/`, "POST", payload);
-					alert(`✏️ Category ${id} updated successfully!`);
-					console.log("Updated:", response);
-				} catch (error) {
-					console.error(`Error updating category ${id}:`, error);
-				}
-			}
-		
-			// 🗑️ Delete Categories
-			async function deleteCategories(ids) {
-				const payload = { category_ids: ids };
-				try {
-					const response = await apiRequest(`${CATEGORY_DELETE_API}delete/`, "DELETE", payload);
-					alert("🗑️ Categories deleted!");
-					console.log("Deleted:", response);
-				} catch (error) {
-					console.error("Error deleting categories:", error);
-				}
-			}
-	
-		</script>
-		
+        <!-- PAGE HEADER -->
+
+        <div class="content-header">
+
+            <div class="container-fluid">
+
+                <div class="row mb-2">
+
+                    <div class="col-sm-6">
+
+                        <h1 class="m-0">
+                            Create Category
+                        </h1>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =====================================
+             CREATE CATEGORY FORM
+        ====================================== -->
+
+        <section class="content">
+
+            <div class="container-fluid">
+
+                <div class="row">
+
+                    <div class="col-md-12">
+
+                        <div class="card category-card">
+
+
+                            <!-- PURPLE CARD HEADER -->
+
+                            <div class="card-header">
+
+                                <h3 class="card-title">
+
+                                    <i class="fas fa-folder-plus mr-2"></i>
+
+                                    Create Store Category
+
+                                </h3>
+
+                            </div>
+
+
+
+                            <!-- CATEGORY FORM -->
+
+                            <form id="categoryForm" enctype="multipart/form-data">
+
+                                <div class="card-body">
+
+
+                                    <!-- API MESSAGE -->
+
+                                    <div id="messageBox"
+                                         class="alert"
+                                         role="alert">
+                                    </div>
+
+
+
+                                    <div class="row">
+
+
+                                        <!-- CATEGORY NAME -->
+
+                                        <div class="form-group col-md-6">
+
+                                            <label for="name">
+
+                                                Category Name
+
+                                                <span class="required">*</span>
+
+                                            </label>
+
+                                            <input
+                                                type="text"
+                                                class="form-control"
+                                                id="name"
+                                                name="name"
+                                                placeholder="Enter category name"
+                                                maxlength="100"
+                                                required
+                                            >
+
+                                        </div>
+
+
+
+                                        <!-- CATEGORY IMAGE -->
+
+                                        <div class="form-group col-md-6">
+
+                                            <label for="image">
+                                                Category Image
+                                            </label>
+
+                                            <input
+                                                type="file"
+                                                class="form-control"
+                                                id="image"
+                                                name="image"
+                                                accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+                                            >
+
+                                            <small class="help-text">
+                                                Supported image formats: JPG, JPEG, PNG, WEBP.
+                                                Image is optional.
+                                            </small>
+
+
+                                            <!-- IMAGE PREVIEW -->
+
+                                            <div id="imagePreviewContainer"
+                                                 class="image-preview-container">
+
+                                                <img
+                                                    id="imagePreview"
+                                                    class="image-preview"
+                                                    alt="Category image preview"
+                                                >
+
+                                            </div>
+
+                                        </div>
+
+
+                                    </div>
+
+
+
+                                    <div class="row">
+
+
+                                        <!-- CATEGORY STATUS -->
+
+                                        <div class="form-group col-md-6">
+
+                                            <label for="is_active">
+
+                                                Status
+
+                                                <span class="required">*</span>
+
+                                            </label>
+
+                                            <select
+                                                class="form-control"
+                                                id="is_active"
+                                                name="is_active"
+                                                required
+                                            >
+
+                                                <option value="" selected disabled>
+                                                    Select Status
+                                                </option>
+
+                                                <option value="true">
+                                                    Active
+                                                </option>
+
+                                                <option value="false">
+                                                    Inactive
+                                                </option>
+
+                                            </select>
+
+                                        </div>
+
+
+                                    </div>
+
+
+                                </div>
+
+
+
+                                <!-- FORM FOOTER -->
+
+                                <div class="card-footer text-right">
+
+
+                                    <!-- RESET -->
+
+                                    <button
+                                        type="reset"
+                                        id="resetButton"
+                                        class="btn btn-reset mr-2"
+                                    >
+
+                                        <i class="fas fa-undo mr-1"></i>
+
+                                        Reset
+
+                                    </button>
+
+
+
+                                    <!-- CREATE CATEGORY -->
+
+                                    <button
+                                        type="submit"
+                                        id="createCategoryButton"
+                                        class="btn btn-christzone"
+                                    >
+
+                                        <i class="fas fa-save mr-1"></i>
+
+                                        <span id="buttonText">
+                                            Create Category
+                                        </span>
+
+                                    </button>
+
+
+                                </div>
+
+                            </form>
+
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+    </div>
+
+
+
+    <!-- =====================================
+         CHRISTZONE FOOTER
+    ====================================== -->
+
+    <footer class="main-footer">
+
+        <strong>
+            Copyright &copy; 2026 Christzone Back Office.
+        </strong>
+
+        All rights reserved.
+
+        <div class="float-right d-none d-sm-inline-block">
+            <b>Version</b> 1.0.0
+        </div>
+
+    </footer>
+
+
+</div>
+
+
+
+<!-- =====================================
+     JAVASCRIPT LIBRARIES (order matters)
+====================================== -->
+
+<script src="../plugins/jquery/jquery.min.js"></script>
+
+<script src="../plugins/jquery-ui/jquery-ui.min.js"></script>
+
+<script src="../plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+<script src="../dist/js/adminlte.js"></script>
+
+<!-- Sidebar loader + dropdown handling (replaces the old inline loader) -->
+<script src="../js/sidebar.js"></script>
+
+
+
+<!-- =====================================
+     CATEGORY API INTEGRATION
+====================================== -->
+
+<script type="module">
+
+    import { apiRequest } from '../js/apiUtility.js';
+
+
+    // =====================================
+    // API CONFIGURATION
+    // =====================================
+
+    const BASE_URL = "https://api.christzone.in/api/store/";
+
+    const CATEGORY_CREATE_API = `${BASE_URL}categories/`;
+
+
+    // =====================================
+    // ELEMENT REFERENCES
+    // =====================================
+
+    const form = document.getElementById("categoryForm");
+
+    const nameInput = document.getElementById("name");
+
+    const imageInput = document.getElementById("image");
+
+    const statusInput = document.getElementById("is_active");
+
+    const imagePreview = document.getElementById("imagePreview");
+
+    const imagePreviewContainer = document.getElementById("imagePreviewContainer");
+
+    const messageBox = document.getElementById("messageBox");
+
+    const createButton = document.getElementById("createCategoryButton");
+
+    const buttonText = document.getElementById("buttonText");
+
+
+    // =====================================
+    // SHOW MESSAGE
+    // =====================================
+
+    function showMessage(message, type = "success") {
+
+        messageBox.className = `alert alert-${type}`;
+
+        messageBox.textContent = message;
+
+        messageBox.style.display = "block";
+
+        messageBox.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+
+    }
+
+
+    // =====================================
+    // HIDE MESSAGE
+    // =====================================
+
+    function hideMessage() {
+
+        messageBox.style.display = "none";
+
+        messageBox.textContent = "";
+
+    }
+
+
+    // =====================================
+    // ERROR HANDLING
+    // =====================================
+
+    function getErrorMessage(error) {
+
+        if (!error) {
+            return "Something went wrong. Please try again.";
+        }
+
+        if (typeof error === "string") {
+            return error;
+        }
+
+        if (error.response && error.response.data) {
+
+            const data = error.response.data;
+
+            if (typeof data === "string") {
+                return data;
+            }
+
+            return Object.entries(data)
+                .map(([field, messages]) => {
+
+                    const value = Array.isArray(messages)
+                        ? messages.join(", ")
+                        : typeof messages === "object"
+                            ? JSON.stringify(messages)
+                            : messages;
+
+                    return `${field}: ${value}`;
+
+                })
+                .join("\n");
+
+        }
+
+        if (error.message) {
+            return error.message;
+        }
+
+        return "Unable to create category. Please try again.";
+
+    }
+
+
+    // =====================================
+    // IMAGE PREVIEW
+    // =====================================
+
+    imageInput.addEventListener("change", function () {
+
+        hideMessage();
+
+        const file = this.files[0];
+
+        imagePreviewContainer.style.display = "none";
+
+        imagePreview.removeAttribute("src");
+
+        if (!file) {
+            return;
+        }
+
+        const allowedTypes = [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+        ];
+
+        if (!allowedTypes.includes(file.type)) {
+
+            showMessage(
+                "Only JPG, JPEG, PNG and WEBP images are allowed.",
+                "danger"
+            );
+
+            this.value = "";
+
+            return;
+
+        }
+
+        // Maximum image size: 5 MB
+
+        if (file.size > 5 * 1024 * 1024) {
+
+            showMessage(
+                "Image size must not exceed 5 MB.",
+                "danger"
+            );
+
+            this.value = "";
+
+            return;
+
+        }
+
+        const imageURL = URL.createObjectURL(file);
+
+        imagePreview.src = imageURL;
+
+        imagePreviewContainer.style.display = "block";
+
+    });
+
+
+    // =====================================
+    // BUTTON LOADING
+    // =====================================
+
+    function setLoading(isLoading) {
+
+        createButton.disabled = isLoading;
+
+        if (isLoading) {
+
+            buttonText.textContent = "Creating...";
+
+            createButton.querySelector("i").className =
+                "fas fa-spinner fa-spin mr-1";
+
+        } else {
+
+            buttonText.textContent = "Create Category";
+
+            createButton.querySelector("i").className =
+                "fas fa-save mr-1";
+
+        }
+
+    }
+
+
+    // =====================================
+    // CREATE CATEGORY API
+    // =====================================
+
+    form.addEventListener("submit", async function (event) {
+
+        event.preventDefault();
+
+        hideMessage();
+
+
+        // ---------------------------------
+        // VALIDATE CATEGORY NAME
+        // ---------------------------------
+
+        const name = nameInput.value.trim();
+
+        if (!name) {
+
+            showMessage(
+                "Please enter category name.",
+                "danger"
+            );
+
+            nameInput.focus();
+
+            return;
+
+        }
+
+
+        // ---------------------------------
+        // VALIDATE STATUS
+        // ---------------------------------
+
+        const isActive = statusInput.value;
+
+        if (isActive !== "true" && isActive !== "false") {
+
+            showMessage(
+                "Please select category status.",
+                "danger"
+            );
+
+            statusInput.focus();
+
+            return;
+
+        }
+
+
+        // ---------------------------------
+        // CREATE FORMDATA
+        // ---------------------------------
+
+        const formData = new FormData();
+
+        formData.append("name", name);
+
+        formData.append("is_active", isActive);
+
+
+        // ---------------------------------
+        // OPTIONAL IMAGE
+        // ---------------------------------
+
+        if (imageInput.files.length > 0) {
+
+            formData.append(
+                "image",
+                imageInput.files[0]
+            );
+
+        }
+
+
+        // ---------------------------------
+        // POST REQUEST
+        // ---------------------------------
+
+        try {
+
+            setLoading(true);
+
+            const response = await apiRequest(
+                CATEGORY_CREATE_API,
+                "POST",
+                formData
+            );
+
+
+            console.log(
+                "Category created successfully:",
+                response
+            );
+
+
+            // ---------------------------------
+            // SUCCESS MESSAGE
+            // ---------------------------------
+
+            const categoryId = response?.store_category_id;
+
+            if (categoryId) {
+
+                showMessage(
+                    `Category created successfully! Category ID: ${categoryId}`,
+                    "success"
+                );
+
+            } else {
+
+                showMessage(
+                    "Category created successfully!",
+                    "success"
+                );
+
+            }
+
+
+            // ---------------------------------
+            // RESET FORM AFTER SUCCESS
+            // ---------------------------------
+
+            form.reset();
+
+            imagePreviewContainer.style.display = "none";
+
+            imagePreview.removeAttribute("src");
+
+
+        } catch (error) {
+
+            console.error(
+                "Category creation failed:",
+                error
+            );
+
+            showMessage(
+                getErrorMessage(error),
+                "danger"
+            );
+
+        } finally {
+
+            setLoading(false);
+
+        }
+
+    });
+
+
+    // =====================================
+    // RESET FORM
+    // =====================================
+
+    form.addEventListener("reset", function () {
+
+        hideMessage();
+
+        imagePreviewContainer.style.display = "none";
+
+        imagePreview.removeAttribute("src");
+
+    });
+
+
+</script>
+
+
 </body>
 
 </html>

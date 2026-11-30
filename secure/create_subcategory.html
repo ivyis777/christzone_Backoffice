@@ -1,457 +1,1254 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
-	<meta charset="utf-8">
-	<meta http-equiv="X-UA-Compatible" content="IE=edge">
-	<title>pawdli Back Office | Create Subcategory</title>
-	<!-- Tell the browser to be responsive to screen width -->
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<!-- Font Awesome -->
-	<link rel="stylesheet" href="../plugins/fontawesome-free/css/all.min.css">
-	<!-- Ionicons -->
-	<link rel="stylesheet" href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css">
-	<!-- Tempusdominus Bbootstrap 4 -->
-	<link rel="stylesheet" href="../plugins/tempusdominus-bootstrap-4/css/tempusdominus-bootstrap-4.min.css">
-	<!-- iCheck -->
-	<link rel="stylesheet" href="../plugins/icheck-bootstrap/icheck-bootstrap.min.css">
-	<!-- JQVMap -->
-	<link rel="stylesheet" href="../plugins/jqvmap/jqvmap.min.css">
-	<!-- Theme style -->
-	<link rel="stylesheet" href="../dist/css/adminlte.min.css">
-	<!-- overlayScrollbars -->
-	<link rel="stylesheet" href="../plugins/overlayScrollbars/css/OverlayScrollbars.min.css">
-	<!-- Daterange picker -->
-	<link rel="stylesheet" href="../plugins/daterangepicker/daterangepicker.css">
-	<!-- summernote -->
-	<link rel="stylesheet" href="../plugins/summernote/summernote-bs4.css">
-	<!-- Google Font: Source Sans Pro -->
-	<link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Christzone | Create Subcategory</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- AdminLTE CSS -->
+    <link rel="stylesheet" href="../plugins/fontawesome-free/css/all.min.css">
+    <link rel="stylesheet" href="../dist/css/adminlte.min.css">
+
+    <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-purple: #3D2548;
+            --secondary-purple: #6B4779;
+            --light-purple: #F2ECF5;
+            --border-purple: #D8C9E0;
+            --white: #FFFFFF;
+            --page-background: #F4F6F9;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            background: var(--page-background);
+        }
+
+        .content-wrapper {
+            background: var(--page-background) !important;
+        }
+
+        .content-header h1 {
+            color: var(--primary-purple);
+            font-weight: 600;
+        }
+
+        .breadcrumb-item a {
+            color: var(--secondary-purple);
+        }
+
+        /* Card */
+
+        .custom-card {
+            border: none !important;
+            border-radius: 9px !important;
+            overflow: hidden;
+            background: var(--white);
+            box-shadow: 0 3px 12px rgba(61, 37, 72, 0.10);
+        }
+
+        .custom-card .card-header {
+            background: var(--primary-purple) !important;
+            color: var(--white) !important;
+            border: none;
+            padding: 15px 20px;
+        }
+
+        .custom-card .card-title {
+            color: var(--white) !important;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .custom-card .card-body,
+        .custom-card .card-footer {
+            background: var(--white) !important;
+        }
+
+        .custom-card .card-body {
+            padding: 25px;
+        }
+
+        .custom-card .card-footer {
+            border-top: 1px solid var(--border-purple);
+            padding: 18px 22px;
+        }
+
+        /* Labels */
+
+        .custom-card label {
+            color: var(--primary-purple);
+            font-weight: 700;
+        }
+
+        .required {
+            color: #DC3545;
+        }
+
+        /* Form inputs */
+
+        .custom-card .form-control {
+            background: var(--white) !important;
+            color: #333 !important;
+            border: 1px solid var(--border-purple) !important;
+            border-radius: 8px !important;
+            min-height: 42px;
+            box-shadow: none !important;
+        }
+
+        .custom-card .form-control:focus {
+            border-color: var(--secondary-purple) !important;
+            box-shadow: 0 0 0 0.15rem rgba(107, 71, 121, 0.16) !important;
+        }
+
+        input[type="file"] {
+            height: auto !important;
+            padding: 7px !important;
+        }
+
+        .form-text {
+            color: #66536F !important;
+            font-size: 13px;
+        }
+
+        /* Buttons */
+
+        .btn-purple {
+            background: var(--primary-purple) !important;
+            border: 1px solid var(--primary-purple) !important;
+            color: white !important;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        .btn-purple:hover {
+            background: var(--secondary-purple) !important;
+            border-color: var(--secondary-purple) !important;
+            color: white !important;
+        }
+
+        .btn-reset {
+            background: #6C757D !important;
+            border: 1px solid #6C757D !important;
+            color: white !important;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        .btn-reset:hover {
+            background: #545B62 !important;
+            color: white !important;
+        }
+
+        /* Image preview */
+
+        .image-preview-container {
+            display: none;
+            margin-top: 12px;
+        }
+
+        .image-preview {
+            width: 120px;
+            height: 100px;
+            object-fit: contain;
+            background: white;
+            border: 1px solid var(--border-purple);
+            border-radius: 8px;
+            padding: 5px;
+        }
+
+        /* Message */
+
+        #messageBox {
+            display: none;
+            white-space: pre-line;
+        }
+
+        /* Footer */
+
+        .main-footer {
+            background: white !important;
+            border-top: 1px solid var(--border-purple);
+        }
+
+        @media(max-width: 767px) {
+
+            .custom-card .card-body {
+                padding: 16px;
+            }
+
+            .custom-card .card-footer {
+                padding: 15px;
+            }
+
+            .content-header h1 {
+                font-size: 23px;
+            }
+
+            .card-footer .btn {
+                margin-bottom: 5px;
+            }
+        }
+    </style>
 </head>
 
 <body class="hold-transition sidebar-mini layout-fixed">
-	<div class="wrapper">
+
+<div class="wrapper">
+
+    <!-- NAVBAR -->
+
+    <nav class="main-header navbar navbar-expand navbar-white navbar-light">
+
+        <ul class="navbar-nav">
+
+            <li class="nav-item">
+                <a class="nav-link" data-widget="pushmenu" href="#">
+                    <i class="fas fa-bars"></i>
+                </a>
+            </li>
+
+            <li class="nav-item d-none d-sm-inline-block">
+                <a href="#" class="nav-link">Home</a>
+            </li>
+
+        </ul>
+
+        <ul class="navbar-nav ml-auto">
+
+            <li class="nav-item d-none d-sm-inline-block">
+                <a href="../index.html" class="nav-link">LOGOUT</a>
+            </li>
+
+            <li class="nav-item">
+                <a href="#" class="nav-link">
+                    <i class="far fa-bell"></i>
+                </a>
+            </li>
+
+        </ul>
+
+    </nav>
+
+    <!-- SIDEBAR (loaded by ../js/sidebar.js) -->
+
+    <div id="sidebar-container"></div>
+
+    <!-- CONTENT WRAPPER -->
+
+    <div class="content-wrapper">
+
+        <!-- CONTENT HEADER -->
+
+        <div class="content-header">
+
+            <div class="container-fluid">
+
+                <div class="row mb-2">
+
+                    <div class="col-sm-6">
+
+                        <h1>Create Subcategory</h1>
+
+                    </div>
+
+                    <div class="col-sm-6">
+
+                        <ol class="breadcrumb float-sm-right">
+
+                            <li class="breadcrumb-item">
+                                <a href="#">Home</a>
+                            </li>
+
+                            <li class="breadcrumb-item active">
+                                Create Subcategory
+                            </li>
+
+                        </ol>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- MAIN CONTENT -->
+
+        <section class="content">
+
+            <div class="container-fluid">
+
+                <div class="row">
+
+                    <div class="col-md-12">
+
+                        <div class="card custom-card">
+
+                            <!-- CARD HEADER -->
+
+                            <div class="card-header">
+
+                                <h3 class="card-title">
+
+                                    <i class="fas fa-folder-plus mr-2"></i>
+
+                                    Create Store Subcategory
+
+                                </h3>
+
+                            </div>
+
+                            <!-- FORM -->
+
+                            <form
+                                id="subcategoryForm"
+                                enctype="multipart/form-data"
+                                novalidate>
+
+                                <div class="card-body">
+
+                                    <!-- MESSAGE -->
+
+                                    <div
+                                        id="messageBox"
+                                        class="alert"
+                                        role="alert">
+                                    </div>
+
+                                    <!-- FIRST ROW -->
+
+                                    <div class="row">
+
+                                        <!-- CATEGORY -->
+
+                                        <div class="form-group col-md-6">
+
+                                            <label for="category">
+
+                                                Category
+
+                                                <span class="required">*</span>
+
+                                            </label>
+
+                                            <select
+                                                class="form-control"
+                                                id="category"
+                                                name="store_category"
+                                                required>
+
+                                                <option value="">
+                                                    Loading categories...
+                                                </option>
+
+                                            </select>
+
+                                        </div>
+
+                                        <!-- SUBCATEGORY NAME -->
+
+                                        <div class="form-group col-md-6">
+
+                                            <label for="name">
+
+                                                Subcategory Name
+
+                                                <span class="required">*</span>
+
+                                            </label>
+
+                                            <input
+                                                type="text"
+                                                class="form-control"
+                                                id="name"
+                                                name="name"
+                                                placeholder="Enter subcategory name"
+                                                maxlength="100"
+                                                required>
+
+                                        </div>
+
+                                    </div>
+
+                                    <!-- SECOND ROW -->
+
+                                    <div class="row">
+
+                                        <!-- IMAGE -->
+
+                                        <div class="form-group col-md-6">
+
+                                            <label for="image">
+
+                                                Subcategory Image
+
+                                            </label>
+
+                                            <input
+                                                type="file"
+                                                class="form-control"
+                                                id="image"
+                                                name="image"
+                                                accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp">
+
+                                            <small class="form-text">
+
+                                                Supported formats: JPG, JPEG, PNG, WEBP.
+                                                Maximum size: 5 MB. Image is optional.
+
+                                            </small>
+
+                                            <!-- IMAGE PREVIEW -->
+
+                                            <div
+                                                id="imagePreviewContainer"
+                                                class="image-preview-container">
+
+                                                <img
+                                                    id="imagePreview"
+                                                    class="image-preview"
+                                                    alt="Subcategory Image Preview">
+
+                                            </div>
+
+                                        </div>
+
+                                        <!-- STATUS -->
+
+                                        <div class="form-group col-md-6">
+
+                                            <label for="is_active">
+
+                                                Status
+
+                                                <span class="required">*</span>
+
+                                            </label>
+
+                                            <select
+                                                class="form-control"
+                                                id="is_active"
+                                                name="is_active"
+                                                required>
+
+                                                <option value="">
+                                                    Select Status
+                                                </option>
+
+                                                <option value="true" selected>
+                                                    Active
+                                                </option>
+
+                                                <option value="false">
+                                                    Inactive
+                                                </option>
+
+                                            </select>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                                <!-- CARD FOOTER / BUTTONS -->
+
+                                <div class="card-footer text-right">
+
+                                    <button
+                                        type="reset"
+                                        id="resetBtn"
+                                        class="btn btn-reset">
+
+                                        <i class="fas fa-undo mr-1"></i>
+
+                                        Reset
+
+                                    </button>
+
+                                    <button
+                                        type="submit"
+                                        id="submitBtn"
+                                        class="btn btn-purple">
+
+                                        <i class="fas fa-save mr-1"></i>
+
+                                        Create Subcategory
+
+                                    </button>
+
+                                </div>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <!-- FOOTER -->
+
+    <div id="footer" class="main-footer"></div>
+
+    <aside class="control-sidebar control-sidebar-dark"></aside>
+
+</div>
 
 
+<!-- JAVASCRIPT LIBRARIES (order matters) -->
 
-		<!-- Navbar -->
-		<nav class="main-header navbar navbar-expand navbar-white navbar-light">
-			<!-- Left navbar links -->
-			<ul class="navbar-nav">
-				<li class="nav-item"><a class="nav-link" data-widget="pushmenu" href="#"><i class="fas fa-bars"></i></a>
-				</li>
-				<li class="nav-item d-none d-sm-inline-block"><a href="#" class="nav-link">Home</a></li>
+<script src="../plugins/jquery/jquery.min.js"></script>
+<script src="../plugins/jquery-ui/jquery-ui.min.js"></script>
+<script src="../plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="../dist/js/adminlte.js"></script>
 
-			</ul>
-			<!-- Main Sidebar Container -->
+<!-- SIDEBAR: loader + dropdown handling (replaces the old inline loader) -->
+<script src="../js/sidebar.js"></script>
 
 
+<!-- FOOTER LOADING -->
+
+<script>
+
+    fetch("./footer.html")
+
+        .then(response => response.text())
+
+        .then(data => {
+
+            document.getElementById("footer").innerHTML = data;
+
+        })
+
+        .catch(error => {
+
+            console.error("Footer loading error:", error);
+
+        });
+
+</script>
 
 
-			<!-- Right navbar links -->
-			<ul class="navbar-nav ml-auto">
-
-				<li class="nav-item d-none d-sm-inline-block"><a href="../index.html" class="nav-link">LOGOUT</a></li>
-
-				<!-- Notifications Dropdown Menu -->
-				<li class="nav-item dropdown"><a class="nav-link" data-toggle="dropdown" href="#"> <i
-							class="far fa-bell"></i> <span class="badge badge-warning navbar-badge">15</span>
-					</a>
-					<div class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
-						<span class="dropdown-item dropdown-header">15
-							Notifications</span>
-						<div class="dropdown-divider"></div>
-						<a href="#" class="dropdown-item"> <i class="fas fa-file mr-2"></i>
-							Task 1 <span class="float-right text-muted text-sm">2 days</span>
-						</a>
-						<div class="dropdown-divider"></div>
-						<a href="#" class="dropdown-item"> <i class="fas fa-file mr-2"></i>
-							Task 2 <span class="float-right text-muted text-sm">2 days</span>
-						</a>
-						<div class="dropdown-divider"></div>
-						<a href="#" class="dropdown-item"> <i class="fas fa-file mr-2"></i>
-							Task 3 <span class="float-right text-muted text-sm">2 days</span>
-						</a>
-						<div class="dropdown-divider"></div>
-						<a href="#" class="dropdown-item dropdown-footer">See All
-							Notifications</a>
-					</div>
-				</li>
-
-			</ul>
-		</nav>
-		<!-- /.navbar -->
-
-		<div id="sidebar-container"></div>
-
-
-
-		<!-- Content Wrapper. Contains page content -->
-		<div class="content-wrapper">
-			<!-- Content Header (Page header) -->
-			<div class="content-header">
-				<div class="container-fluid">
-					<div class="row mb-2">
-						<div class="col-sm-6">
-							<!-- <h1 class="m-0 text-dark">Create Backoffice User</h1> -->
-						</div>
-						<!-- /.col -->
-						<div class="col-sm-6">
-							<ol class="breadcrumb float-sm-right">
-								<li class="breadcrumb-item"><a href="#">Home</a></li>
-								<li class="breadcrumb-item active">Create Subcategory</li>
-							</ol>
-						</div>
-						<!-- /.col -->
-					</div>
-					<!-- /.row -->
-				</div>
-				<!-- /.container-fluid -->
-			</div>
-			<!-- /.content-header -->
-
-			<!-- Main content -->
-			<section class="content">
-				<div class="container-fluid">
-					<div class="row">
-						<!-- left column -->
-						<div class="col-md-12">
-							<!-- jquery validation -->
-							<div class="card card-primary">
-								<div class="card-header">
-									<h3 class="card-title">Create Subcategory </h3>
-								</div>
-								<!-- /.card-header -->
-								<!-- form start -->
-								<form role="form" id="subcategoryForm">
-									<div class="card-body">
-										<div class="row">
-											<div class="form-group col-md-6">
-												<label for="category">Category <span class="text-danger">*</span></label>
-												<select class="form-control" id="category" name="category" required style="border-radius: 10px;">
-													<option value="">-- Select Category --</option>
-													<!-- Categories will be loaded dynamically -->
-												</select>
-											</div>
-
-											<div class="form-group col-md-6">
-												<label for="name">Subcategory Name <span class="text-danger">*</span></label>
-												<input type="text" class="form-control" id="name" name="name"
-												placeholder="Enter Subcategory Name" maxlength="50" required style="border-radius: 10px;">
-											</div>
-											
-										</div>
-										
-										<div class="row">
-											<div class="form-group col-md-6">
-												<label for="image">Image <span class="text-danger">*</span></label>
-												<input type="file" class="form-control" id="image" name="image" accept="image/*" required style="border-radius: 10px;">
-												<small class="form-text text-muted">Supported formats: JPG, PNG, GIF (Max 5MB)</small>
-											</div>
-
-											<div class="form-group col-md-6">
-												<label for="is_active">Status <span class="text-danger">*</span></label>
-													<select class="form-control" id="is_active" name="is_active" required style="border-radius: 10px;">
-														<option value="">-- Select Status --</option>
-														<option value="true" selected>Active</option>
-														<option value="false">Inactive</option>
-													</select>
-											</div>
-
-											
-										</div>
-										<div class="row">
-
-										</div>
-									</div>
-									<!-- /.card-body -->
-									<div class="card-footer text-right">
-										<button type="submit" id="submitBtn" class="btn btn-primary">
-											<i class="fas fa-save"></i> Add Subcategory
-										</button>
-									</div>
-								</form>
-
-
-							</div>
-
-							<!-- /.card -->
-						</div>
-						<!--/.col (left) -->
-
-						<!--/.col (right) -->
-					</div>
-					<!-- /.row -->
-				</div>
-				<!-- /.container-fluid -->
-			</section>
-
-			<!-- /.content -->
-		</div>
-		<div id="footer" class="main-footer"></div>
-		<!-- /.content-wrapper -->
-
-
-		<!-- Control Sidebar -->
-		<aside class="control-sidebar control-sidebar-dark">
-			<!-- Control sidebar content goes here -->
-		</aside>
-		<!-- /.control-sidebar -->
-	</div>
-	<!-- ./wrapper -->
-	<script src="../js/config.js"></script>
-
-
-	<!-- jQuery -->
-	<script src="../plugins/jquery/jquery.min.js"></script>
-	<!-- jQuery UI 1.11.4 -->
-	<script src="../plugins/jquery-ui/jquery-ui.min.js"></script>
-	<!-- Resolve conflict in jQuery UI tooltip with Bootstrap tooltip -->
-	<script>
-		$.widget.bridge('uibutton', $.ui.button)
-	</script>
-	<!-- Bootstrap 4 -->
-	<script src="../plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
-	<!-- ChartJS -->
-	<script src="../plugins/chart.js/Chart.min.js"></script>
-	<!-- Sparkline -->
-	<script src="../plugins/sparklines/sparkline.js"></script>
-	<!-- JQVMap -->
-	<script src="../plugins/jqvmap/jquery.vmap.min.js"></script>
-	<script src="../plugins/jqvmap/maps/jquery.vmap.usa.js"></script>
-	<!-- jQuery Knob Chart -->
-	<script src="../plugins/jquery-knob/jquery.knob.min.js"></script>
-	<!-- daterangepicker -->
-	<script src="../plugins/moment/moment.min.js"></script>
-	<script src="../plugins/daterangepicker/daterangepicker.js"></script>
-	<!-- Tempusdominus Bootstrap 4 -->
-	<script src="../plugins/tempusdominus-bootstrap-4/js/tempusdominus-bootstrap-4.min.js"></script>
-	<!-- Summernote -->
-	<script src="../plugins/summernote/summernote-bs4.min.js"></script>
-	<!-- overlayScrollbars -->
-	<script src="../plugins/overlayScrollbars/js/jquery.overlayScrollbars.min.js"></script>
-	<!-- AdminLTE App -->
-	<script src="../dist/js/adminlte.js"></script>
-	<!-- AdminLTE dashboard demo (This is only for demo purposes) -->
-	<script src="../dist/js/pages/dashboard.js"></script>
-	<!-- AdminLTE for demo purposes -->
-	<script src="../dist/js/demo.js"></script>
-
-	<!-- Validation purposes -->
-	<script src="../dist/js/validation.js"></script>
-	<script>
-		fetch('./footer.html')
-			.then(response => response.text())
-			.then(data => {
-				document.getElementById('footer').innerHTML = data;
-			});
-	</script>
-
-	<script>
-		// Load the sidebar HTML into the sidebar container
-		fetch('asidebar.html')
-			.then(response => response.text())
-			.then(html => {
-				document.getElementById('sidebar-container').innerHTML = html;
-
-				// Reinitialize overlayScrollbars
-				if ($.fn.overlayScrollbars) {
-					$('.sidebar').overlayScrollbars({
-						className: "os-theme-light",
-						resize: "none",
-						scrollbars: { autoHide: "leave" }
-					});
-				}
-
-				// Reinitialize AdminLTE dropdowns
-				$.getScript("../dist/js/adminlte.js", function () {
-					console.log("AdminLTE reinitialized");
-				});
-
-				// Reattach dropdown click event listeners
-				document.querySelectorAll('.nav-item.has-treeview > a').forEach(item => {
-					item.addEventListener('click', function (e) {
-						e.preventDefault();
-						const parent = item.parentElement;
-						const isOpen = parent.classList.contains('menu-open');
-
-						// Close other dropdowns
-						document.querySelectorAll('.nav-item.has-treeview').forEach(el => el.classList.remove('menu-open'));
-
-						// Toggle current dropdown
-						if (!isOpen) parent.classList.add('menu-open');
-					});
-				});
-
-			})
-			.catch(error => {
-				console.error('Error loading sidebar:', error);
-			});
-	</script>
-
+<!-- SUBCATEGORY API INTEGRATION -->
 
 <script type="module">
-	const BASE_URL = "https://app.pawdli.com/user";
-	const CATEGORIES_LIST_API = `${BASE_URL}/AllCategoriesList/`;
 
-	document.addEventListener("DOMContentLoaded", () => {
-		// Load categories on page load
-		loadCategories();
+    // =====================================================
+    // API ENDPOINTS
+    // =====================================================
 
-		const form = document.getElementById("subcategoryForm");
-		const submitBtn = document.getElementById("submitBtn");
+    const BASE_URL = "https://api.christzone.in/api/store/";
 
-		submitBtn.addEventListener("click", (event) => {
-			event.preventDefault();
-			submitSubcategoryForm(form);
-		});
-	});
+    // GET: Parent categories for dropdown.
+    const CATEGORY_GET_API = `${BASE_URL}categories/`;
 
-	// ✅ Fetch and populate categories dropdown
-	async function loadCategories() {
-		const accessToken = sessionStorage.getItem("accessToken");
+    // POST: Create subcategory.
+    const SUBCATEGORY_CREATE_API = `${BASE_URL}subcategories/`;
 
-		if (!accessToken) {
-			alert("Access token not found. Please login.");
-			window.location.href = "../index.html";
-			return;
-		}
 
-		try {
-			const response = await fetch(CATEGORIES_LIST_API, {
-				method: "GET",
-				headers: {
-					Authorization: `Bearer ${accessToken}`,
-					"Content-Type": "application/json",
-				},
-			});
+    // =====================================================
+    // HTML ELEMENTS
+    // =====================================================
 
-			if (!response.ok) {
-				throw new Error(`Failed to fetch categories: ${response.status}`);
-			}
+    const form = document.getElementById("subcategoryForm");
 
-			const data = await response.json();
-			console.log("Categories fetched:", data);
+    const categorySelect = document.getElementById("category");
 
-			const categorySelect = document.getElementById("category");
-			
-			// Clear existing options except the first one
-			categorySelect.innerHTML = '<option value="">-- Select Category --</option>';
+    const nameInput = document.getElementById("name");
 
-			// Extract categories from data.data array (matching manage_subcategory.html structure)
-			const categories = data.data || [];
+    const imageInput = document.getElementById("image");
 
-			if (categories && categories.length > 0) {
-				categories.forEach(category => {
-					const option = document.createElement("option");
-					// Use category_id instead of id (matching your API response structure)
-					option.value = category.category_id;
-					option.textContent = category.name;
-					categorySelect.appendChild(option);
-				});
-			} else {
-				categorySelect.innerHTML += '<option value="" disabled>No categories available</option>';
-			}
-		} catch (error) {
-			console.error("Error loading categories:", error);
-			alert("⚠️ Failed to load categories. Please refresh the page.");
-		}
-	}
+    const statusSelect = document.getElementById("is_active");
 
-	// ✅ Create Subcategory
-	async function submitSubcategoryForm(form) {
-		const formData = new FormData(form);
-		const categoryId = formData.get("category");
+    const submitBtn = document.getElementById("submitBtn");
 
-		if (!categoryId) {
-			alert("⚠️ Please select a category.");
-			return;
-		}
+    const resetBtn = document.getElementById("resetBtn");
 
-		// Build the API endpoint dynamically based on selected category
-		const SUBCATEGORY_CREATE_API = `${BASE_URL}/categories/${categoryId}/create_subcategory/`;
+    const messageBox = document.getElementById("messageBox");
 
-		const accessToken = sessionStorage.getItem("accessToken");
-		console.log("Access Token:", accessToken);
+    const imagePreview = document.getElementById("imagePreview");
 
-		if (!accessToken) {
-			alert("Access token not found. Please login.");
-			window.location.href = "../index.html";
-			return;
-		}
+    const imagePreviewContainer =
+        document.getElementById("imagePreviewContainer");
 
-		const name = formData.get("name");
-		const imageFile = form.elements["image"].files[0];
-		const isActive = formData.get("is_active");
 
-		console.log("Selected image file:", imageFile);
+    // =====================================================
+    // ACCESS TOKEN
+    // =====================================================
 
-		// Validate fields
-		if (!name || !imageFile || !isActive) {
-			alert("⚠️ Please fill in all required fields.");
-			return;
-		}
+    function getAccessToken() {
 
-		// Validate image file size (5MB max)
-		if (imageFile.size > 5 * 1024 * 1024) {
-			alert("⚠️ Image file size should not exceed 5MB.");
-			return;
-		}
+        return sessionStorage.getItem("accessToken");
 
-		// Prepare FormData for submission
-		const submitData = new FormData();
-		submitData.append("name", name);
-		submitData.append("category", categoryId);
-		submitData.append("image", imageFile);
-		submitData.append("is_active", isActive === "true");
+    }
 
-		try {
-			console.log("Calling API:", SUBCATEGORY_CREATE_API);
 
-			// Disable submit button to prevent double submission
-			const submitBtn = document.getElementById("submitBtn");
-			submitBtn.disabled = true;
-			submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating...';
+    // =====================================================
+    // API HEADERS
+    // =====================================================
 
-			const response = await fetch(SUBCATEGORY_CREATE_API, {
-				method: "POST",
-				headers: {
-					Authorization: `Bearer ${accessToken}`,
-					// Do NOT set Content-Type — browser handles it with FormData
-				},
-				body: submitData,
-			});
+    function getHeaders() {
 
-			if (!response.ok) {
-				const errorData = await response.json();
-				console.error("Error Response:", errorData);
-				alert(
-					`❌ Failed to create subcategory:\n` +
-					`${errorData.message || errorData.detail || 'Unknown error'}\n` +
-					`${JSON.stringify(errorData.errors || {}, null, 2)}`
-				);
-				return;
-			}
+        const headers = {
+            "Accept": "application/json"
+        };
 
-			const data = await response.json();
-			alert("✅ Subcategory created successfully!");
-			console.log("Subcategory created:", data);
-			form.reset(); // Clear form after success
-			
-			// Optionally redirect to subcategories list page
-			// window.location.href = "subcategories_list.html";
+        const token = getAccessToken();
 
-		} catch (error) {
-			console.error("Request Error:", error);
-			alert("❌ An unexpected error occurred. Please try again.");
-		} finally {
-			// Re-enable submit button
-			const submitBtn = document.getElementById("submitBtn");
-			submitBtn.disabled = false;
-			submitBtn.innerHTML = '<i class="fas fa-save"></i> Add Subcategory';
-		}
-	}
+        if (token) {
+
+            headers["Authorization"] = `Bearer ${token}`;
+
+        }
+
+        return headers;
+
+    }
+
+
+    // =====================================================
+    // PARSE API RESPONSE
+    // =====================================================
+
+    async function parseResponse(response) {
+
+        const responseText = await response.text();
+
+        if (!responseText) {
+            return {};
+        }
+
+        try {
+
+            return JSON.parse(responseText);
+
+        } catch {
+
+            return {
+                detail: responseText
+            };
+
+        }
+
+    }
+
+
+    // =====================================================
+    // ERROR MESSAGE
+    // =====================================================
+
+    function getErrorMessage(data) {
+
+        if (!data) {
+            return "Something went wrong.";
+        }
+
+        if (typeof data === "string") {
+            return data;
+        }
+
+        if (data.detail) {
+            return data.detail;
+        }
+
+        if (data.error) {
+            return data.error;
+        }
+
+        if (data.message) {
+            return data.message;
+        }
+
+        return Object.entries(data)
+
+            .map(([key, value]) => {
+
+                const message = Array.isArray(value)
+                    ? value.join(", ")
+                    : typeof value === "object" && value !== null
+                        ? JSON.stringify(value)
+                        : value;
+
+                return `${key}: ${message}`;
+
+            })
+
+            .join("\n") || "Request failed.";
+
+    }
+
+
+    // =====================================================
+    // EXTRACT CATEGORY ARRAY
+    // =====================================================
+
+    function extractArray(data) {
+
+        if (Array.isArray(data)) {
+            return data;
+        }
+
+        if (Array.isArray(data.data)) {
+            return data.data;
+        }
+
+        if (Array.isArray(data.results)) {
+            return data.results;
+        }
+
+        return [];
+
+    }
+
+
+    // =====================================================
+    // DISPLAY MESSAGE
+    // =====================================================
+
+    function showMessage(message, type = "success") {
+
+        messageBox.className = `alert alert-${type}`;
+
+        messageBox.textContent = message;
+
+        messageBox.style.display = "block";
+
+        messageBox.scrollIntoView({
+            behavior: "smooth",
+            block: "nearest"
+        });
+
+    }
+
+
+    function hideMessage() {
+
+        messageBox.style.display = "none";
+
+        messageBox.textContent = "";
+
+    }
+
+
+    // =====================================================
+    // LOAD PARENT CATEGORIES
+    // GET /api/store/categories/
+    // =====================================================
+
+    async function loadCategories() {
+
+        categorySelect.disabled = true;
+
+        categorySelect.innerHTML = `
+            <option value="">Loading categories...</option>
+        `;
+
+        try {
+
+            const response = await fetch(
+                CATEGORY_GET_API,
+                {
+                    method: "GET",
+                    headers: getHeaders()
+                }
+            );
+
+            const data = await parseResponse(response);
+
+            if (!response.ok) {
+
+                throw new Error(getErrorMessage(data));
+
+            }
+
+            const categories = extractArray(data);
+
+            categorySelect.innerHTML = `
+                <option value="">-- Select Category --</option>
+            `;
+
+            categories.forEach(category => {
+
+                // Support the database/API category ID names.
+
+                const categoryId =
+                    category.store_category_id ??
+                    category.category_id ??
+                    category.id;
+
+                if (categoryId == null || !category.name) {
+                    return;
+                }
+
+                // Do not include inactive parent categories.
+
+                if (
+                    category.is_active === false ||
+                    category.is_active === 0 ||
+                    category.is_active === "0"
+                ) {
+                    return;
+                }
+
+                const option = document.createElement("option");
+
+                option.value = categoryId;
+
+                option.textContent = category.name;
+
+                categorySelect.appendChild(option);
+
+            });
+
+            if (categorySelect.options.length === 1) {
+
+                categorySelect.innerHTML = `
+                    <option value="">No active categories available</option>
+                `;
+
+                showMessage(
+                    "No active categories found. Please create an active category first.",
+                    "warning"
+                );
+
+                return;
+
+            }
+
+            categorySelect.disabled = false;
+
+            console.log(
+                "Categories loaded successfully:",
+                categories
+            );
+
+        } catch (error) {
+
+            console.error(
+                "Category GET API error:",
+                error
+            );
+
+            categorySelect.innerHTML = `
+                <option value="">Failed to load categories</option>
+            `;
+
+            showMessage(
+                `Unable to load categories: ${error.message}`,
+                "danger"
+            );
+
+        }
+
+    }
+
+
+    // =====================================================
+    // IMAGE PREVIEW
+    // =====================================================
+
+    imageInput.addEventListener("change", function() {
+
+        hideMessage();
+
+        imagePreviewContainer.style.display = "none";
+
+        imagePreview.removeAttribute("src");
+
+        const file = this.files[0];
+
+        if (!file) {
+            return;
+        }
+
+        const allowedTypes = [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+        ];
+
+        if (!allowedTypes.includes(file.type)) {
+
+            this.value = "";
+
+            showMessage(
+                "Only JPG, JPEG, PNG and WEBP images are allowed.",
+                "danger"
+            );
+
+            return;
+
+        }
+
+        if (file.size > 5 * 1024 * 1024) {
+
+            this.value = "";
+
+            showMessage(
+                "Image size must not exceed 5 MB.",
+                "danger"
+            );
+
+            return;
+
+        }
+
+        imagePreview.src = URL.createObjectURL(file);
+
+        imagePreviewContainer.style.display = "block";
+
+    });
+
+
+    // =====================================================
+    // CREATE SUBCATEGORY
+    // POST /api/store/subcategories/
+    // =====================================================
+
+    async function createSubcategory(event) {
+
+        event.preventDefault();
+
+        hideMessage();
+
+        // Get form values.
+
+        const categoryId = categorySelect.value;
+
+        const name = nameInput.value.trim();
+
+        const isActive = statusSelect.value;
+
+        const imageFile = imageInput.files[0];
+
+
+        // =================================================
+        // VALIDATION
+        // =================================================
+
+        if (!categoryId) {
+
+            showMessage(
+                "Please select a parent category.",
+                "danger"
+            );
+
+            categorySelect.focus();
+
+            return;
+
+        }
+
+        if (!name) {
+
+            showMessage(
+                "Please enter subcategory name.",
+                "danger"
+            );
+
+            nameInput.focus();
+
+            return;
+
+        }
+
+        if (isActive !== "true" && isActive !== "false") {
+
+            showMessage(
+                "Please select status.",
+                "danger"
+            );
+
+            statusSelect.focus();
+
+            return;
+
+        }
+
+        if (imageFile) {
+
+            const allowedTypes = [
+                "image/jpeg",
+                "image/png",
+                "image/webp"
+            ];
+
+            if (!allowedTypes.includes(imageFile.type)) {
+
+                showMessage(
+                    "Only JPG, JPEG, PNG and WEBP images are allowed.",
+                    "danger"
+                );
+
+                return;
+
+            }
+
+            if (imageFile.size > 5 * 1024 * 1024) {
+
+                showMessage(
+                    "Image size must not exceed 5 MB.",
+                    "danger"
+                );
+
+                return;
+
+            }
+
+        }
+
+
+        // =================================================
+        // CHECK ACCESS TOKEN
+        // =================================================
+
+        const accessToken = getAccessToken();
+
+        if (!accessToken) {
+
+            showMessage(
+                "Access token not found. Please login again.",
+                "danger"
+            );
+
+            return;
+
+        }
+
+
+        // =================================================
+        // PREPARE FORMDATA
+        // =================================================
+
+        const submitData = new FormData();
+
+        submitData.append(
+            "store_category",
+            categoryId
+        );
+
+        submitData.append(
+            "name",
+            name
+        );
+
+        submitData.append(
+            "is_active",
+            isActive
+        );
+
+        // Image is optional.
+
+        if (imageFile) {
+
+            submitData.append(
+                "image",
+                imageFile
+            );
+
+        }
+
+
+        // =================================================
+        // DISABLE BUTTON
+        // =================================================
+
+        const originalButtonHTML = submitBtn.innerHTML;
+
+        submitBtn.disabled = true;
+
+        submitBtn.innerHTML = `
+            <i class="fas fa-spinner fa-spin mr-1"></i>
+            Creating...
+        `;
+
+
+        try {
+
+            console.log(
+                "Calling Create Subcategory API:",
+                SUBCATEGORY_CREATE_API
+            );
+
+            console.log("Submitting data:", {
+                store_category: categoryId,
+                name: name,
+                is_active: isActive,
+                image: imageFile ? imageFile.name : null
+            });
+
+
+            // =================================================
+            // POST REQUEST
+            // =================================================
+
+            const response = await fetch(
+                SUBCATEGORY_CREATE_API,
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Authorization": `Bearer ${accessToken}`,
+                        "Accept": "application/json"
+
+                        // Do not manually set Content-Type.
+                        // Browser automatically adds multipart boundary.
+                    },
+
+                    body: submitData
+                }
+            );
+
+
+            const responseData = await parseResponse(response);
+
+
+            // =================================================
+            // HANDLE API ERRORS
+            // =================================================
+
+            if (!response.ok) {
+
+                console.error(
+                    "Create Subcategory API error:",
+                    responseData
+                );
+
+                if (response.status === 401) {
+
+                    showMessage(
+                        "Session expired. Please login again.",
+                        "danger"
+                    );
+
+                    return;
+
+                }
+
+                if (response.status === 403) {
+
+                    showMessage(
+                        "Admin access required. Please login using an admin account.",
+                        "danger"
+                    );
+
+                    return;
+
+                }
+
+                showMessage(
+                    getErrorMessage(responseData),
+                    "danger"
+                );
+
+                return;
+
+            }
+
+
+            // =================================================
+            // SUCCESS
+            // =================================================
+
+            console.log(
+                "Subcategory created successfully:",
+                responseData
+            );
+
+            showMessage(
+                responseData.message ||
+                "Subcategory created successfully!",
+                "success"
+            );
+
+
+            // Reset the form after successful creation.
+
+            form.reset();
+
+            statusSelect.value = "true";
+
+            imagePreviewContainer.style.display = "none";
+
+            imagePreview.removeAttribute("src");
+
+
+        } catch (error) {
+
+            console.error(
+                "Create Subcategory request failed:",
+                error
+            );
+
+            showMessage(
+                error.message || "Unable to create subcategory. Please try again.",
+                "danger"
+            );
+
+        } finally {
+
+            submitBtn.disabled = false;
+
+            submitBtn.innerHTML = originalButtonHTML;
+
+        }
+
+    }
+
+
+    // =====================================================
+    // FORM SUBMIT EVENT
+    // =====================================================
+
+    form.addEventListener(
+        "submit",
+        createSubcategory
+    );
+
+
+    // =====================================================
+    // RESET BUTTON
+    // =====================================================
+
+    resetBtn.addEventListener("click", function() {
+
+        hideMessage();
+
+        imagePreviewContainer.style.display = "none";
+
+        imagePreview.removeAttribute("src");
+
+        statusSelect.value = "true";
+
+    });
+
+
+    // =====================================================
+    // INITIALIZE PAGE
+    // Module scripts run after the page is parsed, so the DOM is ready.
+    // (Loaded once only. The old code called loadCategories() twice.)
+    // =====================================================
+
+    loadCategories();
+
 </script>
-</body>
 
+</body>
 </html>
