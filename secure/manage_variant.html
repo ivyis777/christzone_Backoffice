@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -16,7 +17,6 @@
             --light-purple: #f8f6fb;
             --border-purple: #e2dbea;
             --text-dark: #292536;
-            --white: #fff;
         }
 
         body,
@@ -39,14 +39,14 @@
         }
 
         .purple-header {
-            background: var(--primary-purple);
-            color: white;
+            background: var(--primary-purple) !important;
+            color: #fff !important;
             border-bottom: 0;
             padding: 12px 16px;
         }
 
         .purple-header .card-title {
-            color: white;
+            color: #fff !important;
             font-weight: 600;
         }
 
@@ -62,26 +62,30 @@
         }
 
         .form-control {
+            background: #fff;
             border: 1px solid #d5cede;
             border-radius: 7px;
             color: var(--text-dark);
         }
 
         .form-control:focus {
+            background: #fff;
             border-color: var(--secondary-purple);
             box-shadow: 0 0 0 .15rem rgba(64,35,72,.15);
         }
 
         .btn-purple {
-            background: var(--secondary-purple);
-            color: #fff;
-            border: 1px solid var(--secondary-purple);
+            background: var(--secondary-purple) !important;
+            color: #fff !important;
+            border: 1px solid var(--secondary-purple) !important;
+            border-radius: 5px;
         }
 
         .btn-purple:hover,
         .btn-purple:focus {
-            background: var(--purple-hover);
-            color: #fff;
+            background: var(--purple-hover) !important;
+            border-color: var(--purple-hover) !important;
+            color: #fff !important;
         }
 
         .btn-view {
@@ -158,12 +162,12 @@
 
         .status-active {
             background: #28a745;
-            color: white;
+            color: #fff;
         }
 
         .status-inactive {
             background: #6c757d;
-            color: white;
+            color: #fff;
         }
 
         .empty-message {
@@ -172,7 +176,7 @@
         }
 
         .card-footer {
-            background: #f7f5fa;
+            background: #fff;
             border-top: 1px solid var(--border-purple);
         }
 
@@ -182,10 +186,67 @@
             display: none;
         }
 
-        /* =========================================
-           VARIANT VIEW DESIGN - PURPLE AND WHITE
-        ========================================= */
+        /* EDIT FORM: PURPLE HEADER + WHITE BODY */
+        #variantFormCard,
+        #variantFormCard form,
+        #variantFormCard .card-body,
+        #variantFormCard .card-footer {
+            background: #fff !important;
+            background-color: #fff !important;
+        }
 
+        #variantFormCard .card-header,
+        #variantFormCard .purple-header {
+            background: #322c49 !important;
+            background-color: #322c49 !important;
+            color: #fff !important;
+        }
+
+        #variantFormCard .card-title {
+            color: #fff !important;
+        }
+
+        #variantFormCard label,
+        #variantFormCard .section-title,
+        #variantFormCard .form-mode-label {
+            color: #322c49 !important;
+        }
+
+        #variantFormCard .form-control,
+        #variantFormCard input.form-control,
+        #variantFormCard select.form-control {
+            background: #fff !important;
+            background-color: #fff !important;
+            color: #292536 !important;
+            border: 1px solid #d5cede !important;
+        }
+
+        #variantFormCard .form-control:focus {
+            background: #fff !important;
+            border-color: #402348 !important;
+            box-shadow: 0 0 0 .15rem rgba(64,35,72,.15) !important;
+        }
+
+        #variantFormCard .card-footer {
+            border-top: 1px solid #e2dbea !important;
+        }
+
+        #variantFormCard hr {
+            border-top: 1px solid #e2dbea !important;
+        }
+
+        #variantFormCard .btn-purple {
+            background: #402348 !important;
+            border-color: #402348 !important;
+            color: #fff !important;
+        }
+
+        #variantFormCard .btn-purple:hover {
+            background: #514467 !important;
+            border-color: #514467 !important;
+        }
+
+        /* VIEW VARIANT */
         #variantViewCard {
             background: #fff;
         }
@@ -319,7 +380,7 @@
         }
 
         .variant-view-footer {
-            background: #faf9fc;
+            background: #fff;
             border-top: 1px solid var(--border-purple);
             padding: 15px 20px;
             text-align: right;
@@ -428,7 +489,6 @@
         </ul>
     </nav>
 
-    <!-- SIDEBAR (loaded by ../js/sidebar.js) -->
     <div id="sidebar-container"></div>
 
     <div class="content-wrapper">
@@ -513,10 +573,7 @@
                     </div>
                 </div>
 
-                <!-- =====================================
-                     VIEW VARIANT DETAILS
-                     PURPLE HEADER + WHITE CONTENT
-                ====================================== -->
+                <!-- VIEW VARIANT DETAILS -->
                 <div class="card" id="variantViewCard">
 
                     <div class="card-header purple-header">
@@ -529,7 +586,6 @@
                     <div class="variant-view-body">
                         <div class="variant-view-layout">
 
-                            <!-- LEFT: IMAGE -->
                             <div class="variant-image-panel">
                                 <div id="variantMainImageContainer">
                                     <div class="variant-image-placeholder">
@@ -546,7 +602,6 @@
                                      id="variantViewImages"></div>
                             </div>
 
-                            <!-- RIGHT: DETAILS -->
                             <div class="variant-view-info">
 
                                 <div class="variant-view-label">
@@ -559,59 +614,38 @@
                                 <div class="variant-detail-grid">
 
                                     <div class="variant-detail-box">
-                                        <div class="variant-detail-label">
-                                            Variant ID
-                                        </div>
-                                        <div class="variant-detail-value"
-                                             id="view_variant_id">-</div>
+                                        <div class="variant-detail-label">Variant ID</div>
+                                        <div class="variant-detail-value" id="view_variant_id">-</div>
                                     </div>
 
                                     <div class="variant-detail-box">
-                                        <div class="variant-detail-label">
-                                            Status
-                                        </div>
-                                        <div class="variant-detail-value"
-                                             id="view_status">-</div>
+                                        <div class="variant-detail-label">Status</div>
+                                        <div class="variant-detail-value" id="view_status">-</div>
                                     </div>
 
                                     <div class="variant-detail-box">
-                                        <div class="variant-detail-label">
-                                            Variant SKU
-                                        </div>
-                                        <div class="variant-detail-value"
-                                             id="view_variant_sku">-</div>
+                                        <div class="variant-detail-label">Variant SKU</div>
+                                        <div class="variant-detail-value" id="view_variant_sku">-</div>
                                     </div>
 
                                     <div class="variant-detail-box">
-                                        <div class="variant-detail-label">
-                                            Regular Price
-                                        </div>
-                                        <div class="variant-detail-value"
-                                             id="view_regular_price">-</div>
+                                        <div class="variant-detail-label">Regular Price</div>
+                                        <div class="variant-detail-value" id="view_regular_price">-</div>
                                     </div>
 
                                     <div class="variant-detail-box">
-                                        <div class="variant-detail-label">
-                                            Discounted Price
-                                        </div>
-                                        <div class="variant-detail-value"
-                                             id="view_discounted_price">-</div>
+                                        <div class="variant-detail-label">Discounted Price</div>
+                                        <div class="variant-detail-value" id="view_discounted_price">-</div>
                                     </div>
 
                                     <div class="variant-detail-box">
-                                        <div class="variant-detail-label">
-                                            Product Weight (KG)
-                                        </div>
-                                        <div class="variant-detail-value"
-                                             id="view_weight">-</div>
+                                        <div class="variant-detail-label">Product Weight (KG)</div>
+                                        <div class="variant-detail-value" id="view_weight">-</div>
                                     </div>
 
                                     <div class="variant-detail-box full-width">
-                                        <div class="variant-detail-label">
-                                            Product Dimensions (CM)
-                                        </div>
-                                        <div class="variant-detail-value"
-                                             id="view_dimensions">-</div>
+                                        <div class="variant-detail-label">Product Dimensions (CM)</div>
+                                        <div class="variant-detail-value" id="view_dimensions">-</div>
                                     </div>
 
                                 </div>
@@ -786,20 +820,13 @@
 
 </div>
 
-<!-- JAVASCRIPT (order matters) -->
 <script src="../plugins/jquery/jquery.min.js"></script>
 <script src="../plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
 <script src="../dist/js/adminlte.min.js"></script>
-
-<!-- SIDEBAR: loader + dropdown handling (replaces the old inline loader) -->
 <script src="../js/sidebar.js"></script>
 
 <script>
 document.addEventListener("DOMContentLoaded", function () {
-
-    // =========================================
-    // API CONFIGURATION
-    // =========================================
 
     const API_BASE = "https://api.christzone.in/api/store/";
     const LOGIN_PAGE = "../index.html";
@@ -825,10 +852,6 @@ document.addEventListener("DOMContentLoaded", function () {
         is_active: document.getElementById("is_active"),
         product_image_files: document.getElementById("product_image_files")
     };
-
-    // =========================================
-    // AUTHENTICATION
-    // =========================================
 
     function getToken() {
         return sessionStorage.getItem("accessToken");
@@ -869,10 +892,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
         return response;
     }
-
-    // =========================================
-    // RESPONSE HELPERS
-    // =========================================
 
     async function getResponseData(response) {
 
@@ -987,11 +1006,6 @@ document.addEventListener("DOMContentLoaded", function () {
                 : value;
     }
 
-    // =========================================
-    // FOOTER
-    // (the sidebar is loaded by ../js/sidebar.js)
-    // =========================================
-
     fetch("./footer.html")
         .then(response => response.text())
         .then(html => {
@@ -999,11 +1013,7 @@ document.addEventListener("DOMContentLoaded", function () {
         })
         .catch(error => console.error("Footer:", error));
 
-    // =========================================
     // LOAD PRODUCTS
-    // GET products/
-    // =========================================
-
     async function loadProducts() {
 
         try {
@@ -1020,10 +1030,15 @@ document.addEventListener("DOMContentLoaded", function () {
             products.forEach(product => {
 
                 const productId =
-                    product.storeproduct_id ?? product.id;
+                    product.storeproduct_id ??
+                    product.store_product_id ??
+                    product.product_id ??
+                    product.id;
 
                 const productName =
-                    product.product_name ?? product.name ?? "";
+                    product.product_name ??
+                    product.name ??
+                    "";
 
                 if (productId == null || !productName) return;
 
@@ -1040,11 +1055,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 
-    // =========================================
-    // LOAD VARIANTS
-    // GET products/<product_id>/variants/
-    // =========================================
-
+    // LOAD VARIANTS FOR SELECTED PRODUCT
     async function loadVariants() {
 
         clearMessage();
@@ -1101,10 +1112,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 
-    // =========================================
     // RENDER VARIANT TABLE
-    // =========================================
-
     function renderVariants(variants) {
 
         variantTableBody.innerHTML = "";
@@ -1135,15 +1143,12 @@ document.addEventListener("DOMContentLoaded", function () {
                 <td>${escapeHTML(variant.product_weight_kg ?? "-")}</td>
                 <td>${escapeHTML(variant.product_dimensions_cm || "-")}</td>
                 <td>${images.length} image(s)</td>
-
                 <td>
                     <span class="badge ${active ? "status-active" : "status-inactive"}">
                         ${active ? "Active" : "Inactive"}
                     </span>
                 </td>
-
                 <td class="action-buttons">
-
                     <button type="button"
                             class="btn btn-view btn-sm view-btn"
                             data-id="${escapeHTML(variant.variant_id)}"
@@ -1164,7 +1169,6 @@ document.addEventListener("DOMContentLoaded", function () {
                             title="Delete Variant">
                         <i class="fas fa-trash"></i>
                     </button>
-
                 </td>
             `;
 
@@ -1172,11 +1176,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // =========================================
     // GET SINGLE VARIANT
-    // GET variants/<variant_id>/
-    // =========================================
-
     async function getVariant(variantId) {
 
         const response = await authFetch(
@@ -1189,11 +1189,7 @@ document.addEventListener("DOMContentLoaded", function () {
         return data.data || data;
     }
 
-    // =========================================
-    // VIEW VARIANT DETAILS
-    // PURPLE AND WHITE DESIGN
-    // =========================================
-
+    // DISPLAY VARIANT DETAILS
     function displayVariantDetails(variant) {
 
         const images = getImages(variant);
@@ -1295,10 +1291,7 @@ document.addEventListener("DOMContentLoaded", function () {
         document.getElementById("variantViewImages").innerHTML = "";
     }
 
-    // =========================================
-    // EXISTING IMAGES FOR EDIT FORM
-    // =========================================
-
+    // EXISTING IMAGES
     function displayExistingImages(images) {
 
         const container = document.getElementById("existingImages");
@@ -1331,10 +1324,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // =========================================
     // EDIT MODE
-    // =========================================
-
     function setFormMode() {
 
         document.getElementById("formHeading").innerHTML =
@@ -1351,6 +1341,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
         document.getElementById("uploadImagesGroup").style.display = "block";
         updateBtn.style.display = "inline-block";
+
+        // Ensure the edit form stays purple and white.
+        variantFormCard.style.backgroundColor = "#ffffff";
+        variantFormCard.querySelector(".card-body").style.backgroundColor = "#ffffff";
+        variantFormCard.querySelector(".card-footer").style.backgroundColor = "#ffffff";
     }
 
     async function openVariantEdit(variantId) {
@@ -1401,10 +1396,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 
-    // =========================================
     // CLOSE EDIT FORM
-    // =========================================
-
     function closeForm() {
 
         variantForm.reset();
@@ -1416,10 +1408,7 @@ document.addEventListener("DOMContentLoaded", function () {
         fields.variant_id.value = "";
     }
 
-    // =========================================
     // IMAGE PREVIEW
-    // =========================================
-
     fields.product_image_files.addEventListener("change", function () {
 
         const preview = document.getElementById("newImagePreview");
@@ -1444,11 +1433,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     });
 
-    // =========================================
     // UPDATE VARIANT
-    // PATCH variants/<variant_id>/
-    // =========================================
-
     variantForm.addEventListener("submit", async function (event) {
 
         event.preventDefault();
@@ -1536,11 +1521,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 
-    // =========================================
     // DELETE VARIANT
-    // DELETE variants/<variant_id>/
-    // =========================================
-
     async function deleteVariant(variantId) {
 
         const confirmed = confirm(
@@ -1576,10 +1557,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 
-    // =========================================
     // TABLE ACTION BUTTONS
-    // =========================================
-
     variantTableBody.addEventListener("click", function (event) {
 
         const viewButton = event.target.closest(".view-btn");
@@ -1597,25 +1575,22 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 
-    // =========================================
     // BUTTON EVENTS
-    // =========================================
-
     loadVariantsBtn.addEventListener("click", loadVariants);
 
-    document.getElementById("cancelBtn").addEventListener("click", closeForm);
+    document.getElementById("cancelBtn")
+        .addEventListener("click", closeForm);
 
-    document.getElementById("closeViewBtn").addEventListener("click", closeView);
+    document.getElementById("closeViewBtn")
+        .addEventListener("click", closeView);
 
-    document.getElementById("logoutLink").addEventListener("click", function (event) {
-        event.preventDefault();
-        logout();
-    });
+    document.getElementById("logoutLink")
+        .addEventListener("click", function (event) {
+            event.preventDefault();
+            logout();
+        });
 
-    // =========================================
     // INITIAL LOAD
-    // =========================================
-
     if (!getToken()) {
         logout();
     } else {
