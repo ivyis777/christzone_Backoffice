@@ -1,0 +1,2032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christzone | All Purchases</title>
+
+<link rel="stylesheet" href="../plugins/fontawesome-free/css/all.min.css">
+<link rel="stylesheet" href="../dist/css/adminlte.min.css">
+
+<style>
+:root {
+    --primary: #322c49;
+    --secondary: #402348;
+    --hover: #514467;
+    --light: #f8f6fb;
+    --border: #e2dbea;
+    --text: #292536;
+}
+
+body, .content-wrapper {
+    background: #f4f3f7 !important;
+    color: var(--text);
+}
+
+.content-header h1 {
+    color: var(--primary);
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.content-header p { color: #777; }
+
+.card {
+    border: 1px solid var(--border) !important;
+    border-radius: 9px;
+    box-shadow: 0 3px 10px rgba(50,44,73,.06);
+    overflow: visible;
+    margin-bottom: 20px;
+}
+
+.purple-header {
+    background: var(--primary) !important;
+    color: #fff !important;
+    padding: 13px 17px;
+    border: none !important;
+    border-radius: 8px 8px 0 0;
+}
+
+.purple-header .card-title {
+    color: #fff !important;
+    font-weight: 600;
+    margin: 0;
+}
+
+.card-body { background: #fff !important; }
+
+.summary-card {
+    background: #fff !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 9px;
+    padding: 17px;
+    min-height: 105px;
+    box-shadow: 0 2px 8px rgba(50,44,73,.04);
+    margin-bottom: 15px;
+}
+
+.summary-label {
+    color: #777;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.summary-value {
+    color: var(--primary);
+    font-size: 24px;
+    font-weight: 700;
+    margin-top: 7px;
+}
+
+.summary-icon {
+    float: right;
+    font-size: 22px;
+    color: #b6a9c5;
+}
+
+.filter-area { background: #fff; padding: 15px 0; }
+
+.filter-area label {
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.form-control {
+    background: #fff !important;
+    border: 1px solid #d8d1e1 !important;
+    border-radius: 7px;
+    height: 40px;
+    color: var(--text) !important;
+}
+
+.form-control:focus {
+    border-color: var(--secondary) !important;
+    box-shadow: 0 0 0 .15rem rgba(64,35,72,.13) !important;
+}
+
+.btn-purple {
+    background: var(--secondary) !important;
+    color: #fff !important;
+    border: 1px solid var(--secondary) !important;
+    border-radius: 6px;
+}
+
+.btn-purple:hover {
+    background: var(--hover) !important;
+    color: #fff !important;
+}
+
+.btn-outline-purple {
+    background: #fff !important;
+    color: var(--secondary) !important;
+    border: 1px solid var(--secondary) !important;
+    border-radius: 6px;
+}
+
+.btn-outline-purple:hover {
+    background: var(--secondary) !important;
+    color: #fff !important;
+}
+
+/* Search */
+.search-filter-column { flex: 0 0 70%; max-width: 70%; }
+.clear-filter-column { flex: 0 0 30%; max-width: 30%; }
+
+.search-control-row {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.search-control-row .form-control {
+    height: 36px;
+    font-size: 13px;
+    min-width: 0;
+}
+
+.clear-search-btn {
+    height: 36px;
+    padding: 4px 10px;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+/* Date range input */
+.date-range-field {
+    position: relative;
+    z-index: 30;
+}
+
+.date-range-trigger {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-align: left;
+    width: 100%;
+    min-height: 58px;
+    height: auto;
+    cursor: pointer;
+    padding: 6px 12px;
+    background: #fff !important;
+}
+
+.date-range-trigger-icon {
+    color: var(--secondary);
+    font-size: 19px;
+    flex: 0 0 auto;
+}
+
+.date-summary-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    flex: 1;
+    min-width: 0;
+}
+
+.date-summary-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    padding: 2px 12px;
+}
+
+.date-summary-item + .date-summary-item {
+    border-left: 1px solid #ded9e5;
+}
+
+.date-summary-item i {
+    color: #777;
+    font-size: 17px;
+    flex: 0 0 auto;
+}
+
+.date-summary-copy {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.date-summary-date {
+    color: var(--text);
+    font-size: 13px;
+    line-height: 1.25;
+    white-space: nowrap;
+}
+
+.date-summary-day {
+    color: #85818c;
+    font-size: 11px;
+    line-height: 1.2;
+}
+
+.date-range-chevron {
+    color: #777;
+    font-size: 11px;
+    flex: 0 0 auto;
+}
+
+/* Two-month date picker */
+.date-range-popup {
+    position: fixed;
+    width: 580px;
+    max-width: calc(100vw - 24px);
+    max-height: min(560px, calc(100vh - 24px));
+    overflow-y: auto;
+    background: #fff;
+    border: 1px solid #e4e0e9;
+    border-radius: 11px;
+    box-shadow: 0 14px 38px rgba(30,22,42,.22);
+    z-index: 100000;
+    padding: 14px 16px 13px;
+}
+
+.date-range-popup-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 0 0 12px;
+    border-bottom: 1px solid #eeeaf2;
+}
+
+.date-range-popup-head strong {
+    display: block;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.date-range-popup-head small {
+    display: block;
+    color: #85818c;
+    margin-top: 4px;
+    font-size: 11px;
+}
+
+.date-range-close {
+    border: 0;
+    background: transparent;
+    color: #777;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 0 2px;
+}
+
+.date-range-months {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    padding: 12px 0 13px;
+}
+
+.calendar-month { min-width: 0; }
+
+.calendar-month-heading {
+    height: 34px;
+    display: grid;
+    grid-template-columns: 28px 1fr 28px;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 7px;
+}
+
+.calendar-month-heading strong {
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.calendar-nav {
+    width: 28px;
+    height: 28px;
+    border: 0;
+    background: transparent;
+    color: var(--secondary);
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.calendar-nav:hover { background: #f2eff6; }
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0,1fr));
+    gap: 2px 0;
+}
+
+.calendar-weekdays { margin-bottom: 5px; }
+
+.calendar-weekdays span {
+    text-align: center;
+    color: #77737f;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 0;
+}
+
+.calendar-day, .calendar-empty {
+    height: 38px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.calendar-day {
+    border: 0;
+    border-radius: 50%;
+    width: 34px;
+    height: 34px;
+    margin: 2px auto;
+    background: transparent;
+    color: #292536;
+    font-size: 12px;
+    cursor: pointer;
+    position: relative;
+    z-index: 1;
+}
+
+.calendar-day:hover:not(.selected) { background: #f0edf5; }
+
+.calendar-day.today:not(.selected) {
+    border: 1px solid #c5b9d2;
+}
+
+.calendar-day.in-range {
+    background: #eee9f5;
+    border-radius: 0;
+    width: 100%;
+    color: var(--secondary);
+}
+
+.calendar-day.range-start,
+.calendar-day.range-end,
+.calendar-day.selected {
+    background: var(--secondary) !important;
+    color: #fff !important;
+    font-weight: 700;
+}
+
+.calendar-day.range-start { border-radius: 50% 0 0 50%; }
+.calendar-day.range-end { border-radius: 0 50% 50% 0; }
+.calendar-day.range-start.range-end { border-radius: 50%; }
+
+.date-range-popup-footer {
+    border-top: 1px solid #eee9f3;
+    padding-top: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+#dateRangeSummary {
+    font-size: 11px;
+    color: #85818c;
+}
+
+.date-range-popup-footer .btn { margin-left: 5px; }
+
+.date-range-popup-footer .btn:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+/* Table */
+.purchase-table {
+    margin-bottom: 0;
+    min-width: 1250px;
+    background: #fff !important;
+}
+
+.purchase-table thead th {
+    background: var(--secondary) !important;
+    color: #fff !important;
+    border: 1px solid #665574 !important;
+    white-space: nowrap;
+    font-size: 12px;
+    padding: 13px 10px;
+    vertical-align: middle;
+}
+
+.purchase-table tbody tr,
+.purchase-table tbody tr:nth-child(odd),
+.purchase-table tbody tr:nth-child(even) {
+    background: #fff !important;
+}
+
+.purchase-table tbody tr:hover { background: var(--light) !important; }
+
+.purchase-table tbody td {
+    background: transparent !important;
+    color: var(--text);
+    padding: 12px 10px;
+    vertical-align: middle;
+    border: 1px solid var(--border) !important;
+    font-size: 13px;
+}
+
+.badge-status {
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    display: inline-block;
+    text-transform: capitalize;
+}
+
+.status-success { background: #d4edda !important; color: #155724 !important; }
+.status-failed { background: #f8d7da !important; color: #721c24 !important; }
+.status-pending { background: #e9e5ef !important; color: var(--primary) !important; }
+.status-other { background: #eee9f5 !important; color: var(--primary) !important; }
+
+.type-badge {
+    background: #eee9f5 !important;
+    color: var(--secondary) !important;
+    padding: 5px 9px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: capitalize;
+}
+
+.table-action { white-space: nowrap; }
+
+.loading-state, .empty-state {
+    text-align: center;
+    padding: 45px 15px;
+    color: #777;
+}
+
+.loading-state i, .empty-state i {
+    font-size: 32px;
+    color: #a99db8;
+    margin-bottom: 12px;
+}
+
+/* Details modal */
+.modal-content {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.modal-header {
+    background: var(--primary) !important;
+    color: #fff !important;
+    padding: 15px 20px;
+}
+
+.modal-header .modal-title {
+    color: #fff !important;
+    font-weight: 700;
+}
+
+.modal-header .close {
+    color: #fff !important;
+    opacity: .9;
+    text-shadow: none;
+}
+
+.modal-body {
+    background: #fff !important;
+    padding: 22px;
+    max-height: 75vh;
+    overflow-y: auto;
+}
+
+.modal-footer {
+    background: #fff !important;
+    border-top: 1px solid var(--border) !important;
+}
+
+.detail-section-title {
+    color: var(--primary);
+    font-size: 15px;
+    font-weight: 700;
+    padding-bottom: 9px;
+    border-bottom: 1px solid var(--border);
+    margin: 20px 0 12px;
+}
+
+.detail-section-title:first-child { margin-top: 0; }
+
+.detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 12px;
+}
+
+.detail-item {
+    background: var(--light) !important;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 11px;
+    min-width: 0;
+}
+
+.detail-label {
+    font-size: 11px;
+    color: #777;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+}
+
+.detail-value {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary);
+    overflow-wrap: anywhere;
+}
+
+.product-detail-card {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 10px;
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    background: #fff !important;
+}
+
+.product-detail-image {
+    width: 75px;
+    height: 75px;
+    object-fit: contain;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: #fff;
+    flex-shrink: 0;
+}
+
+.product-detail-image-placeholder {
+    width: 75px;
+    height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--light);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    color: #aaa;
+    flex-shrink: 0;
+}
+
+.product-detail-info { min-width: 0; flex: 1; }
+
+.product-detail-name {
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.product-detail-meta {
+    color: #777;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.address-box {
+    background: var(--light) !important;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 14px;
+    line-height: 1.7;
+    font-size: 13px;
+    color: var(--text);
+}
+
+.pagination-info { font-size: 13px; color: #777; }
+.alert-area { margin-bottom: 15px; }
+.filter-hint { font-size: 11px; color: #888; margin-top: 4px; }
+
+@media(max-width: 767px) {
+    .content-header h1 { font-size: 21px; }
+    .detail-grid { grid-template-columns: 1fr; }
+    .modal-body { padding: 15px; }
+    .product-detail-card { align-items: flex-start; }
+
+    .search-filter-column,
+    .clear-filter-column {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+
+    .date-range-trigger { min-height: 54px; }
+    .date-summary-item { padding: 2px 7px; gap: 6px; }
+    .date-summary-item i { font-size: 14px; }
+    .date-summary-date { font-size: 11px; }
+    .date-summary-day { font-size: 10px; }
+
+    .date-range-popup {
+        width: calc(100vw - 16px);
+        max-width: calc(100vw - 16px);
+        max-height: calc(100vh - 20px);
+        padding-left: 11px;
+        padding-right: 11px;
+    }
+
+    .date-range-months { gap: 9px; }
+    .calendar-day { width: 30px; height: 32px; }
+    .calendar-day, .calendar-empty { height: 35px; }
+    .calendar-month-heading strong { font-size: 12px; }
+    .calendar-weekdays span { font-size: 10px; }
+}
+</style>
+</head>
+
+<body class="hold-transition sidebar-mini layout-fixed">
+
+<div class="wrapper">
+
+<nav class="main-header navbar navbar-expand navbar-white navbar-light">
+    <ul class="navbar-nav">
+        <li class="nav-item">
+            <a class="nav-link" data-widget="pushmenu" href="#">
+                <i class="fas fa-bars"></i>
+            </a>
+        </li>
+        <li class="nav-item d-none d-sm-inline-block">
+            <a href="#" class="nav-link">Home</a>
+        </li>
+    </ul>
+
+    <ul class="navbar-nav ml-auto">
+        <li class="nav-item">
+            <a href="#" class="nav-link" id="logoutLink">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </li>
+    </ul>
+</nav>
+
+<div id="sidebar-container"></div>
+
+<div class="content-wrapper">
+
+<section class="content-header">
+    <div class="container-fluid">
+        <h1><i class="fas fa-shopping-bag mr-2"></i>All Purchases</h1>
+        <p>View all regular, bulk and customization purchases.</p>
+    </div>
+</section>
+
+<section class="content">
+<div class="container-fluid">
+
+<div id="alertArea" class="alert-area"></div>
+
+<!-- SUMMARY CARDS -->
+<div class="row">
+
+    <div class="col-xl col-md-4 col-6">
+        <div class="summary-card">
+            <i class="fas fa-shopping-cart summary-icon"></i>
+            <div class="summary-label">Total Purchases</div>
+            <div class="summary-value" id="totalPurchases">0</div>
+        </div>
+    </div>
+
+    <div class="col-xl col-md-4 col-6">
+        <div class="summary-card">
+            <i class="fas fa-box summary-icon"></i>
+            <div class="summary-label">Regular Orders</div>
+            <div class="summary-value" id="regularOrders">0</div>
+        </div>
+    </div>
+
+    <div class="col-xl col-md-4 col-6">
+        <div class="summary-card">
+            <i class="fas fa-boxes summary-icon"></i>
+            <div class="summary-label">Bulk Orders</div>
+            <div class="summary-value" id="bulkOrders">0</div>
+        </div>
+    </div>
+
+    <div class="col-xl col-md-4 col-6">
+        <div class="summary-card">
+            <i class="fas fa-paint-brush summary-icon"></i>
+            <div class="summary-label">Customization</div>
+            <div class="summary-value" id="customizationOrders">0</div>
+        </div>
+    </div>
+
+    <div class="col-xl col-md-4 col-12">
+        <div class="summary-card">
+            <i class="fas fa-rupee-sign summary-icon"></i>
+            <div class="summary-label">Total Amount Paid</div>
+            <div class="summary-value" id="totalAmountPaid">₹0.00</div>
+        </div>
+    </div>
+
+</div>
+
+<!-- PURCHASE RECORDS -->
+<div class="card">
+
+    <div class="card-header purple-header">
+        <h3 class="card-title">
+            <i class="fas fa-list mr-2"></i>Purchase Records
+        </h3>
+
+        <div class="card-tools">
+            <button type="button" class="btn btn-sm btn-light" id="refreshBtn">
+                <i class="fas fa-sync-alt mr-1"></i>Refresh
+            </button>
+        </div>
+    </div>
+
+    <div class="card-body">
+
+        <!-- FILTERS -->
+        <div class="filter-area">
+
+            <div class="row">
+
+                <div class="col-lg-3 col-md-6 form-group">
+                    <label for="orderTypeFilter">Order Type</label>
+                    <select id="orderTypeFilter" class="form-control">
+                        <option value="all">All Purchases</option>
+                        <option value="regular">Regular Orders</option>
+                        <option value="bulk">Bulk Orders</option>
+                        <option value="customization">Customization Orders</option>
+                    </select>
+                </div>
+
+                <div class="col-lg-3 col-md-6 form-group">
+                    <label for="paymentStatusFilter">Payment Status</label>
+                    <select id="paymentStatusFilter" class="form-control">
+                        <option value="all">All Payment Statuses</option>
+                        <option value="success">Success</option>
+                        <option value="failed">Failed</option>
+                    </select>
+                </div>
+
+                <!-- CUSTOM DATE RANGE -->
+                <div class="col-lg-6 col-md-12 form-group date-range-field">
+                    <label>Purchase Date Range</label>
+
+                    <button type="button" id="dateRangeTrigger"
+                            class="form-control date-range-trigger"
+                            aria-expanded="false">
+
+                        <span class="date-range-trigger-icon">
+                            <i class="far fa-calendar-alt"></i>
+                        </span>
+
+                        <span class="date-summary-pair">
+                            <span class="date-summary-item">
+                                <i class="far fa-calendar"></i>
+                                <span class="date-summary-copy">
+                                    <span class="date-summary-date" id="startDateDisplay">Select start date</span>
+                                    <span class="date-summary-day" id="startDayDisplay">Start date</span>
+                                </span>
+                            </span>
+
+                            <span class="date-summary-item">
+                                <i class="far fa-calendar"></i>
+                                <span class="date-summary-copy">
+                                    <span class="date-summary-date" id="endDateDisplay">Select end date</span>
+                                    <span class="date-summary-day" id="endDayDisplay">End date</span>
+                                </span>
+                            </span>
+                        </span>
+
+                        <i class="fas fa-chevron-down date-range-chevron"></i>
+                    </button>
+
+                    <input type="hidden" id="startDate">
+                    <input type="hidden" id="endDate">
+
+                    <div id="dateRangePopup" class="date-range-popup" style="display:none;">
+
+                        <div class="date-range-popup-head">
+                            <div>
+                                <strong>Select dates</strong>
+                                <small id="dateRangeInstruction">Choose a start date</small>
+                            </div>
+
+                            <button type="button" id="closeDateRange"
+                                    class="date-range-close" aria-label="Close calendar">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+
+                        <div id="calendarPanel">
+                            <div class="date-range-months">
+
+                                <section class="calendar-month">
+                                    <div class="calendar-month-heading">
+                                        <button type="button" class="calendar-nav"
+                                                id="previousCalendarMonth" aria-label="Previous month">
+                                            <i class="fas fa-chevron-left"></i>
+                                        </button>
+                                        <strong id="calendarMonthOne"></strong>
+                                        <span></span>
+                                    </div>
+
+                                    <div class="calendar-grid calendar-weekdays">
+                                        <span>Mo</span><span>Tu</span><span>We</span>
+                                        <span>Th</span><span>Fr</span><span>Sa</span><span>Su</span>
+                                    </div>
+
+                                    <div class="calendar-grid" id="calendarDaysOne"></div>
+                                </section>
+
+                                <section class="calendar-month calendar-month-two">
+                                    <div class="calendar-month-heading">
+                                        <span></span>
+                                        <strong id="calendarMonthTwo"></strong>
+                                        <button type="button" class="calendar-nav"
+                                                id="nextCalendarMonth" aria-label="Next month">
+                                            <i class="fas fa-chevron-right"></i>
+                                        </button>
+                                    </div>
+
+                                    <div class="calendar-grid calendar-weekdays">
+                                        <span>Mo</span><span>Tu</span><span>We</span>
+                                        <span>Th</span><span>Fr</span><span>Sa</span><span>Su</span>
+                                    </div>
+
+                                    <div class="calendar-grid" id="calendarDaysTwo"></div>
+                                </section>
+
+                            </div>
+                        </div>
+
+                        <div class="date-range-popup-footer">
+                            <span id="dateRangeSummary">No dates selected</span>
+
+                            <div>
+                                <button type="button" id="clearDateRange"
+                                        class="btn btn-sm btn-outline-purple">Clear</button>
+
+                                <button type="button" id="applyDateRange"
+                                        class="btn btn-sm btn-purple" disabled>
+                                    Apply dates
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- SEARCH -->
+            <div class="row align-items-end">
+
+                <div class="col-md-8 form-group mb-2 search-filter-column">
+                    <label for="searchInput">Search Purchases</label>
+
+                    <div class="search-control-row">
+                        <input type="text" id="searchInput" class="form-control"
+                               placeholder="Search purchase ID, order number, customer, email or phone">
+
+                        <button type="button"
+                                class="btn btn-outline-purple clear-search-btn"
+                                id="clearSearchBtn">
+                            <i class="fas fa-times"></i> Clear
+                        </button>
+                    </div>
+                </div>
+
+                <div class="col-md-4 form-group mb-2 clear-filter-column">
+                    <button type="button" class="btn btn-outline-purple btn-block"
+                            id="clearFiltersBtn">
+                        <i class="fas fa-undo mr-1"></i>Clear All Filters
+                    </button>
+                </div>
+
+            </div>
+
+            <div class="filter-hint">
+                Date filtering uses the purchase date (paid date when available, otherwise created date).
+            </div>
+
+        </div>
+
+        <div id="loadingState" class="loading-state">
+            <i class="fas fa-spinner fa-spin d-block"></i>
+            Loading purchases...
+        </div>
+
+        <div id="emptyState" class="empty-state" style="display:none;">
+            <i class="fas fa-inbox d-block"></i>
+            <div>No purchases found for the selected filters.</div>
+        </div>
+
+        <!-- PURCHASE TABLE -->
+        <div class="table-responsive" id="tableWrapper" style="display:none;">
+            <table class="table table-bordered purchase-table">
+                <thead>
+                    <tr>
+                        <th>Purchase ID</th>
+                        <th>Order Type</th>
+                        <th>Order Number</th>
+                        <th>Customer Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Total Amount</th>
+                        <th>Amount Paid</th>
+                        <th>Payment Status</th>
+                        <th>Order Status</th>
+                        <th>Purchase Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="purchaseTableBody"></tbody>
+            </table>
+        </div>
+
+        <!-- PAGINATION -->
+        <div class="d-flex justify-content-between align-items-center mt-3 flex-wrap">
+            <div class="pagination-info" id="paginationInfo"></div>
+
+            <div>
+                <button type="button" class="btn btn-sm btn-outline-purple"
+                        id="prevPageBtn">
+                    <i class="fas fa-chevron-left"></i> Previous
+                </button>
+
+                <button type="button" class="btn btn-sm btn-outline-purple"
+                        id="nextPageBtn">
+                    Next <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div id="footer" class="main-footer"></div>
+
+</div>
+</section>
+</div>
+</div>
+
+<!-- PURCHASE DETAILS MODAL -->
+<div class="modal fade" id="purchaseDetailsModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="fas fa-receipt mr-2"></i>Purchase Details
+                </h5>
+
+                <button type="button" class="close" data-dismiss="modal">
+                    <span>&times;</span>
+                </button>
+            </div>
+
+            <div class="modal-body" id="purchaseDetailsBody"></div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-purple" data-dismiss="modal">
+                    Close
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script src="../plugins/jquery/jquery.min.js"></script>
+<script src="../plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="../dist/js/adminlte.min.js"></script>
+<script src="../js/sidebar.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const API_BASE = "https://api.christzone.in/api/store/";
+    const PURCHASE_API = `${API_BASE}admin/all-purchases/`;
+    const LOGIN_PAGE = "../index.html";
+    const PAGE_SIZE = 10;
+
+    const accessToken = sessionStorage.getItem("accessToken");
+
+    let allPurchases = [];
+    let filteredPurchases = [];
+    let currentPage = 1;
+
+    const orderTypeFilter = document.getElementById("orderTypeFilter");
+    const paymentStatusFilter = document.getElementById("paymentStatusFilter");
+    const searchInput = document.getElementById("searchInput");
+    const startDateInput = document.getElementById("startDate");
+    const endDateInput = document.getElementById("endDate");
+    const purchaseTableBody = document.getElementById("purchaseTableBody");
+
+    // DATE RANGE CALENDAR ELEMENTS
+    const dateRangeTrigger = document.getElementById("dateRangeTrigger");
+    const dateRangePopup = document.getElementById("dateRangePopup");
+    const dateRangeInstruction = document.getElementById("dateRangeInstruction");
+    const startDateDisplay = document.getElementById("startDateDisplay");
+    const endDateDisplay = document.getElementById("endDateDisplay");
+    const startDayDisplay = document.getElementById("startDayDisplay");
+    const endDayDisplay = document.getElementById("endDayDisplay");
+    const dateRangeSummary = document.getElementById("dateRangeSummary");
+    const applyDateRangeButton = document.getElementById("applyDateRange");
+
+    let calendarViewDate = new Date();
+    calendarViewDate = new Date(
+        calendarViewDate.getFullYear(),
+        calendarViewDate.getMonth(),
+        1
+    );
+
+    let draftStartDate = null;
+    let draftEndDate = null;
+
+    // COMMON HELPERS
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, character => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        })[character]);
+    }
+
+    function formatCurrency(value) {
+        if (value === null || value === undefined || value === "") return "-";
+
+        const number = Number(value);
+        if (!Number.isFinite(number)) return value;
+
+        return number.toLocaleString("en-IN", {
+            style: "currency",
+            currency: "INR",
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
+    }
+
+    function formatDate(value) {
+        if (!value) return "-";
+
+        const date = new Date(value);
+        if (isNaN(date.getTime())) return value;
+
+        return date.toLocaleString("en-IN", {
+            day: "2-digit",
+            month: "short",
+            year: "numeric",
+            hour: "2-digit",
+            minute: "2-digit"
+        });
+    }
+
+    function displayValue(value) {
+        return value === null || value === undefined || value === ""
+            ? "-"
+            : value;
+    }
+
+    function getStatusClass(status) {
+        const value = String(status || "").toLowerCase();
+
+        if (value === "success") return "status-success";
+        if (value === "failed") return "status-failed";
+        if (value === "pending" || value === "processing") return "status-pending";
+
+        return "status-other";
+    }
+
+    function statusBadge(status) {
+        return `
+            <span class="badge-status ${getStatusClass(status)}">
+                ${escapeHTML(displayValue(status))}
+            </span>
+        `;
+    }
+
+    function typeBadge(type) {
+        return `
+            <span class="type-badge">${escapeHTML(type || "-")}</span>
+        `;
+    }
+
+    function getLocalDateKey(value) {
+        if (!value) return "";
+
+        const date = new Date(value);
+        if (isNaN(date.getTime())) return "";
+
+        const year = date.getFullYear();
+        const month = String(date.getMonth() + 1).padStart(2, "0");
+        const day = String(date.getDate()).padStart(2, "0");
+
+        return `${year}-${month}-${day}`;
+    }
+
+    function getPurchaseDate(item) {
+        return item.paid_at || item.created_at || null;
+    }
+
+    // ----------------------------------------
+    // CUSTOM TWO-MONTH DATE RANGE CALENDAR
+    // ----------------------------------------
+
+    function dateToISO(date) {
+        if (!date) return "";
+
+        const year = date.getFullYear();
+        const month = String(date.getMonth() + 1).padStart(2, "0");
+        const day = String(date.getDate()).padStart(2, "0");
+
+        return `${year}-${month}-${day}`;
+    }
+
+    function isoToLocalDate(value) {
+        if (!value) return null;
+
+        const parts = value.split("-").map(Number);
+        if (parts.length !== 3 || parts.some(Number.isNaN)) return null;
+
+        return new Date(parts[0], parts[1] - 1, parts[2]);
+    }
+
+    function sameCalendarDay(first, second) {
+        return !!first && !!second &&
+            dateToISO(first) === dateToISO(second);
+    }
+
+    function formatCalendarDate(date) {
+        if (!date) return "";
+
+        return date.toLocaleDateString("en-IN", {
+            day: "2-digit",
+            month: "short",
+            year: "numeric"
+        });
+    }
+
+    function updateDateRangeLabels() {
+        const weekday = date => date.toLocaleDateString("en-IN", { weekday: "long" });
+
+        if (draftStartDate) {
+            startDateDisplay.textContent = formatCalendarDate(draftStartDate);
+            startDayDisplay.textContent = weekday(draftStartDate);
+        } else {
+            startDateDisplay.textContent = "Select start date";
+            startDayDisplay.textContent = "Start date";
+        }
+
+        if (draftEndDate) {
+            endDateDisplay.textContent = formatCalendarDate(draftEndDate);
+            endDayDisplay.textContent = weekday(draftEndDate);
+        } else {
+            endDateDisplay.textContent = "Select end date";
+            endDayDisplay.textContent = "End date";
+        }
+
+        if (draftStartDate && draftEndDate) {
+            dateRangeInstruction.textContent = "Date range selected";
+            dateRangeSummary.textContent =
+                `${formatCalendarDate(draftStartDate)} - ${formatCalendarDate(draftEndDate)}`;
+            applyDateRangeButton.disabled = false;
+        } else if (draftStartDate) {
+            dateRangeInstruction.textContent = "Now choose an end date";
+            dateRangeSummary.textContent =
+                `Start: ${formatCalendarDate(draftStartDate)} · Select end date`;
+            applyDateRangeButton.disabled = true;
+        } else {
+            dateRangeInstruction.textContent = "Choose a start date";
+            dateRangeSummary.textContent = "No dates selected";
+            applyDateRangeButton.disabled = true;
+        }
+    }
+
+    function positionDateRangePopup() {
+        if (dateRangePopup.style.display === "none") return;
+
+        const rect = dateRangeTrigger.getBoundingClientRect();
+        const popupWidth = Math.min(580, window.innerWidth - 24);
+        const popupHeight = Math.min(560, window.innerHeight - 24);
+
+        let left = Math.max(12, Math.min(
+            rect.left,
+            window.innerWidth - popupWidth - 12
+        ));
+
+        let top = rect.bottom + 7;
+
+        if (top + popupHeight > window.innerHeight - 12) {
+            top = rect.top - popupHeight - 7;
+        }
+
+        if (top < 12) top = 12;
+
+        dateRangePopup.style.width = `${popupWidth}px`;
+        dateRangePopup.style.left = `${left}px`;
+        dateRangePopup.style.top = `${top}px`;
+    }
+
+    function createCalendarMonth(monthDate, titleElement, daysElement) {
+        const year = monthDate.getFullYear();
+        const month = monthDate.getMonth();
+
+        titleElement.textContent = monthDate.toLocaleDateString("en-IN", {
+            month: "long",
+            year: "numeric"
+        });
+
+        daysElement.innerHTML = "";
+
+        const firstDay = new Date(year, month, 1);
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+        const mondayOffset = (firstDay.getDay() + 6) % 7;
+
+        for (let i = 0; i < mondayOffset; i++) {
+            const empty = document.createElement("span");
+            empty.className = "calendar-empty";
+            daysElement.appendChild(empty);
+        }
+
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+
+        for (let day = 1; day <= daysInMonth; day++) {
+            const currentDate = new Date(year, month, day);
+            const button = document.createElement("button");
+
+            button.type = "button";
+            button.className = "calendar-day";
+            button.textContent = day;
+            button.dataset.date = dateToISO(currentDate);
+
+            button.setAttribute("aria-label",
+                currentDate.toLocaleDateString("en-IN", {
+                    weekday: "long",
+                    day: "numeric",
+                    month: "long",
+                    year: "numeric"
+                })
+            );
+
+            if (sameCalendarDay(currentDate, today)) {
+                button.classList.add("today");
+            }
+
+            const isStart = sameCalendarDay(currentDate, draftStartDate);
+            const isEnd = sameCalendarDay(currentDate, draftEndDate);
+
+            if (isStart && isEnd) {
+                button.classList.add("selected", "range-start", "range-end");
+            } else {
+                if (isStart) button.classList.add("range-start", "selected");
+                if (isEnd) button.classList.add("range-end", "selected");
+
+                if (draftStartDate && draftEndDate &&
+                    currentDate > draftStartDate &&
+                    currentDate < draftEndDate) {
+                    button.classList.add("in-range");
+                }
+            }
+
+            button.addEventListener("click", function () {
+                selectCalendarDate(currentDate);
+            });
+
+            daysElement.appendChild(button);
+        }
+    }
+
+    function renderDateRangeCalendar() {
+        const secondMonth = new Date(
+            calendarViewDate.getFullYear(),
+            calendarViewDate.getMonth() + 1,
+            1
+        );
+
+        createCalendarMonth(
+            calendarViewDate,
+            document.getElementById("calendarMonthOne"),
+            document.getElementById("calendarDaysOne")
+        );
+
+        createCalendarMonth(
+            secondMonth,
+            document.getElementById("calendarMonthTwo"),
+            document.getElementById("calendarDaysTwo")
+        );
+
+        updateDateRangeLabels();
+        positionDateRangePopup();
+    }
+
+    function selectCalendarDate(selectedDate) {
+        const chosen = new Date(
+            selectedDate.getFullYear(),
+            selectedDate.getMonth(),
+            selectedDate.getDate()
+        );
+
+        if (!draftStartDate || draftEndDate) {
+            draftStartDate = chosen;
+            draftEndDate = null;
+        } else if (chosen < draftStartDate) {
+            draftEndDate = draftStartDate;
+            draftStartDate = chosen;
+        } else {
+            draftEndDate = chosen;
+        }
+
+        renderDateRangeCalendar();
+    }
+
+    function openDateRangeCalendar() {
+        draftStartDate = isoToLocalDate(startDateInput.value);
+        draftEndDate = isoToLocalDate(endDateInput.value);
+
+        if (draftStartDate) {
+            calendarViewDate = new Date(
+                draftStartDate.getFullYear(),
+                draftStartDate.getMonth(),
+                1
+            );
+        } else {
+            const now = new Date();
+            calendarViewDate = new Date(now.getFullYear(), now.getMonth(), 1);
+        }
+
+        dateRangePopup.style.display = "block";
+        dateRangeTrigger.setAttribute("aria-expanded", "true");
+        positionDateRangePopup();
+        renderDateRangeCalendar();
+    }
+
+    function closeDateRangeCalendar() {
+        dateRangePopup.style.display = "none";
+        dateRangeTrigger.setAttribute("aria-expanded", "false");
+    }
+
+    function commitDateRange() {
+        if (!draftStartDate || !draftEndDate) return;
+
+        startDateInput.value = dateToISO(draftStartDate);
+        endDateInput.value = dateToISO(draftEndDate);
+
+        updateDateRangeLabels();
+        closeDateRangeCalendar();
+        applyFilters();
+    }
+
+    function clearDateRangeSelection() {
+        draftStartDate = null;
+        draftEndDate = null;
+
+        startDateInput.value = "";
+        endDateInput.value = "";
+
+        updateDateRangeLabels();
+        renderDateRangeCalendar();
+        applyFilters();
+    }
+
+    // Calendar event listeners
+    dateRangeTrigger.addEventListener("click", function (event) {
+        event.stopPropagation();
+
+        if (dateRangePopup.style.display === "block") {
+            closeDateRangeCalendar();
+        } else {
+            openDateRangeCalendar();
+        }
+    });
+
+    // FIX: the calendar is re-rendered on every click, which removes the clicked
+    // button from the DOM. The outside-click handler below then thought the click
+    // was outside the popup and closed it (so the end date could never be chosen).
+    // Stopping clicks inside the popup from bubbling to document prevents that.
+    dateRangePopup.addEventListener("click", function (event) {
+        event.stopPropagation();
+    });
+
+    document.getElementById("previousCalendarMonth")
+        .addEventListener("click", function () {
+            calendarViewDate = new Date(
+                calendarViewDate.getFullYear(),
+                calendarViewDate.getMonth() - 1,
+                1
+            );
+            renderDateRangeCalendar();
+        });
+
+    document.getElementById("nextCalendarMonth")
+        .addEventListener("click", function () {
+            calendarViewDate = new Date(
+                calendarViewDate.getFullYear(),
+                calendarViewDate.getMonth() + 1,
+                1
+            );
+            renderDateRangeCalendar();
+        });
+
+    document.getElementById("closeDateRange")
+        .addEventListener("click", closeDateRangeCalendar);
+
+    document.getElementById("clearDateRange")
+        .addEventListener("click", clearDateRangeSelection);
+
+    applyDateRangeButton.addEventListener("click", commitDateRange);
+
+    window.addEventListener("resize", positionDateRangePopup);
+    window.addEventListener("scroll", positionDateRangePopup, true);
+
+    document.addEventListener("click", function (event) {
+        if (dateRangePopup.style.display === "block" &&
+            !dateRangePopup.contains(event.target) &&
+            !dateRangeTrigger.contains(event.target)) {
+            closeDateRangeCalendar();
+        }
+    });
+
+    // ----------------------------------------
+    // AUTHENTICATION AND API
+    // ----------------------------------------
+
+    function logout() {
+        sessionStorage.removeItem("accessToken");
+        sessionStorage.removeItem("refreshToken");
+        sessionStorage.removeItem("userId");
+        window.location.href = LOGIN_PAGE;
+    }
+
+    async function apiRequest(url) {
+        if (!accessToken) {
+            logout();
+            throw new Error("Please login again.");
+        }
+
+        const response = await fetch(url, {
+            method: "GET",
+            headers: {
+                "Authorization": `Bearer ${accessToken}`,
+                "Accept": "application/json"
+            }
+        });
+
+        if (response.status === 401) {
+            logout();
+            throw new Error("Session expired. Please login again.");
+        }
+
+        const responseText = await response.text();
+        let result = {};
+
+        try {
+            result = responseText ? JSON.parse(responseText) : {};
+        } catch (error) {
+            result = { message: responseText };
+        }
+
+        if (!response.ok) {
+            throw new Error(
+                result.detail ||
+                result.error ||
+                result.message ||
+                `Request failed with status ${response.status}`
+            );
+        }
+
+        return result;
+    }
+
+    function showAlert(message, type = "danger") {
+        document.getElementById("alertArea").innerHTML = `
+            <div class="alert alert-${type} alert-dismissible fade show">
+                ${escapeHTML(message)}
+                <button type="button" class="close" data-dismiss="alert">
+                    <span>&times;</span>
+                </button>
+            </div>
+        `;
+    }
+
+    function clearAlert() {
+        document.getElementById("alertArea").innerHTML = "";
+    }
+
+    // FOOTER
+    fetch("./footer.html")
+        .then(response => {
+            if (!response.ok) throw new Error("Footer could not load.");
+            return response.text();
+        })
+        .then(html => {
+            document.getElementById("footer").innerHTML = html;
+        })
+        .catch(error => console.error("Footer error:", error));
+
+    // TABLE STATES
+    function showLoading() {
+        document.getElementById("loadingState").style.display = "block";
+        document.getElementById("emptyState").style.display = "none";
+        document.getElementById("tableWrapper").style.display = "none";
+    }
+
+    function showEmpty() {
+        document.getElementById("loadingState").style.display = "none";
+        document.getElementById("emptyState").style.display = "block";
+        document.getElementById("tableWrapper").style.display = "none";
+
+        document.getElementById("paginationInfo").textContent = "";
+        purchaseTableBody.innerHTML = "";
+
+        document.getElementById("prevPageBtn").disabled = true;
+        document.getElementById("nextPageBtn").disabled = true;
+    }
+
+    function showTable() {
+        document.getElementById("loadingState").style.display = "none";
+        document.getElementById("emptyState").style.display = "none";
+        document.getElementById("tableWrapper").style.display = "block";
+    }
+
+    // SUMMARY CARDS
+    function updateSummary(data) {
+        document.getElementById("totalPurchases").textContent =
+            data.total_purchases ?? 0;
+
+        document.getElementById("regularOrders").textContent =
+            data.regular_orders ?? 0;
+
+        document.getElementById("bulkOrders").textContent =
+            data.bulk_orders ?? 0;
+
+        document.getElementById("customizationOrders").textContent =
+            data.customization_orders ?? 0;
+
+        document.getElementById("totalAmountPaid").textContent =
+            formatCurrency(data.total_amount_paid ?? 0);
+    }
+
+    // LOAD PURCHASES
+    async function loadPurchases() {
+        clearAlert();
+        showLoading();
+
+        const orderType = orderTypeFilter.value || "all";
+
+        try {
+            const url =
+                `${PURCHASE_API}?order_type=${encodeURIComponent(orderType)}`;
+
+            const result = await apiRequest(url);
+
+            updateSummary(result);
+
+            allPurchases = Array.isArray(result.data)
+                ? result.data
+                : [];
+
+            applyFilters();
+
+        } catch (error) {
+            console.error("Purchases loading error:", error);
+            showEmpty();
+            showAlert("Unable to load purchases: " + error.message);
+        }
+    }
+
+    // COMBINED FILTER FUNCTION
+    function applyFilters() {
+        const search = searchInput.value.trim().toLowerCase();
+        const paymentStatus = paymentStatusFilter.value.toLowerCase();
+        const startDate = startDateInput.value;
+        const endDate = endDateInput.value;
+
+        if (startDate && endDate && startDate > endDate) {
+            showAlert("Start Date cannot be later than End Date.");
+            filteredPurchases = [];
+            currentPage = 1;
+            renderPurchases();
+            return;
+        }
+
+        clearAlert();
+
+        filteredPurchases = allPurchases.filter(item => {
+            const searchable = [
+                item.purchase_id,
+                item.order_id,
+                item.order_number,
+                item.order_type,
+                item.customer_name,
+                item.customer_email,
+                item.customer_phone,
+                item.payment_status,
+                item.order_status,
+                item.razorpay_order_id,
+                item.razorpay_payment_id
+            ].join(" ").toLowerCase();
+
+            const matchesSearch = searchable.includes(search);
+
+            const currentPaymentStatus =
+                String(item.payment_status || "").toLowerCase();
+
+            const matchesPaymentStatus =
+                paymentStatus === "all" ||
+                currentPaymentStatus === paymentStatus;
+
+            const purchaseDate = getLocalDateKey(getPurchaseDate(item));
+
+            let matchesStartDate = true;
+            let matchesEndDate = true;
+
+            if (startDate) {
+                matchesStartDate =
+                    purchaseDate !== "" && purchaseDate >= startDate;
+            }
+
+            if (endDate) {
+                matchesEndDate =
+                    purchaseDate !== "" && purchaseDate <= endDate;
+            }
+
+            const matchesDate = matchesStartDate && matchesEndDate;
+
+            return matchesSearch && matchesPaymentStatus && matchesDate;
+        });
+
+        currentPage = 1;
+        renderPurchases();
+    }
+
+    // RENDER PURCHASE TABLE
+    function renderPurchases() {
+        purchaseTableBody.innerHTML = "";
+
+        if (!filteredPurchases.length) {
+            showEmpty();
+            return;
+        }
+
+        showTable();
+
+        const startIndex = (currentPage - 1) * PAGE_SIZE;
+        const pageItems = filteredPurchases.slice(
+            startIndex,
+            startIndex + PAGE_SIZE
+        );
+
+        pageItems.forEach(item => {
+            const row = document.createElement("tr");
+
+            row.innerHTML = `
+                <td><strong>${escapeHTML(item.purchase_id)}</strong></td>
+                <td>${typeBadge(item.order_type)}</td>
+                <td>${escapeHTML(item.order_number || item.order_id || "-")}</td>
+                <td>${escapeHTML(item.customer_name || "-")}</td>
+                <td>${escapeHTML(item.customer_email || "-")}</td>
+                <td>${escapeHTML(item.customer_phone || "-")}</td>
+                <td>${formatCurrency(item.total_amount)}</td>
+                <td><strong>${formatCurrency(item.amount_paid)}</strong></td>
+                <td>${statusBadge(item.payment_status)}</td>
+                <td>${statusBadge(item.order_status)}</td>
+                <td>${escapeHTML(formatDate(getPurchaseDate(item)))}</td>
+                <td class="table-action">
+                    <button type="button"
+                            class="btn btn-sm btn-purple view-purchase-btn"
+                            data-purchase-id="${escapeHTML(item.purchase_id)}">
+                        <i class="fas fa-eye mr-1"></i> View
+                    </button>
+                </td>
+            `;
+
+            purchaseTableBody.appendChild(row);
+        });
+
+        const totalPages = Math.ceil(filteredPurchases.length / PAGE_SIZE);
+
+        document.getElementById("paginationInfo").textContent =
+            `Showing ${startIndex + 1} to ${
+                Math.min(startIndex + PAGE_SIZE, filteredPurchases.length)
+            } of ${filteredPurchases.length} purchases`;
+
+        document.getElementById("prevPageBtn").disabled = currentPage <= 1;
+        document.getElementById("nextPageBtn").disabled = currentPage >= totalPages;
+    }
+
+    // PURCHASE DETAIL HELPERS
+    function detailItem(label, value) {
+        return `
+            <div class="detail-item">
+                <div class="detail-label">${escapeHTML(label)}</div>
+                <div class="detail-value">
+                    ${escapeHTML(displayValue(value))}
+                </div>
+            </div>
+        `;
+    }
+
+    function getAddressHTML(address) {
+        if (!address) {
+            return `<div class="address-box">No shipping address available.</div>`;
+        }
+
+        if (typeof address === "string") {
+            return `<div class="address-box">${escapeHTML(address)}</div>`;
+        }
+
+        const parts = [
+            address.name,
+            address.address,
+            address.address_line_1,
+            address.address_line_2,
+            address.city,
+            address.state,
+            address.country,
+            address.pincode,
+            address.postal_code,
+            address.phone
+        ].filter(value =>
+            value !== null &&
+            value !== undefined &&
+            value !== ""
+        );
+
+        if (!parts.length) {
+            return `<div class="address-box">No shipping address available.</div>`;
+        }
+
+        return `
+            <div class="address-box">
+                ${parts.map(value => escapeHTML(value)).join("<br>")}
+            </div>
+        `;
+    }
+
+    function getProductImage(product) {
+        if (!product) return "";
+
+        const image = product.product_image;
+
+        if (typeof image === "string") return image;
+
+        if (image && typeof image === "object") {
+            return image.url || image.image || image.image_url || "";
+        }
+
+        return "";
+    }
+
+    function renderProductDetails(products) {
+        if (!Array.isArray(products) || !products.length) {
+            return `<p class="text-muted">No product details available.</p>`;
+        }
+
+        return products.map(product => {
+            const image = getProductImage(product);
+
+            const imageHTML = image
+                ? `<img class="product-detail-image"
+                        src="${escapeHTML(image)}"
+                        alt="Product"
+                        onerror="this.style.display='none'">`
+                : `<div class="product-detail-image-placeholder">
+                        <i class="fas fa-image"></i>
+                   </div>`;
+
+            return `
+                <div class="product-detail-card">
+                    ${imageHTML}
+
+                    <div class="product-detail-info">
+                        <div class="product-detail-name">
+                            ${escapeHTML(product.product_name || "Product")}
+                        </div>
+
+                        <div class="product-detail-meta">
+                            Product ID: ${escapeHTML(product.product_id ?? "-")}
+                        </div>
+
+                        <div class="product-detail-meta">
+                            Variant: ${escapeHTML(product.variant_name || "-")}
+                            ${product.variant_id
+                                ? `(ID: ${escapeHTML(product.variant_id)})`
+                                : ""}
+                        </div>
+
+                        <div class="product-detail-meta">
+                            Quantity: ${escapeHTML(product.quantity ?? "-")}
+                        </div>
+
+                        ${product.price !== undefined
+                            ? `<div class="product-detail-meta">
+                                Price: ${formatCurrency(product.price)}
+                               </div>`
+                            : ""}
+
+                        ${product.total_price !== undefined
+                            ? `<div class="product-detail-meta">
+                                Total: ${formatCurrency(product.total_price)}
+                               </div>`
+                            : ""}
+                    </div>
+                </div>
+            `;
+        }).join("");
+    }
+
+    // OPEN PURCHASE DETAILS
+    function openPurchaseDetails(item) {
+        const products = Array.isArray(item.products)
+            ? item.products
+            : [];
+
+        document.getElementById("purchaseDetailsBody").innerHTML = `
+
+            <div class="detail-section-title">
+                <i class="fas fa-receipt mr-2"></i>Purchase Information
+            </div>
+
+            <div class="detail-grid">
+                ${detailItem("Purchase ID", item.purchase_id)}
+                ${detailItem("Order Type", item.order_type)}
+                ${detailItem("Order ID", item.order_id)}
+                ${detailItem("Order Number", item.order_number)}
+                ${detailItem("Created At", formatDate(item.created_at))}
+                ${detailItem("Paid At", formatDate(item.paid_at))}
+                ${detailItem("Purchase Date", formatDate(getPurchaseDate(item)))}
+                ${detailItem("Order Status", item.order_status)}
+            </div>
+
+            <div class="detail-section-title">
+                <i class="fas fa-user mr-2"></i>Customer Information
+            </div>
+
+            <div class="detail-grid">
+                ${detailItem("Customer Name", item.customer_name)}
+                ${detailItem("Customer Email", item.customer_email)}
+                ${detailItem("Customer Phone", item.customer_phone)}
+            </div>
+
+            <div class="detail-section-title">
+                <i class="fas fa-credit-card mr-2"></i>Payment Information
+            </div>
+
+            <div class="detail-grid">
+                ${detailItem("Total Amount", formatCurrency(item.total_amount))}
+                ${detailItem("Discount", formatCurrency(item.discount))}
+                ${detailItem("Amount Paid", formatCurrency(item.amount_paid))}
+                ${detailItem("Payment Method", item.payment_method)}
+
+                <div class="detail-item">
+                    <div class="detail-label">Payment Status</div>
+                    <div class="detail-value">
+                        ${statusBadge(item.payment_status)}
+                    </div>
+                </div>
+
+                ${detailItem("Payment Updated At", formatDate(item.payment_updated_at))}
+                ${detailItem("Razorpay Order ID", item.razorpay_order_id)}
+                ${detailItem("Razorpay Payment ID", item.razorpay_payment_id)}
+            </div>
+
+            <div class="detail-section-title">
+                <i class="fas fa-map-marker-alt mr-2"></i>Shipping Address
+            </div>
+
+            ${getAddressHTML(item.shipping_address)}
+
+            <div class="detail-section-title">
+                <i class="fas fa-box-open mr-2"></i>
+                Purchased Products (${products.length})
+            </div>
+
+            ${renderProductDetails(products)}
+
+            ${item.admin_notes || item.comment ? `
+                <div class="detail-section-title">
+                    <i class="fas fa-sticky-note mr-2"></i>Additional Information
+                </div>
+
+                <div class="detail-grid">
+                    ${item.admin_notes
+                        ? detailItem("Admin Notes", item.admin_notes)
+                        : ""}
+
+                    ${item.comment
+                        ? detailItem("Comment", item.comment)
+                        : ""}
+                </div>
+            ` : ""}
+        `;
+
+        $("#purchaseDetailsModal").modal("show");
+    }
+
+    // EVENT LISTENERS
+
+    // Search.
+    searchInput.addEventListener("input", applyFilters);
+
+    // Clear search only.
+    document.getElementById("clearSearchBtn")
+        .addEventListener("click", function () {
+            searchInput.value = "";
+            applyFilters();
+            searchInput.focus();
+        });
+
+    // Payment status filter.
+    paymentStatusFilter.addEventListener("change", applyFilters);
+
+    // Order type filter.
+    orderTypeFilter.addEventListener("change", loadPurchases);
+
+    // Clear all filters.
+    document.getElementById("clearFiltersBtn")
+        .addEventListener("click", function () {
+            searchInput.value = "";
+            paymentStatusFilter.value = "all";
+            orderTypeFilter.value = "all";
+
+            startDateInput.value = "";
+            endDateInput.value = "";
+
+            draftStartDate = null;
+            draftEndDate = null;
+
+            updateDateRangeLabels();
+            closeDateRangeCalendar();
+            loadPurchases();
+        });
+
+    // View purchase details.
+    purchaseTableBody.addEventListener("click", function (event) {
+        const button = event.target.closest(".view-purchase-btn");
+        if (!button) return;
+
+        const purchaseId = button.dataset.purchaseId;
+
+        const item = filteredPurchases.find(
+            purchase => String(purchase.purchase_id) === String(purchaseId)
+        );
+
+        if (!item) {
+            showAlert("Purchase details not found.");
+            return;
+        }
+
+        openPurchaseDetails(item);
+    });
+
+    // Previous page.
+    document.getElementById("prevPageBtn")
+        .addEventListener("click", function () {
+            if (currentPage > 1) {
+                currentPage--;
+                renderPurchases();
+            }
+        });
+
+    // Next page.
+    document.getElementById("nextPageBtn")
+        .addEventListener("click", function () {
+            const totalPages = Math.ceil(
+                filteredPurchases.length / PAGE_SIZE
+            );
+
+            if (currentPage < totalPages) {
+                currentPage++;
+                renderPurchases();
+            }
+        });
+
+    // Refresh.
+    document.getElementById("refreshBtn")
+        .addEventListener("click", loadPurchases);
+
+    // Logout.
+    document.getElementById("logoutLink")
+        .addEventListener("click", function (event) {
+            event.preventDefault();
+            logout();
+        });
+
+    // INITIAL LOAD.
+    if (!accessToken) {
+        logout();
+        return;
+    }
+
+    loadPurchases();
+
+});
+</script>
+
+</body>
+</html>
