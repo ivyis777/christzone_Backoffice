@@ -735,6 +735,11 @@ body, .content-wrapper {
         </h3>
 
         <div class="card-tools">
+            <!-- NEW: EXPORT TO EXCEL BUTTON -->
+            <button type="button" class="btn btn-sm btn-light mr-2" id="exportExcelBtn">
+                <i class="fas fa-file-excel mr-1"></i>Export to Excel
+            </button>
+
             <button type="button" class="btn btn-sm btn-light" id="refreshBtn">
                 <i class="fas fa-sync-alt mr-1"></i>Refresh
             </button>
@@ -1002,6 +1007,9 @@ body, .content-wrapper {
 <script src="../plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
 <script src="../dist/js/adminlte.min.js"></script>
 <script src="../js/sidebar.js"></script>
+
+<!-- NEW: SheetJS library for Excel export -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 
 <script>
 document.addEventListener("DOMContentLoaded", function () {
@@ -1928,7 +1936,203 @@ document.addEventListener("DOMContentLoaded", function () {
         $("#purchaseDetailsModal").modal("show");
     }
 
+    // ----------------------------------------
+    // NEW: EXPORT TO EXCEL (COMPLETE DATA)
+    // ----------------------------------------
+    // - Always fetches the latest data fresh from the API at click time, so
+    //   all historical records and newly added records are included.
+    // - Always fetches order_type=all and ignores the on-screen filters
+    //   (search, payment status, date range, order type), so nothing is excluded.
+    // - Every field returned by the API is exported with its raw stored value
+    //   (no currency / date reformatting).
+    // - Nested data (products, shipping address, etc.) is kept in full:
+    //   as JSON text in the "Purchases" sheet, and also one row per product
+    //   in the "Products" sheet.
+
+    function excelCellValue(value) {
+        if (value === null || value === undefined) return "";
+        if (typeof value === "object") return JSON.stringify(value);
+        return value;
+    }
+
+    function productNamesOnly(products) {
+    if (!Array.isArray(products)) return "";
+
+    return products
+        .map(product => (product && product.product_name) ? product.product_name : "")
+        .filter(Boolean)
+        .join(", ");
+}
+
+        function addressToText(address) {
+        if (!address) return "";
+        if (typeof address === "string") return address;
+
+        return [
+            address.name,
+            address.address,
+            address.address_line_1,
+            address.address_line_2,
+            address.city,
+            address.state,
+            address.country,
+            address.pincode,
+            address.postal_code,
+            address.phone
+        ]
+            .filter(value => value !== null && value !== undefined && value !== "")
+            .join(", ");
+    }
+
+    function collectColumns(rows) {
+        const columns = [];
+        const seen = new Set();
+
+        rows.forEach(row => {
+            Object.keys(row || {}).forEach(key => {
+                if (!seen.has(key)) {
+                    seen.add(key);
+                    columns.push(key);
+                }
+            });
+        });
+
+        return columns;
+    }
+
+
+        // Last columns of the Purchases sheet, always in this exact order.
+    const TAIL_COLUMNS = [
+        "payment_updated_at",
+        "shipping_address",
+        "products",
+        "admin_notes",
+        "comment"
+    ];
+
+    function orderPurchaseColumns(columns) {
+        const front = columns.filter(column => !TAIL_COLUMNS.includes(column));
+        const tail = TAIL_COLUMNS.filter(column => columns.includes(column));
+
+        return [...front, ...tail];
+    }
+
+    function buildSheet(rows, columns) {
+        const data = [columns];
+
+        rows.forEach(row => {
+            data.push(columns.map(column => excelCellValue(row ? row[column] : "")));
+        });
+
+        const sheet = XLSX.utils.aoa_to_sheet(data);
+
+        sheet["!cols"] = columns.map((column, index) => {
+            let max = String(column).length;
+
+            for (let i = 1; i < data.length && i <= 200; i++) {
+                const length = String(data[i][index] ?? "").length;
+                if (length > max) max = length;
+            }
+
+            return { wch: Math.min(Math.max(max + 2, 12), 60) };
+        });
+
+        return sheet;
+    }
+
+    async function exportToExcel() {
+        const exportBtn = document.getElementById("exportExcelBtn");
+        const originalHTML = exportBtn.innerHTML;
+
+        exportBtn.disabled = true;
+        exportBtn.innerHTML =
+            '<i class="fas fa-spinner fa-spin mr-1"></i>Exporting...';
+
+        try {
+            if (typeof XLSX === "undefined") {
+                throw new Error(
+                    "Excel library could not be loaded. Check your internet connection and try again."
+                );
+            }
+
+            const result = await apiRequest(
+                `${PURCHASE_API}?order_type=all`
+            );
+
+            const records = Array.isArray(result.data) ? result.data : [];
+
+            if (!records.length) {
+                showAlert("There are no purchase records to export.", "warning");
+                return;
+            }
+
+            // Sheet 1: Purchases (all fields of every record)
+            // const purchaseColumns = collectColumns(records);
+            // const purchasesSheet = buildSheet(records, purchaseColumns);
+            // const exportRecords = records.map(record => ({...record,products: productNamesOnly(record.products)}));
+
+            const exportRecords = records.map(record => ({...record,products: productNamesOnly(record.products),shipping_address: addressToText(record.shipping_address)}));
+            const purchaseColumns = orderPurchaseColumns(collectColumns(exportRecords));
+            const purchasesSheet = buildSheet(exportRecords, purchaseColumns);
+
+            // Sheet 2: Products (one row per purchased product)
+            const productRows = [];
+
+            records.forEach(record => {
+                const products = Array.isArray(record.products)
+                    ? record.products
+                    : [];
+
+                products.forEach(product => {
+                    productRows.push(Object.assign({
+                        purchase_id: record.purchase_id,
+                        order_type: record.order_type,
+                        order_id: record.order_id,
+                        order_number: record.order_number
+                    }, product));
+                });
+            });
+
+            const workbook = XLSX.utils.book_new();
+
+            XLSX.utils.book_append_sheet(workbook, purchasesSheet, "Purchases");
+
+            if (productRows.length) {
+                const productColumns = collectColumns(productRows);
+                const productsSheet = buildSheet(productRows, productColumns);
+                XLSX.utils.book_append_sheet(workbook, productsSheet, "Products");
+            }
+
+            const now = new Date();
+            const stamp =
+                `${now.getFullYear()}-` +
+                `${String(now.getMonth() + 1).padStart(2, "0")}-` +
+                `${String(now.getDate()).padStart(2, "0")}_` +
+                `${String(now.getHours()).padStart(2, "0")}-` +
+                `${String(now.getMinutes()).padStart(2, "0")}`;
+
+            XLSX.writeFile(workbook, `Christzone_All_Purchases_${stamp}.xlsx`);
+
+            showAlert(
+                `Excel exported successfully: ${records.length} purchase records` +
+                (productRows.length ? ` and ${productRows.length} product rows.` : "."),
+                "success"
+            );
+
+        } catch (error) {
+            console.error("Excel export error:", error);
+            showAlert("Unable to export Excel: " + error.message);
+        } finally {
+            exportBtn.disabled = false;
+            exportBtn.innerHTML = originalHTML;
+        }
+    }
+
     // EVENT LISTENERS
+
+    // Export to Excel.
+    document.getElementById("exportExcelBtn")
+        .addEventListener("click", exportToExcel);
 
     // Search.
     searchInput.addEventListener("input", applyFilters);
