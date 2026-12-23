@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -274,18 +273,6 @@ body,
     gap: 12px;
 }
 
-.enquiry-card {
-    background: white;
-    border: 1px solid var(--border);
-    border-radius: 11px;
-    padding: 18px;
-    display: grid;
-    grid-template-columns: 70px minmax(0, 1fr) 135px;
-    gap: 14px;
-    align-items: center;
-    box-shadow: 0 2px 8px rgba(40, 20, 30, .025);
-}
-
 .card-image {
     width: 65px;
     height: 65px;
@@ -366,33 +353,35 @@ body,
     color: white;
 }
 
-.badge {
+/* Renamed from .badge so it does not clash with Bootstrap's .badge */
+.cz-badge {
     display: inline-block;
     padding: 4px 8px;
     border-radius: 20px;
     font-size: 9px;
+    line-height: 1.2;
     background: #eee;
     color: #555;
     text-transform: uppercase;
     font-weight: 600;
 }
 
-.badge.awaiting_quote {
+.cz-badge.awaiting_quote {
     background: #f8eee3;
     color: #95632d;
 }
 
-.badge.quoted {
+.cz-badge.quoted {
     background: #e5edf8;
     color: #315b91;
 }
 
-.badge.success {
+.cz-badge.success {
     background: #e2f1e8;
     color: #247448;
 }
 
-.badge.rejected {
+.cz-badge.rejected {
     background: #f9e2e3;
     color: #b02a37;
 }
@@ -432,7 +421,8 @@ body,
     border-radius: 11px;
 }
 
-.modal-header {
+/* Renamed from .modal-header so it does not clash with Bootstrap */
+.cz-modal-header {
     background: linear-gradient(110deg, #3b1025, #70243f);
     color: white;
     padding: 17px 20px;
@@ -444,7 +434,7 @@ body,
     z-index: 2;
 }
 
-.modal-header small {
+.cz-modal-header small {
     display: block;
     color: #e1c58a;
     font-size: 9px;
@@ -452,7 +442,7 @@ body,
     margin-bottom: 5px;
 }
 
-.modal-header h3 {
+.cz-modal-header h3 {
     font-size: 17px;
     margin: 0;
 }
@@ -659,6 +649,12 @@ textarea.cz-input {
     margin-top: 6px;
 }
 
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 5px;
+}
+
 .readonly-note {
     padding: 12px 14px;
     border-radius: 7px;
@@ -705,7 +701,9 @@ textarea.cz-input {
     border: 1px solid var(--border);
 }
 
-.toast {
+/* Renamed from .toast so it does not clash with Bootstrap's .toast
+   (Bootstrap sets opacity:0 on .toast, which made the message invisible) */
+.cz-toast {
     display: none;
     position: fixed;
     right: 20px;
@@ -719,7 +717,7 @@ textarea.cz-input {
     max-width: calc(100% - 40px);
 }
 
-.toast.error { background: #c0392b; }
+.cz-toast.error { background: #c0392b; }
 
 @media(max-width: 800px) {
     .section-top {
@@ -729,15 +727,6 @@ textarea.cz-input {
 
     .filters { flex-wrap: wrap; }
     .filters input { flex: 1; width: auto; }
-
-    .enquiry-card {
-        grid-template-columns: 60px 1fr;
-    }
-
-    .card-actions {
-        grid-column: 2;
-        text-align: left;
-    }
 
     .stats { grid-template-columns: 1fr 1fr; }
 }
@@ -761,7 +750,7 @@ textarea.cz-input {
 
 
 /* =========================================
-   ENQUIRY CARD LAYOUT FIX
+   ENQUIRY CARD LAYOUT
 ========================================= */
 .enquiry-list {
     gap: 14px;
@@ -913,7 +902,7 @@ textarea.cz-input {
     color: #fff !important;
 }
 
-.enquiry-card .badge {
+.enquiry-card .cz-badge {
     vertical-align: middle;
     white-space: nowrap;
 }
@@ -988,6 +977,7 @@ textarea.cz-input {
     </ul>
 </nav>
 
+<!-- SIDEBAR (loaded by ../js/sidebar.js) -->
 <div id="sidebar-container"></div>
 
 <div class="content-wrapper">
@@ -1104,7 +1094,7 @@ textarea.cz-input {
 <!-- VIEW DETAILS MODAL -->
 <div class="modal-overlay" id="detailsModal" onclick="closeDetailsModal()">
     <div class="details-modal" onclick="event.stopPropagation()">
-        <div class="modal-header">
+        <div class="cz-modal-header">
             <div>
                 <small id="detailsType">CUSTOMISATION REQUEST</small>
                 <h3>Enquiry details</h3>
@@ -1132,8 +1122,9 @@ textarea.cz-input {
     </div>
 </div>
 
-<div class="toast" id="toast"></div>
+<div class="cz-toast" id="toast"></div>
 
+<!-- JAVASCRIPT LIBRARIES (order matters) -->
 <script src="../plugins/jquery/jquery.min.js"></script>
 <script src="../plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
 <script src="../dist/js/adminlte.min.js"></script>
@@ -1151,7 +1142,8 @@ const API = {
     customization: "admin/customization-enquiries/",
     customizationPrice: "admin/customization-enquiries/",
     bulk: "admin/bulk-order-enquiries/",
-    bulkPrice: "admin/bulk-order-enquiries/"
+    bulkPrice: "admin/bulk-order-enquiries/",
+    bulkNotes: "admin/bulk-order-enquiries/"
 };
 
 let currentTab = "customization";
@@ -1289,14 +1281,14 @@ function showToast(message, error = false) {
     const toast = document.getElementById("toast");
 
     toast.textContent = message;
-    toast.className = error ? "toast error" : "toast";
+    toast.className = error ? "cz-toast error" : "cz-toast";
     toast.style.display = "block";
 
     clearTimeout(toastTimer);
 
     toastTimer = setTimeout(() => {
         toast.style.display = "none";
-    }, 3500);
+    }, 4000);
 }
 
 /* =========================================
@@ -1351,7 +1343,7 @@ function getStatusLabel(status) {
 function badge(status) {
     const key = getStatusKey(status);
 
-    return `<span class="badge ${key}">${getStatusLabel(status)}</span>`;
+    return `<span class="cz-badge ${key}">${getStatusLabel(status)}</span>`;
 }
 
 /* Only Awaiting Quote enquiries can be edited. */
@@ -1359,24 +1351,106 @@ function quotationCanBeChanged(item) {
     return getStatusKey(item.status) === "awaiting_quote";
 }
 
+/* =========================================
+   FIELD LOOKUP
+   The enquiry APIs may use different field names for the same
+   information, so these helpers try several names (and a nested
+   "user" object) before giving up.
+========================================= */
+
+function pick(source, keys) {
+    if (!source || typeof source !== "object") return "";
+
+    for (const key of keys) {
+        const value = source[key];
+
+        if (
+            value !== undefined &&
+            value !== null &&
+            value !== "" &&
+            typeof value !== "object"
+        ) {
+            return value;
+        }
+    }
+
+    return "";
+}
+
+function nestedUser(item) {
+    return item && item.user && typeof item.user === "object"
+        ? item.user
+        : null;
+}
+
 function getCustomerName(item) {
-    return item.customer_name ||
-           item.name ||
-           item.username ||
-           "Customer";
+
+    const direct = pick(item, [
+        "customer_name", "name", "full_name", "user_name", "username"
+    ]);
+
+    if (direct) return direct;
+
+    const user = nestedUser(item);
+
+    if (user) {
+        const nested = pick(user, ["name", "full_name", "username", "first_name"]);
+        if (nested) return nested;
+    }
+
+    const combined =
+        `${pick(item, ["first_name"])} ${pick(item, ["last_name"])}`.trim();
+
+    return combined || "Customer";
+}
+
+function getUserId(item) {
+
+    const direct = pick(item, ["user_id", "customer_id", "userid", "user"]);
+
+    if (direct !== "") return direct;
+
+    const user = nestedUser(item);
+
+    return user ? pick(user, ["user_id", "id", "pk"]) : "";
+}
+
+function getEmail(item) {
+
+    const direct = pick(item, ["email", "customer_email", "user_email"]);
+
+    if (direct) return direct;
+
+    const user = nestedUser(item);
+
+    return user ? pick(user, ["email"]) : "";
+}
+
+function getPhone(item) {
+
+    const direct = pick(item, [
+        "phone", "phone_number", "customer_phone", "mobile", "mobile_number"
+    ]);
+
+    if (direct) return direct;
+
+    const user = nestedUser(item);
+
+    return user ? pick(user, ["phone", "phone_number", "mobile"]) : "";
 }
 
 function getEnquiryId(item) {
     return item.enquiry_id ?? item.id ?? "";
 }
 
-/* Do not display a dash when quantity is missing. */
-function getQuantityLine(quantity) {
+/* Plain text (not HTML). Escape it where it is displayed.
+   Returns an empty string when the quantity is missing. */
+function getQuantityText(quantity) {
     if (quantity === null || quantity === undefined || quantity === "") {
         return "";
     }
 
-    return `Quantity: ${escapeHTML(quantity)}`;
+    return `Quantity: ${quantity}`;
 }
 
 function getDataForType(type) {
@@ -1413,6 +1487,11 @@ async function loadCurrentData() {
             loadCustomizationEnquiries(),
             loadBulkEnquiries()
         ]);
+
+        // Debug helper: shows the field names the API really returns.
+        // Delete these two lines once the customer details look right.
+        if (customizationData[0]) console.log("Customization enquiry fields:", customizationData[0]);
+        if (bulkData[0]) console.log("Bulk enquiry fields:", bulkData[0]);
 
         updateCounts();
         renderEnquiries();
@@ -1514,11 +1593,10 @@ function renderEnquiries() {
 
         const searchable = [
             getEnquiryId(item),
-            item.user_id,
-            item.username,
+            getUserId(item),
             getCustomerName(item),
-            item.email,
-            item.phone,
+            getEmail(item),
+            getPhone(item),
             item.product_name,
             products
         ].join(" ").toLowerCase();
@@ -1556,14 +1634,16 @@ function customizationCard(item) {
     const image = imageURL(item.product_image);
     const name = getCustomerName(item);
 
-    const quantityLine = getQuantityLine(item.quantity);
+    const quantityText = getQuantityText(item.quantity);
 
-    const requirement = item.comment
-        ? `Requirement: ${escapeHTML(item.comment)}`
+    const requirementText = item.comment
+        ? `Requirement: ${item.comment}`
         : "";
 
-    const description = [quantityLine, requirement]
+    // Each part is escaped once, then joined with a line break.
+    const description = [quantityText, requirementText]
         .filter(Boolean)
+        .map(escapeHTML)
         .join("<br>");
 
     return `
@@ -1771,20 +1851,22 @@ function openDetails(type, id) {
 }
 
 /* =========================================
-   CUSTOMIZATION DETAILS
+   EDIT PANEL (shared by both enquiry types)
 ========================================= */
 
-function customizationDetailsHTML(item) {
-    const image = imageURL(item.product_image);
-    const id = getEnquiryId(item);
-    const canEdit = quotationCanBeChanged(item);
+function editPanelHTML(item, helpText) {
 
-    const requirementText = [
-        getQuantityLine(item.quantity),
-        item.comment ? `Requirement: ${item.comment}` : ""
-    ].filter(Boolean).join("\n");
+    if (!quotationCanBeChanged(item)) {
+        return `
+            <div class="readonly-note">
+                <i class="fas fa-lock"></i>
+                This enquiry is <strong>${getStatusLabel(item.status)}</strong>.
+                Its quotation and admin notes are view-only and cannot be edited.
+            </div>
+        `;
+    }
 
-    const editSection = canEdit ? `
+    return `
         <div class="edit-panel">
             <div class="edit-panel-title">
                 <i class="fas fa-edit"></i>
@@ -1809,12 +1891,10 @@ function customizationDetailsHTML(item) {
                         min="0.01"
                         max="9999999999.99"
                         step="0.01"
-                        value="${item.quoted_price ?? ""}"
+                        value="${escapeHTML(item.quoted_price ?? "")}"
                         placeholder="Enter total quotation"
                         required>
-                    <div class="form-help">
-                        Enter one final amount for the complete enquiry, not a per-unit price.
-                    </div>
+                    <div class="form-help">${helpText}</div>
                 </div>
 
                 <div class="form-actions">
@@ -1825,13 +1905,21 @@ function customizationDetailsHTML(item) {
                 </div>
             </form>
         </div>
-    ` : `
-        <div class="readonly-note">
-            <i class="fas fa-lock"></i>
-            This enquiry is <strong>${getStatusLabel(item.status)}</strong>.
-            Its quotation and admin notes are view-only and cannot be edited.
-        </div>
     `;
+}
+
+/* =========================================
+   CUSTOMIZATION DETAILS
+========================================= */
+
+function customizationDetailsHTML(item) {
+    const image = imageURL(item.product_image);
+    const id = getEnquiryId(item);
+
+    const requirementText = [
+        getQuantityText(item.quantity),
+        item.comment ? `Requirement: ${item.comment}` : ""
+    ].filter(Boolean).join("\n");
 
     return `
         <div class="detail-product">
@@ -1856,9 +1944,9 @@ function customizationDetailsHTML(item) {
         ${detailSection("Customer Information", "fa-user", `
             <div class="detail-grid">
                 ${detailField("Customer Name", getCustomerName(item))}
-                ${detailField("User ID", item.user_id)}
-                ${detailField("Phone", item.phone)}
-                ${detailField("Email", item.email)}
+                ${detailField("User ID", getUserId(item))}
+                ${detailField("Phone", getPhone(item))}
+                ${detailField("Email", getEmail(item))}
             </div>
         `)}
 
@@ -1906,7 +1994,10 @@ function customizationDetailsHTML(item) {
             </div>
         `)}
 
-        ${editSection}
+        ${editPanelHTML(
+            item,
+            "Enter one final amount for the complete enquiry, not a per-unit price."
+        )}
 
         <div class="detail-actions">
             <button class="secondary-btn" onclick="closeDetailsModal()">
@@ -1930,12 +2021,7 @@ function bulkProductsDetailsHTML(products) {
             ${products.map(product => {
                 const image = imageURL(product.product_image);
 
-                const quantityText =
-                    product.quantity !== null &&
-                    product.quantity !== undefined &&
-                    product.quantity !== ""
-                        ? `Quantity: ${product.quantity}`
-                        : "";
+                const quantityText = getQuantityText(product.quantity);
 
                 return `
                     <div class="product-row">
@@ -1972,7 +2058,6 @@ function bulkProductsDetailsHTML(products) {
 
 function bulkDetailsHTML(item) {
     const id = getEnquiryId(item);
-    const canEdit = quotationCanBeChanged(item);
 
     const address = [
         item.address,
@@ -2000,55 +2085,6 @@ function bulkDetailsHTML(item) {
         })
     ].filter(Boolean).join("\n");
 
-    const editSection = canEdit ? `
-        <div class="edit-panel">
-            <div class="edit-panel-title">
-                <i class="fas fa-edit"></i>
-                Update Notes & Quotation
-            </div>
-
-            <form id="detailsEditForm" onsubmit="saveDetailsChanges(event)">
-                <div class="form-group">
-                    <label for="detailsAdminNotes">
-                        Admin Notes / Final Agreed Requirements
-                    </label>
-                    <textarea class="cz-input"
-                        id="detailsAdminNotes"
-                        placeholder="Enter the final requirements agreed with the customer...">${escapeHTML(item.admin_notes || "")}</textarea>
-                </div>
-
-                <div class="form-group">
-                    <label for="detailsQuotedPrice">Total Quotation (₹)</label>
-                    <input class="cz-input"
-                        type="number"
-                        id="detailsQuotedPrice"
-                        min="0.01"
-                        max="9999999999.99"
-                        step="0.01"
-                        value="${item.quoted_price ?? ""}"
-                        placeholder="Enter total quotation"
-                        required>
-                    <div class="form-help">
-                        Enter one final amount for the complete bulk enquiry, not a per-unit price.
-                    </div>
-                </div>
-
-                <div class="form-actions">
-                    <button type="submit" class="primary-btn" id="detailsSaveBtn">
-                        <i class="fas fa-save"></i>
-                        Save Notes & Quotation
-                    </button>
-                </div>
-            </form>
-        </div>
-    ` : `
-        <div class="readonly-note">
-            <i class="fas fa-lock"></i>
-            This enquiry is <strong>${getStatusLabel(item.status)}</strong>.
-            Its quotation and admin notes are view-only and cannot be edited.
-        </div>
-    `;
-
     return `
         <div class="detail-product">
             <div class="brand-icon">
@@ -2069,9 +2105,9 @@ function bulkDetailsHTML(item) {
             <div class="detail-grid">
                 ${detailField("Customer Name", getCustomerName(item))}
                 ${detailField("Username", item.username)}
-                ${detailField("User ID", item.user_id)}
-                ${detailField("Phone", item.phone)}
-                ${detailField("Email", item.email)}
+                ${detailField("User ID", getUserId(item))}
+                ${detailField("Phone", getPhone(item))}
+                ${detailField("Email", getEmail(item))}
             </div>
         `)}
 
@@ -2112,7 +2148,10 @@ function bulkDetailsHTML(item) {
             </div>
         `)}
 
-        ${editSection}
+        ${editPanelHTML(
+            item,
+            "Enter one final amount for the complete bulk enquiry, not a per-unit price."
+        )}
 
         <div class="detail-actions">
             <button class="secondary-btn" onclick="closeDetailsModal()">
@@ -2140,23 +2179,21 @@ function validateQuotation(value) {
     return value !== "" &&
         Number.isFinite(number) &&
         number > 0 &&
+        number <= 9999999999.99 &&
         /^\d+(?:\.\d{1,2})?$/.test(value);
 }
 
 /* =========================================
-   SAVE NOTES + QUOTATION FROM VIEW DETAILS
+   SAVE NOTES + QUOTATION
 
    Customization:
    PATCH admin/customization-enquiries/{id}/price/
+   { quoted_price, admin_notes }
 
    Bulk:
-   PATCH admin/bulk-order-enquiries/{id}/price/
-
-   Payload:
-   {
-       quoted_price: "100.00",
-       admin_notes: "Final agreed requirements"
-   }
+   PATCH admin/bulk-order-enquiries/{id}/price/   { quoted_price }
+   PATCH admin/bulk-order-enquiries/{id}/notes/   { admin_notes }
+   (bulk notes use their own endpoint, as in the original page)
 ========================================= */
 
 async function saveDetailsChanges(event) {
@@ -2198,44 +2235,71 @@ async function saveDetailsChanges(event) {
         );
     }
 
-    const endpoint = type === "customization"
+    const priceEndpoint = type === "customization"
         ? API.customizationPrice
         : API.bulkPrice;
 
-    const url = API_BASE +
-        endpoint +
+    const priceUrl = API_BASE +
+        priceEndpoint +
         encodeURIComponent(id) +
         "/price/";
+
+    const pricePayload = type === "customization"
+        ? { quoted_price: price, admin_notes: notes }
+        : { quoted_price: price };
 
     button.disabled = true;
     button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
 
+    let notesError = "";
+
     try {
-        const result = await apiRequest(url, {
+        const result = await apiRequest(priceUrl, {
             method: "PATCH",
-            body: JSON.stringify({
-                quoted_price: price,
-                admin_notes: notes
-            })
+            body: JSON.stringify(pricePayload)
         });
+
+        /* Bulk admin notes are saved through their own endpoint. */
+        if (
+            type === "bulk" &&
+            notes &&
+            notes !== String(item.admin_notes || "").trim()
+        ) {
+            try {
+                await apiRequest(
+                    API_BASE +
+                        API.bulkNotes +
+                        encodeURIComponent(id) +
+                        "/notes/",
+                    {
+                        method: "PATCH",
+                        body: JSON.stringify({ admin_notes: notes })
+                    }
+                );
+
+                item.admin_notes = notes;
+
+            } catch (error) {
+                notesError = error.message;
+            }
+        }
 
         item.quoted_price =
             result.quoted_price ??
             result.data?.quoted_price ??
             price;
 
-        item.admin_notes =
-            result.admin_notes ??
-            result.data?.admin_notes ??
-            notes;
-
-        if (result.status) {
-            item.status = result.status;
-        } else if (result.data?.status) {
-            item.status = result.data.status;
-        } else {
-            item.status = "quoted";
+        if (type === "customization") {
+            item.admin_notes =
+                result.admin_notes ??
+                result.data?.admin_notes ??
+                notes;
         }
+
+        item.status =
+            result.status ??
+            result.data?.status ??
+            "quoted";
 
         updateCounts();
         renderEnquiries();
@@ -2249,11 +2313,19 @@ async function saveDetailsChanges(event) {
                     : bulkDetailsHTML(updatedItem);
         }
 
-        showToast(
-            result.message ||
-            "Notes and quotation updated successfully."
-        );
+        if (notesError) {
+            showToast(
+                "Quotation saved, but the notes could not be saved: " + notesError,
+                true
+            );
+        } else {
+            showToast(
+                result.message ||
+                "Notes and quotation updated successfully."
+            );
+        }
 
+        /* Reload from the server so the page matches the saved data. */
         try {
             await Promise.all([
                 loadCustomizationEnquiries(),
