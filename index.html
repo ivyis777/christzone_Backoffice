@@ -5,7 +5,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Christzone Back Office Login</title>
 
     <style>
@@ -59,6 +58,7 @@
             font-size: 14px;
             color: #7A5648;
             margin-bottom: 25px;
+            line-height: 1.5;
         }
 
         .input-group {
@@ -150,17 +150,63 @@
             cursor: not-allowed;
         }
 
+        .secondary-btn {
+            background: transparent;
+            color: #7A5648;
+            border: 1px solid #7A5648;
+            width: 100%;
+            padding: 11px;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 12px;
+        }
+
+        .secondary-btn:hover {
+            background: rgba(122, 86, 72, 0.12);
+        }
+
+        .secondary-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
         .message {
             font-size: 13px;
             margin-top: 15px;
             display: none;
             line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .back-link {
+            margin-top: 22px;
+            margin-bottom: 0;
+            text-align: center;
+        }
+
+        .back-link a {
+            color: #7A5648;
+            font-size: 13px;
+            text-decoration: none;
+        }
+
+        .back-link a:hover {
+            text-decoration: underline;
         }
 
         .footer {
             margin-top: 25px;
             font-size: 12px;
             color: #7A5648;
+        }
+
+        .email-display {
+            color: #7A5648;
+            font-size: 13px;
+            margin-bottom: 20px;
+            overflow-wrap: anywhere;
         }
 
         @media (max-width: 480px) {
@@ -182,7 +228,6 @@
 <body>
 
     <div class="container">
-
         <div class="card">
 
             <!-- Logo -->
@@ -192,93 +237,280 @@
                 class="logo"
             >
 
-            <!-- Heading -->
-            <h2 class="title">Christzone-Back Office</h2>
+            <!-- LOGIN SECTION -->
+            <div id="loginSection">
 
-            <p class="subtitle">
-                Sign in with your email and password
-            </p>
+                <h2 class="title">Christzone-Back Office</h2>
 
-            <!-- Login Form -->
-            <form id="loginForm">
+                <p class="subtitle">
+                    Sign in with your email and password
+                </p>
 
-                <!-- Email -->
-                <div class="input-group">
+                <form id="loginForm">
 
-                    <label for="emailInput">Email Address</label>
-
-                    <input
-                        type="email"
-                        id="emailInput"
-                        placeholder="Enter your email"
-                        autocomplete="username"
-                        required
-                    >
-
-                </div>
-
-                <!-- Password -->
-                <div class="input-group">
-
-                    <label for="passwordInput">Password</label>
-
-                    <div class="password-wrapper">
-
+                    <div class="input-group">
+                        <label for="emailInput">Email Address</label>
                         <input
-                            type="password"
-                            id="passwordInput"
-                            placeholder="Enter your password"
-                            autocomplete="current-password"
+                            type="email"
+                            id="emailInput"
+                            placeholder="Enter your email"
+                            autocomplete="username"
                             required
                         >
-
-                        <button
-                            type="button"
-                            class="toggle-password"
-                            id="togglePassword"
-                        >
-                            Show
-                        </button>
-
                     </div>
 
-                </div>
+                    <div class="input-group">
+                        <label for="passwordInput">Password</label>
 
-                <!-- Forgot Password -->
-                <div class="forgot-password">
+                        <div class="password-wrapper">
+                            <input
+                                type="password"
+                                id="passwordInput"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                required
+                            >
 
-                    <a href="./forgot-password.html">
-                        Forgot Password?
+                            <button
+                                type="button"
+                                class="toggle-password"
+                                id="togglePassword"
+                            >
+                                Show
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="forgot-password">
+                        <a href="#" id="forgotPasswordLink">
+                            Forgot Password?
+                        </a>
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="login-btn"
+                        id="loginBtn"
+                    >
+                        Login
+                    </button>
+
+                    <p
+                        class="message"
+                        id="loginMessage"
+                        role="alert"
+                        aria-live="polite"
+                    ></p>
+
+                </form>
+            </div>
+
+
+            <!-- FORGOT PASSWORD SECTION -->
+            <div id="forgotPasswordSection" style="display:none;">
+
+                <h2 class="title">Forgot Password?</h2>
+
+                <p class="subtitle">
+                    Enter your registered email address.
+                    We will send you a password reset OTP.
+                </p>
+
+                <form id="forgotPasswordForm">
+
+                    <div class="input-group">
+                        <label for="forgotEmail">Email Address</label>
+
+                        <input
+                            type="email"
+                            id="forgotEmail"
+                            placeholder="Enter your registered email"
+                            autocomplete="email"
+                            required
+                        >
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="login-btn"
+                        id="forgotSubmitBtn"
+                    >
+                        Send Reset OTP
+                    </button>
+
+                    <p
+                        class="message"
+                        id="forgotMessage"
+                        role="alert"
+                        aria-live="polite"
+                    ></p>
+
+                </form>
+
+                <div class="forgot-password back-link">
+                    <a href="#" id="backToLogin">
+                        &#8592; Back to Login
                     </a>
-
                 </div>
 
-                <!-- Login Button -->
+            </div>
+
+
+            <!-- VERIFY OTP SECTION -->
+            <div id="verifyOtpSection" style="display:none;">
+
+                <h2 class="title">Verify OTP</h2>
+
+                <p class="subtitle">
+                    Enter the OTP sent to your registered email address.
+                </p>
+
+                <p class="email-display">
+                    OTP sent to:
+                    <span id="otpEmailDisplay"></span>
+                </p>
+
+                <form id="verifyOtpForm">
+
+                    <div class="input-group">
+                        <label for="otpInput">Enter OTP</label>
+
+                        <input
+                            type="text"
+                            id="otpInput"
+                            placeholder="Enter 6-digit OTP"
+                            maxlength="6"
+                            inputmode="numeric"
+                            autocomplete="one-time-code"
+                            pattern="[0-9]{6}"
+                            required
+                        >
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="login-btn"
+                        id="verifyOtpBtn"
+                    >
+                        Verify OTP
+                    </button>
+
+                    <p
+                        class="message"
+                        id="otpMessage"
+                        role="alert"
+                        aria-live="polite"
+                    ></p>
+
+                </form>
+
                 <button
-                    type="submit"
-                    class="login-btn"
-                    id="loginBtn"
+                    type="button"
+                    class="secondary-btn"
+                    id="resendOtpBtn"
                 >
-                    Login
+                    Resend OTP
                 </button>
 
-                <!-- Message -->
-                <p
-                    class="message"
-                    id="message"
-                    role="alert"
-                    aria-live="polite"
-                ></p>
+                <div class="forgot-password back-link">
+                    <a href="#" id="otpBackLink">
+                        &#8592; Back
+                    </a>
+                </div>
 
-            </form>
+            </div>
 
-            <!-- Footer -->
+
+            <!-- RESET PASSWORD SECTION -->
+            <div id="resetPasswordSection" style="display:none;">
+
+                <h2 class="title">Reset Password</h2>
+
+                <p class="subtitle">
+                    Your OTP has been verified.
+                    Please enter your new password.
+                </p>
+
+                <form id="resetPasswordForm">
+
+                    <!-- NEW PASSWORD -->
+                    <div class="input-group">
+                        <label for="newPassword">
+                            New Password
+                        </label>
+
+                        <div class="password-wrapper">
+                            <input
+                                type="password"
+                                id="newPassword"
+                                placeholder="Enter new password"
+                                autocomplete="new-password"
+                                minlength="8"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="toggle-password"
+                                data-target="newPassword"
+                            >
+                                Show
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- CONFIRM PASSWORD -->
+                    <div class="input-group">
+                        <label for="confirmPassword">
+                            Confirm New Password
+                        </label>
+
+                        <div class="password-wrapper">
+                            <input
+                                type="password"
+                                id="confirmPassword"
+                                placeholder="Confirm new password"
+                                autocomplete="new-password"
+                                minlength="8"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="toggle-password"
+                                data-target="confirmPassword"
+                            >
+                                Show
+                            </button>
+                        </div>
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="login-btn"
+                        id="resetPasswordBtn"
+                    >
+                        Reset Password
+                    </button>
+
+                    <p
+                        class="message"
+                        id="resetMessage"
+                        role="alert"
+                        aria-live="polite"
+                    ></p>
+
+                </form>
+
+            </div>
+
+
+            <!-- FOOTER -->
             <div class="footer">
                 © 2026 Christzone Back Office
             </div>
 
         </div>
-
     </div>
 
 
@@ -288,54 +520,618 @@
         // API CONFIGURATION
         // ==========================================
 
+        const API_BASE =
+            "https://api.christzone.in/api/store/";
+
         const LOGIN_URL =
-            "https://api.christzone.in/api/store/login/";
+            API_BASE + "login/";
+
+        const FORGOT_PASSWORD_URL =
+            API_BASE + "forgot-password/";
+
+        // Password reset OTP verification endpoint.
+        const VERIFY_OTP_URL =
+            API_BASE + "verify-password-reset-otp/";
+
+        const RESEND_OTP_URL =
+            API_BASE + "resend-otp/";
+
+        const RESET_PASSWORD_URL =
+            API_BASE + "reset-password/";
 
 
         // ==========================================
-        // SHOW / HIDE PASSWORD
+        // RESET FLOW DATA
+        // ==========================================
+
+        let resetEmail = "";
+        let verifiedOTP = "";
+        let otpVerified = false;
+
+
+        // ==========================================
+        // COMMON HELPERS
+        // ==========================================
+
+        function showMessage(elementId, text, color = "#ff3333") {
+            const element = document.getElementById(elementId);
+
+            element.textContent = text;
+            element.style.color = color;
+            element.style.display = "block";
+        }
+
+        function hideMessage(elementId) {
+            const element = document.getElementById(elementId);
+
+            element.textContent = "";
+            element.style.display = "none";
+        }
+
+        async function readApiResponse(response) {
+            let result = {};
+
+            try {
+                result = await response.json();
+            } catch (error) {
+                result = {};
+            }
+
+            if (!response.ok) {
+                let errorMessage =
+                    result.error ||
+                    result.detail ||
+                    result.message;
+
+                if (!errorMessage && typeof result === "object") {
+                    const firstValue = Object.values(result)[0];
+
+                    if (Array.isArray(firstValue)) {
+                        errorMessage = firstValue.join(", ");
+                    } else if (typeof firstValue === "string") {
+                        errorMessage = firstValue;
+                    }
+                }
+
+                if (typeof errorMessage !== "string") {
+                    errorMessage = "Request failed. Please try again.";
+                }
+
+                throw new Error(errorMessage);
+            }
+
+            return result;
+        }
+
+        function setButtonLoading(buttonId, loading, loadingText, normalText) {
+            const button = document.getElementById(buttonId);
+
+            button.disabled = loading;
+            button.textContent = loading ? loadingText : normalText;
+        }
+
+
+        // ==========================================
+        // SECTION NAVIGATION
+        // ==========================================
+
+        function showSection(sectionId) {
+
+            const sections = [
+                "loginSection",
+                "forgotPasswordSection",
+                "verifyOtpSection",
+                "resetPasswordSection"
+            ];
+
+            sections.forEach(function (id) {
+                document.getElementById(id).style.display =
+                    id === sectionId ? "block" : "none";
+            });
+        }
+
+        function clearResetFlow() {
+            resetEmail = "";
+            verifiedOTP = "";
+            otpVerified = false;
+
+            sessionStorage.removeItem("resetEmail");
+            sessionStorage.removeItem("verifiedResetOTP");
+
+            document.getElementById("otpInput").value = "";
+            document.getElementById("newPassword").value = "";
+            document.getElementById("confirmPassword").value = "";
+        }
+
+
+        // ==========================================
+        // SHOW / HIDE PASSWORD BUTTONS
         // ==========================================
 
         document
             .getElementById("togglePassword")
             .addEventListener("click", function () {
 
-                const passwordInput =
-                    document.getElementById("passwordInput");
+                const input = document.getElementById("passwordInput");
 
-                if (passwordInput.type === "password") {
-
-                    passwordInput.type = "text";
+                if (input.type === "password") {
+                    input.type = "text";
                     this.textContent = "Hide";
-
                 } else {
-
-                    passwordInput.type = "password";
+                    input.type = "password";
                     this.textContent = "Show";
+                }
+            });
 
+
+        document.querySelectorAll("[data-target]").forEach(function (button) {
+
+            button.addEventListener("click", function () {
+
+                const input = document.getElementById(
+                    this.getAttribute("data-target")
+                );
+
+                if (input.type === "password") {
+                    input.type = "text";
+                    this.textContent = "Hide";
+                } else {
+                    input.type = "password";
+                    this.textContent = "Show";
+                }
+            });
+
+        });
+
+
+        // ==========================================
+        // OPEN FORGOT PASSWORD
+        // ==========================================
+
+        document
+            .getElementById("forgotPasswordLink")
+            .addEventListener("click", function (event) {
+
+                event.preventDefault();
+
+                hideMessage("forgotMessage");
+
+                document.getElementById("forgotEmail").value =
+                    document.getElementById("emailInput").value.trim();
+
+                showSection("forgotPasswordSection");
+            });
+
+
+        // ==========================================
+        // BACK TO LOGIN
+        // ==========================================
+
+        document
+            .getElementById("backToLogin")
+            .addEventListener("click", function (event) {
+
+                event.preventDefault();
+
+                clearResetFlow();
+                hideMessage("loginMessage");
+
+                showSection("loginSection");
+            });
+
+
+        // ==========================================
+        // FORGOT PASSWORD API
+        // POST: forgot-password/
+        // PAYLOAD: { email }
+        // ==========================================
+
+        document
+            .getElementById("forgotPasswordForm")
+            .addEventListener("submit", async function (event) {
+
+                event.preventDefault();
+
+                const email =
+                    document.getElementById("forgotEmail").value.trim().toLowerCase();
+
+                if (!email) {
+                    showMessage(
+                        "forgotMessage",
+                        "Please enter your email address."
+                    );
+                    return;
+                }
+
+                setButtonLoading(
+                    "forgotSubmitBtn",
+                    true,
+                    "Sending...",
+                    "Send Reset OTP"
+                );
+
+                hideMessage("forgotMessage");
+
+                try {
+
+                    const response = await fetch(FORGOT_PASSWORD_URL, {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "Accept": "application/json"
+                        },
+                        body: JSON.stringify({
+                            email: email
+                        })
+                    });
+
+                    const result = await readApiResponse(response);
+
+                    resetEmail = email;
+                    verifiedOTP = "";
+                    otpVerified = false;
+
+                    sessionStorage.setItem("resetEmail", email);
+
+                    document.getElementById("otpEmailDisplay").textContent =
+                        email;
+
+                    document.getElementById("otpInput").value = "";
+
+                    showSection("verifyOtpSection");
+
+                    showMessage(
+                        "otpMessage",
+                        result.message || "OTP sent successfully. Please check your email.",
+                        "#4caf50"
+                    );
+
+                } catch (error) {
+
+                    console.error("Forgot Password Error:", error);
+
+                    showMessage(
+                        "forgotMessage",
+                        error.message
+                    );
+
+                } finally {
+
+                    setButtonLoading(
+                        "forgotSubmitBtn",
+                        false,
+                        "Sending...",
+                        "Send Reset OTP"
+                    );
                 }
 
             });
 
 
         // ==========================================
-        // MESSAGE HANDLER
+        // VERIFY OTP API
+        // POST: verify-password-reset-otp/
+        // PAYLOAD: { email, otp }
         // ==========================================
 
-        function showMessage(text, color) {
+        document
+            .getElementById("verifyOtpForm")
+            .addEventListener("submit", async function (event) {
 
-            const message =
-                document.getElementById("message");
+                event.preventDefault();
 
-            message.style.display = "block";
-            message.style.color = color;
-            message.textContent = text;
+                const otp =
+                    document.getElementById("otpInput").value.trim();
 
-        }
+                if (!resetEmail) {
+                    showMessage(
+                        "otpMessage",
+                        "Email is missing. Please request a new OTP."
+                    );
+                    return;
+                }
+
+                if (!/^[0-9]{6}$/.test(otp)) {
+                    showMessage(
+                        "otpMessage",
+                        "Please enter a valid six-digit OTP."
+                    );
+                    return;
+                }
+
+                setButtonLoading(
+                    "verifyOtpBtn",
+                    true,
+                    "Verifying...",
+                    "Verify OTP"
+                );
+
+                hideMessage("otpMessage");
+
+                try {
+
+                    const response = await fetch(VERIFY_OTP_URL, {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "Accept": "application/json"
+                        },
+                        body: JSON.stringify({
+                            email: resetEmail,
+                            otp: otp
+                        })
+                    });
+
+                    const result = await readApiResponse(response);
+
+                    console.log("Verify OTP Response:", result);
+
+                    // IMPORTANT:
+                    // Your successful API response contains
+                    // is_otp_verified: true
+
+                    if (result.is_otp_verified !== true) {
+                        throw new Error(
+                            result.message || "OTP verification was not successful."
+                        );
+                    }
+
+                    // Keep the OTP for the reset-password API.
+                    verifiedOTP = otp;
+                    otpVerified = true;
+
+                    sessionStorage.setItem(
+                        "verifiedResetOTP",
+                        otp
+                    );
+
+                    // Clear old message and display reset form.
+                    hideMessage("otpMessage");
+
+                    showSection("resetPasswordSection");
+
+                    showMessage(
+                        "resetMessage",
+                        "OTP verified successfully. You can now reset your password.",
+                        "#4caf50"
+                    );
+
+                } catch (error) {
+
+                    console.error("Verify OTP Error:", error);
+
+                    showMessage(
+                        "otpMessage",
+                        error.message
+                    );
+
+                } finally {
+
+                    setButtonLoading(
+                        "verifyOtpBtn",
+                        false,
+                        "Verifying...",
+                        "Verify OTP"
+                    );
+                }
+
+            });
 
 
         // ==========================================
-        // LOGIN FORM SUBMISSION
+        // RESEND OTP API
+        // POST: resend-otp/
+        // PAYLOAD: { email }
+        // ==========================================
+
+        document
+            .getElementById("resendOtpBtn")
+            .addEventListener("click", async function () {
+
+                if (!resetEmail) {
+                    showMessage(
+                        "otpMessage",
+                        "Email is missing. Please go back and try again."
+                    );
+                    return;
+                }
+
+                const button = this;
+
+                button.disabled = true;
+                button.textContent = "Sending...";
+
+                hideMessage("otpMessage");
+
+                try {
+
+                    const response = await fetch(RESEND_OTP_URL, {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "Accept": "application/json"
+                        },
+                        body: JSON.stringify({
+                            email: resetEmail
+                        })
+                    });
+
+                    const result = await readApiResponse(response);
+
+                    verifiedOTP = "";
+                    otpVerified = false;
+
+                    sessionStorage.removeItem("verifiedResetOTP");
+
+                    document.getElementById("otpInput").value = "";
+
+                    showMessage(
+                        "otpMessage",
+                        result.message || "New OTP sent successfully.",
+                        "#4caf50"
+                    );
+
+                } catch (error) {
+
+                    console.error("Resend OTP Error:", error);
+
+                    showMessage(
+                        "otpMessage",
+                        error.message
+                    );
+
+                } finally {
+
+                    button.disabled = false;
+                    button.textContent = "Resend OTP";
+                }
+
+            });
+
+
+        // ==========================================
+        // BACK FROM OTP SCREEN
+        // ==========================================
+
+        document
+            .getElementById("otpBackLink")
+            .addEventListener("click", function (event) {
+
+                event.preventDefault();
+
+                hideMessage("forgotMessage");
+
+                showSection("forgotPasswordSection");
+            });
+
+
+        // ==========================================
+        // RESET PASSWORD API
+        // POST: reset-password/
+        //
+        // PAYLOAD:
+        // {
+        //   email,
+        //   otp,
+        //   new_password,
+        //   confirm_password
+        // }
+        // ==========================================
+
+        document
+            .getElementById("resetPasswordForm")
+            .addEventListener("submit", async function (event) {
+
+                event.preventDefault();
+
+                const newPassword =
+                    document.getElementById("newPassword").value;
+
+                const confirmPassword =
+                    document.getElementById("confirmPassword").value;
+
+                if (!otpVerified || !verifiedOTP) {
+                    showMessage(
+                        "resetMessage",
+                        "Please verify your OTP before resetting your password."
+                    );
+                    return;
+                }
+
+                if (newPassword.length < 8) {
+                    showMessage(
+                        "resetMessage",
+                        "Password must contain at least 8 characters."
+                    );
+                    return;
+                }
+
+                if (newPassword !== confirmPassword) {
+                    showMessage(
+                        "resetMessage",
+                        "New Password and Confirm Password do not match."
+                    );
+                    return;
+                }
+
+                setButtonLoading(
+                    "resetPasswordBtn",
+                    true,
+                    "Resetting...",
+                    "Reset Password"
+                );
+
+                hideMessage("resetMessage");
+
+                try {
+
+                    const response = await fetch(RESET_PASSWORD_URL, {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "Accept": "application/json"
+                        },
+                        body: JSON.stringify({
+                            email: resetEmail,
+                            otp: verifiedOTP,
+                            new_password: newPassword,
+                            confirm_password: confirmPassword
+                        })
+                    });
+
+                    const result = await readApiResponse(response);
+
+                    console.log("Reset Password Response:", result);
+
+                    showMessage(
+                        "resetMessage",
+                        result.message || "Password reset successfully. Please log in.",
+                        "#4caf50"
+                    );
+
+                    // Clear OTP and password information.
+                    clearResetFlow();
+
+                    document.getElementById("passwordInput").value = "";
+
+                    // Return to login after successful reset.
+                    setTimeout(function () {
+
+                        showSection("loginSection");
+
+                        showMessage(
+                            "loginMessage",
+                            result.message || "Password reset successfully. Please log in.",
+                            "#4caf50"
+                        );
+
+                    }, 1200);
+
+                } catch (error) {
+
+                    console.error("Reset Password Error:", error);
+
+                    showMessage(
+                        "resetMessage",
+                        error.message
+                    );
+
+                } finally {
+
+                    setButtonLoading(
+                        "resetPasswordBtn",
+                        false,
+                        "Resetting...",
+                        "Reset Password"
+                    );
+                }
+
+            });
+
+
+        // ==========================================
+        // LOGIN API
+        // POST: login/
         // ==========================================
 
         document
@@ -350,129 +1146,44 @@
                 const password =
                     document.getElementById("passwordInput").value;
 
-                const loginBtn =
-                    document.getElementById("loginBtn");
-
-                const message =
-                    document.getElementById("message");
-
-
-                // ==================================
-                // VALIDATION
-                // ==================================
-
                 if (!email || !password) {
-
                     showMessage(
-                        "Please enter email and password.",
-                        "#ff3333"
+                        "loginMessage",
+                        "Please enter email and password."
                     );
-
                     return;
-
                 }
 
+                setButtonLoading(
+                    "loginBtn",
+                    true,
+                    "Logging in...",
+                    "Login"
+                );
 
-                // ==================================
-                // LOADING STATE
-                // ==================================
-
-                loginBtn.disabled = true;
-                loginBtn.textContent = "Logging in...";
-
-                message.style.display = "none";
-
+                hideMessage("loginMessage");
 
                 try {
 
-                    // ==================================
-                    // LOGIN REQUEST PAYLOAD
-                    // ==================================
-
-                    const payload = {
-                        email: email,
-                        password: password
-                    };
-
-
-                    // ==================================
-                    // API REQUEST
-                    // ==================================
-
                     const response = await fetch(LOGIN_URL, {
-
                         method: "POST",
-
                         headers: {
-                            "Content-Type": "application/json"
+                            "Content-Type": "application/json",
+                            "Accept": "application/json"
                         },
-
-                        body: JSON.stringify(payload)
-
+                        body: JSON.stringify({
+                            email: email,
+                            password: password
+                        })
                     });
 
-
-                    // ==================================
-                    // READ API RESPONSE
-                    // ==================================
-
-                    const body = await response.json();
+                    const body = await readApiResponse(response);
 
                     console.log("Login Response:", body);
 
-
-                    // ==================================
-                    // CHECK API ERROR
-                    // ==================================
-
-                    if (!response.ok) {
-
-                        let errorMessage =
-                            body.message ||
-                            body.detail ||
-                            "Invalid email or password.";
-
-                        if (typeof errorMessage !== "string") {
-                            errorMessage = "Login failed. Please check your credentials.";
-                        }
-
-                        throw new Error(errorMessage);
-
-                    }
-
-
-                    // ==================================
-                    // CORRECT DJANGO RESPONSE STRUCTURE
-                    // ==================================
-
-                    /*
-                        Expected API response:
-
-                        {
-                            "message": "Login successful.",
-                            "user": {
-                                "id": 21,
-                                "username": "karthi",
-                                "email": "example@gmail.com",
-                                "first_name": "",
-                                "last_name": ""
-                            },
-                            "access": "...",
-                            "refresh": "..."
-                        }
-                    */
-
-
                     const accessToken = body.access;
-
                     const refreshToken = body.refresh;
-
                     const user = body.user;
-
-
-                    // ==================================
-                    // VALIDATE LOGIN RESPONSE
-                    // ==================================
 
                     if (
                         !accessToken ||
@@ -480,38 +1191,23 @@
                         !user ||
                         !user.id
                     ) {
-
                         throw new Error(
                             "Invalid login response from server."
                         );
-
                     }
 
-
-                    // ==================================
-                    // STORE ACCESS TOKEN
-                    // ==================================
-
+                    // Store tokens.
                     sessionStorage.setItem(
                         "accessToken",
                         accessToken
                     );
-
-
-                    // ==================================
-                    // STORE REFRESH TOKEN
-                    // ==================================
 
                     sessionStorage.setItem(
                         "refreshToken",
                         refreshToken
                     );
 
-
-                    // ==================================
-                    // STORE USER DETAILS
-                    // ==================================
-
+                    // Store user details.
                     sessionStorage.setItem(
                         "userId",
                         String(user.id)
@@ -532,11 +1228,7 @@
                         JSON.stringify(user)
                     );
 
-
-                    // ==================================
-                    // PRESERVE RADIO STATION SESSION KEY
-                    // ==================================
-
+                    // Preserve radio station session key.
                     const radioStationId =
                         body.radio_station ||
                         user.radio_station ||
@@ -547,56 +1239,36 @@
                         String(radioStationId)
                     );
 
-
-                    // ==================================
-                    // SUCCESS MESSAGE
-                    // ==================================
-
-                    console.log("Login successful!");
-
-                    console.log("User Details:", user);
-
-
                     showMessage(
+                        "loginMessage",
                         "Login successful! Redirecting...",
                         "#4caf50"
                     );
 
-
-                    // ==================================
-                    // REDIRECT TO DASHBOARD
-                    // ==================================
-
-                    loginBtn.textContent = "Redirecting...";
+                    document.getElementById("loginBtn").textContent =
+                        "Redirecting...";
 
                     window.location.replace(
                         "./secure/index.html"
                     );
 
-
                 } catch (error) {
-
-                    // ==================================
-                    // ERROR HANDLING
-                    // ==================================
 
                     console.error("Login Error:", error);
 
                     showMessage(
-                        error.message ||
-                        "Network error. Please try again.",
-                        "#ff3333"
+                        "loginMessage",
+                        error.message || "Network error. Please try again."
                     );
 
                 } finally {
 
-                    // ==================================
-                    // RESET BUTTON
-                    // ==================================
-
-                    loginBtn.disabled = false;
-                    loginBtn.textContent = "Login";
-
+                    setButtonLoading(
+                        "loginBtn",
+                        false,
+                        "Logging in...",
+                        "Login"
+                    );
                 }
 
             });

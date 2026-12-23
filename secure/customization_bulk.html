@@ -1,0 +1,2358 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Customization & Bulk Orders | Christ Zone</title>
+
+<link rel="stylesheet" href="../plugins/fontawesome-free/css/all.min.css">
+<link rel="stylesheet" href="../dist/css/adminlte.min.css">
+
+<style>
+:root {
+    --primary: #42172c;
+    --primary-light: #70243f;
+    --accent: #c5a15a;
+    --bg: #fbf8f4;
+    --text: #42172c;
+    --muted: #88817d;
+    --border: #e8e0d8;
+    --success: #247448;
+    --danger: #b02a37;
+    --white: #fff;
+}
+
+* { box-sizing: border-box; }
+
+body,
+.content-wrapper {
+    background: var(--bg) !important;
+    color: var(--text);
+    font-family: Arial, sans-serif;
+}
+
+.page {
+    max-width: 1250px;
+    margin: auto;
+    padding: 28px 22px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: var(--primary);
+    color: var(--accent);
+    font-size: 20px;
+}
+
+.brand h3 {
+    font-size: 16px;
+    letter-spacing: 2px;
+    margin: 0;
+}
+
+.brand small {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--muted);
+}
+
+.refresh-btn {
+    border: 0;
+    background: transparent;
+    color: var(--primary);
+    font-size: 19px;
+    cursor: pointer;
+}
+
+.tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.tab {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-align: left;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: white;
+    color: var(--primary);
+    cursor: pointer;
+}
+
+.tab-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: #f5eee7;
+    font-size: 17px;
+}
+
+.tab strong {
+    display: block;
+    font-size: 13px;
+}
+
+.tab small {
+    display: block;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.tab.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--accent);
+}
+
+.tab.active .tab-icon {
+    background: #61354a;
+    color: var(--accent);
+}
+
+.tab .tick {
+    margin-left: auto;
+    color: var(--accent);
+}
+
+.hero {
+    background: linear-gradient(110deg, #3b1025, #70243f);
+    color: white;
+    padding: 30px;
+    border: 1px solid var(--accent);
+    border-radius: 12px;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.hero small {
+    color: #e0c68b;
+    letter-spacing: 2px;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.hero h1 {
+    font-size: 25px;
+    margin: 8px 0;
+}
+
+.hero p {
+    font-size: 12px;
+    margin: 0;
+    color: #eee;
+}
+
+.hero-icon {
+    width: 58px;
+    height: 58px;
+    border: 1px solid var(--accent);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: var(--accent);
+    font-size: 23px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 28px;
+}
+
+.stat {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.stat-icon {
+    width: 40px;
+    height: 40px;
+    background: #f5eee7;
+    border-radius: 9px;
+    display: grid;
+    place-items: center;
+}
+
+.stat small {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.stat strong {
+    display: block;
+    font-size: 21px;
+    margin-top: 5px;
+}
+
+.section-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 15px;
+    margin-bottom: 17px;
+}
+
+.section-top small {
+    color: var(--accent);
+    letter-spacing: 2px;
+    font-size: 9px;
+    font-weight: bold;
+}
+
+.section-top h2 {
+    font-size: 20px;
+    margin: 7px 0;
+}
+
+.section-top p {
+    font-size: 11px;
+    color: var(--muted);
+    margin: 0;
+}
+
+.filters {
+    display: flex;
+    gap: 9px;
+}
+
+.filters input,
+.filters select {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: white;
+    padding: 11px;
+    font-size: 12px;
+    outline: none;
+}
+
+.filters input { width: 260px; }
+.filters select { min-width: 145px; }
+
+.filters input:focus,
+.filters select:focus,
+.cz-input:focus {
+    border-color: var(--accent);
+}
+
+.enquiry-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+}
+
+.enquiry-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 18px;
+    display: grid;
+    grid-template-columns: 70px minmax(0, 1fr) 135px;
+    gap: 14px;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(40, 20, 30, .025);
+}
+
+.card-image {
+    width: 65px;
+    height: 65px;
+    object-fit: cover;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: #f5f0eb;
+}
+
+.card-content { min-width: 0; }
+
+.card-meta {
+    color: var(--accent);
+    font-size: 9px;
+    letter-spacing: 1px;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+.card-title {
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.card-sub {
+    color: var(--muted);
+    font-size: 10px;
+    margin-bottom: 10px;
+}
+
+.order-box {
+    background: #f8f5f2;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 9px;
+    font-size: 10px;
+}
+
+.order-box strong { margin-right: 8px; }
+
+.card-description {
+    font-size: 11px;
+    color: #777;
+    margin-top: 8px;
+    overflow-wrap: anywhere;
+    line-height: 1.6;
+}
+
+.card-actions { text-align: right; }
+
+.card-price {
+    font-size: 9px;
+    color: var(--muted);
+    margin-bottom: 6px;
+}
+
+.card-price strong {
+    display: block;
+    font-size: 16px;
+    color: var(--primary);
+    margin-top: 4px;
+}
+
+.view-btn {
+    border: 1px solid var(--accent);
+    background: white;
+    color: var(--primary);
+    border-radius: 5px;
+    padding: 8px 12px;
+    font-size: 10px;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+.view-btn:hover {
+    background: var(--primary);
+    color: white;
+}
+
+.badge {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 20px;
+    font-size: 9px;
+    background: #eee;
+    color: #555;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.badge.awaiting_quote {
+    background: #f8eee3;
+    color: #95632d;
+}
+
+.badge.quoted {
+    background: #e5edf8;
+    color: #315b91;
+}
+
+.badge.success {
+    background: #e2f1e8;
+    color: #247448;
+}
+
+.badge.rejected {
+    background: #f9e2e3;
+    color: #b02a37;
+}
+
+.empty-state,
+.loading {
+    padding: 45px;
+    text-align: center;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--muted);
+}
+
+/* DETAILS MODAL */
+
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, .58);
+    z-index: 3000;
+    padding: 15px;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-overlay.show { display: flex; }
+
+.details-modal {
+    width: 100%;
+    max-width: 760px;
+    max-height: 94vh;
+    overflow-y: auto;
+    background: #fffaf3;
+    border: 1px solid var(--accent);
+    border-radius: 11px;
+}
+
+.modal-header {
+    background: linear-gradient(110deg, #3b1025, #70243f);
+    color: white;
+    padding: 17px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+}
+
+.modal-header small {
+    display: block;
+    color: #e1c58a;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    margin-bottom: 5px;
+}
+
+.modal-header h3 {
+    font-size: 17px;
+    margin: 0;
+}
+
+.close-btn {
+    background: none;
+    border: 0;
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.details-body { padding: 22px; }
+
+.detail-product {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 14px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    margin-bottom: 20px;
+}
+
+.detail-product img {
+    width: 76px;
+    height: 76px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+}
+
+.detail-product h4 {
+    font-size: 15px;
+    margin: 0 0 8px;
+}
+
+.detail-product small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.detail-section { margin: 20px 0; }
+
+.detail-heading {
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.detail-heading i {
+    color: var(--accent);
+    font-size: 13px;
+}
+
+.detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.detail-field {
+    padding: 12px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    min-width: 0;
+}
+
+.detail-field small {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    margin-bottom: 6px;
+}
+
+.detail-field strong {
+    font-size: 12px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.detail-box {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 14px;
+    font-size: 12px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.product-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.product-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: white;
+    border: 1px solid var(--border);
+    padding: 10px;
+    border-radius: 8px;
+}
+
+.product-row img {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.product-row strong {
+    font-size: 12px;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.product-row small {
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.price-detail {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    background: #f8f1e9;
+    border: 1px solid var(--border);
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.price-detail small {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.price-detail strong {
+    font-size: 19px;
+    color: var(--primary);
+}
+
+/* INLINE EDIT AREA INSIDE VIEW DETAILS */
+
+.edit-panel {
+    background: #fff;
+    border: 1px solid #e6d8bd;
+    border-radius: 9px;
+    padding: 17px;
+    margin-top: 18px;
+}
+
+.edit-panel-title {
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: var(--primary);
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+.form-group { margin-bottom: 15px; }
+
+.form-group label {
+    display: block;
+    font-size: 11px;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: var(--primary);
+}
+
+.cz-input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: white;
+    font-size: 13px;
+    outline: none;
+    color: var(--text);
+}
+
+textarea.cz-input {
+    min-height: 95px;
+    resize: vertical;
+}
+
+.form-help {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 6px;
+}
+
+.readonly-note {
+    padding: 12px 14px;
+    border-radius: 7px;
+    background: #f4f0eb;
+    color: #766d67;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.detail-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 9px;
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+}
+
+.primary-btn,
+.secondary-btn {
+    padding: 10px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.primary-btn {
+    background: var(--primary);
+    color: white;
+    border: 0;
+}
+
+.primary-btn:hover { background: var(--primary-light); }
+
+.primary-btn:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.secondary-btn {
+    background: white;
+    color: var(--primary);
+    border: 1px solid var(--border);
+}
+
+.toast {
+    display: none;
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    background: #21834c;
+    color: white;
+    padding: 13px 18px;
+    border-radius: 7px;
+    z-index: 5000;
+    font-size: 12px;
+    max-width: calc(100% - 40px);
+}
+
+.toast.error { background: #c0392b; }
+
+@media(max-width: 800px) {
+    .section-top {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .filters { flex-wrap: wrap; }
+    .filters input { flex: 1; width: auto; }
+
+    .enquiry-card {
+        grid-template-columns: 60px 1fr;
+    }
+
+    .card-actions {
+        grid-column: 2;
+        text-align: left;
+    }
+
+    .stats { grid-template-columns: 1fr 1fr; }
+}
+
+@media(max-width: 520px) {
+    .page { padding: 15px 10px; }
+    .tabs { gap: 7px; }
+    .tab { padding: 10px; gap: 7px; }
+    .tab-icon { width: 32px; height: 32px; }
+    .tab strong { font-size: 11px; }
+    .tab small { font-size: 9px; }
+    .hero { padding: 20px; }
+    .hero h1 { font-size: 20px; }
+    .hero-icon { display: none; }
+    .stats { grid-template-columns: 1fr; }
+    .detail-grid { grid-template-columns: 1fr; }
+    .details-body { padding: 14px; }
+    .detail-actions { flex-direction: column-reverse; }
+    .detail-actions button { width: 100%; }
+}
+
+
+/* =========================================
+   ENQUIRY CARD LAYOUT FIX
+========================================= */
+.enquiry-list {
+    gap: 14px;
+}
+
+.enquiry-card {
+    display: grid !important;
+    grid-template-columns: 70px minmax(0, 1fr) 145px !important;
+    align-items: center !important;
+    gap: 16px !important;
+    min-height: 150px;
+    padding: 18px 20px !important;
+    border: 1px solid #e6dfd8 !important;
+    border-radius: 12px !important;
+    background: #fff !important;
+    box-shadow: 0 2px 8px rgba(55, 25, 40, .035) !important;
+    transition: box-shadow .2s ease, border-color .2s ease;
+}
+
+.enquiry-card:hover {
+    border-color: #d5c29a !important;
+    box-shadow: 0 5px 16px rgba(55, 25, 40, .07) !important;
+}
+
+.enquiry-card > .card-image {
+    display: block;
+    width: 66px !important;
+    height: 66px !important;
+    min-width: 66px;
+    object-fit: cover;
+    border-radius: 8px !important;
+    margin: 0 !important;
+}
+
+.enquiry-card > .card-content {
+    display: block !important;
+    min-width: 0;
+    width: 100%;
+    float: none !important;
+}
+
+.enquiry-card .card-meta {
+    display: flex !important;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+    float: none !important;
+    clear: both;
+    margin: 0 0 7px !important;
+    line-height: 1.4;
+}
+
+.enquiry-card .card-title {
+    display: block !important;
+    float: none !important;
+    clear: both !important;
+    width: 100%;
+    margin: 0 0 4px !important;
+    color: var(--primary) !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    line-height: 1.4 !important;
+    overflow-wrap: anywhere;
+}
+
+.enquiry-card .card-sub {
+    display: block !important;
+    float: none !important;
+    clear: both !important;
+    width: 100%;
+    margin: 0 0 10px !important;
+    color: #88817d !important;
+    font-size: 10px !important;
+    line-height: 1.45 !important;
+}
+
+.enquiry-card .order-box {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 9px 11px !important;
+    background: #faf7f4 !important;
+    border: 1px solid #e8e0d8 !important;
+    border-radius: 7px !important;
+    color: #42172c;
+    line-height: 1.5;
+}
+
+.enquiry-card .order-box strong {
+    display: inline-block;
+    margin-right: 8px;
+    color: #42172c;
+    font-size: 10px;
+}
+
+.enquiry-card .card-description {
+    display: block;
+    clear: both;
+    margin: 8px 0 0 !important;
+    color: #77716d !important;
+    font-size: 11px !important;
+    line-height: 1.55 !important;
+    overflow-wrap: anywhere;
+}
+
+.enquiry-card .card-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 8px;
+    min-width: 0;
+    text-align: right;
+}
+
+.enquiry-card .card-price {
+    margin: 0;
+    color: #88817d;
+    font-size: 9px;
+    letter-spacing: .5px;
+    line-height: 1.4;
+}
+
+.enquiry-card .card-price strong {
+    display: block;
+    margin-top: 4px;
+    color: var(--primary);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.enquiry-card .view-btn {
+    min-width: 108px;
+    margin: 0 !important;
+    padding: 9px 12px !important;
+    border: 1px solid #c5a15a !important;
+    border-radius: 6px !important;
+    background: #fff !important;
+    color: #42172c !important;
+    font-size: 10px !important;
+    font-weight: 600;
+    letter-spacing: .25px;
+}
+
+.enquiry-card .view-btn:hover,
+.enquiry-card .view-btn:focus {
+    background: #42172c !important;
+    color: #fff !important;
+}
+
+.enquiry-card .badge {
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+@media (max-width: 800px) {
+    .enquiry-card {
+        grid-template-columns: 60px minmax(0, 1fr) !important;
+        align-items: start !important;
+        padding: 15px !important;
+    }
+
+    .enquiry-card > .card-image {
+        width: 58px !important;
+        height: 58px !important;
+        min-width: 58px;
+    }
+
+    .enquiry-card .card-actions {
+        grid-column: 2;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        text-align: left;
+        margin-top: 4px;
+    }
+}
+
+@media (max-width: 520px) {
+    .enquiry-card {
+        grid-template-columns: 54px minmax(0, 1fr) !important;
+        gap: 10px !important;
+        padding: 12px !important;
+    }
+
+    .enquiry-card > .card-image {
+        width: 52px !important;
+        height: 52px !important;
+        min-width: 52px;
+    }
+
+    .enquiry-card .card-actions {
+        grid-column: 1 / -1;
+        padding-left: 0;
+    }
+
+    .enquiry-card .order-box {
+        font-size: 10px;
+    }
+}
+</style>
+</head>
+
+<body class="hold-transition sidebar-mini layout-fixed">
+<div class="wrapper">
+
+<nav class="main-header navbar navbar-expand navbar-white navbar-light">
+    <ul class="navbar-nav">
+        <li class="nav-item">
+            <a class="nav-link" data-widget="pushmenu" href="#">
+                <i class="fas fa-bars"></i>
+            </a>
+        </li>
+        <li class="nav-item d-none d-sm-inline-block">
+            <a href="#" class="nav-link">Home</a>
+        </li>
+    </ul>
+
+    <ul class="navbar-nav ml-auto">
+        <li class="nav-item">
+            <a href="#" class="nav-link" id="logoutLink">LOGOUT</a>
+        </li>
+    </ul>
+</nav>
+
+<div id="sidebar-container"></div>
+
+<div class="content-wrapper">
+<div class="page">
+
+    <div class="header">
+        <div class="brand">
+            <div class="brand-icon"><i class="fas fa-star"></i></div>
+            <div>
+                <h3>CHRIST ZONE</h3>
+                <small>ADMINISTRATION</small>
+            </div>
+        </div>
+
+        <button class="refresh-btn" onclick="loadCurrentData()" title="Refresh">
+            <i class="fas fa-sync-alt"></i>
+        </button>
+    </div>
+
+    <div class="tabs">
+        <button class="tab active" id="customTab" onclick="switchTab('customization')">
+            <span class="tab-icon"><i class="fas fa-sliders-h"></i></span>
+            <span>
+                <strong>Customised Orders</strong>
+                <small>Manage custom requests</small>
+            </span>
+            <i class="fas fa-check-circle tick"></i>
+        </button>
+
+        <button class="tab" id="bulkTab" onclick="switchTab('bulk')">
+            <span class="tab-icon"><i class="fas fa-archive"></i></span>
+            <span>
+                <strong>Bulk Orders</strong>
+                <small>Review bulk enquiries</small>
+            </span>
+            <i class="fas fa-chevron-right tick"></i>
+        </button>
+    </div>
+
+    <div class="hero">
+        <div>
+            <small>CUSTOMER REQUESTS</small>
+            <h1 id="heroTitle">Customisation Enquiries</h1>
+            <p id="heroDescription">
+                Review customer requirements and prepare a total quotation for each enquiry.
+            </p>
+        </div>
+        <div class="hero-icon" id="heroIcon">
+            <i class="fas fa-tools"></i>
+        </div>
+    </div>
+
+    <div class="stats">
+        <div class="stat">
+            <div class="stat-icon"><i class="far fa-list-alt"></i></div>
+            <div>
+                <small>Total enquiries</small>
+                <strong id="totalCount">0</strong>
+            </div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-icon"><i class="fas fa-hourglass-half"></i></div>
+            <div>
+                <small>Awaiting Quote</small>
+                <strong id="awaitingCount">0</strong>
+            </div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-icon"><i class="fas fa-check-double"></i></div>
+            <div>
+                <small>Quoted</small>
+                <strong id="quotedCount">0</strong>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-top">
+        <div>
+            <small>ENQUIRY MANAGEMENT</small>
+            <h2 id="listTitle">All enquiries</h2>
+            <p id="listCount">Loading enquiries...</p>
+        </div>
+
+        <div class="filters">
+            <input
+                type="search"
+                id="searchInput"
+                placeholder="Search name, product, email or ID"
+                oninput="renderEnquiries()"
+            >
+
+            <select id="statusFilter" onchange="renderEnquiries()">
+                <option value="">All Statuses</option>
+                <option value="awaiting_quote">Awaiting Quote</option>
+                <option value="quoted">Quoted</option>
+                <option value="success">Success</option>
+                <option value="rejected">Rejected</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="enquiry-list" id="enquiryList">
+        <div class="loading">Loading enquiries...</div>
+    </div>
+
+</div>
+</div>
+
+<div id="footer" class="main-footer"></div>
+</div>
+
+<!-- VIEW DETAILS MODAL -->
+<div class="modal-overlay" id="detailsModal" onclick="closeDetailsModal()">
+    <div class="details-modal" onclick="event.stopPropagation()">
+        <div class="modal-header">
+            <div>
+                <small id="detailsType">CUSTOMISATION REQUEST</small>
+                <h3>Enquiry details</h3>
+            </div>
+            <button class="close-btn" onclick="closeDetailsModal()">&times;</button>
+        </div>
+
+        <div class="details-body" id="detailsBody"></div>
+    </div>
+</div>
+
+<!-- IMAGE PREVIEW -->
+<div class="modal-overlay" id="imageModal" onclick="closeImageModal()">
+    <div class="details-modal"
+         style="max-width:700px;padding:20px;text-align:center"
+         onclick="event.stopPropagation()">
+
+        <div style="display:flex;justify-content:flex-end">
+            <button class="close-btn" style="color:#42172c"
+                    onclick="closeImageModal()">&times;</button>
+        </div>
+
+        <img id="previewImage" src="" alt="Product preview"
+             style="max-width:100%;max-height:70vh;object-fit:contain">
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="../plugins/jquery/jquery.min.js"></script>
+<script src="../plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="../dist/js/adminlte.min.js"></script>
+<script src="../js/sidebar.js"></script>
+
+<script>
+/* =========================================
+   API CONFIGURATION
+========================================= */
+
+const API_BASE = "https://api.christzone.in/api/store/";
+const LOGIN_PAGE = "../index.html";
+
+const API = {
+    customization: "admin/customization-enquiries/",
+    customizationPrice: "admin/customization-enquiries/",
+    bulk: "admin/bulk-order-enquiries/",
+    bulkPrice: "admin/bulk-order-enquiries/"
+};
+
+let currentTab = "customization";
+let customizationData = [];
+let bulkData = [];
+let activeDetailsType = null;
+let activeDetailsId = null;
+let toastTimer = null;
+
+/* =========================================
+   AUTHENTICATION
+========================================= */
+
+function getAccessToken() {
+    return sessionStorage.getItem("accessToken") ||
+           sessionStorage.getItem("access") || "";
+}
+
+function logout() {
+    sessionStorage.removeItem("accessToken");
+    sessionStorage.removeItem("access");
+    window.location.href = LOGIN_PAGE;
+}
+
+async function apiRequest(url, options = {}) {
+    const token = getAccessToken();
+
+    if (!token) {
+        throw new Error("Access token not found. Please log in again.");
+    }
+
+    const headers = {
+        "Authorization": `Bearer ${token}`,
+        ...(options.body ? {"Content-Type": "application/json"} : {}),
+        ...(options.headers || {})
+    };
+
+    const response = await fetch(url, {
+        ...options,
+        headers
+    });
+
+    if (response.status === 401) {
+        logout();
+        throw new Error("Session expired. Please log in again.");
+    }
+
+    let result = {};
+
+    const responseText = await response.text();
+
+    try {
+        result = responseText ? JSON.parse(responseText) : {};
+    } catch {
+        result = {message: responseText};
+    }
+
+    if (!response.ok) {
+        const message =
+            result.error ||
+            result.detail ||
+            result.message ||
+            result.non_field_errors?.[0] ||
+            `Request failed with status ${response.status}.`;
+
+        throw new Error(
+            typeof message === "string" ? message : JSON.stringify(message)
+        );
+    }
+
+    return result;
+}
+
+/* =========================================
+   COMMON HELPERS
+========================================= */
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
+}
+
+function imageURL(value) {
+    if (!value) return "";
+
+    if (typeof value === "object") {
+        value = value.url || value.image || "";
+    }
+
+    if (!value) return "";
+
+    if (/^https?:\/\//i.test(value)) return value;
+
+    return "https://api.christzone.in" +
+        (String(value).startsWith("/") ? "" : "/") + value;
+}
+
+function formatDate(value) {
+    if (!value) return "—";
+
+    const date = new Date(value);
+
+    if (isNaN(date.getTime())) return "—";
+
+    return date.toLocaleString("en-IN", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+    });
+}
+
+function formatMoney(value) {
+    if (value === null || value === undefined || value === "") {
+        return "Price not set";
+    }
+
+    const number = Number(value);
+
+    if (!Number.isFinite(number)) return "—";
+
+    return "₹" + number.toLocaleString("en-IN", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+}
+
+function showToast(message, error = false) {
+    const toast = document.getElementById("toast");
+
+    toast.textContent = message;
+    toast.className = error ? "toast error" : "toast";
+    toast.style.display = "block";
+
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(() => {
+        toast.style.display = "none";
+    }, 3500);
+}
+
+/* =========================================
+   API RESPONSE NORMALIZATION
+========================================= */
+
+function extractList(result) {
+    if (Array.isArray(result)) return result;
+    if (Array.isArray(result.results)) return result.results;
+    if (Array.isArray(result.data)) return result.data;
+    if (Array.isArray(result.enquiries)) return result.enquiries;
+
+    throw new Error("Unexpected enquiries response from the server.");
+}
+
+/* =========================================
+   STATUS NORMALIZATION
+========================================= */
+
+function getStatusKey(status) {
+    const value = String(status || "pending")
+        .trim()
+        .toLowerCase()
+        .replace(/[\s-]+/g, "_");
+
+    if (["pending", "awaiting_quote", "awaiting_quotation"].includes(value)) {
+        return "awaiting_quote";
+    }
+
+    if (value === "quoted") return "quoted";
+
+    if (["paid", "success", "successful"].includes(value)) {
+        return "success";
+    }
+
+    if (value === "rejected") return "rejected";
+
+    return "awaiting_quote";
+}
+
+function getStatusLabel(status) {
+    const labels = {
+        awaiting_quote: "Awaiting Quote",
+        quoted: "Quoted",
+        success: "Success",
+        rejected: "Rejected"
+    };
+
+    return labels[getStatusKey(status)];
+}
+
+function badge(status) {
+    const key = getStatusKey(status);
+
+    return `<span class="badge ${key}">${getStatusLabel(status)}</span>`;
+}
+
+/* Only Awaiting Quote enquiries can be edited. */
+function quotationCanBeChanged(item) {
+    return getStatusKey(item.status) === "awaiting_quote";
+}
+
+function getCustomerName(item) {
+    return item.customer_name ||
+           item.name ||
+           item.username ||
+           "Customer";
+}
+
+function getEnquiryId(item) {
+    return item.enquiry_id ?? item.id ?? "";
+}
+
+/* Do not display a dash when quantity is missing. */
+function getQuantityLine(quantity) {
+    if (quantity === null || quantity === undefined || quantity === "") {
+        return "";
+    }
+
+    return `Quantity: ${escapeHTML(quantity)}`;
+}
+
+function getDataForType(type) {
+    return type === "customization" ? customizationData : bulkData;
+}
+
+function findEnquiry(type, id) {
+    return getDataForType(type).find(
+        item => String(getEnquiryId(item)) === String(id)
+    );
+}
+
+/* =========================================
+   LOAD ENQUIRIES
+========================================= */
+
+async function loadCustomizationEnquiries() {
+    const result = await apiRequest(API_BASE + API.customization);
+    customizationData = extractList(result);
+}
+
+async function loadBulkEnquiries() {
+    const result = await apiRequest(API_BASE + API.bulk);
+    bulkData = extractList(result);
+}
+
+async function loadCurrentData() {
+    const list = document.getElementById("enquiryList");
+
+    list.innerHTML = '<div class="loading">Loading enquiries...</div>';
+
+    try {
+        await Promise.all([
+            loadCustomizationEnquiries(),
+            loadBulkEnquiries()
+        ]);
+
+        updateCounts();
+        renderEnquiries();
+
+    } catch (error) {
+        list.innerHTML = `
+            <div class="empty-state">
+                ${escapeHTML(error.message)}
+            </div>
+        `;
+
+        showToast(error.message, true);
+    }
+}
+
+/* =========================================
+   TAB SWITCHING
+========================================= */
+
+function switchTab(tab) {
+    currentTab = tab;
+
+    document.getElementById("customTab").classList.toggle(
+        "active",
+        tab === "customization"
+    );
+
+    document.getElementById("bulkTab").classList.toggle(
+        "active",
+        tab === "bulk"
+    );
+
+    document.getElementById("heroTitle").textContent =
+        tab === "customization"
+            ? "Customisation Enquiries"
+            : "Bulk Order Enquiries";
+
+    document.getElementById("heroDescription").textContent =
+        tab === "customization"
+            ? "Review customer requirements and prepare a total quotation for each enquiry."
+            : "Review requested products and quantities, add delivery notes, and prepare one total quotation for each bulk enquiry.";
+
+    document.getElementById("heroIcon").innerHTML =
+        tab === "customization"
+            ? '<i class="fas fa-tools"></i>'
+            : '<i class="fas fa-archive"></i>';
+
+    document.getElementById("listTitle").textContent =
+        tab === "customization"
+            ? "All enquiries"
+            : "All bulk enquiries";
+
+    document.getElementById("searchInput").value = "";
+    document.getElementById("statusFilter").value = "";
+
+    updateCounts();
+    renderEnquiries();
+}
+
+/* =========================================
+   COUNTS
+========================================= */
+
+function updateCounts() {
+    const data = getDataForType(currentTab);
+
+    document.getElementById("totalCount").textContent = data.length;
+
+    document.getElementById("awaitingCount").textContent =
+        data.filter(item =>
+            getStatusKey(item.status) === "awaiting_quote"
+        ).length;
+
+    document.getElementById("quotedCount").textContent =
+        data.filter(item =>
+            getStatusKey(item.status) === "quoted"
+        ).length;
+}
+
+/* =========================================
+   SEARCH AND FILTER
+========================================= */
+
+function renderEnquiries() {
+    const list = document.getElementById("enquiryList");
+    const data = getDataForType(currentTab);
+
+    const search = document.getElementById("searchInput")
+        .value.trim().toLowerCase();
+
+    const status = document.getElementById("statusFilter").value;
+
+    const filtered = data.filter(item => {
+        const products = Array.isArray(item.products)
+            ? item.products.map(product =>
+                product.product_name || ""
+            ).join(" ")
+            : "";
+
+        const searchable = [
+            getEnquiryId(item),
+            item.user_id,
+            item.username,
+            getCustomerName(item),
+            item.email,
+            item.phone,
+            item.product_name,
+            products
+        ].join(" ").toLowerCase();
+
+        return searchable.includes(search) &&
+            (!status || getStatusKey(item.status) === status);
+    });
+
+    document.getElementById("listCount").textContent =
+        `${filtered.length} customer request(s)`;
+
+    if (!filtered.length) {
+        list.innerHTML = `
+            <div class="empty-state">
+                <h3>No enquiries found</h3>
+                <p>There are no enquiries matching your search.</p>
+            </div>
+        `;
+        return;
+    }
+
+    list.innerHTML = filtered.map(item =>
+        currentTab === "customization"
+            ? customizationCard(item)
+            : bulkCard(item)
+    ).join("");
+}
+
+/* =========================================
+   CUSTOMIZATION CARD
+========================================= */
+
+function customizationCard(item) {
+    const id = getEnquiryId(item);
+    const image = imageURL(item.product_image);
+    const name = getCustomerName(item);
+
+    const quantityLine = getQuantityLine(item.quantity);
+
+    const requirement = item.comment
+        ? `Requirement: ${escapeHTML(item.comment)}`
+        : "";
+
+    const description = [quantityLine, requirement]
+        .filter(Boolean)
+        .join("<br>");
+
+    return `
+    <div class="enquiry-card">
+
+        ${
+            image
+                ? `<img class="card-image"
+                        src="${escapeHTML(image)}"
+                        alt="Product"
+                        onerror="this.style.display='none'">`
+                : `<div class="card-image"></div>`
+        }
+
+        <div class="card-content">
+
+            <div class="card-meta">
+                ENQUIRY #${escapeHTML(id)}
+                &nbsp; ${badge(item.status)}
+            </div>
+
+            <div class="card-title">
+                ${escapeHTML(item.product_name || "Customisation Enquiry")}
+            </div>
+
+            <div class="card-sub">
+                ${escapeHTML(name)} · ${escapeHTML(formatDate(item.created_at))}
+            </div>
+
+            <div class="order-box">
+                <strong>ORDER ID: ${escapeHTML(item.order_id || id)}</strong>
+                <div style="margin-top:5px">
+                    Payment status:
+                    ${escapeHTML(item.payment_status || "Not available")}
+                </div>
+                <div style="margin-top:5px">
+                    Payment amount: ${formatMoney(item.payment_amount)}
+                </div>
+            </div>
+
+            ${
+                description
+                    ? `<div class="card-description">${description}</div>`
+                    : ""
+            }
+
+        </div>
+
+        <div class="card-actions">
+            <div class="card-price">
+                ${item.quoted_price !== null && item.quoted_price !== undefined
+                    ? "TOTAL QUOTATION"
+                    : "PRICE NOT SET"}
+
+                <strong>${formatMoney(item.quoted_price)}</strong>
+            </div>
+
+            <button class="view-btn"
+                onclick="openDetails('customization','${escapeHTML(id)}')">
+                VIEW DETAILS
+            </button>
+        </div>
+    </div>
+    `;
+}
+
+/* =========================================
+   BULK CARD
+========================================= */
+
+function bulkCard(item) {
+    const id = getEnquiryId(item);
+
+    const products = Array.isArray(item.products)
+        ? item.products
+        : [];
+
+    const first = products[0] || {};
+    const image = imageURL(first.product_image);
+    const name = getCustomerName(item);
+
+    const productNames = products.map(product => {
+        const quantity = product.quantity;
+
+        return `${product.product_name || "Product"}${
+            quantity !== null && quantity !== undefined && quantity !== ""
+                ? `: ${quantity} units`
+                : ""
+        }`;
+    }).join(", ");
+
+    return `
+    <div class="enquiry-card">
+
+        ${
+            image
+                ? `<img class="card-image"
+                        src="${escapeHTML(image)}"
+                        alt="Product"
+                        onerror="this.style.display='none'">`
+                : `<div class="card-image"></div>`
+        }
+
+        <div class="card-content">
+
+            <div class="card-meta">
+                ENQUIRY #${escapeHTML(id)}
+                &nbsp; ${badge(item.status)}
+            </div>
+
+            <div class="card-title">
+                ${escapeHTML(first.product_name || "Bulk Order Enquiry")}
+            </div>
+
+            <div class="card-sub">
+                ${escapeHTML(name)} · ${escapeHTML(formatDate(item.created_at))}
+            </div>
+
+            <div class="order-box">
+                <strong>ORDER ID: ${escapeHTML(item.order_id || id)}</strong>
+                <div style="margin-top:5px">
+                    Payment status:
+                    ${escapeHTML(item.payment_status || "Not available")}
+                </div>
+                <div style="margin-top:5px">
+                    Payment amount: ${formatMoney(item.payment_amount)}
+                </div>
+            </div>
+
+            <div class="card-description">
+                ${escapeHTML(productNames || item.comment || "Bulk order enquiry")}
+            </div>
+
+        </div>
+
+        <div class="card-actions">
+            <div class="card-price">
+                ${item.quoted_price !== null && item.quoted_price !== undefined
+                    ? "TOTAL QUOTATION"
+                    : "PRICE NOT SET"}
+
+                <strong>${formatMoney(item.quoted_price)}</strong>
+            </div>
+
+            <button class="view-btn"
+                onclick="openDetails('bulk','${escapeHTML(id)}')">
+                VIEW DETAILS
+            </button>
+        </div>
+    </div>
+    `;
+}
+
+/* =========================================
+   DETAILS HELPERS
+========================================= */
+
+function detailField(label, value) {
+    const displayValue =
+        value === null || value === undefined || value === ""
+            ? "Not provided"
+            : value;
+
+    return `
+        <div class="detail-field">
+            <small>${escapeHTML(label)}</small>
+            <strong>${escapeHTML(displayValue)}</strong>
+        </div>
+    `;
+}
+
+function detailSection(title, icon, content) {
+    return `
+        <div class="detail-section">
+            <div class="detail-heading">
+                <i class="fas ${icon}"></i>
+                ${title}
+            </div>
+            ${content}
+        </div>
+    `;
+}
+
+function openDetails(type, id) {
+    const item = findEnquiry(type, id);
+
+    if (!item) {
+        return showToast("Enquiry not found. Please refresh.", true);
+    }
+
+    activeDetailsType = type;
+    activeDetailsId = String(id);
+
+    document.getElementById("detailsType").textContent =
+        type === "customization"
+            ? "CUSTOMISATION REQUEST"
+            : "BULK ORDER REQUEST";
+
+    document.getElementById("detailsBody").innerHTML =
+        type === "customization"
+            ? customizationDetailsHTML(item)
+            : bulkDetailsHTML(item);
+
+    document.getElementById("detailsModal").classList.add("show");
+}
+
+/* =========================================
+   CUSTOMIZATION DETAILS
+========================================= */
+
+function customizationDetailsHTML(item) {
+    const image = imageURL(item.product_image);
+    const id = getEnquiryId(item);
+    const canEdit = quotationCanBeChanged(item);
+
+    const requirementText = [
+        getQuantityLine(item.quantity),
+        item.comment ? `Requirement: ${item.comment}` : ""
+    ].filter(Boolean).join("\n");
+
+    const editSection = canEdit ? `
+        <div class="edit-panel">
+            <div class="edit-panel-title">
+                <i class="fas fa-edit"></i>
+                Update Notes & Quotation
+            </div>
+
+            <form id="detailsEditForm" onsubmit="saveDetailsChanges(event)">
+                <div class="form-group">
+                    <label for="detailsAdminNotes">
+                        Admin Notes / Final Agreed Requirements
+                    </label>
+                    <textarea class="cz-input"
+                        id="detailsAdminNotes"
+                        placeholder="Enter the final requirements agreed with the customer...">${escapeHTML(item.admin_notes || "")}</textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="detailsQuotedPrice">Total Quotation (₹)</label>
+                    <input class="cz-input"
+                        type="number"
+                        id="detailsQuotedPrice"
+                        min="0.01"
+                        max="9999999999.99"
+                        step="0.01"
+                        value="${item.quoted_price ?? ""}"
+                        placeholder="Enter total quotation"
+                        required>
+                    <div class="form-help">
+                        Enter one final amount for the complete enquiry, not a per-unit price.
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="primary-btn" id="detailsSaveBtn">
+                        <i class="fas fa-save"></i>
+                        Save Notes & Quotation
+                    </button>
+                </div>
+            </form>
+        </div>
+    ` : `
+        <div class="readonly-note">
+            <i class="fas fa-lock"></i>
+            This enquiry is <strong>${getStatusLabel(item.status)}</strong>.
+            Its quotation and admin notes are view-only and cannot be edited.
+        </div>
+    `;
+
+    return `
+        <div class="detail-product">
+            ${
+                image
+                    ? `<img src="${escapeHTML(image)}"
+                            alt="Product"
+                            onerror="this.style.display='none'">`
+                    : ""
+            }
+
+            <div>
+                <div class="card-meta">ENQUIRY #${escapeHTML(id)}</div>
+                <h4>${escapeHTML(item.product_name || "Customisation Enquiry")}</h4>
+                ${badge(item.status)}
+                <small style="display:block;margin-top:7px">
+                    Submitted: ${escapeHTML(formatDate(item.created_at))}
+                </small>
+            </div>
+        </div>
+
+        ${detailSection("Customer Information", "fa-user", `
+            <div class="detail-grid">
+                ${detailField("Customer Name", getCustomerName(item))}
+                ${detailField("User ID", item.user_id)}
+                ${detailField("Phone", item.phone)}
+                ${detailField("Email", item.email)}
+            </div>
+        `)}
+
+        ${detailSection("Payment Information", "fa-credit-card", `
+            <div class="detail-grid">
+                ${detailField("Order ID", item.order_id || id)}
+                ${detailField("Payment Status", item.payment_status)}
+                ${detailField("Payment Amount", formatMoney(item.payment_amount))}
+                ${detailField("Razorpay Order ID", item.razorpay_order_id)}
+                ${detailField("Razorpay Payment ID", item.razorpay_payment_id)}
+            </div>
+        `)}
+
+        ${detailSection("Customisation Requirements", "fa-clipboard-list", `
+            <div class="detail-box">
+                ${escapeHTML(requirementText || "No requirements provided.")}
+            </div>
+        `)}
+
+        ${
+            item.reference_image
+                ? detailSection("Reference Image", "fa-image", `
+                    <img
+                        src="${escapeHTML(imageURL(item.reference_image))}"
+                        alt="Reference"
+                        onclick="openImage(this.src)"
+                        style="max-width:180px;max-height:150px;
+                               object-fit:contain;cursor:pointer;
+                               border:1px solid var(--border);
+                               border-radius:8px;padding:5px">
+                `)
+                : ""
+        }
+
+        ${detailSection("Current Admin Notes", "fa-clipboard-check", `
+            <div class="detail-box">
+                ${escapeHTML(item.admin_notes || "No admin notes added.")}
+            </div>
+        `)}
+
+        ${detailSection("Current Total Quotation", "fa-rupee-sign", `
+            <div class="price-detail">
+                <div><small>Final quotation amount</small></div>
+                <strong>${formatMoney(item.quoted_price)}</strong>
+            </div>
+        `)}
+
+        ${editSection}
+
+        <div class="detail-actions">
+            <button class="secondary-btn" onclick="closeDetailsModal()">
+                Close
+            </button>
+        </div>
+    `;
+}
+
+/* =========================================
+   BULK PRODUCT DETAILS
+========================================= */
+
+function bulkProductsDetailsHTML(products) {
+    if (!Array.isArray(products) || !products.length) {
+        return `<div class="detail-box">No products found.</div>`;
+    }
+
+    return `
+        <div class="product-list">
+            ${products.map(product => {
+                const image = imageURL(product.product_image);
+
+                const quantityText =
+                    product.quantity !== null &&
+                    product.quantity !== undefined &&
+                    product.quantity !== ""
+                        ? `Quantity: ${product.quantity}`
+                        : "";
+
+                return `
+                    <div class="product-row">
+                        ${
+                            image
+                                ? `<img src="${escapeHTML(image)}"
+                                        alt="Product"
+                                        onerror="this.style.display='none'">`
+                                : ""
+                        }
+
+                        <div>
+                            <strong>
+                                ${escapeHTML(product.product_name || "Product")}
+                            </strong>
+
+                            <small>
+                                Product ID: ${escapeHTML(product.product_id ?? "Not provided")}
+                                ${quantityText
+                                    ? ` · ${escapeHTML(quantityText)}`
+                                    : ""}
+                            </small>
+                        </div>
+                    </div>
+                `;
+            }).join("")}
+        </div>
+    `;
+}
+
+/* =========================================
+   BULK DETAILS
+========================================= */
+
+function bulkDetailsHTML(item) {
+    const id = getEnquiryId(item);
+    const canEdit = quotationCanBeChanged(item);
+
+    const address = [
+        item.address,
+        item.city,
+        item.state,
+        item.country,
+        item.pincode
+    ].filter(Boolean).join(", ");
+
+    const products = Array.isArray(item.products)
+        ? item.products
+        : [];
+
+    const requirements = [
+        item.comment || "Bulk order enquiry",
+        ...products.map(product => {
+            const quantity =
+                product.quantity !== null &&
+                product.quantity !== undefined &&
+                product.quantity !== ""
+                    ? `${product.quantity} units`
+                    : "";
+
+            return `${product.product_name || "Product"}${quantity ? ": " + quantity : ""}`;
+        })
+    ].filter(Boolean).join("\n");
+
+    const editSection = canEdit ? `
+        <div class="edit-panel">
+            <div class="edit-panel-title">
+                <i class="fas fa-edit"></i>
+                Update Notes & Quotation
+            </div>
+
+            <form id="detailsEditForm" onsubmit="saveDetailsChanges(event)">
+                <div class="form-group">
+                    <label for="detailsAdminNotes">
+                        Admin Notes / Final Agreed Requirements
+                    </label>
+                    <textarea class="cz-input"
+                        id="detailsAdminNotes"
+                        placeholder="Enter the final requirements agreed with the customer...">${escapeHTML(item.admin_notes || "")}</textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="detailsQuotedPrice">Total Quotation (₹)</label>
+                    <input class="cz-input"
+                        type="number"
+                        id="detailsQuotedPrice"
+                        min="0.01"
+                        max="9999999999.99"
+                        step="0.01"
+                        value="${item.quoted_price ?? ""}"
+                        placeholder="Enter total quotation"
+                        required>
+                    <div class="form-help">
+                        Enter one final amount for the complete bulk enquiry, not a per-unit price.
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="primary-btn" id="detailsSaveBtn">
+                        <i class="fas fa-save"></i>
+                        Save Notes & Quotation
+                    </button>
+                </div>
+            </form>
+        </div>
+    ` : `
+        <div class="readonly-note">
+            <i class="fas fa-lock"></i>
+            This enquiry is <strong>${getStatusLabel(item.status)}</strong>.
+            Its quotation and admin notes are view-only and cannot be edited.
+        </div>
+    `;
+
+    return `
+        <div class="detail-product">
+            <div class="brand-icon">
+                <i class="fas fa-archive"></i>
+            </div>
+
+            <div>
+                <div class="card-meta">ENQUIRY #${escapeHTML(id)}</div>
+                <h4>Bulk Order Enquiry</h4>
+                ${badge(item.status)}
+                <small style="display:block;margin-top:7px">
+                    Submitted: ${escapeHTML(formatDate(item.created_at))}
+                </small>
+            </div>
+        </div>
+
+        ${detailSection("Customer Information", "fa-user", `
+            <div class="detail-grid">
+                ${detailField("Customer Name", getCustomerName(item))}
+                ${detailField("Username", item.username)}
+                ${detailField("User ID", item.user_id)}
+                ${detailField("Phone", item.phone)}
+                ${detailField("Email", item.email)}
+            </div>
+        `)}
+
+        ${detailSection("Payment Information", "fa-credit-card", `
+            <div class="detail-grid">
+                ${detailField("Order ID", item.order_id || id)}
+                ${detailField("Payment Status", item.payment_status)}
+                ${detailField("Payment Amount", formatMoney(item.payment_amount))}
+                ${detailField("Razorpay Order ID", item.razorpay_order_id)}
+                ${detailField("Razorpay Payment ID", item.razorpay_payment_id)}
+            </div>
+        `)}
+
+        ${detailSection(`Requested Products (${products.length})`, "fa-box", `
+            ${bulkProductsDetailsHTML(products)}
+        `)}
+
+        ${detailSection("Delivery Address", "fa-map-marker-alt", `
+            <div class="detail-box">
+                ${escapeHTML(address || "Address not provided")}
+            </div>
+        `)}
+
+        ${detailSection("Bulk Order Requirements", "fa-list", `
+            <div class="detail-box">${escapeHTML(requirements)}</div>
+        `)}
+
+        ${detailSection("Current Admin Notes", "fa-clipboard-check", `
+            <div class="detail-box">
+                ${escapeHTML(item.admin_notes || "No admin notes added.")}
+            </div>
+        `)}
+
+        ${detailSection("Current Total Quotation", "fa-rupee-sign", `
+            <div class="price-detail">
+                <div><small>Final quotation amount</small></div>
+                <strong>${formatMoney(item.quoted_price)}</strong>
+            </div>
+        `)}
+
+        ${editSection}
+
+        <div class="detail-actions">
+            <button class="secondary-btn" onclick="closeDetailsModal()">
+                Close
+            </button>
+        </div>
+    `;
+}
+
+/* =========================================
+   CLOSE DETAILS MODAL
+========================================= */
+
+function closeDetailsModal() {
+    document.getElementById("detailsModal").classList.remove("show");
+}
+
+/* =========================================
+   QUOTATION VALIDATION
+========================================= */
+
+function validateQuotation(value) {
+    const number = Number(value);
+
+    return value !== "" &&
+        Number.isFinite(number) &&
+        number > 0 &&
+        /^\d+(?:\.\d{1,2})?$/.test(value);
+}
+
+/* =========================================
+   SAVE NOTES + QUOTATION FROM VIEW DETAILS
+
+   Customization:
+   PATCH admin/customization-enquiries/{id}/price/
+
+   Bulk:
+   PATCH admin/bulk-order-enquiries/{id}/price/
+
+   Payload:
+   {
+       quoted_price: "100.00",
+       admin_notes: "Final agreed requirements"
+   }
+========================================= */
+
+async function saveDetailsChanges(event) {
+    event.preventDefault();
+
+    const type = activeDetailsType;
+    const id = activeDetailsId;
+
+    if (!type || !id) {
+        return showToast("Unable to identify this enquiry.", true);
+    }
+
+    const item = findEnquiry(type, id);
+
+    if (!item) {
+        return showToast("Enquiry not found. Please refresh.", true);
+    }
+
+    /* Re-check status before saving. */
+    if (!quotationCanBeChanged(item)) {
+        return showToast(
+            "Only Awaiting Quote enquiries can be edited.",
+            true
+        );
+    }
+
+    const price = document.getElementById("detailsQuotedPrice")
+        .value.trim();
+
+    const notes = document.getElementById("detailsAdminNotes")
+        .value.trim();
+
+    const button = document.getElementById("detailsSaveBtn");
+
+    if (!validateQuotation(price)) {
+        return showToast(
+            "Enter a valid positive quotation with up to two decimal places.",
+            true
+        );
+    }
+
+    const endpoint = type === "customization"
+        ? API.customizationPrice
+        : API.bulkPrice;
+
+    const url = API_BASE +
+        endpoint +
+        encodeURIComponent(id) +
+        "/price/";
+
+    button.disabled = true;
+    button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
+
+    try {
+        const result = await apiRequest(url, {
+            method: "PATCH",
+            body: JSON.stringify({
+                quoted_price: price,
+                admin_notes: notes
+            })
+        });
+
+        item.quoted_price =
+            result.quoted_price ??
+            result.data?.quoted_price ??
+            price;
+
+        item.admin_notes =
+            result.admin_notes ??
+            result.data?.admin_notes ??
+            notes;
+
+        if (result.status) {
+            item.status = result.status;
+        } else if (result.data?.status) {
+            item.status = result.data.status;
+        } else {
+            item.status = "quoted";
+        }
+
+        updateCounts();
+        renderEnquiries();
+
+        const updatedItem = findEnquiry(type, id);
+
+        if (updatedItem) {
+            document.getElementById("detailsBody").innerHTML =
+                type === "customization"
+                    ? customizationDetailsHTML(updatedItem)
+                    : bulkDetailsHTML(updatedItem);
+        }
+
+        showToast(
+            result.message ||
+            "Notes and quotation updated successfully."
+        );
+
+        try {
+            await Promise.all([
+                loadCustomizationEnquiries(),
+                loadBulkEnquiries()
+            ]);
+
+            updateCounts();
+            renderEnquiries();
+
+            const refreshedItem = findEnquiry(type, id);
+
+            if (refreshedItem) {
+                document.getElementById("detailsBody").innerHTML =
+                    type === "customization"
+                        ? customizationDetailsHTML(refreshedItem)
+                        : bulkDetailsHTML(refreshedItem);
+            }
+        } catch (refreshError) {
+            console.warn("Refresh after save:", refreshError);
+        }
+
+    } catch (error) {
+        showToast(error.message, true);
+
+    } finally {
+        const currentButton = document.getElementById("detailsSaveBtn");
+
+        if (currentButton) {
+            currentButton.disabled = false;
+            currentButton.innerHTML =
+                '<i class="fas fa-save"></i> Save Notes & Quotation';
+        }
+    }
+}
+
+/* =========================================
+   IMAGE PREVIEW
+========================================= */
+
+function openImage(url) {
+    if (!url) return;
+
+    document.getElementById("previewImage").src = url;
+    document.getElementById("imageModal").classList.add("show");
+}
+
+function closeImageModal() {
+    document.getElementById("imageModal").classList.remove("show");
+}
+
+/* =========================================
+   LOGOUT AND FOOTER
+========================================= */
+
+document.getElementById("logoutLink")
+.addEventListener("click", function(event) {
+    event.preventDefault();
+    logout();
+});
+
+fetch("./footer.html")
+.then(response => {
+    if (!response.ok) {
+        throw new Error("Footer could not load.");
+    }
+
+    return response.text();
+})
+.then(html => {
+    document.getElementById("footer").innerHTML = html;
+})
+.catch(error => {
+    console.warn("Footer:", error.message);
+});
+
+/* =========================================
+   MODAL KEYBOARD SUPPORT
+========================================= */
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        closeDetailsModal();
+        closeImageModal();
+    }
+});
+
+/* =========================================
+   INITIALIZATION
+========================================= */
+
+document.addEventListener("DOMContentLoaded", function() {
+    if (!getAccessToken()) {
+        logout();
+        return;
+    }
+
+    loadCurrentData();
+});
+</script>
+
+</body>
+</html>
